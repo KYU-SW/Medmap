@@ -12,6 +12,8 @@ const PARTICLES = ["이/가", "은/는", "도"] as const;
 // Words said between the part and the verb, both for "아파요" and "안 아파요"; the last ones only fit a "not".
 const BETWEEN = ["", "원래", "평소에", "요즘", "좀", "자주", "지금은", "아직", "가끔", "같이", "함께"];
 const ONLY_NOT = ["별로", "전혀", "하나도", "딱히", "그렇게"];
+// 수천 문장을 읽어 PC에서도 수 초가 걸리고, GitHub Actions의 느린 컴퓨터에서는 기본 5초를 넘는다(2026-11-29).
+const MANY_SENTENCES_MS = 60_000;
 
 function wrongOnes(cases: Array<[string, string, "present" | "absent"]>) {
   return cases.filter(([text, name, status]) => read(text, name)?.status !== status).map(([text]) => text);
@@ -32,7 +34,7 @@ describe("pain at a body part, however it is said", () => {
     }
     for (const word of ONLY_NOT) for (const ending of ["안 아파요", "아프지 않아요"]) cases.push([`${subject} ${word} ${ending}`, name, "absent"]);
   }
-  it(`reads all ${cases.length} as 있음 or 없음`, () => expect(wrongOnes(cases)).toEqual([]));
+  it(`reads all ${cases.length} as 있음 or 없음`, () => expect(wrongOnes(cases)).toEqual([]), MANY_SENTENCES_MS);
 });
 
 describe("other common symptoms, however they are said", () => {
@@ -65,7 +67,7 @@ describe("other common symptoms, however they are said", () => {
     }
     for (const word of ["별로", "전혀", "딱히"]) for (const verb of notThere) cases.push([`${head} ${word} ${verb}`, name, "absent"]);
   }
-  it(`reads all ${cases.length} as 있음 or 없음`, () => expect(wrongOnes(cases)).toEqual([]));
+  it(`reads all ${cases.length} as 있음 or 없음`, () => expect(wrongOnes(cases)).toEqual([]), MANY_SENTENCES_MS);
 });
 
 describe("one onset for symptoms said together", () => {
