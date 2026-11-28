@@ -12,7 +12,10 @@ $teamClone = Join-Path $medmapRoot 'local-cache\team-repo'
 $personalOnly = @(
     'AGENTS.md', 'CLAUDE.md', 'HANDOFF.md', 'PROJECT_BRIEF.txt',
     'TEAM_PROGRESS_REVIEW_2026-09-29.md', 'FILE_MANAGEMENT.md',
-    'LOCAL_STORAGE_PLAN.md', 'SETUP_GIT_AUTH.ps1'
+    'LOCAL_STORAGE_PLAN.md', 'SETUP_GIT_AUTH.ps1',
+    'MEDMAP_RESEARCH_CROSS_REVIEW_2026-11-23.md',
+    'MEDMAP_TEAM_RESEARCH_PROPOSAL_2026-11-24.md',
+    'AI_RESEARCH_DIALOGUE.md'
 )
 
 function Invoke-MedMapGit {
