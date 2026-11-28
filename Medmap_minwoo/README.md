@@ -1,5 +1,7 @@
 # 🩺 MedMap
 
+[![tests](https://github.com/minu2246/MedMap/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/minu2246/MedMap/actions/workflows/test.yml)
+
 > **환자의 증상과 그 변화를 기록해, 지금의 진단이 환자 상태를 충분히 설명하는지 다시 확인하게 돕는 진단 안전망 (Diagnostic Safety Net)**
 
 의료IT공학과 캡스톤 디자인 프로젝트입니다. MedMap은 병을 대신 맞히는 AI가 아닙니다.
@@ -301,7 +303,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_web_desktop.ps
 - 🤖 안드로이드 앱 빌드·설치: [docs/ANDROID_APP.md](docs/ANDROID_APP.md) (`scripts\install_android_app.ps1`). AI 모델 파일은 저장소에 없어서,
   없으면 규칙만으로 정리하는 앱이 설치되고 스크립트가 경고합니다.
 - 📱 휴대폰 브라우저로 시험하기: [docs/MOBILE_TEST.md](docs/MOBILE_TEST.md), [docs/TEMPORARY_REMOTE_TEST.md](docs/TEMPORARY_REMOTE_TEST.md)
-- 🧪 테스트: `apps/api`에서 `.venv\Scripts\python.exe -m pytest`, `apps/web`에서 `corepack pnpm test`, 증상 정리 정확도는 `apps/web`에서 `node eval/evaluate.ts`,
+- 🧪 테스트: push마다 GitHub Actions가 웹 테스트(vitest)·타입 검사·API 테스트(pytest)를 자동으로 돌립니다(위 배지). 직접 돌릴 때는 `apps/api`에서 `.venv\Scripts\python.exe -m pytest`, `apps/web`에서 `corepack pnpm test`, 증상 정리 정확도는 `apps/web`에서 `node eval/evaluate.ts`,
   목록 밖 증상은 `node eval/evaluate_outside_v2.ts --spans eval/predictions/spans-phone.json`(이전 방식은 `evaluate_outside.ts`)
 - 모델·패키지·가상환경은 Git에서 제외한 `local-cache/`, `apps/api/.venv`, `apps/web/node_modules`에 모입니다.
 

@@ -1,0 +1,42 @@
+name: tests
+
+on:
+  push:
+    branches: [main, feature/stt-rebuild]
+  pull_request:
+
+jobs:
+  web:
+    # 증상 정리 규칙·화면 로직(vitest src)과 평가 채점기(vitest eval), 타입 검사.
+    # AI 모델 파일(spans.onnx)이 필요한 토크나이저 테스트는 파일이 없으면 자동으로 건너뛴다.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: apps/web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm exec tsc -b
+
+  api:
+    # 음성 변환 API. 테스트는 whisper 모델을 불러오지 않고 가짜 서비스로 바꿔 끼워 돌린다.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest
