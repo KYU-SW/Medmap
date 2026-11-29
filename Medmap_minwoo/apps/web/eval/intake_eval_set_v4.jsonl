@@ -1,0 +1,120 @@
+{"id":"G001","category":"특징","text":"아침에 눈 뜨자마자 머리가 지끈거리고, 한 두 시간쯤 지나면 좀 괜찮아져요.","symptoms":[{"name":"두통","status":"present","details":["아침에 눈 뜨자마자 나타남","한 번에 한두 시간","시간 지나면 나아짐"]}]}
+{"id":"G002","category":"확실하지 않음","text":"열이 나는 것 같기도 한데 체온을 재면 또 정상이라 잘 모르겠어요.","symptoms":[{"name":"발열","status":"uncertain"}]}
+{"id":"G003","category":"복합","text":"어제부터 콧물이 줄줄 나고 재채기도 계속 해요. 목도 따끔거리고 몸이 축 처져요.","symptoms":[{"name":"콧물","status":"present"},{"name":"재채기","status":"present"},{"name":"인후통","status":"present"},{"name":"피로","status":"present"}]}
+{"id":"G004","category":"사투리","text":"아이고, 허리가 우째 이리 쑤시는지 모르겄소. 일어날라 카면 더 아프고.","symptoms":[{"name":"요통","status":"present"}]}
+{"id":"G005","category":"없음","text":"기침은 며칠 했는데 지금은 완전히 멎었어요. 가래도 이제 안 나와요.","symptoms":[{"name":"기침","status":"absent"},{"name":"가래","status":"absent"}]}
+{"id":"G006","category":"특징","text":"밥 먹고 바로 누우면 가슴 아래가 화끈거려요. 앉아 있으면 좀 가라앉고요.","symptoms":[{"name":"속쓰림","status":"present","details":["밥 먹고 바로 누우면 심해짐","앉아 있으면 나아짐"]}]}
+{"id":"G007","category":"증상 아님","text":"시험 결과 기다리느라 속이 타들어 가는 줄 알았어요. 몸이 아픈 건 아니에요.","symptoms":[]}
+{"id":"G008","category":"목록 밖","text":"오른쪽 옆구리가 콕콕 결려서 몸을 돌리기가 불편해요.","symptoms":[],"unlisted":["오른쪽 옆구리가 콕콕 결려"]}
+{"id":"G009","category":"복합","text":"속이 메슥거리고 두 번 토했어요. 배도 살살 아프고 설사까지 해서 물만 마시고 있어요.","symptoms":[{"name":"메스꺼움","status":"present"},{"name":"구토","status":"present"},{"name":"복통","status":"present"},{"name":"설사","status":"present"}]}
+{"id":"G010","category":"특징","text":"숨이 찬 건 계단 두 층만 올라가도 생겨요. 쉬면 한 5분 안에 괜찮아집니다.","symptoms":[{"name":"호흡곤란","status":"present","details":["계단 두 층 올라가면 나타남","쉬면 나아짐","한 번에 5분 정도"]}]}
+{"id":"G011","category":"사투리","text":"밥맛이 통 없고 속이 더부룩혀. 뭘 쪼까만 먹어도 배가 빵빵해져부러.","symptoms":[{"name":"식욕부진","status":"present"},{"name":"복부 팽만","status":"present"}]}
+{"id":"G012","category":"확실하지 않음","text":"가끔 심장이 빨리 뛰는 건지 제가 긴장한 건지 애매해요.","symptoms":[{"name":"두근거림","status":"uncertain"}]}
+{"id":"G013","category":"특징","text":"왼쪽 가슴이 바늘로 찌르는 것처럼 아픈데 한 번 시작하면 30초 정도예요. 하루 서너 번 와요.","symptoms":[{"name":"흉통","status":"present","details":["한 번에 30초 정도","하루에 서너 번 정도"]}]}
+{"id":"G014","category":"복합","text":"밤에 잠을 거의 못 자서 낮에는 너무 피곤하고, 괜히 불안해서 가슴도 두근두근해요.","symptoms":[{"name":"불면","status":"present"},{"name":"피로","status":"present"},{"name":"불안감","status":"present"},{"name":"두근거림","status":"present"}]}
+{"id":"G015","category":"없음","text":"오늘은 어지럽지 않아요. 어제 있던 메스꺼움도 다 사라졌습니다.","symptoms":[{"name":"어지러움","status":"absent"},{"name":"메스꺼움","status":"absent"}]}
+{"id":"G016","category":"특징","text":"오른쪽 엉덩이부터 종아리까지 저릿하게 내려가요. 오래 앉아 있으면 더 심합니다.","symptoms":[{"name":"저림","status":"present","details":["오른쪽 엉덩이부터 종아리까지 퍼짐","오래 앉아 있으면 심해짐"]}]}
+{"id":"G017","category":"목록 밖","text":"혀끝이 자꾸 화끈거리고 얼얼해요. 뜨거운 걸 먹은 것도 아닌데요.","symptoms":[],"unlisted":["혀끝이 화끈거리고 얼얼해"]}
+{"id":"G018","category":"사투리","text":"밤만 되믄 무릎이 욱신욱신혀서 잠을 설친당께. 양쪽이 다 그려.","symptoms":[{"name":"관절 통증","status":"present"},{"name":"불면","status":"present"}]}
+{"id":"G019","category":"특징","text":"기침이 찬바람만 쐬면 나고, 따뜻한 물 마시면 좀 잦아들어요.","symptoms":[{"name":"기침","status":"present","details":["찬바람 쐬면 나타남","따뜻한 물 마시면 나아짐"]}]}
+{"id":"G020","category":"복합","text":"코가 꽉 막혀서 냄새를 못 맡겠고 입으로 숨 쉬니 입이 말라요. 목에 뭔가 걸린 느낌도 있어요.","symptoms":[{"name":"코막힘","status":"present"},{"name":"후각 상실","status":"present"},{"name":"입마름","status":"present"},{"name":"목 이물감","status":"present"}]}
+{"id":"G021","category":"확실하지 않음","text":"귀에서 삐 소리가 나는 것 같다가도 조용히 있으면 아닌 것 같고, 확실치 않네요.","symptoms":[{"name":"이명","status":"uncertain"}]}
+{"id":"G022","category":"특징","text":"배가 아픈 게 배꼽 주변에서 시작해서 오른쪽 아래까지 퍼졌어요. 걸을 때 더 아파요.","symptoms":[{"name":"복통","status":"present","details":["배꼽 주변에서 오른쪽 아래까지 퍼짐","걸을 때 심해짐"]}]}
+{"id":"G023","category":"증상 아님","text":"우리 아버지가 요즘 기침을 많이 하세요. 저는 멀쩡합니다.","symptoms":[]}
+{"id":"G024","category":"복합","text":"소변 볼 때 따갑고 자꾸 화장실이 가고 싶어요. 막상 가면 조금밖에 안 나오고요.","symptoms":[{"name":"배뇨통","status":"present"},{"name":"빈뇨","status":"present"},{"name":"배뇨 곤란","status":"present"}]}
+{"id":"G025","category":"사투리","text":"눈이 벌개가꼬 눈곱도 자꾸 낀다 아이가. 따갑기도 하고.","symptoms":[{"name":"눈 충혈","status":"present"},{"name":"눈 분비물","status":"present"},{"name":"눈 통증","status":"present"}]}
+{"id":"G026","category":"특징","text":"두통이 한 달에 두세 번 오는데, 생기면 반나절은 가요. 어두운 방에 누우면 덜해요.","symptoms":[{"name":"두통","status":"present","details":["한 달에 두세 번 정도","한 번에 반나절","어두운 방에 누우면 나아짐"]}]}
+{"id":"G027","category":"없음","text":"숨찬 건 전혀 없고 가슴도 답답하지 않습니다.","symptoms":[{"name":"호흡곤란","status":"absent"},{"name":"가슴 답답함","status":"absent"}]}
+{"id":"G028","category":"목록 밖","text":"왼쪽 턱이 뻐근해서 입을 크게 벌리기 힘들어요.","symptoms":[],"unlisted":["왼쪽 턱이 뻐근해"]}
+{"id":"G029","category":"특징","text":"손이 떨리는 건 커피를 두 잔 넘게 마신 날에 나타나요. 다음 날이면 괜찮고요.","symptoms":[{"name":"떨림","status":"present","details":["커피를 두 잔 넘게 마신 날 나타남","다음 날 나아짐"]}]}
+{"id":"G030","category":"복합","text":"생리 시작하면 아랫배가 쥐어짜듯 아프고 허리까지 아파요. 양도 평소보다 많아졌고요.","symptoms":[{"name":"생리통","status":"present"},{"name":"요통","status":"present"},{"name":"월경 이상","status":"present"}]}
+{"id":"G031","category":"확실하지 않음","text":"목소리가 조금 쉰 것 같긴 한데 남들은 똑같다고 해서 모르겠어요.","symptoms":[{"name":"쉰 목소리","status":"uncertain"}]}
+{"id":"G032","category":"특징","text":"종아리에 쥐가 주로 새벽에 나요. 한 번 나면 2분쯤 근육이 딱딱하게 굳습니다.","symptoms":[{"name":"근육 경련","status":"present","details":["새벽에 나타남","한 번에 2분 정도"]}]}
+{"id":"G033","category":"사투리","text":"머리가 빙 도는 것 맹키로 어질어질하고 식은땀도 난다. 서 있기가 겁나데이.","symptoms":[{"name":"어지러움","status":"present"},{"name":"식은땀","status":"present"}]}
+{"id":"G034","category":"복합","text":"입안이 헐어서 음식 먹을 때 따갑고, 잇몸에서는 양치할 때마다 피가 나요. 입냄새도 심해진 것 같아요.","symptoms":[{"name":"입안 통증","status":"present"},{"name":"잇몸 출혈","status":"present"},{"name":"입냄새","status":"present"}]}
+{"id":"G035","category":"특징","text":"온몸 가려움이 밤에 이불 덮으면 심해졌다가 찬물로 씻으면 좀 나아요.","symptoms":[{"name":"가려움","status":"present","details":["밤에 이불 덮으면 심해짐","찬물로 씻으면 나아짐"]}]}
+{"id":"G036","category":"없음","text":"지난주에는 코피가 났지만 그 뒤로 한 번도 안 났어요.","symptoms":[{"name":"코피","status":"absent"}]}
+{"id":"G037","category":"증상 아님","text":"회사에서 제 말이 안 먹혀서 머리가 아프네요, 진짜 두통이 있다는 뜻은 아니고요.","symptoms":[]}
+{"id":"G038","category":"특징","text":"시야가 흐려지는 게 일어설 때 잠깐 생겨요. 보통 10초 정도면 다시 선명해져요.","symptoms":[{"name":"시야 이상","status":"present","details":["일어설 때 나타남","한 번에 10초 정도"]}]}
+{"id":"G039","category":"목록 밖","text":"발뒤꿈치가 바닥에 닿을 때마다 찌릿하게 아픕니다.","symptoms":[],"unlisted":["발뒤꿈치가 찌릿하게 아파"]}
+{"id":"G040","category":"복합","text":"감기인지 열도 나고 오한이 들고 온몸 근육이 쑤셔요. 기침할 때 누런 가래도 나옵니다.","symptoms":[{"name":"발열","status":"present"},{"name":"오한","status":"present"},{"name":"근육통","status":"present"},{"name":"기침","status":"present"},{"name":"가래","status":"present"}]}
+{"id":"G041","category":"사투리","text":"요새 잠이 안 와가 새벽까지 뒤척입니더. 낮에는 기운이 하나도 없고예.","symptoms":[{"name":"불면","status":"present"},{"name":"피로","status":"present"}]}
+{"id":"G042","category":"특징","text":"가슴 두근거림이 발표 직전에 시작해서 끝나고 10분쯤 지나면 멎어요.","symptoms":[{"name":"두근거림","status":"present","details":["발표 직전에 나타남","발표 끝나고 나아짐","한 번에 10분 정도"]}]}
+{"id":"G043","category":"확실하지 않음","text":"발목이 좀 부은 건가 싶은데 양말 자국 때문일 수도 있어서 잘 모르겠어요.","symptoms":[{"name":"부종","status":"uncertain"}]}
+{"id":"G044","category":"복합","text":"밥을 먹어도 소화가 안 되고 트림만 나와요. 속은 쓰리고 배는 빵빵한데 변은 사흘째 못 봤어요.","symptoms":[{"name":"소화불량","status":"present"},{"name":"속쓰림","status":"present"},{"name":"복부 팽만","status":"present"},{"name":"변비","status":"present"}]}
+{"id":"G045","category":"특징","text":"귀 통증이 비행기 내려갈 때 심해지고, 착륙하고 나면 천천히 괜찮아져요.","symptoms":[{"name":"귀 통증","status":"present","details":["비행기 내려갈 때 심해짐","착륙 후 나아짐"]}]}
+{"id":"G046","category":"없음","text":"피 섞인 가래는 없었고, 피를 토한 적도 없습니다.","symptoms":[{"name":"객혈","status":"absent"},{"name":"토혈","status":"absent"}]}
+{"id":"G047","category":"사투리","text":"손발이 맨날 얼음장 같어. 방을 뜨뜻하게 해놔도 차갑다니께.","symptoms":[{"name":"손발 차가움","status":"present"}]}
+{"id":"G048","category":"특징","text":"무릎 통증이 계단 내려갈 때 제일 심하고 평지에서는 덜합니다. 요즘은 괜찮았다 아팠다 해요.","symptoms":[{"name":"관절 통증","status":"present","details":["계단 내려갈 때 심해짐","평지에서 나아짐","오락가락함"]}]}
+{"id":"G049","category":"복합","text":"머리카락이 한 움큼씩 빠지고 살도 석 달 새 5킬로 줄었어요. 입맛도 별로 없어요.","symptoms":[{"name":"탈모","status":"present"},{"name":"체중 감소","status":"present"},{"name":"식욕부진","status":"present"}]}
+{"id":"G050","category":"목록 밖","text":"손톱 주변이 붓고 욱신거려서 키보드 치기가 힘들어요.","symptoms":[],"unlisted":["손톱 주변이 붓고 욱신거려"]}
+{"id":"G051","category":"확실하지 않음","text":"요즘 단맛이 예전이랑 다른 것 같기도 하고, 그냥 음식이 달라서 그런가 싶기도 해요.","symptoms":[{"name":"미각 이상","status":"uncertain"}]}
+{"id":"G052","category":"특징","text":"딸꾹질이 밥을 급하게 먹을 때 생겨서 한 번에 20분쯤 계속돼요.","symptoms":[{"name":"딸꾹질","status":"present","details":["밥을 급하게 먹을 때 나타남","한 번에 20분 정도"]}]}
+{"id":"G053","category":"증상 아님","text":"딸이 요즘 살이 빠지고 밥도 안 먹어서 걱정돼요. 제 증상은 없어요.","symptoms":[]}
+{"id":"G054","category":"복합","text":"눈이 노래졌다는 말을 듣고 보니 소변 색도 진해요. 온몸도 간지럽습니다.","symptoms":[{"name":"황달","status":"present"},{"name":"가려움","status":"present"}]}
+{"id":"G055","category":"사투리","text":"목에 뭐가 딱 걸린 것 같아가 침 삼키기도 거북하이소. 물 묵을 때도 힘듭니더.","symptoms":[{"name":"목 이물감","status":"present"},{"name":"삼킴 곤란","status":"present"}]}
+{"id":"G056","category":"특징","text":"코막힘이 밤에 누우면 심해지고 아침에 움직이면 좀 뚫려요. 양쪽이 번갈아 막힙니다.","symptoms":[{"name":"코막힘","status":"present","details":["밤에 누우면 심해짐","아침에 움직이면 나아짐","오락가락함"]}]}
+{"id":"G057","category":"없음","text":"검붉은 변은 본 적 없어요. 소변에 피가 비친 적도 전혀 없습니다.","symptoms":[{"name":"혈변","status":"absent"},{"name":"혈뇨","status":"absent"}]}
+{"id":"G058","category":"복합","text":"갑자기 얼굴이 화끈 달아오르고 땀이 비 오듯 나요. 그러고 나면 심장이 빨리 뛰어서 불안해져요.","symptoms":[{"name":"안면 홍조","status":"present"},{"name":"땀 과다","status":"present"},{"name":"두근거림","status":"present"},{"name":"불안감","status":"present"}]}
+{"id":"G059","category":"특징","text":"배가 쥐어짜듯 아프다가 화장실에서 설사하고 나면 확실히 덜 아파요.","symptoms":[{"name":"복통","status":"present","details":["설사 전 심해짐","설사 후 나아짐"]},{"name":"설사","status":"present"}]}
+{"id":"G060","category":"확실하지 않음","text":"자다가 숨을 잠깐 멈춘다고 배우자가 그러는데 저는 모르겠고, 그런가 싶어요.","symptoms":[{"name":"수면 무호흡","status":"uncertain"}]}
+{"id":"G061","category":"목록 밖","text":"귓불 뒤쪽에 단단한 혹 같은 게 만져져요.","symptoms":[],"unlisted":["귓불 뒤쪽에 단단한 혹이 만져져"]}
+{"id":"G062","category":"특징","text":"목이 뻣뻣한 건 컴퓨터를 두 시간 넘게 보면 심해져요. 스트레칭하면 잠깐 풀리고요.","symptoms":[{"name":"목 결림","status":"present","details":["컴퓨터를 두 시간 넘게 보면 심해짐","스트레칭하면 나아짐"]}]}
+{"id":"G063","category":"사투리","text":"속이 니글니글하고 금방이라도 토할 것 같당께. 아까는 배도 살살 아팠어라.","symptoms":[{"name":"메스꺼움","status":"present"},{"name":"복통","status":"present"}]}
+{"id":"G064","category":"복합","text":"오른손이 저리고 힘도 빠져서 컵을 놓쳤어요. 말도 잠깐 꼬였던 것 같아요.","symptoms":[{"name":"저림","status":"present"},{"name":"마비","status":"present"},{"name":"말 어눌함","status":"present"}]}
+{"id":"G065","category":"특징","text":"눈앞에 번쩍이는 게 보이다가 두통이 와요. 번쩍임은 한 번에 15분 정도 갑니다.","symptoms":[{"name":"시야 이상","status":"present","details":["두통 전에 나타남","한 번에 15분 정도"]},{"name":"두통","status":"present"}]}
+{"id":"G066","category":"없음","text":"발진은 다 들어갔고 이제 가렵지도 않아요.","symptoms":[{"name":"발진","status":"absent"},{"name":"가려움","status":"absent"}]}
+{"id":"G067","category":"복합","text":"코를 골다가 숨이 컥 막힌다고 해요. 아침에는 입이 바짝 마르고 머리도 무거워요.","symptoms":[{"name":"코골이","status":"present"},{"name":"수면 무호흡","status":"present"},{"name":"입마름","status":"present"},{"name":"두통","status":"present"}]}
+{"id":"G068","category":"특징","text":"손가락이 하얗게 변하고 저린 게 추운 데 나가면 나타나요. 따뜻한 물에 담그면 풀려요.","symptoms":[{"name":"창백함","status":"present","details":["추운 데 나가면 나타남","따뜻한 물에 담그면 나아짐"]},{"name":"저림","status":"present","details":["추운 데 나가면 나타남","따뜻한 물에 담그면 나아짐"]}]}
+{"id":"G069","category":"확실하지 않음","text":"목 옆이 부은 건지 원래 이런 건지 모르겠는데 만지면 작은 게 잡히는 듯해요.","symptoms":[{"name":"림프절 부음","status":"uncertain"}]}
+{"id":"G070","category":"증상 아님","text":"친구가 제 뒤통수를 쳐서 아직도 가슴이 답답해요. 배신감 때문에 하는 말이에요.","symptoms":[]}
+{"id":"G071","category":"사투리","text":"소변이 마려워가 화장실을 들락날락하는디, 가도 찔끔밖에 안 나와유.","symptoms":[{"name":"빈뇨","status":"present"},{"name":"배뇨 곤란","status":"present"}]}
+{"id":"G072","category":"특징","text":"숨 쉴 때 쌕쌕거리는 소리가 먼지 많은 창고에만 들어가면 나요. 밖으로 나오면 금방 줄어요.","symptoms":[{"name":"쌕쌕거림","status":"present","details":["먼지 많은 창고에 들어가면 나타남","창고 밖으로 나오면 나아짐"]}]}
+{"id":"G073","category":"복합","text":"열흘째 목이 아프고 목소리도 쉬었어요. 침 삼키기 힘들고 목 아래가 부은 느낌이에요.","symptoms":[{"name":"인후통","status":"present"},{"name":"쉰 목소리","status":"present"},{"name":"삼킴 곤란","status":"present"},{"name":"림프절 부음","status":"present"}]}
+{"id":"G074","category":"목록 밖","text":"배꼽 주변에서 진물이 나고 냄새도 좀 나요.","symptoms":[],"unlisted":["배꼽 주변에서 진물이 나"]}
+{"id":"G075","category":"없음","text":"지금은 열도 없고 오한도 없습니다. 어젯밤 이후로는 괜찮아요.","symptoms":[{"name":"발열","status":"absent"},{"name":"오한","status":"absent"}]}
+{"id":"G076","category":"특징","text":"종아리가 붓는 건 오후가 되면 심해지고 밤새 자고 나면 빠져요.","symptoms":[{"name":"부종","status":"present","details":["오후에 심해짐","밤새 자고 나면 나아짐"]}]}
+{"id":"G077","category":"복합","text":"요즘 이유 없이 우울하고 잠도 못 자요. 밥맛이 없어서 체중도 조금 줄었습니다.","symptoms":[{"name":"우울감","status":"present"},{"name":"불면","status":"present"},{"name":"식욕부진","status":"present"},{"name":"체중 감소","status":"present"}]}
+{"id":"G078","category":"사투리","text":"뒷목이 땡기고 머리가 띵허요. 날 궂을라 카면 더 그런 것 같구먼.","symptoms":[{"name":"목 결림","status":"present"},{"name":"두통","status":"present"}]}
+{"id":"G079","category":"확실하지 않음","text":"귀가 전보다 덜 들리는 것 같기는 한데 한쪽 이어폰 문제일 수도 있어요.","symptoms":[{"name":"청력 저하","status":"uncertain"}]}
+{"id":"G080","category":"특징","text":"치아가 찬물을 마실 때만 찌릿하고, 자극이 없으면 바로 괜찮아져요.","symptoms":[{"name":"치통","status":"present","details":["찬물 마실 때 나타남","자극 없으면 나아짐"]}]}
+{"id":"G081","category":"복합","text":"기침을 세게 하다가 피가 조금 섞여 나왔고 가슴도 아파요. 숨도 평소보다 차요.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"present"},{"name":"흉통","status":"present"},{"name":"호흡곤란","status":"present"}]}
+{"id":"G082","category":"특징","text":"얼굴이 붉어지는 게 매운 음식 먹을 때마다 생기고 30분쯤 지나면 가라앉아요.","symptoms":[{"name":"안면 홍조","status":"present","details":["매운 음식 먹을 때 나타남","한 번에 30분 정도"]}]}
+{"id":"G083","category":"증상 아님","text":"회의가 길어져서 다리가 풀릴 뻔했다는 말이지, 실제로 마비가 온 건 아닙니다.","symptoms":[]}
+{"id":"G084","category":"없음","text":"생리는 규칙적이고 중간에 피가 비친 적도 없어요. 이상한 분비물도 없습니다.","symptoms":[{"name":"월경 이상","status":"absent"},{"name":"질 출혈","status":"absent"},{"name":"질 분비물","status":"absent"}]}
+{"id":"G085","category":"목록 밖","text":"목 뒤 피부가 따갑고 화끈거리는데 겉으로는 아무것도 안 보여요.","symptoms":[],"unlisted":["목 뒤 피부가 따갑고 화끈거려"]}
+{"id":"G086","category":"사투리","text":"아랫배가 콕콕 쑤시고 냉이 많이 나오는 것 같어유. 냄새도 전과 다르고유.","symptoms":[{"name":"복통","status":"present"},{"name":"질 분비물","status":"present"}]}
+{"id":"G087","category":"특징","text":"항문이 변 볼 때 찢어지는 듯 아프고, 보고 나면 한 시간 정도 화끈거려요.","symptoms":[{"name":"항문 통증","status":"present","details":["변 볼 때 심해짐","한 번에 한 시간 정도"]}]}
+{"id":"G088","category":"복합","text":"며칠째 멍이 이유 없이 생기고 코피도 자주 나요. 양치할 때 잇몸 피도 잘 안 멎어요.","symptoms":[{"name":"멍","status":"present"},{"name":"코피","status":"present"},{"name":"잇몸 출혈","status":"present"}]}
+{"id":"G089","category":"확실하지 않음","text":"요새 깜빡깜빡하는 게 기억력이 떨어진 건지 바빠서 그런 건지 모르겠어요.","symptoms":[{"name":"기억력 저하","status":"uncertain"}]}
+{"id":"G090","category":"특징","text":"입안 통증이 신 과일 먹으면 확 심해지고 우유 마시면 좀 덜해요.","symptoms":[{"name":"입안 통증","status":"present","details":["신 과일 먹으면 심해짐","우유 마시면 나아짐"]}]}
+{"id":"G091","category":"없음","text":"한 번 쓰러진 뒤로는 다시 기절한 적 없고 경련도 전혀 없었습니다.","symptoms":[{"name":"기절","status":"absent"},{"name":"경련","status":"absent"}]}
+{"id":"G092","category":"복합","text":"갑자기 정신이 멍해서 여기가 어딘지 헷갈렸고 말도 제대로 안 나왔어요. 손까지 떨렸습니다.","symptoms":[{"name":"혼란","status":"present"},{"name":"말 어눌함","status":"present"},{"name":"떨림","status":"present"}]}
+{"id":"G093","category":"사투리","text":"밥만 묵었다 하면 속이 얹힌 것 같고 가슴 밑이 쓰리다. 트림도 자꾸 나고.","symptoms":[{"name":"소화불량","status":"present"},{"name":"속쓰림","status":"present"}]}
+{"id":"G094","category":"특징","text":"식은땀이 공복에 주로 나고 뭐라도 먹으면 10분 안에 멎어요.","symptoms":[{"name":"식은땀","status":"present","details":["공복에 나타남","음식 먹으면 나아짐","한 번에 10분 정도"]}]}
+{"id":"G095","category":"목록 밖","text":"등 한가운데가 타는 것처럼 화끈거려서 옷만 스쳐도 거슬려요.","symptoms":[],"unlisted":["등 한가운데가 타는 것처럼 화끈거려"]}
+{"id":"G096","category":"복합","text":"눈이 빨갛고 누런 눈곱이 끼면서 가렵습니다. 아침에는 눈 뜨기도 힘들어요.","symptoms":[{"name":"눈 충혈","status":"present"},{"name":"눈 분비물","status":"present"},{"name":"가려움","status":"present"}]}
+{"id":"G097","category":"특징","text":"콧물이 봄에 밖에 나가면 줄줄 나고 재채기도 하루에 열 번 넘게 해요. 비 오는 날엔 덜합니다.","symptoms":[{"name":"콧물","status":"present","details":["봄에 밖에 나가면 심해짐","비 오는 날 나아짐"]},{"name":"재채기","status":"present","details":["봄에 밖에 나가면 나타남","하루에 열 번 넘게"]}]}
+{"id":"G098","category":"확실하지 않음","text":"손끝 색이 약간 파래 보이는데 조명 탓인지 청색증인지 저도 확신이 안 서요.","symptoms":[{"name":"청색증","status":"uncertain"}]}
+{"id":"G099","category":"증상 아님","text":"드라마 보다가 너무 놀라서 심장이 멎는 줄 알았다는 표현이에요. 지금 두근거리진 않아요.","symptoms":[]}
+{"id":"G100","category":"사투리","text":"몸이 으슬으슬 떨리고 열이 펄펄 나는갑다. 삭신도 다 쑤셔 죽겄네.","symptoms":[{"name":"오한","status":"present"},{"name":"발열","status":"present"},{"name":"근육통","status":"present"}]}
+{"id":"G101","category":"특징","text":"허리가 아침에 일어났을 때 제일 뻣뻣하고 움직이다 보면 30분쯤 뒤에 풀려요.","symptoms":[{"name":"요통","status":"present","details":["아침에 일어났을 때 심해짐","움직이면 나아짐","한 번에 30분 정도"]}]}
+{"id":"G102","category":"없음","text":"요즘 변비는 없어요. 매일 편하게 보고 배가 부푸는 느낌도 사라졌어요.","symptoms":[{"name":"변비","status":"absent"},{"name":"복부 팽만","status":"absent"}]}
+{"id":"G103","category":"복합","text":"자꾸 졸리고 기운이 없는데 밤에는 오히려 잠이 안 와요. 집중이 안 되고 사소한 일에도 불안합니다.","symptoms":[{"name":"피로","status":"present"},{"name":"불면","status":"present"},{"name":"불안감","status":"present"}]}
+{"id":"G104","category":"목록 밖","text":"목구멍이 아니라 혀뿌리 쪽이 붓는 느낌이라 말할 때 거슬려요.","symptoms":[],"unlisted":["혀뿌리 쪽이 붓는 느낌"]}
+{"id":"G105","category":"특징","text":"기억이 흐려지는 일이 일주일에 두 번쯤 생기고, 한 번 그러면 몇 분 동안 방금 한 일을 못 떠올려요.","symptoms":[{"name":"기억력 저하","status":"present","details":["일주일에 두 번 정도","한 번에 몇 분"]}]}
+{"id":"G106","category":"사투리","text":"자꾸 깜빡해부러. 방금 열쇠를 어디 뒀는지도 생각이 안 나고, 참말로 답답혀.","symptoms":[{"name":"기억력 저하","status":"present"}]}
+{"id":"G107","category":"복합","text":"소변 볼 때 아프고 붉은빛도 보여요. 열이 나면서 허리까지 쑤시는 느낌입니다.","symptoms":[{"name":"배뇨통","status":"present"},{"name":"혈뇨","status":"present"},{"name":"발열","status":"present"},{"name":"요통","status":"present"}]}
+{"id":"G108","category":"특징","text":"목소리가 저녁만 되면 쉬었다가 밤새 말 안 하고 자면 아침에는 돌아와요.","symptoms":[{"name":"쉰 목소리","status":"present","details":["저녁에 나타남","밤새 말 안 하고 자면 나아짐"]}]}
+{"id":"G109","category":"확실하지 않음","text":"평소보다 살이 찐 것 같지만 옷이 두꺼워서 그렇게 느끼는 건지도 모르겠어요.","symptoms":[{"name":"체중 증가","status":"uncertain"}]}
+{"id":"G110","category":"없음","text":"전에 음식 맛이 이상했는데 지금은 정상이고 냄새도 잘 맡아요.","symptoms":[{"name":"미각 이상","status":"absent"},{"name":"후각 상실","status":"absent"}]}
+{"id":"G111","category":"증상 아님","text":"프로젝트 때문에 밤샘한 동료가 얼굴이 창백해 보였어요. 저는 괜찮아요.","symptoms":[]}
+{"id":"G112","category":"특징","text":"귀에서 웅 소리가 잠들기 직전에 나타나서 한 번에 5분 정도 이어져요. 일주일에 서너 번 그래요.","symptoms":[{"name":"이명","status":"present","details":["잠들기 직전에 나타남","한 번에 5분 정도","일주일에 서너 번 정도"]}]}
+{"id":"G113","category":"복합","text":"한 달 사이 몸무게가 늘고 발목도 부었어요. 조금만 걸어도 숨이 차고 가슴이 답답합니다.","symptoms":[{"name":"체중 증가","status":"present"},{"name":"부종","status":"present"},{"name":"호흡곤란","status":"present"},{"name":"가슴 답답함","status":"present"}]}
+{"id":"G114","category":"사투리","text":"이가 욱신거려가 밤새 한숨도 못 잤심더. 귀까지 아픈 것 같고예.","symptoms":[{"name":"치통","status":"present"},{"name":"불면","status":"present"},{"name":"귀 통증","status":"present"}]}
+{"id":"G115","category":"특징","text":"가슴 답답함이 사람 많은 지하철에서 나타났다 밖으로 나오면 5분쯤 뒤에 풀려요.","symptoms":[{"name":"가슴 답답함","status":"present","details":["사람 많은 지하철에서 나타남","밖으로 나오면 나아짐","한 번에 5분 정도"]}]}
+{"id":"G116","category":"확실하지 않음","text":"발음이 전보다 살짝 둔한 것 같기도 한데 가족은 아니라고 해서 잘 모르겠습니다.","symptoms":[{"name":"말 어눌함","status":"uncertain"}]}
+{"id":"G117","category":"복합","text":"음식을 삼키면 목이 아프고 자꾸 사레가 들어 기침해요. 목소리도 잠겨 있습니다.","symptoms":[{"name":"삼킴 곤란","status":"present"},{"name":"인후통","status":"present"},{"name":"기침","status":"present"},{"name":"쉰 목소리","status":"present"}]}
+{"id":"G118","category":"목록 밖","text":"배 안에서 물이 출렁이는 느낌이 들고 꾸르륵 소리가 계속 나요.","symptoms":[],"unlisted":["배 안에서 물이 출렁이는 느낌","배에서 꾸르륵 소리가 계속 나"]}
+{"id":"G119","category":"없음","text":"지금은 손발 저림도 없고 떨리지도 않아요. 지난달 이후엔 한 번도 없었습니다.","symptoms":[{"name":"저림","status":"absent"},{"name":"떨림","status":"absent"}]}
+{"id":"G120","category":"특징","text":"두드러기처럼 붉은 발진이 더운물로 샤워하면 올라왔다가 한 시간쯤 지나면 사라져요.","symptoms":[{"name":"발진","status":"present","details":["더운물로 샤워하면 나타남","한 번에 한 시간 정도"]}]}

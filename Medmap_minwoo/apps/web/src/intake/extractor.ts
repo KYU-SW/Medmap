@@ -206,7 +206,7 @@ const INTENSITY_WORD = (
     String.raw`디게|겁나게|겁나|엄청시리|징하게|쪼까|째까|솔찬히|허벌나게|오지게|싸르르|살살살|억시기|억수|덜(?=\s)|` +
     // How often or how much, said between the body part and the verb: "머리가 꽤 아프네요", "배가 은근히 아파요" (2026-11-06).
     String.raw`꽤|은근히|상당히|무척|몹시|굉장히|엄청나게|너무나|진짜로|정말로|조금씩|약간씩|살짝살짝|` +
-    String.raw`가끔씩|가끔|자주|종종|때때로|간혹|이따금|갑자기|점점|여전히|아직도|계속해서|하루\s*종일|항상|늘|부쩍|확|` +
+    String.raw`가끔씩|가끔|자주|종종|맨날|만날|이렇게|이만큼|때때로|간혹|이따금|갑자기|점점|여전히|아직도|계속해서|하루\s*종일|항상|늘|부쩍|확|` +
     // How long it has been there: "배는 원래 아파요", "허리가 평소에 좀 아파요" (2026-11-11 user request).
     String.raw`원래(?:는|부터)?|평소(?:에도|에는|에)?|예전부터|옛날부터|전부터|오래전부터|` +
     String.raw`요즘(?:은|에는|에)?|최근(?:에는|에|엔)?|아직(?:은|까지)?|지금(?:은|도)?|이제(?:는)?|현재(?:는)?|` +
@@ -217,7 +217,7 @@ const INTENSITY_WORD = (
     String.raw`데굴데굴|참을\s*만하게|견딜\s*만하게|죽을\s*(?:것\s*)?같이|미칠\s*(?:것\s*)?같이|` +
     String.raw`(?:참을\s*만한|견딜\s*만한|구를|죽을|미칠|못\s*참을|잠을\s*못\s*잘)\s*(?:정도로|만큼)|` +
     // "머리가 깨질 것처럼 아파요", "허리가 끊어질 듯이 아파요", "배가 보통 정도로 아파요" (2026-11-21, 360 set odd half).
-    String.raw`(?:깨질|터질|쪼개질|빠개질|끊어질|찢어질|부서질|으스러질|뽑힐|타는|찌르는)\s*(?:것\s*)?(?:처럼|같이|듯이?)|` +
+    String.raw`(?:(?:바늘|칼|송곳|망치)(?:로|으로)\s*)?(?:깨질|터질|쪼개질|빠개질|끊어질|찢어질|찢어지는|부서질|으스러질|뽑힐|타는|찌르는)\s*(?:것\s*)?(?:처럼|같이|듯이?)|` +
     String.raw`(?:보통|중간|적당한|어느|그럭저럭)\s*정도로|` +
     String.raw`심하(?:지는|진|지)\s*않(?:은데|지만|고))`
 );
@@ -239,7 +239,9 @@ const GENERIC_CONDITION = (
     String.raw`(?!(?:그럴|이럴|저럴|어릴|아플|아팠을|심할|필요할|모를|말할)\s*때)[가-힣]{0,4}${RIEUL_FINAL}\s*때(?:(?:마다|에)?(?![가-힣])|(?=[는도]))|` +
     // "~면" likewise ("뭔가 닿으면", "날씨가 추워지면", "입을 벌리면"), but not "그러면", "말하자면", "알려주시면", "아프면".
     String.raw`(?:(?!${NOT_CONDITION_WORD}\s)[가-힣]{1,6}(?:을|를|에|이|가)?\s+)?` +
-    String.raw`(?![가-힣]*(?:다|라|려|자|시)면)(?!(?:그러|그렇|이러|저러|말하|아프|아파지|심하|심해지|괜찮으|없으|있으|같으|지나|이|하)면)[가-힣]{1,5}면(?![가-힣])`
+    String.raw`(?![가-힣]*(?:다|라|려|자|시)면)(?!(?:그러|그렇|이러|저러|말하|아프|아파지|심하|심해지|괜찮으|없으|있으|같으|지나|이|하)면)[가-힣]{1,5}면(?![가-힣])|` +
+    // "착륙하고 나면" as one condition, not a bare "나면" (2026-11-30, GPT set tune half).
+    String.raw`(?:(?!${NOT_CONDITION_WORD}\s)[가-힣]{1,6}(?:을|를|에|에서|이|가)?\s+)?[가-힣]{1,6}고\s*나면(?![가-힣])`
 );
 // What brings a symptom on or eases it (OPQRST, 2026-11-27; see attachDetails). Also keeps "누우면 더 아파요" from
 // reading as a trend.
@@ -258,7 +260,7 @@ const CHANGE_PHRASE = (
     String.raw`(?:${IMPROVEMENT_PHRASE}|(?:(?:더|점점|많이|훨씬)\s*)?(?:심해졌|악화됐|나빠졌))`
 );
 const RESOLVED_STATE = (
-    String.raw`(?:(?:완전히\s*)?(?:사라졌|없어졌|멈췄|가라앉았)|` +
+    String.raw`(?:(?:(?:완전히|다)\s*)?(?:사라졌|없어졌|멈췄|가라앉았|멎었|그쳤)|` +
     String.raw`(?:다|완전히)\s*(?:나았|괜찮아졌|좋아졌)|(?<!(?:좀|조금|약간|많이|전보다|훨씬)\s*)괜찮아졌)`
 );
 // Said between the part and "없어요 / 안 아파요": "배는 원래 안 아파요", "머리는 요즘 별로 안 아파요" (2026-11-11, matrix of
@@ -305,7 +307,7 @@ const RULES: Rule[] = [
             // "머리에 약간의 통증이 있어요", "머리 아픔은 어제부터" (2026-11-22)
             String.raw`두통|머리(?:에)?\s*(?:${INTENSITY_PHRASE}|약간의\s*)통증|머리(?:가|는|도|야)?\s*(?:${INLINE_ONSET}\s*)?` +
             String.raw`(?:같이\s*|함께\s*)?${INTENSITY_PHRASE}` +
-            String.raw`(?:아프|아파|아팠|아픈|아픔|지끈|욱신|띵|조이|조여|${PAIN_DESCRIPTOR})|` +
+            String.raw`(?:아프|아파|아팠|아픈|아픔|지끈|욱신|띵|조이|조여|무거|무겁|${PAIN_DESCRIPTOR})|` +
             // "골이 아파요", "뒤통수가 지끈거려요" (119 emergency-call expressions, 2016)
             // "뒷골이 땡겨요" (뒷머리, 2026-11-28 check of item 6)
             String.raw`(?<![가-힣])뒷머리(?:가|도)?\s*${INTENSITY_PHRASE}(?:당기|당겨|땡기|땡겨)|` +
@@ -487,8 +489,8 @@ const RULES: Rule[] = [
         "요통",
         pat(
             String.raw`(?:요통|허리)(?:가|는|도)?\s*${CHANGE_PHRASE}|` +
-            String.raw`요통|허리\s*통증|허리(?:\s*(?:아래|위|밑)\s*쪽?(?:이|은|도|에)?)?(?:가|는|도)?\s*(?:${INLINE_ONSET}\s*)?${INTENSITY_PHRASE}` +
-            String.raw`(?:아프|아파|아팠|아픈|쑤시|쑤셔|결리|결려|뻐근|당기|당겨|땅기|땅겨|삐끗|${PAIN_DESCRIPTOR})`
+            String.raw`요통|허리\s*통증|허리(?:\s*(?:아래|위|밑)\s*쪽?(?:이|은|도|에)?)?(?:가|는|도|까지)?\s*(?:${INLINE_ONSET}\s*)?${INTENSITY_PHRASE}` +
+            String.raw`(?:아프|아파|아팠|아픈|쑤시|쑤셔|결리|결려|뻐근|뻣뻣|당기|당겨|땅기|땅겨|삐끗|${PAIN_DESCRIPTOR})`
         ),
         pat(
             String.raw`(?:요통|허리\s*통증)${PARTICLE}\s*${ABSENT_ENDING}|` +
@@ -551,7 +553,7 @@ const RULES: Rule[] = [
         pat(
             // "기운이 정말 없어요" (2026-11-28)
             String.raw`피곤|피로|기운(?:이|도)?\s*${INTENSITY_PHRASE}(?:하나도\s*|전혀\s*)?없|(?:몸에|온몸에)\s*힘(?:이)?\s*${INTENSITY_PHRASE}없|기력(?:이|도)?\s*${INTENSITY_PHRASE}없|무기력|나른|` +
-            String.raw`몸(?:이)?\s*(?:천근만근|무거|무겁)|녹초|지쳐|지친다|기진맥진|탈진`
+            String.raw`몸(?:이)?\s*(?:천근만근|무거|무겁|축\s*처지|축\s*처져|축\s*처졌)|녹초|지쳐|지친다|기진맥진|탈진`
         ),
         pat(
             String.raw`(?:피로감?|피곤함)${PARTICLE}\s*${ABSENT_ENDING}|` +
@@ -587,7 +589,7 @@ const RULES: Rule[] = [
     rule(
         "속쓰림",
         pat(
-            String.raw`속쓰림|(?:속|가슴|명치|윗배|위)(?:이|가|도|까지)?\s*${INTENSITY_PHRASE}(?:쓰려|쓰리|쓰린|쓰림|쓰라|타는)|` +
+            String.raw`속쓰림|(?:속|가슴(?:\s*(?:밑|아래))?|명치|윗배|위)(?:이|가|도|까지)?\s*${INTENSITY_PHRASE}(?:쓰려|쓰리|쓰린|쓰림|쓰라|타는)|` +
             // "명치가 쓰기로": turbo's "쓰리고" (2026-11-11 phone test), only right after 명치/속.
             String.raw`(?<![가-힣])(?:명치|속)(?:이|가|도)?\s*쓰기(?:로|고)|` +
             // "속이 따갑고", "속이 화끈거려요", "속에서 불이 나는 것 같아요" (2026-11-06)
@@ -688,8 +690,8 @@ const RULES: Rule[] = [
     rule(
         "시야 이상",
         pat(
-            String.raw`시야|복시|(?:눈|눈앞|앞)(?:이|가)?\s*(?:자꾸\s*|좀\s*)?(?:침침|흐릿|흐려|뿌옇|뿌얘|캄캄|깜깜|번쩍)|` +
-            String.raw`(?:잘\s*)?안\s*보여|겹쳐\s*보|두\s*개로\s*보|(?:[흐허]릿하게|흐리게|뿌옇게)\s*보`
+            String.raw`시야|복시|(?:눈|눈앞|앞)(?:이|가|에)?\s*(?:자꾸\s*|좀\s*)?(?:침침|흐릿|흐려|뿌옇|뿌얘|캄캄|깜깜|번쩍)|` +
+            String.raw`(?<!(?:겉으로는?|겉에서는?|겉보기엔|밖에서는?)\s*(?:아무것도\s*)?)(?:잘\s*)?안\s*보여|겹쳐\s*보|두\s*개로\s*보|(?:[흐허]릿하게|흐리게|뿌옇게)\s*보`
         ),
         pat(
             String.raw`(?:시야\s*이상|복시)${PARTICLE}\s*${ABSENT_ENDING}|(?:눈|시력)(?:은|도)?\s*${NOW_ADVERB}(?:괜찮|잘\s*보)`
@@ -700,9 +702,9 @@ const RULES: Rule[] = [
         "떨림",
         pat(
             String.raw`수전증|(?:손|팔|다리|손발|입술|턱|몸)(?:이|가|도)?\s*(?:덜덜\s*|부들부들\s*|${INTENSITY_WORD}\s*)*` +
-            String.raw`(?:떨려|떨리|떨림|떨린)`
+            String.raw`(?:떨려|떨리|떨림|떨린)|(?<![가-힣])떨리지(?:도|는)?\s*않`
         ),
-        pat(String.raw`떨림${PARTICLE}\s*${ABSENT_ENDING}|(?:안\s*떨|떨리지\s*않)`),
+        pat(String.raw`떨림${PARTICLE}\s*${ABSENT_ENDING}|(?:안\s*떨|떨리지(?:도|는)?\s*않)`),
     ),
     rule(
         "이명",
@@ -725,7 +727,7 @@ const RULES: Rule[] = [
             String.raw`객혈|각혈|(?:기침|가래)(?:할\s*때|하면|에|에서)?\s*(?:피|핏덩이)(?:가|도)?\s*(?:섞|나|묻)|` +
             // "기침할 때마다 피가 나와", "기침할 때 가끔씩 피가 섞여", "기침하면서 피가 나오긴" (2026-11-06)
             String.raw`기침(?:할\s*때(?:마다)?|하면(?:서)?|하면서)\s*${INTENSITY_PHRASE}(?:피|핏덩이|핏방울)(?:가|도|이)?\s*${INTENSITY_PHRASE}(?:섞|나|묻)|` +
-            String.raw`피(?:가)?\s*섞인\s*(?:가래|기침)|피기침|(?:목|목구멍)에서\s*피(?:가)?\s*(?:올라|넘어)`
+            String.raw`기침(?:을|이)?\s*${INTENSITY_PHRASE}(?:세게\s*)?(?:하다가|하는데|하니까|하면서)\s*${INTENSITY_PHRASE}(?:피|핏덩이|핏방울)(?:가|도|이)?\s*${INTENSITY_PHRASE}(?:섞|나|묻)|피(?:가)?\s*섞인\s*(?:가래|기침)|피기침|(?:목|목구멍)에서\s*피(?:가)?\s*(?:올라|넘어)`
         ),
         pat(String.raw`(?:객혈|각혈)${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
@@ -743,7 +745,7 @@ const RULES: Rule[] = [
             String.raw`혈변|(?:대변|(?<!소)변)(?:에|에서)\s*피|피(?:가)?\s*섞인\s*(?:대변|(?<!소)변)|` +
             // "변에 약간의 피 같은 것이", "변에 까만 색 피가" — blood said, not only a color (2026-11-06)
             String.raw`(?:대변|(?<![가-힣])변)(?:에|에서)\s*(?:약간의?\s*|조금\s*|까만\s*색?\s*|검은\s*색?\s*|빨간\s*색?\s*)?피|` +
-            String.raw`(?:검은|까만|짜장\s*같은)\s*(?:색\s*)?(?:대변|변)|피똥|(?:대변|변)(?:이)?\s*(?:검게|까맣게)|` +
+            String.raw`(?:검은|까만|검붉은|거무스름한|짜장\s*같은)\s*(?:색\s*)?(?:대변|변)|피똥|(?:대변|변)(?:이)?\s*(?:검게|까맣게)|` +
             // Red said alone: "변에 붉은색이 섞여", "변을 보면 빨간 색이 있긴 한데" (training dev half). Read since 혈변
             // left the red 119 notice (user decision, 2026-11-27); the patient confirms it. Not 소변.
             String.raw`(?<![가-힣])(?:대변|변)(?:에|에서|을\s*보면|을?\s*볼\s*때)\s*${INTENSITY_PHRASE}(?:가끔\s*)?(?:빨간|붉은|시뻘건|새빨간)\s*(?:색|게|것|빛)?|` +
@@ -777,7 +779,7 @@ const RULES: Rule[] = [
         pat(String.raw`빈뇨|(?:하루에?\s*)?(?:\d+|열|여러|몇)\s*(?:번|차례)\s*(?:넘게|이상|씩)?\s*화장실(?:을|에)?\s*(?:가|다니)|(?:소변|오줌)(?:을|이|도)?\s*${INTENSITY_PHRASE}자주|화장실(?:을|에)?\s*${INTENSITY_PHRASE}자주\s*가|` +
           // "소변 보는 횟수가 부쩍 늘었어요", "소변 보는 게 너무 자주 돼요", "자주 마려운데" (2026-11-06)
           String.raw`(?:소변|오줌)\s*(?:보는\s*)?(?:횟수|빈도)(?:가|도)?\s*${INTENSITY_PHRASE}(?:늘|많아|잦)|` +
-          String.raw`(?:소변|오줌)\s*보는\s*(?:게|거)\s*${INTENSITY_PHRASE}자주|자주\s*마려`),
+          String.raw`(?:소변|오줌)\s*보는\s*(?:게|거)\s*${INTENSITY_PHRASE}자주|자주\s*마려|화장실(?:을|에)?\s*${INTENSITY_PHRASE}들락`),
         pat(String.raw`빈뇨${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
     rule(
@@ -811,7 +813,7 @@ const RULES: Rule[] = [
         pat(
             String.raw`쉰\s*목소리|쉬는\s*목소리|목(?:이)?\s*쉬었|목(?:이)?\s*쉬어|목(?:이)?\s*잠겼|` +
             // "목소리가 좀 이상해진 거 같아요", "목소리가 좀 편하게 안 나오긴 해요", "목소리가 달라진 것 같긴 한데" (2026-11-22)
-            String.raw`목소리(?:가|도)?\s*${INTENSITY_PHRASE}(?:쉬|변했|변해|변한|달라|이상해|이상하|(?:편하게\s*|제대로\s*|잘\s*)?안\s*나|갈라|거칠|잠겼)`
+            String.raw`목소리(?:가|도)?\s*${INTENSITY_PHRASE}(?:쉬|쉰|변했|변해|변한|달라|이상해|이상하|(?:편하게\s*|제대로\s*|잘\s*)?안\s*나|갈라|거칠|잠겼|잠겨)`
         ),
         pat(String.raw`목소리(?:는|도)?\s*(?:괜찮|정상)`),
         "목",
@@ -874,7 +876,7 @@ const RULES: Rule[] = [
         "배뇨 곤란",
         pat(
             String.raw`(?:소변|오줌)(?:이|을|도)?\s*(?:잘\s*)?(?:안\s*나와|안\s*나오|안\s*나온|못\s*(?:봤|봐|보|본)|` +
-            String.raw`보기(?:가)?\s*(?:힘들|어렵)|찔끔|시원하게\s*안)|(?:오줌통|방광)(?:이)?\s*터질|` +
+            String.raw`보기(?:가)?\s*(?:힘들|어렵)|찔끔|시원하게\s*안)|(?:화장실|소변|오줌)[^.?!]{0,25}?찔끔(?:밖에|씩)?\s*(?:안\s*)?나|(?:오줌통|방광)(?:이)?\s*터질|` +
             // "소변이 잘 나오지 않고", "소변 보는 게 정말 힘들어요" (2026-11-06)
             String.raw`(?:소변|오줌)(?:이|도)?\s*${INTENSITY_PHRASE}잘\s*(?:안\s*나|나오지\s*않)|` +
             String.raw`(?:소변|오줌)(?:을)?\s*보는\s*(?:게|것도?)\s*${INTENSITY_PHRASE}(?:힘들|어렵|어려)`
@@ -903,7 +905,7 @@ const RULES: Rule[] = [
     ),
     rule(
         "목 이물감",
-        pat(String.raw`이물감|목(?:에|이)?\s*(?:뭐가|뭔가|무언가)?\s*걸린\s*(?:것|거)?\s*같|목(?:이)?\s*막힌\s*(?:것\s*)?같`),
+        pat(String.raw`이물감|목(?:에|이)?\s*(?:뭐가|뭔가|무언가)?\s*(?:딱\s*|꽉\s*)?걸린\s*(?:것|거)?\s*같|목(?:이)?\s*막힌\s*(?:것\s*)?같`),
         pat(String.raw`이물감${PARTICLE}\s*${ABSENT_ENDING}`),
         "목",
     ),
@@ -941,7 +943,7 @@ const RULES: Rule[] = [
         "청력 저하",
         pat(String.raw`청력|난청|(?<![가-힣])잘\s*안\s*들(?:려|리)|(?:귀|소리|말)(?:가|이|도)?\s*(?:잘\s*)?안\s*들려|(?:귀|소리|말)(?:가|이|도)?\s*잘\s*안\s*들리|` +
           // "귀가 좀 안 들리고", "소리가 분명하게 안 들리는 것 같아" (2026-11-06)
-          String.raw`(?:귀|소리)(?:가|이|도)?\s*(?:${INTENSITY_PHRASE}|분명하게\s*|잘\s*)+안\s*들(?:려|리)|` +
+          String.raw`(?:귀|소리)(?:가|이|도)?\s*(?:${INTENSITY_PHRASE}|분명하게\s*|잘\s*)+안\s*들(?:려|리)|(?:귀|소리|말)(?:가|이|도)?\s*${INTENSITY_PHRASE}덜\s*들(?:려|리)|` +
           // "귀가 먹먹해요" is the ear feeling blocked, not pain (360 set B128, 2026-11-27)
           String.raw`귀(?:가|는|도)?\s*${INTENSITY_PHRASE}(?:먹먹|멍멍|멍해|막힌\s*(?:것|듯)|멀어)`),
         pat(String.raw`(?:청력\s*저하|난청)${PARTICLE}\s*${ABSENT_ENDING}|(?:귀|소리)(?:는|도)?\s*잘\s*들려`),
@@ -979,7 +981,7 @@ const RULES: Rule[] = [
         // Only where lymph nodes are: a lump in the breast, on the lip or on the gums is something else.
         pat(String.raw`(?:림프절|림프샘|임파선)(?:이|가|도)?\s*${INTENSITY_PHRASE}(?:부었|부어|붓|부은|커졌|커진|만져)|` +
           String.raw`(?<![가-힣])(?:목|턱\s*밑|귀\s*뒤|겨드랑이|사타구니)\s*(?:옆|주변|양옆|쪽)?(?:에|이|가)?\s*${INTENSITY_PHRASE}(?:멍울|몽우리|혹|볼록)|` +
-          String.raw`(?<![가-힣])목\s*(?:옆|주변|양옆)(?:이|에|가)?\s*${INTENSITY_PHRASE}(?:부어|부었|붓)`),
+          String.raw`(?<![가-힣])목\s*(?:옆|주변|양옆)(?:이|에|가)?\s*${INTENSITY_PHRASE}(?:부어|부었|부은|붓)`),
         pat(String.raw`(?:멍울|몽우리)(?:\s*같은\s*(?:건|것은|거))?(?:은|는|도)?\s*(?:안\s*만져|만져지지\s*않|${ABSENT_ENDING})|` +
           String.raw`(?:림프절|임파선)${PARTICLE}\s*(?:${ABSENT_ENDING}|안\s*부)`),
     ),
@@ -1043,12 +1045,12 @@ const RULES: Rule[] = [
     ),
     rule(
         "코골이",
-        pat(String.raw`코골이|코\s*(?:골이|골음)|코\s*고는|코(?:를|도)?\s*(?:${INTENSITY_WORD}\s*|심히\s*|시끄럽게\s*)*(?:골아|골았|골고|곤다|곤대|골더)`),
+        pat(String.raw`코골이|코\s*(?:골이|골음)|코\s*고는|코(?:를|도)?\s*(?:${INTENSITY_WORD}\s*|심히\s*|시끄럽게\s*)*(?:골아|골았|골고|곤다|곤대|골더|골다가)`),
         pat(String.raw`코(?:는|를|도)?\s*안\s*골|코골이${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
     rule(
         "수면 무호흡",
-        pat(String.raw`무호흡|(?:자다가|잘\s*때|자는\s*동안|잠자는\s*동안|잠자다가|밤에)\s*숨(?:이|을)?\s*${INTENSITY_PHRASE}(?:멈|멎|안\s*쉬|끊)|` +
+        pat(String.raw`무호흡|(?:자다가|잘\s*때|자는\s*동안|잠자는\s*동안|잠자다가|밤에)\s*숨(?:이|을)?\s*${INTENSITY_PHRASE}(?:멈|멎|안\s*쉬|끊)|골다가\s*숨(?:이)?\s*${INTENSITY_PHRASE}(?:컥\s*|턱\s*)?(?:멈|멎|막)|` +
           String.raw`숨\s*(?:쉬는\s*(?:게|걸|것이?)|쉴\s*때)\s*(?:${INTENSITY_WORD}\s*|잠깐\s*|간헐적으로\s*)*(?:멈|끊|스톱)`),
         pat(String.raw`무호흡${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
@@ -1105,7 +1107,7 @@ const RULES: Rule[] = [
     rule(
         "기억력 저하",
         // Not "언제부터인지 기억이 안 나요" (the onset), nor a single "깜빡하고" (forgot once), nor blinking eyes.
-        pat(String.raw`건망증|기억력(?:이|도)?\s*${INTENSITY_PHRASE}(?:떨어|나빠|안\s*좋|감퇴|흐려|예전\s*같지)|` +
+        pat(String.raw`건망증|기억력(?:이|도)?\s*${INTENSITY_PHRASE}(?:떨어|나빠|안\s*좋|감퇴|흐려|예전\s*같지)|(?<![가-힣])기억(?:이|도)?\s*${INTENSITY_PHRASE}흐려지|` +
           String.raw`(?<!눈(?:이|을)?\s*)(?:깜빡깜빡|깜박깜박)|(?:자꾸|자주)\s*(?:뭘\s*|잘\s*)?(?:깜빡|깜박)(?:해|하|거려|거리)`),
         pat(String.raw`건망증${PARTICLE}\s*${ABSENT_ENDING}|기억력(?:은|도)?\s*(?:괜찮|좋|멀쩡|정상)`),
     ),
@@ -1123,7 +1125,7 @@ const RULES: Rule[] = [
     ),
     rule(
         "항문 통증",
-        pat(String.raw`(?:항문|똥꼬)(?:이|가|도|쪽이|에)?\s*${INTENSITY_PHRASE}(?:아프|아파|아팠|아픈|아픔|따끔|따가|따갑|쓰라|쓰려|욱신|통증)`),
+        pat(String.raw`(?:항문|똥꼬)(?:이|가|도|쪽이|에)?\s*(?:(?:대)?변(?:을)?\s*(?:볼|눌)\s*때(?:마다)?\s*)?${INTENSITY_PHRASE}(?:아프|아파|아팠|아픈|아픔|따끔|따가|따갑|쓰라|쓰려|욱신|통증)`),
         pat(String.raw`(?:항문|똥꼬)(?:은|는|도)?\s*(?:안\s*아프|안\s*아파|아프지\s*않|괜찮)`),
     ),
 ];
@@ -1353,7 +1355,7 @@ const MEDICAL_SIGNAL_PATTERN = pat(
 const UNCERTAIN_PATTERN = pat(
     // "발음이 이상한가 싶기도 해요", "아픈가 싶어요", "피가 있나 싶은데" (2026-11-28 check of item 4): only right after the
     // symptom's own word. Not a cause in doubt ("빈혈인가 싶기도", "그런 건가 싶어") nor "먹고 싶어요".
-    String.raw`모르겠|잘\s*모르|확실(?:하지|치|하진)\s*않|헷갈|긴가민가|애매|같기도|(?:픈|운|한|른|진|난)가\s*싶|있나\s*싶|` +
+    String.raw`모르겠|잘\s*모르|확실(?:하지|치|하진)\s*않|헷갈|긴가민가|애매|같기도|(?:픈|운|한|른|진|난)가\s*싶|있나\s*싶|(?<!(?:인|그런|이런|저런)\s*)건가\s*싶|` +
     String.raw`있는지\s*없는지|인지\s*아닌지|기억(?:이)?\s*(?:잘\s*)?안\s*나`
 );
 const AGE_PATTERN = pat(
@@ -1899,7 +1901,7 @@ const LISTED_BEFORE_NEGATION_PATTERN = pat(String.raw`\s*${LIST_CONNECTOR}${NEGA
 const GONE_NOW_PATTERN = pat(
   // "열은 났었는데 지금은 내렸어요", "어제까지 설사했는데 오늘은 안 했어요"
   String.raw`(?:(?!요\s|고\s)[^.?!,]){0,15}?(?:지만|는데)\s+(?:지금은|이제는?|이젠|현재는|오늘은)\s*` +
-  String.raw`(?:괜찮|다\s*나았|나았|없어졌|안\s*아파|(?:열이\s*)?(?:다\s*)?내렸|떨어졌|멈췄|그쳤|안\s*했|안\s*해)`,
+  String.raw`(?:완전히\s*|다\s*)?(?:괜찮|다\s*나았|나았|없어졌|사라졌|멎었|안\s*아파|(?:열이\s*)?(?:다\s*)?내렸|떨어졌|멈췄|그쳤|안\s*했|안\s*해)`,
 );
 // "페니실린을 먹고 두드러기가 생긴 적이 있어요": a past reaction to a medicine is an allergy, not a symptom now.
 // "새우를 먹으면 입술이 부어요": a reaction every time something is eaten is an allergy too.
@@ -1923,11 +1925,21 @@ const evidenceOf = (found: Match): Evidence => ({ start: found.start, end: found
 
 // "어지럽진 않아요", "토하지는 않았는데", "가렵지도 않고": the verb itself denied right after the evidence (2026-11-21).
 // "살이 빠진 건 아니에요", "기분이 안 좋은 건 아니에요" (2026-11-22), not "…건 아니라 …" (it is something else instead).
-const DENIED_RIGHT_AFTER_PATTERN = pat(String.raw`(?:지는|진|지도|지)\s*않(?!을까|나\s*싶|았으면)|[은는]?\s*(?:건|것은|거는)\s*아니(?!라)`);
+// "가슴도 답답하지 않습니다", "두근거리진 않아요", "마비가 온 건 아닙니다" (2026-11-30, GPT set tune half).
+const DENIED_RIGHT_AFTER_PATTERN = pat(String.raw`(?:하|거리)?(?:지는|진|지도|지)\s*않(?!을까|나\s*싶|았으면)|[은는이가]?\s*(?:(?:온|생긴|있는|난|된)\s*)?(?:건|것은|거는)\s*아니(?!라)`);
+// "숨찬 건 전혀 없고", "피가 비친 적도 전혀 없습니다", "검붉은 변은 본 적 없어요" (2026-11-30). Not "이렇게 아픈 적은 없었는데 오늘
+// 처음 아파요" or "머리가 이렇게 아픈 적은 없어요": never so bad before is the symptom now, not none.
+const NEVER_HAD_PATTERN = pat(
+  String.raw`(?:[가-힣]{0,3}\s*(?:[가-힣]{1,2}\s+)?(?:건|것은|거는|일은|일도)|(?:은|는|도))\s*${NOW_ADVERB}없|` +
+  String.raw`[가-힣]{0,3}\s*(?:[가-힣]{1,2}\s+)?적(?:은|도|이)?\s*${NOW_ADVERB}없(?!었?는데|었?지만|었?다가|었?어도)`,
+);
+const NEVER_SO_BAD_BEFORE = String.raw`이렇게|이만큼|이\s*정도|이토록|이처럼|처음|여태|지금까지|평생|태어나서`;
 
 function isNegatedInList(text: string, evidence: Evidence): boolean {
   const after = text.slice(evidence.end);
   if (DENIED_RIGHT_AFTER_PATTERN.match(after)) return true;
+  const never = NEVER_HAD_PATTERN.match(after);
+  if (never && !search(NEVER_SO_BAD_BEFORE, text.slice(Math.max(0, evidence.start - 12), evidence.end + never.end))) return true;
   // "열이나" already took the connector
   if (search(`${LIST_CONNECTOR}$`, evidence.text)) return Boolean(matchStart(NEGATION_LATER_IN_CLAUSE, after));
   let listed = LISTED_BEFORE_NEGATION_PATTERN.match(after);
@@ -1943,9 +1955,10 @@ type Found = { rule: Rule; evidence: Evidence; absent: boolean };
 // whether it comes and goes. Times of day ("밤에") are left to the onset.
 const DETAIL_TRIGGER_PATTERN = pat(
     String.raw`(?<![가-힣])(${DETAIL_CONDITION})[^.!?。]{0,20}?` +
-    String.raw`(?:(나아|괜찮아|편해|편안해|덜\s*아|가라앉|좋아지|좋아져|사라|(?:열|체온)(?:이|도)?\s*(?:내려|떨어))|(더\s*(?:심해|아파|아프|힘들|나빠|쓰려|쓰리|지끈|욱신|쑤셔|쑤시|저려|저리|가빠|가쁘|불편|그래|그렇)|심해|나빠|악화)|` +
+    // "다음 날이면 괜찮고요", "물 마시면 좀 잦아들어요", "5분쯤 뒤에 풀려요", "비 오는 날엔 덜합니다" (2026-11-30); not "괜찮을까요?".
+    String.raw`(?:(나아|괜찮(?:아|고|더|던|어)|잦아들|풀려|풀리|덜해|덜하|편해|편안해|덜\s*아|가라앉|좋아지|좋아져|사라|(?:열|체온)(?:이|도)?\s*(?:내려|떨어))|(더\s*(?:심해|아파|아프|힘들|나빠|쓰려|쓰리|지끈|욱신|쑤셔|쑤시|저려|저리|가빠|가쁘|불편|그래|그렇)|심해|나빠|악화)|` +
     // "우유를 먹으면 설사를 해요", "기름진 걸 먹으면 토해요" (2026-11-28 check of item 2)
-    String.raw`(아파|아프|아픈|쓰려|쓰리|쓰린|쑤시|쑤셔|저려|저리|결려|결리|찌릿|콕콕|따끔|답답|차요|차고|가빠|가쁘|지끈|욱신|어지러|생기|생겨|시작|` +
+    String.raw`(아파|아프|아픈|쓰려|쓰리|쓰린|쑤시|쑤셔|저려|저리|결려|결리|찌릿|콕콕|따끔|답답|차요|차고|가빠|가쁘|지끈|욱신|어지러|생기|생겨|시작|나(?:고|요)(?![가-힣])|` +
     String.raw`설사|토(?:를)?\s*(?:해|했|하)|토해|토했|가려|부어|부었|붓|기침(?:이|을)?\s*(?:나|해)))`
 );
 const RADIATION_PART = String.raw`(?:왼|오른|양)?(?:쪽\s*)?(?:팔|어깨|등|턱|목|뒷목|다리|허벅지|엉덩이|옆구리|아랫배|사타구니|가슴|머리|발|손|손가락|발가락|허리|명치|배꼽(?:\s*(?:주위|주변|근처))?)`;
@@ -1961,12 +1974,12 @@ const RADIATION_SPAN_PATTERN = pat(
     String.raw`(?<![가-힣])(${RADIATION_PART})(?:\s*쪽)?(?:에서|부터)\s*(${RADIATION_PART})(?:\s*쪽)?(?:까지|으로|로)\s*${INTENSITY_PHRASE}` +
     String.raw`(?:아프|아파|아팠|저려|저리|저렸|쑤셔|쑤시|찌릿|당겨|땡겨|뻗|퍼|번|내려|올라|이어)` + NOT_DENIED_AFTER
 );
-const DURATION = String.raw`(?:\d+|한|두|세|네|다섯|몇|십|이십|삼십|한두|두세|몇십)\s*(?:초|분|시간)`;
+const DURATION = String.raw`(?:\d+|한\s*두|두\s*세|한|두|세|네|다섯|몇|십|이십|삼십|한두|두세|몇십)\s*(?:초|분|시간)`;
 const EPISODE_PATTERN = pat(
     String.raw`한\s*번\s*(?:아프면|오면|시작하면|시작되면|생기면|그러면|에)?\s*(${DURATION}(?:\s*(?:쯤|정도|가량|이상|넘게))?)|` +
     String.raw`(${DURATION}(?:\s*(?:쯤|정도|가량|넘게|이상))?)\s*(?:씩\s*)?(?:가요|가고|갔|가다가|지속|계속돼|계속되|이어지|아프다가|그러다가)|` +
     // "배가 아프다가 30분쯤 지나면 괜찮아져요" (2026-11-28 check of item 3); not after a medicine ("약을 먹고 30분쯤").
-    String.raw`(?<!먹고\s*)(${DURATION}(?:\s*(?:쯤|정도|가량))?)\s*(?:지나면|있으면|있다가)\s*(?:괜찮아|나아|가라앉|사라|멈|없어)`
+    String.raw`(?<!먹고\s*)(${DURATION}(?:\s*(?:쯤|정도|가량))?)\s*(?:지나면|있으면|있다가|뒤에?|후에?)\s*(?:좀\s*|천천히\s*)?(?:괜찮|나아|가라앉|사라|멈|없어|풀려|풀리)`
 );
 // Not "정신이 오락가락해요" (혼란), "생각이 왔다 갔다", "병원을 왔다 갔다 했어요".
 const COMES_AND_GOES_PATTERN = pat(
@@ -2312,6 +2325,8 @@ export function otherPersonFor(text: string, evidenceStart: number): string | nu
  * The hedge may sit in the symptom's own clause ("기침은 잘 모르겠어요") or in a
  * neighbouring clause that mentions no other symptom ("열이 있는 것 같기도 하고 잘
  * 모르겠어요", "확실하진 않은데 열이 있어요"). */
+const SOFT_BUT = String.raw`(?:것|거|듯)\s*같(?:지만|긴\s*한데|기는\s*한데|기도\s*한데)|싶(?:지만|긴\s*한데)`;
+
 function isUncertainAt(text: string, evidenceStart: number, positions: Span[]): boolean {
   const spans = subclauseSpans(text);
   const index = spans.findIndex(([start, end]) => start <= evidenceStart && evidenceStart < end);
@@ -2323,6 +2338,14 @@ function isUncertainAt(text: string, evidenceStart: number, positions: Span[]): 
     .some((found) => !CAUSE_DOUBT_PATTERN.search(text.slice(Math.max(start, found.start - 12), found.start)));
   const [ownStart, ownEnd] = spans[index];
   if (hedges(ownStart, ownEnd)) return true;
+  // "살이 찐 것 같지만 옷 때문인 건지도 모르겠어요", "덜 들리는 것 같기는 한데 이어폰 문제일 수도 있어요" (2026-11-30, GPT set tune
+  // half): "seems so, but" hands the doubt or other cause that follows back to the symptom.
+  // "한데" does not end a clause, so the doubt may still be in the same one.
+  const softBut = pat(SOFT_BUT).finditer(text, evidenceStart, ownEnd)[0];
+  const doubtEnd = index + 1 < spans.length ? spans[index + 1][1] : ownEnd;
+  // Not a doubt about when or where: "막히는 것 같긴 한데요, 언제부터인지 모르겠어요" (training dev half).
+  const doubt = softBut ? text.slice(softBut.end, doubtEnd) : "";
+  if (softBut && search(String.raw`모르|수도\s*있|헷갈`, doubt) && !search(String.raw`언제|어디|어느|얼마|몇|왜`, doubt)) return true;
   for (const neighbour of [index + 1, index - 1]) {
     if (neighbour < 0 || neighbour >= spans.length) continue;
     const [start, end] = spans[neighbour];

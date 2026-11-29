@@ -94,7 +94,10 @@ let unsureDangerGold = 0;
 let unsureDangerDropped = 0;
 // Details (2026-11-28): found on the right symptom, found only on another one, and said where none was expected.
 const details = { gold: 0, right: 0, elsewhere: 0, extra: 0 };
-const sameDetail = (a: string, b: string) => squash(a).includes(squash(b)) || squash(b).includes(squash(a));
+// "한 번에 30분쯤" is "한 번에 30분 정도", "하루 서너 번" is "하루에 서너 번 정도" (2026-11-30: the GPT-written set words
+// the same detail differently).
+const detailKey = (value: string) => squash(value).replace(/쯤|정도|가량/g, "").replace(/하루에/g, "하루");
+const sameDetail = (a: string, b: string) => detailKey(a).includes(detailKey(b)) || detailKey(b).includes(detailKey(a));
 const errors: string[] = [];
 
 const tally = <K>(map: Map<K, Count>, key: K) => map.get(key) ?? map.set(key, count()).get(key)!;
