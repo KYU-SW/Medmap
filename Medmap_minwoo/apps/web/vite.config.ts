@@ -14,6 +14,7 @@ const https = process.env.MEDMAP_USE_HTTPS !== "0" &&
   : undefined;
 
 export default defineConfig({
+  base: "./",
   plugins: [react()],
   server: {
     host: "0.0.0.0",
