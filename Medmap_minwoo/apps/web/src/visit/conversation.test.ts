@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalSpeakers, liveSpeaker, sortDoctorNotes, UtteranceSplitter } from "./conversation";
+import { finalSpeakers, liveSpeaker, sortDoctorNotes, speakerRuns, UtteranceSplitter } from "./conversation";
 import { fbank } from "./fbank";
 
 const RATE = 16_000;
@@ -82,5 +82,16 @@ describe("fbank", () => {
     let sum = 0;
     for (let f = 0; f < frames; f++) sum += data[f * 80 + 10];
     expect(Math.abs(sum / frames)).toBeLessThan(1e-4);
+  });
+});
+
+describe("speakerRuns", () => {
+  it("joins one speaker's consecutive utterances, with a short gap, and starts a new run past 28 s", () => {
+    const runs = speakerRuns(["doctor", "patient", "patient", "doctor", "patient", "patient"],
+      [tone(1), tone(2), tone(1), tone(1), tone(20), tone(10)]);
+    expect(runs.map((run) => [run.speaker, run.items])).toEqual([
+      ["doctor", [0]], ["patient", [1, 2]], ["doctor", [3]], ["patient", [4]], ["patient", [5]]]);
+    expect(runs[1].samples.length).toBe(3.3 * RATE);
+    expect(runs[1].samples[2 * RATE + 0.3 * RATE]).toBe(tone(1)[0]);
   });
 });

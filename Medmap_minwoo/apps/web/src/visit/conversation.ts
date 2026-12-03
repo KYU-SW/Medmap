@@ -164,6 +164,34 @@ export function finalSpeakers(
   return speakers;
 }
 
+const RUN_LONGEST = 28 * SAMPLE_RATE; // stay inside one 30 s whisper window
+const RUN_GAP = new Float32Array(0.3 * SAMPLE_RATE);
+
+/** One speaker's consecutive utterances with their audio joined, so the final pass hears whole sentences. 2026-12-04
+ * phone test: 1.6-2 s pieces cut at a 0.6 s pause, written alone, lost "타이레놀 한 알" "페니실린 알레르기" "인후염";
+ * the same audio written whole kept them all. Returns the indexes of the utterances in each run. */
+export function speakerRuns(speakers: Speaker[], samples: Float32Array[]): Array<{ speaker: Speaker; items: number[]; samples: Float32Array }> {
+  const runs: Array<{ speaker: Speaker; items: number[]; length: number }> = [];
+  speakers.forEach((speaker, index) => {
+    const last = runs[runs.length - 1];
+    const length = samples[index].length;
+    if (last?.speaker === speaker && last.length + RUN_GAP.length + length <= RUN_LONGEST) {
+      last.items.push(index);
+      last.length += RUN_GAP.length + length;
+    } else runs.push({ speaker, items: [index], length });
+  });
+  return runs.map(({ speaker, items, length }) => {
+    const joined = new Float32Array(length);
+    let at = 0;
+    items.forEach((item, n) => {
+      if (n > 0) at += RUN_GAP.length;
+      joined.set(samples[item], at);
+      at += samples[item].length;
+    });
+    return { speaker, items, samples: joined };
+  });
+}
+
 export type DoctorNotes = Record<"진단" | "검사" | "약과 먹는 법" | "다시 올 때" | "생활 안내" | "그 밖의 말", string[]>;
 
 // What a doctor's sentence is about, first match wins. Sentences, not exact fields: the patient rereads the doctor's

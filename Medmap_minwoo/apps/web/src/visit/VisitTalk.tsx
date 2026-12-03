@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
 import { Whisper, pcm16Base64, usesPhoneStt } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { finalSpeakers, liveSpeaker, sortDoctorNotes, UtteranceSplitter, type LiveSpeaker, type Speaker } from "./conversation";
+import { finalSpeakers, liveSpeaker, sortDoctorNotes, speakerRuns, UtteranceSplitter, type LiveSpeaker, type Speaker } from "./conversation";
 import { checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
@@ -16,6 +16,17 @@ type Utterance = { start: number; samples: Float32Array; voice: Float32Array | n
 type Phase = "intro" | "sample" | "recording" | "finishing" | "result";
 
 const SAMPLE_SECONDS = 6;
+const TAP_URL = URL.createObjectURL(new Blob([`registerProcessor("medmap-tap", class extends AudioWorkletProcessor {
+  block = new Float32Array(4096); filled = 0;
+  process(inputs) {
+    const input = inputs[0][0];
+    for (let i = 0; input && i < input.length; i += 1) {
+      this.block[this.filled++] = input[i];
+      if (this.filled === this.block.length) { this.port.postMessage(this.block); this.block = new Float32Array(4096); this.filled = 0; }
+    }
+    return true;
+  }
+});`], { type: "text/javascript" }));
 const WHO = { patient: "환자", doctor: "의사", unsure: "확인 중" } as const;
 
 // Phone: whisper.cpp on the phone (base for the live caption, turbo after). Browser: the PC server.
@@ -128,15 +139,20 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     const context = new AudioContext({ sampleRate: 16_000 });
     await context.resume();
     const source = context.createMediaStreamSource(stream);
-    const processor = context.createScriptProcessor(4096, 1, 1);
+    // The audio thread hands over 4096-sample blocks that queue up while the page is busy. 2026-12-04 phone test: a
+    // ScriptProcessor here lost 1-2 s of sound whenever the voice model ran after a long utterance
+    // ("페니실린 알레르기가 있어요" never reached the app).
+    await context.audioWorklet.addModule(TAP_URL);
+    const processor = new AudioWorkletNode(context, "medmap-tap");
     const silent = context.createGain();
     silent.gain.value = 0;
-    processor.onaudioprocess = (event) => onChunk(new Float32Array(event.inputBuffer.getChannelData(0)));
+    processor.port.onmessage = (event: MessageEvent<Float32Array>) => onChunk(event.data);
     source.connect(processor);
     processor.connect(silent);
     silent.connect(context.destination);
     capture.current = {
       stop: () => {
+        processor.port.onmessage = null;
         processor.disconnect();
         source.disconnect();
         stream.getTracks().forEach((track) => track.stop());
@@ -226,12 +242,14 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       return;
     }
     const speakers = finalSpeakers(all, patientSample.current!);
+    const runs = speakerRuns(speakers, all.map((item) => item.samples));
     const texts: string[] = [];
-    for (const [index, item] of all.entries()) {
-      setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${all.length})`);
-      texts.push(await toText(item.samples, false).catch(() => item.caption));
+    for (const [index, run] of runs.entries()) {
+      setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${runs.length})`);
+      const captions = run.items.map((item) => all[item].caption).join(" ");
+      texts.push(await toText(run.samples, false).catch(() => captions));
     }
-    const lines = joinLines(speakers, texts);
+    const lines = joinLines(runs.map((run) => run.speaker), texts);
     const textOf = (speaker: Speaker) => lines.filter((line) => line.speaker === speaker).map((line) => line.text).join(" ");
     const notes = sortDoctorNotes([textOf("doctor")]);
     const check = checkAgainstPrevisit(summary, textOf("patient"), textOf("doctor"), notes["약과 먹는 법"].length > 0);
