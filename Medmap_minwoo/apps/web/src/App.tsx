@@ -38,6 +38,8 @@ import { dayKey, monthGrid } from "./calendar";
 import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper } from "./phoneStt";
 import { extractIntake } from "./intake/extractor";
 import { VisitTalk } from "./visit/VisitTalk";
+import { followUpAlerts } from "./visit/returnRules";
+import { loadTalks } from "./visit/talkStore";
 import { sourcePhrase, type OutsideSymptom } from "./intake/outsideSymptoms";
 import { loadSpanModel } from "./intake/spanModel";
 import { AI_MESSAGES, runAiAssist, type AiState } from "./intake/aiAssist";
@@ -1063,6 +1065,10 @@ export default function App() {
   const profile = recordGroups.find((group) => group.id === currentRecordGroupId)?.profile ?? {};
   const visitSummary = buildVisitSummary(visibleRecords, symptomEpisodes, profile);
   const step = view === "record" ? 1 : view === "review" ? 2 : view === "summary" ? 3 : 0;
+  // The doctor's "come back if…" from a recent visit, met by what is being recorded now (2026-12-03).
+  const followUps = view === "review" && intake
+    ? followUpAlerts(loadTalks().flatMap((talk) => (talk.followUp ? [talk.followUp] : [])), intake.symptoms, new Date())
+    : [];
   const symptomHistories = buildSymptomHistories(timeline);
   const shownHistory = symptomHistories.find((history) => history.name === selectedHistory) ?? symptomHistories[0];
   const shownKnown = shownHistory?.points.filter((point) => point.status !== "uncertain") ?? [];
@@ -1298,7 +1304,7 @@ export default function App() {
             </details>
           </>
         )}
-        {view === "visit" && <VisitTalk />}
+        {view === "visit" && <VisitTalk summary={visitSummary} />}
         {view === "doctor" && (
           <section className="doctor-open" aria-label="암호화 QR 열기">
             <p className="lead">환자의 QR을 읽고, 환자가 불러 주는 12자리 번호를 넣으면 진료 전 요약이 보입니다. 이 기기 안에서만 풀며 아무 데도 보내지 않습니다.</p>
@@ -1496,6 +1502,17 @@ export default function App() {
             )}
             {unsureUrgentSymptoms(intake.symptoms).length > 0 && (
               <p className="severe-notice" role="status">{unsureUrgentNotice(unsureUrgentSymptoms(intake.symptoms))}</p>
+            )}
+            {followUps.length > 0 && (
+              <div className="follow-up-notice" role="alert">
+                <strong>지난 진료에서 의사가 이렇게 말했어요</strong>
+                <ul>
+                  {followUps.map((alert, index) => (
+                    <li key={index}>“{alert.sentence}” <span>— {alert.reason}</span></li>
+                  ))}
+                </ul>
+                <p>병원에 다시 가거나 전화로 물어보세요.</p>
+              </div>
             )}
             {verificationBox}
 

@@ -6,33 +6,17 @@ import { extractIntake } from "../intake/extractor";
 import { Whisper, pcm16Base64, usesPhoneStt } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
 import { finalSpeakers, liveSpeaker, sortDoctorNotes, UtteranceSplitter, type LiveSpeaker, type Speaker } from "./conversation";
+import { checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
+import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
+import { medicineDaysOf, returnRulesOf } from "./returnRules";
 import { loadVoiceModel, type VoiceModel } from "./voiceModel";
+import type { VisitSummary } from "../visitSummary";
 
 type Utterance = { start: number; samples: Float32Array; voice: Float32Array | null; live: LiveSpeaker; caption: string };
-type Line = { speaker: Speaker; text: string };
-type Talk = { id: string; createdAt: string; lines: Line[] };
 type Phase = "intro" | "sample" | "recording" | "finishing" | "result";
 
-const STORAGE_KEY = "medmap.visitTalks";
 const SAMPLE_SECONDS = 6;
 const WHO = { patient: "환자", doctor: "의사", unsure: "확인 중" } as const;
-
-function loadTalks(): Talk[] {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]") as Talk[];
-  } catch {
-    return [];
-  }
-}
-
-function saveTalks(talks: Talk[]): boolean {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(talks));
-    return true;
-  } catch {
-    return false;
-  }
-}
 
 // Phone: whisper.cpp on the phone (base for the live caption, turbo after). Browser: the PC server.
 async function toText(samples: Float32Array, quick: boolean): Promise<string> {
@@ -62,12 +46,39 @@ function joinLines(speakers: Speaker[], texts: string[]): Line[] {
   return lines;
 }
 
+const STATE_MARK = { talked: "✓ 이야기함", unsaid: "이야기하지 않음", denied: "진료 중에 없다고 함" } as const;
+
+/** Before-the-visit items: unsaid important ones first, then other unsaid, then "없다고 함", then the covered. */
+function PrevisitCheck({ items, live }: { items: CheckItem[]; live: boolean }) {
+  if (items.length === 0) return null;
+  const order = (item: CheckItem) => (item.state === "unsaid" ? (item.important ? 0 : 1) : item.state === "denied" ? 2 : 3);
+  const sorted = [...items].sort((a, b) => order(a) - order(b));
+  const unsaid = items.filter((item) => item.state === "unsaid");
+  return (
+    <section className="previsit-check" aria-label="진료 전 기록 확인">
+      <h2>{live ? "진료 전에 기록한 것" : "진료 전 기록과 비교"}</h2>
+      {!live && (unsaid.length > 0
+        ? <p className={unsaid.some((item) => item.important) ? "severe-notice" : "muted"}>진료 전에 기록했지만 진료 중에 이야기하지 않은 것이 {unsaid.length}개 있습니다. 필요하면 의사에게 다시 물어보세요.</p>
+        : <p className="muted">진료 전에 기록한 것을 모두 이야기했습니다.</p>)}
+      <ul>
+        {sorted.map((item) => (
+          <li key={item.kind + item.name} className={`check-item check-item--${item.state}${item.important ? " check-item--important" : ""}`}>
+            <span className="check-item__state">{STATE_MARK[item.state]}</span>
+            <strong>{item.name}</strong> <span className="muted">{item.kind} · {item.note}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function TalkResult({ talk }: { talk: Talk }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
   const symptoms = patientText ? extractIntake(patientText).symptoms : [];
   return (
     <div className="talk-result">
+      {talk.check && <PrevisitCheck items={talk.check} live={false} />}
       <h2>의사가 한 말</h2>
       {Object.entries(notes).filter(([, sentences]) => sentences.length > 0).map(([kind, sentences]) => (
         <section key={kind} className="talk-notes">
@@ -97,7 +108,7 @@ function TalkResult({ talk }: { talk: Talk }) {
   );
 }
 
-export function VisitTalk() {
+export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [message, setMessage] = useState("");
   const [live, setLive] = useState<Utterance[]>([]);
@@ -220,7 +231,18 @@ export function VisitTalk() {
       setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${all.length})`);
       texts.push(await toText(item.samples, false).catch(() => item.caption));
     }
-    const talk: Talk = { id: crypto.randomUUID(), createdAt: new Date().toISOString(), lines: joinLines(speakers, texts) };
+    const lines = joinLines(speakers, texts);
+    const textOf = (speaker: Speaker) => lines.filter((line) => line.speaker === speaker).map((line) => line.text).join(" ");
+    const notes = sortDoctorNotes([textOf("doctor")]);
+    const check = checkAgainstPrevisit(summary, textOf("patient"), textOf("doctor"), notes["약과 먹는 법"].length > 0);
+    const createdAt = new Date().toISOString();
+    const followUp = {
+      visitedAt: createdAt,
+      rules: returnRulesOf(notes["다시 올 때"]),
+      medicineDays: medicineDaysOf(notes["약과 먹는 법"]),
+      symptoms: extractIntake(textOf("patient")).symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
+    };
+    const talk: Talk = { id: crypto.randomUUID(), createdAt, lines, check, followUp };
     const next = [talk, ...talks];
     setTalks(next);
     setMessage(saveTalks(next) ? "" : "이 휴대폰에 저장하지 못했습니다. 화면을 닫기 전에 내용을 확인해 주세요.");
@@ -249,6 +271,11 @@ export function VisitTalk() {
       {phase === "sample" && <p className="lead" role="status">환자분이 말해 주세요… (6초)</p>}
       {(phase === "recording" || phase === "finishing") && (
         <>
+          {/* Live: rough captions, so only "came up" is shown; a denial waits for the accurate pass. Unsure lines count as the doctor's. */}
+          <PrevisitCheck live items={checkAgainstPrevisit(summary,
+            live.filter((item) => item.live === "patient").map((item) => item.caption).join(" "),
+            live.filter((item) => item.live !== "patient").map((item) => item.caption).join(" "), false)
+            .map((item) => (item.state === "denied" ? { ...item, state: "talked" as const } : item))} />
           <ol className="talk-live" aria-live="polite">
             {live.map((item, index) => (
               <li key={index} className={`talk-line talk-line--${item.live}`}>
