@@ -37,12 +37,13 @@ import { buildSymptomHistories, buildTimeline, type SymptomHistoryPoint } from "
 import { dayKey, monthGrid } from "./calendar";
 import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper } from "./phoneStt";
 import { extractIntake } from "./intake/extractor";
+import { VisitTalk } from "./visit/VisitTalk";
 import { sourcePhrase, type OutsideSymptom } from "./intake/outsideSymptoms";
 import { loadSpanModel } from "./intake/spanModel";
 import { AI_MESSAGES, runAiAssist, type AiState } from "./intake/aiAssist";
 import { applyListChanges, describeChanges, factChanges, spokenNumbersToDigits, type FactChange } from "./transcriptCheck";
 import type { PluginListenerHandle } from "@capacitor/core";
-import { hasSpeech, joinChunks, tidyCaption, trimSilence } from "./speechAudio";
+import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "./speechAudio";
 import { buildSymptomEpisodes } from "./symptomEpisodes";
 import { buildVisitSummary, episodePeriod, profileText, visitSummaryText, wasUrgent } from "./visitSummary";
 import {
@@ -58,8 +59,8 @@ import {
   type RecordGroup,
 } from "./recordGroups";
 
-type View = "home" | "record" | "review" | "summary" | "history" | "trends" | "profile" | "doctor";
-const VIEWS: View[] = ["home", "record", "review", "summary", "history", "trends", "profile", "doctor"];
+type View = "home" | "record" | "review" | "summary" | "history" | "trends" | "profile" | "doctor" | "visit";
+const VIEWS: View[] = ["home", "record", "review", "summary", "history", "trends", "profile", "doctor", "visit"];
 
 // One task per screen; the hash keeps the phone back button working.
 function readView(): View {
@@ -82,7 +83,7 @@ const presentFirst = <T extends { status: keyof typeof STATUS_ORDER }>(symptoms:
 const summaryDate = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 const VIEW_TITLE: Record<View, string> = {
   home: "MedMap", record: "증상 기록", review: "정리된 내용 확인", summary: "진료 전 요약",
-  history: "지난 기록", trends: "지난 기록", profile: "기본 정보", doctor: "의사용 · QR 열기",
+  history: "지난 기록", trends: "지난 기록", profile: "기본 정보", doctor: "의사용 · QR 열기", visit: "진료 대화",
 };
 const TREND_BADGE = {
   improving: { tone: "better", label: "↓ 호전 중" },
@@ -197,41 +198,6 @@ const EMPTY_LIST_DRAFTS: ListDrafts = { medications: "", allergies: "", medical_
 
 const MAX_RECORDING_MS = 60_000;
 const LIVE_TRANSCRIPTION_INTERVAL_MS = 1_500;
-
-function encodeMonoWav(chunks: Float32Array[], sampleRate: number): Blob {
-  const sampleCount = chunks.reduce((total, chunk) => total + chunk.length, 0);
-  const buffer = new ArrayBuffer(44 + sampleCount * 2);
-  const view = new DataView(buffer);
-  const writeText = (offset: number, value: string) => {
-    for (let index = 0; index < value.length; index += 1) {
-      view.setUint8(offset + index, value.charCodeAt(index));
-    }
-  };
-
-  writeText(0, "RIFF");
-  view.setUint32(4, 36 + sampleCount * 2, true);
-  writeText(8, "WAVE");
-  writeText(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, 1, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * 2, true);
-  view.setUint16(32, 2, true);
-  view.setUint16(34, 16, true);
-  writeText(36, "data");
-  view.setUint32(40, sampleCount * 2, true);
-
-  let offset = 44;
-  for (const chunk of chunks) {
-    for (const sample of chunk) {
-      const clipped = Math.max(-1, Math.min(1, sample));
-      view.setInt16(offset, clipped < 0 ? clipped * 0x8000 : clipped * 0x7fff, true);
-      offset += 2;
-    }
-  }
-  return new Blob([buffer], { type: "audio/wav" });
-}
 
 // The opened QR laid out for a doctor's quick look (2026-11-11): warnings first, current symptoms as cards with
 // onset / severity / change as tags, then medicines, allergies and history. Copy still gives the plain text.
@@ -1297,6 +1263,7 @@ export default function App() {
             <nav className="menu-list" aria-label="메뉴">
               {([
                 ["summary", "summary", "진료 전 요약", visitSummary ? "의사에게 보여 줄 요약" : "기록을 저장하면 만들어져요", !visitSummary],
+                ["visit", "mic", "진료 대화", "진료 중 대화를 녹음해 의사 말과 내 말을 나눠 정리", false],
                 ["history", "calendar", "지난 기록", `${visibleRecords.length}개 · 달력과 증상별 변화`, false],
                 ["profile", "user", "기본 정보", profileText(profile) || "나이·성별·흡연·음주 (선택)", false],
                 ["doctor", "qr", "의사용 · QR 열기", "환자의 암호화 QR과 번호로 요약 보기", false],
@@ -1331,6 +1298,7 @@ export default function App() {
             </details>
           </>
         )}
+        {view === "visit" && <VisitTalk />}
         {view === "doctor" && (
           <section className="doctor-open" aria-label="암호화 QR 열기">
             <p className="lead">환자의 QR을 읽고, 환자가 불러 주는 12자리 번호를 넣으면 진료 전 요약이 보입니다. 이 기기 안에서만 풀며 아무 데도 보내지 않습니다.</p>

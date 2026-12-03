@@ -2077,3 +2077,71 @@ textarea::placeholder {
   color: var(--color-info);
   background: var(--color-info-soft);
 }
+
+/* 진료 대화 (2026-12-03) */
+.visit-talk {
+  display: grid;
+  gap: 14px;
+}
+
+.talk-live,
+.talk-transcript ol,
+.talk-saved ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.talk-line {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-muted);
+  line-height: 1.5;
+}
+
+.talk-line strong {
+  margin-right: 6px;
+}
+
+.talk-line--doctor {
+  background: var(--color-info-soft);
+}
+
+.talk-line--doctor strong {
+  color: var(--color-info);
+}
+
+.talk-line--patient {
+  background: var(--color-accent-soft);
+}
+
+.talk-line--patient strong {
+  color: var(--color-accent);
+}
+
+.talk-result h2 {
+  margin: 18px 0 8px;
+  font-size: 1.1rem;
+}
+
+.talk-notes h3 {
+  margin: 10px 0 4px;
+  font-size: 1rem;
+  color: var(--color-primary-strong);
+}
+
+.talk-notes ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.talk-saved li {
+  display: flex;
+  gap: 8px;
+}
+
+.talk-saved li .button--secondary {
+  flex: 1;
+}

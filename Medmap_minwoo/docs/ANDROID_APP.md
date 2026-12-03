@@ -55,6 +55,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_android_ap
   라이선스 충돌 가능성이 있다. LG 문의는 진행하지 않으며, 해당 모델·학습 자료는 공개·Release 배포하지 않는다.
   캡스톤 프로젝트로 시장에 배포하지 않으므로 지금 모델을 교체하지 않고 그대로 쓴다(사용자 결정, 2026-11-06). 3.1조는 상업적 사용 금지와 별개 문장이라 비상업적 사용에서도 문구상 충돌 가능성은 남는다.
 
+## 진료 대화 목소리 모델 (2026-12-03)
+
+- 파일: `apps/web/public/models/voice.onnx`(3D-Speaker ERes2Net base, 38MB). sherpa-onnx 공식 릴리스의
+  `3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx`를 이름만 바꿔 넣는다. **Git에 없다**(용량). 웹 빌드에 들어가 APK가 그만큼 커진다.
+- 입력은 앱이 직접 계산한 80칸 fbank(`src/visit/fbank.ts`), 출력은 512개 숫자의 목소리 특징. 라이선스는 아직 확인 전이다.
+- 파일이 없으면 진료 대화 화면이 "이 버전에는 목소리 판별 모델이 없어 진료 대화를 나눌 수 없습니다"라고 알리고, 다른 기능은 그대로 쓴다.
+
 ## 속도 (2026-10-06, 갤럭시 노트20 · 스냅드래곤 865, 같은 문장으로 측정)
 
 | 설정 | 녹음 4초 | 녹음 7~8초 |
