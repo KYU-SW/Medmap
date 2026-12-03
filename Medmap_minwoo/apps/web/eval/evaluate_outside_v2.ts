@@ -11,6 +11,7 @@
 //   node eval/evaluate_outside_v2.ts                  the rules alone (their unread parts, named 기타)
 //   node eval/evaluate_outside_v2.ts --spans <file>   rules + model, through outsideSymptoms as the app does
 //   add --errors to list misses, wrong names, wrong statuses and false alarms
+//   add --set ./outside_eval_set_v2.jsonl to score only that set
 import { readFileSync } from "node:fs";
 import { extractIntake } from "../src/intake/extractor.ts";
 import { locate, outsideSymptoms, type ModelSpan } from "../src/intake/outsideSymptoms.ts";
@@ -81,7 +82,11 @@ let duplicates = 0, unlistedTouched = 0;
 const falseAlarms = { outsideSet: 0, intakeSet: 0, others: 0, noSymptom: 0 };
 const errors: string[] = [];
 
-for (const [file, set] of [["./outside_eval_set.jsonl", "outsideSet"], ["./intake_eval_set.jsonl", "intakeSet"]] as const) {
+// --set <file>: score only that outside set (e.g. ./outside_eval_set_v2.jsonl, GPT-written 2026-12-02) in place of the two
+const onlySet = option("--set");
+const sets = onlySet ? [[onlySet, "outsideSet"]] as const
+  : [["./outside_eval_set.jsonl", "outsideSet"], ["./intake_eval_set.jsonl", "intakeSet"]] as const;
+for (const [file, set] of sets) {
   for (const item of load<Item>(file)) {
     const answers = answersOf(item);
     const parts = partsOf(item);

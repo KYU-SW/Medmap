@@ -1,0 +1,150 @@
+{"id":"Y001","category":"이름","text":"오른쪽 정강이가 걸을 때마다 찌르듯 아파요.","outside":[{"span":"오른쪽 정강이가 걸을 때마다 찌르듯 아파","status":"present","name":"통증/정강이"}]}
+{"id":"Y002","category":"이름","text":"며칠 전부터 겨드랑이에 콩알 같은 게 만져져요.","outside":[{"span":"겨드랑이에 콩알 같은 게 만져져","status":"present","name":"혹·멍울/겨드랑이"}]}
+{"id":"Y003","category":"이름","text":"손톱 두 개가 누렇게 변했고 끝이 자꾸 갈라져요.","outside":[{"span":"손톱 두 개가 누렇게 변했","status":"present","name":"변색/손발톱"},{"span":"끝이 자꾸 갈라져","status":"present","name":"갈라짐·벗겨짐/손발톱"}]}
+{"id":"Y004","category":"이름","text":"앉았다 일어나면 꼬리뼈 쪽이 욱신거립니다.","outside":[{"span":"꼬리뼈 쪽이 욱신거","status":"present","name":"통증/꼬리뼈"}]}
+{"id":"Y005","category":"이름","text":"요즘 별일 아닌데도 기분이 확 좋아졌다가 금방 가라앉아요.","outside":[{"span":"기분이 확 좋아졌다가 금방 가라앉아","status":"present","name":"기분 변화"}]}
+{"id":"Y006","category":"이름","text":"입을 크게 벌리려고 하면 잘 안 벌어지고 턱 끝도 아파요.","outside":[{"span":"입을 크게 벌리려고 하면 잘 안 벌어지","status":"present","name":"입 벌리기 어려움"},{"span":"턱 끝도 아파","status":"present","name":"통증/턱 끝"}]}
+{"id":"Y007","category":"이름","text":"가만히 있어도 침이 자꾸 고여서 삼켜야 해요.","outside":[{"span":"침이 자꾸 고여","status":"present","name":"침 과다"}]}
+{"id":"Y008","category":"이름","text":"저녁만 되면 왼쪽 눈꺼풀이 축 처져 보여요.","outside":[{"span":"왼쪽 눈꺼풀이 축 처져","status":"present","name":"눈꺼풀 처짐"}]}
+{"id":"Y009","category":"이름","text":"변이 회색에 가깝게 하얗고 소변은 콜라색처럼 진해졌어요.","outside":[{"span":"변이 회색에 가깝게 하얗고 소변은 콜라색처럼 진해졌","status":"present","name":"흰 변·진한 소변"}]}
+{"id":"Y010","category":"이름","text":"목이 뻣뻣해서 고개를 앞으로 숙이기가 힘들어요.","outside":[{"span":"목이 뻣뻣해서 고개를 앞으로 숙이기가 힘들어","status":"present","name":"목 경직"}]}
+{"id":"Y011","category":"이름","text":"눈을 오른쪽으로 돌리려는데 마음대로 안 움직여요.","outside":[{"span":"눈을 오른쪽으로 돌리려는데 마음대로 안 움직여","status":"present","name":"안구 운동 이상"}]}
+{"id":"Y012","category":"이름","text":"제 몸이 제 몸 아닌 것처럼 멀게 느껴질 때가 있어요.","outside":[{"span":"제 몸이 제 몸 아닌 것처럼 멀게 느껴","status":"present","name":"이인감"}]}
+{"id":"Y013","category":"이름","text":"갑자기 숨이 막힐 듯하고 이러다 정말 죽을 것 같아 무서워요.","outside":[{"span":"숨이 막힐 듯하","status":"present","name":"질식감"},{"span":"정말 죽을 것 같아 무서워","status":"present","name":"죽을 것 같은 공포"}]}
+{"id":"Y014","category":"이름","text":"밤에 누우면 숨이 더 차서 베개를 세 개 받쳐야 자요.","outside":[{"span":"밤에 누우면 숨이 더 차","status":"present","name":"야간 호흡곤란"}]}
+{"id":"Y015","category":"이름","text":"코 안이랑 목구멍이 간질간질해서 자꾸 긁고 싶어요.","outside":[{"span":"코 안이랑 목구멍이 간질간질","status":"present","name":"코·목 가려움"}]}
+{"id":"Y016","category":"이름","text":"눈 안쪽이 너무 가려워서 비비게 됩니다.","outside":[{"span":"눈 안쪽이 너무 가려워","status":"present","name":"눈 가려움"}]}
+{"id":"Y017","category":"이름","text":"양다리에 힘이 쭉 빠져서 계단을 못 오르겠어요.","outside":[{"span":"양다리에 힘이 쭉 빠져","status":"present","name":"팔다리 힘 빠짐"}]}
+{"id":"Y018","category":"이름","text":"웃으려고 하면 한쪽 입꼬리가 잘 안 올라가요.","outside":[{"span":"한쪽 입꼬리가 잘 안 올라가","status":"present","name":"얼굴 근육 약화"}]}
+{"id":"Y019","category":"이름","text":"자다가 소변을 못 참고 이불에 싼 날이 두 번 있었어요.","outside":[{"span":"자다가 소변을 못 참고 이불에 싼","status":"present","name":"야뇨"}]}
+{"id":"Y020","category":"이름","text":"발목 뒤쪽이 당기면서 아프고 뒤꿈치도 화끈거려요.","outside":[{"span":"발목 뒤쪽이 당기면서 아프","status":"present","name":"통증/발목 뒤"},{"span":"뒤꿈치도 화끈거려","status":"present","name":"열감/뒤꿈치"}]}
+{"id":"Y021","category":"이름","text":"사타구니 안쪽에 단단한 덩어리가 잡혀요.","outside":[{"span":"사타구니 안쪽에 단단한 덩어리가 잡혀","status":"present","name":"혹·멍울/사타구니"}]}
+{"id":"Y022","category":"이름","text":"혀 밑에서 피가 조금씩 나고 아랫입술이 자꾸 터져요.","outside":[{"span":"혀 밑에서 피가 조금씩 나","status":"present","name":"출혈/혀 밑"},{"span":"아랫입술이 자꾸 터져","status":"present","name":"갈라짐·벗겨짐/아랫입술"}]}
+{"id":"Y023","category":"이름","text":"오금이 뻐근해서 다리를 끝까지 펴기 불편해요.","outside":[{"span":"오금이 뻐근","status":"present","name":"결림·뻐근함/오금"}]}
+{"id":"Y024","category":"이름","text":"왼쪽 위팔 앞쪽에 힘이 없어서 장바구니를 못 들겠어요.","outside":[{"span":"왼쪽 위팔 앞쪽에 힘이 없어","status":"present","name":"힘 빠짐/위팔 앞"}]}
+{"id":"Y025","category":"이름","text":"엄지발가락이 제멋대로 떨리고 발바닥은 차갑습니다.","outside":[{"span":"엄지발가락이 제멋대로 떨리","status":"present","name":"경련·떨림/엄지발가락"},{"span":"발바닥은 차갑","status":"present","name":"시림·차가움/발바닥"}]}
+{"id":"Y026","category":"이름","text":"유두에서 노란 액체가 조금 묻어나와요.","outside":[{"span":"유두에서 노란 액체가 조금 묻어나와","status":"present","name":"분비물/유방"}]}
+{"id":"Y027","category":"이름","text":"둘째 발가락 끝이 검붉게 변했어요.","outside":[{"span":"둘째 발가락 끝이 검붉게 변했","status":"present","name":"변색/둘째 발가락"}]}
+{"id":"Y028","category":"이름","text":"입천장이 따끔따끔 아프고 윗입술이 벗겨져요.","outside":[{"span":"입천장이 따끔따끔 아프","status":"present","name":"통증/입천장"},{"span":"윗입술이 벗겨져","status":"present","name":"갈라짐·벗겨짐/윗입술"}]}
+{"id":"Y029","category":"이름","text":"음낭 안쪽에 작은 알맹이 같은 게 만져집니다.","outside":[{"span":"음낭 안쪽에 작은 알맹이 같은 게 만져집","status":"present","name":"혹·멍울/음낭"}]}
+{"id":"Y030","category":"이름","text":"소변을 보고 나면 요도 끝에서 피가 한두 방울 나요.","outside":[{"span":"요도 끝에서 피가 한두 방울 나","status":"present","name":"출혈/요도"}]}
+{"id":"Y031","category":"이름","text":"날개뼈 사이가 늘 뭉친 것처럼 뻐근해요.","outside":[{"span":"날개뼈 사이가 늘 뭉친 것처럼 뻐근","status":"present","name":"결림·뻐근함/날개뼈"}]}
+{"id":"Y032","category":"이름","text":"오른손 엄지에 힘이 안 들어가서 병뚜껑을 못 따요.","outside":[{"span":"오른손 엄지에 힘이 안 들어가","status":"present","name":"힘 빠짐/엄지손가락"}]}
+{"id":"Y033","category":"이름","text":"아래팔 안쪽 근육이 자꾸 혼자 씰룩거려요.","outside":[{"span":"아래팔 안쪽 근육이 자꾸 혼자 씰룩거려","status":"present","name":"경련·떨림/아래팔 안쪽"}]}
+{"id":"Y034","category":"이름","text":"엉덩이가 얼음장처럼 시리고 차요.","outside":[{"span":"엉덩이가 얼음장처럼 시리고 차","status":"present","name":"시림·차가움/엉덩이"}]}
+{"id":"Y035","category":"이름","text":"오른쪽 옆구리만 뜨거운 찜질팩을 댄 것 같아요.","outside":[{"span":"오른쪽 옆구리만 뜨거운 찜질팩을 댄 것 같아","status":"present","name":"열감/옆구리"}]}
+{"id":"Y036","category":"이름","text":"귓구멍에서 맑은 물 같은 게 계속 흘러나와요.","outside":[{"span":"귓구멍에서 맑은 물 같은 게 계속 흘러나와","status":"present","name":"분비물/귀"}]}
+{"id":"Y037","category":"이름","text":"혀 위가 군데군데 검게 변해서 놀랐어요.","outside":[{"span":"혀 위가 군데군데 검게 변해","status":"present","name":"변색/혀 위"}]}
+{"id":"Y038","category":"이름","text":"발뒤꿈치 껍질이 두껍게 일어나고 갈라집니다.","outside":[{"span":"발뒤꿈치 껍질이 두껍게 일어나고 갈라집","status":"present","name":"갈라짐·벗겨짐/뒤꿈치"}]}
+{"id":"Y039","category":"이름","text":"왼쪽 콩팥 자리라고 해야 하나, 등 옆쪽이 쑤셔요.","outside":[{"span":"왼쪽 콩팥 자리라고 해야 하나, 등 옆쪽이 쑤셔","status":"present","name":"통증/콩팥 부위"}]}
+{"id":"Y040","category":"이름","text":"목 옆에 구슬처럼 굴러다니는 혹이 생겼어요.","outside":[{"span":"목 옆에 구슬처럼 굴러다니는 혹이 생겼","status":"present","name":"혹·멍울/목 옆"}]}
+{"id":"Y041","category":"이름","text":"대변 볼 때 항문 옆이 찢어지면서 피가 납니다.","outside":[{"span":"항문 옆이 찢어지면서 피가 납","status":"present","name":"출혈/항문"}]}
+{"id":"Y042","category":"이름","text":"승모근이 돌처럼 굳어서 계속 뻐근해요.","outside":[{"span":"승모근이 돌처럼 굳어서 계속 뻐근","status":"present","name":"결림·뻐근함/승모근"}]}
+{"id":"Y043","category":"이름","text":"왼쪽 손목 안쪽에 힘이 빠져서 컵을 자꾸 놓쳐요.","outside":[{"span":"왼쪽 손목 안쪽에 힘이 빠져","status":"present","name":"힘 빠짐/손목 안쪽"}]}
+{"id":"Y044","category":"이름","text":"아랫입술이 가끔 파르르 떨리고 턱 밑은 차갑게 느껴져요.","outside":[{"span":"아랫입술이 가끔 파르르 떨리","status":"present","name":"경련·떨림/아랫입술"},{"span":"턱 밑은 차갑게 느껴져","status":"present","name":"시림·차가움/턱 밑"}]}
+{"id":"Y045","category":"이름","text":"양쪽 귀가 안에서부터 뜨겁게 달아오르는 느낌이에요.","outside":[{"span":"양쪽 귀가 안에서부터 뜨겁게 달아오르는 느낌","status":"present","name":"열감/귀"}]}
+{"id":"Y046","category":"이름","text":"배꼽 아래 질 입구 쪽에서 물 같은 분비물이 나와요.","outside":[{"span":"질 입구 쪽에서 물 같은 분비물이 나와","status":"present","name":"분비물/질 입구"}]}
+{"id":"Y047","category":"이름","text":"아래 잇몸 한 군데가 보랏빛으로 변했어요.","outside":[{"span":"아래 잇몸 한 군데가 보랏빛으로 변했","status":"present","name":"변색/아래 잇몸"}]}
+{"id":"Y048","category":"이름","text":"입꼬리가 양쪽 다 갈라져서 밥 먹을 때 따가워요.","outside":[{"span":"입꼬리가 양쪽 다 갈라져","status":"present","name":"갈라짐·벗겨짐/입꼬리"}]}
+{"id":"Y049","category":"이름","text":"갈비뼈 아래가 숨을 깊게 들이쉴 때 콕콕 아파요.","outside":[{"span":"갈비뼈 아래가 숨을 깊게 들이쉴 때 콕콕 아파","status":"present","name":"통증/갈비뼈 아래"}]}
+{"id":"Y050","category":"이름","text":"고환 위쪽에 전에는 없던 작은 몽우리가 잡혀요.","outside":[{"span":"고환 위쪽에 전에는 없던 작은 몽우리가 잡혀","status":"present","name":"혹·멍울/고환"}]}
+{"id":"Y051","category":"이름","text":"기침하고 나면 입안 볼 쪽에서 피가 배어나옵니다.","outside":[{"span":"입안 볼 쪽에서 피가 배어나옵","status":"present","name":"출혈/볼 안쪽"}]}
+{"id":"Y052","category":"이름","text":"허벅지 뒤가 줄을 당기는 것처럼 계속 뻐근해요.","outside":[{"span":"허벅지 뒤가 줄을 당기는 것처럼 계속 뻐근","status":"present","name":"결림·뻐근함/허벅지 뒤"}]}
+{"id":"Y053","category":"이름","text":"오른쪽 새끼손가락에 힘이 잘 안 들어가요.","outside":[{"span":"오른쪽 새끼손가락에 힘이 잘 안 들어가","status":"present","name":"힘 빠짐/새끼손가락"}]}
+{"id":"Y054","category":"이름","text":"배꼽 아래쪽 근육이 눈에 보이게 툭툭 뛰어요.","outside":[{"span":"배꼽 아래쪽 근육이 눈에 보이게 툭툭 뛰어","status":"present","name":"경련·떨림/배"}]}
+{"id":"Y055","category":"이름","text":"코끝은 뜨겁고 콧구멍 가장자리 피부는 자꾸 갈라져요.","outside":[{"span":"코끝은 뜨겁","status":"present","name":"열감/코"},{"span":"콧구멍 가장자리 피부는 자꾸 갈라져","status":"present","name":"갈라짐·벗겨짐/코"}]}
+{"id":"Y056","category":"말투","text":"발등이 욱신욱신 아파 죽겠어.","outside":[{"span":"발등이 욱신욱신 아파","status":"present","name":"통증/발등"}]}
+{"id":"Y057","category":"말투","text":"왼쪽 유방에 뭐 딱딱한 게 잡힘. 누르면 좀 아픔.","outside":[{"span":"왼쪽 유방에 뭐 딱딱한 게 잡힘","status":"present","name":"혹·멍울/유방"}]}
+{"id":"Y058","category":"말투","text":"혀에서 피가 쪼매씩 나고 혀끝 색도 시커매졌어예.","outside":[{"span":"혀에서 피가 쪼매씩 나","status":"present","name":"출혈/혀"},{"span":"혀끝 색도 시커매졌","status":"present","name":"변색/혀"}]}
+{"id":"Y059","category":"말투","text":"등짝이 어째 뻣뻣하고 뻐근혀서 돌아눕기가 힘들당께.","outside":[{"span":"등짝이 어째 뻣뻣하고 뻐근","status":"present","name":"결림·뻐근함/등"}]}
+{"id":"Y060","category":"말투","text":"아래팔에 힘이 하나도 읎어유, 숟가락도 무겁네유.","outside":[{"span":"아래팔에 힘이 하나도 읎어","status":"present","name":"힘 빠짐/아래팔"}]}
+{"id":"Y061","category":"말투","text":"왼쪽 볼따구가 자꾸 실룩실룩 떨려.","outside":[{"span":"왼쪽 볼따구가 자꾸 실룩실룩 떨려","status":"present","name":"경련·떨림/볼"}]}
+{"id":"Y062","category":"말투","text":"입술이 하루 종일 얼음 댄 것처럼 시려부러.","outside":[{"span":"입술이 하루 종일 얼음 댄 것처럼 시려","status":"present","name":"시림·차가움/입술"}]}
+{"id":"Y063","category":"말투","text":"울대 근처가 속에서 확확 달아오르는 겨.","outside":[{"span":"울대 근처가 속에서 확확 달아오르","status":"present","name":"열감/울대"}]}
+{"id":"Y064","category":"말투","text":"거시기 음경 끝에서 투명한 게 자꾸 나와부요.","outside":[{"span":"음경 끝에서 투명한 게 자꾸 나와","status":"present","name":"분비물/음경"}]}
+{"id":"Y065","category":"말투","text":"새끼발가락이 퍼렇게 됐는디 부딪힌 적은 없어.","outside":[{"span":"새끼발가락이 퍼렇게 됐","status":"present","name":"변색/새끼발가락"}]}
+{"id":"Y066","category":"말투","text":"손바닥 껍질이 허옇게 일어나서 자꾸 벗겨짐.","outside":[{"span":"손바닥 껍질이 허옇게 일어나서 자꾸 벗겨짐","status":"present","name":"갈라짐·벗겨짐/손바닥"}]}
+{"id":"Y067","category":"말투","text":"허벅지 바깥쪽이 바늘로 쑤시는 맹키로 아프다 아이가.","outside":[{"span":"허벅지 바깥쪽이 바늘로 쑤시는 맹키로 아프","status":"present","name":"통증/허벅지"}]}
+{"id":"Y068","category":"말투","text":"내 목젖 옆에 조그만 혹 같은 게 만져져유.","outside":[{"span":"목젖 옆에 조그만 혹 같은 게 만져져","status":"present","name":"혹·멍울/목젖"}]}
+{"id":"Y069","category":"말투","text":"엄지손가락 끝에서 이유 없이 피가 남.","outside":[{"span":"엄지손가락 끝에서 이유 없이 피가 남","status":"present","name":"출혈/엄지손가락"}]}
+{"id":"Y070","category":"말투","text":"골반 위쪽이 찌뿌둥하고 뻐근해가 오래 못 앉아 있겠심더.","outside":[{"span":"골반 위쪽이 찌뿌둥하고 뻐근","status":"present","name":"결림·뻐근함/골반 위쪽"}]}
+{"id":"Y071","category":"말투","text":"한쪽 발에 힘이 쭉 빠져가꼬 자꾸 휘청한데이.","outside":[{"span":"한쪽 발에 힘이 쭉 빠져","status":"present","name":"팔다리 힘 빠짐"}]}
+{"id":"Y072","category":"말투","text":"음, 내 얼굴이 내 얼굴 아닌 것처럼 낯설 때가 있거든.","outside":[{"span":"내 얼굴이 내 얼굴 아닌 것처럼 낯설","status":"present","name":"이인감"}]}
+{"id":"Y073","category":"말투","text":"자다가 숨차서 벌떡 깨. 누우면 더 심해.","outside":[{"span":"자다가 숨차서 벌떡 깨","status":"present","name":"야간 호흡곤란"}]}
+{"id":"Y074","category":"말투","text":"침이 왜 이리 줄줄 고이는지 모르겄네.","outside":[{"span":"침이 왜 이리 줄줄 고이","status":"present","name":"침 과다"}]}
+{"id":"Y075","category":"말투","text":"오른 눈꺼풀이 자꾸 내려앉아가 눈 뜨기가 힘들어예.","outside":[{"span":"오른 눈꺼풀이 자꾸 내려앉아","status":"present","name":"눈꺼풀 처짐"}]}
+{"id":"Y076","category":"말투","text":"요새 웃다가도 금방 짜증 나고 기분이 널을 뛰어.","outside":[{"span":"기분이 널을 뛰어","status":"present","name":"기분 변화"}]}
+{"id":"Y077","category":"말투","text":"목이 딱 굳어부렀는가 고개가 안 숙여져라.","outside":[{"span":"목이 딱 굳어부렀는가 고개가 안 숙여져","status":"present","name":"목 경직"}]}
+{"id":"Y078","category":"말투","text":"눈알이 위로는 가는디 아래로는 잘 안 움직여유.","outside":[{"span":"눈알이 위로는 가는디 아래로는 잘 안 움직여","status":"present","name":"안구 운동 이상"}]}
+{"id":"Y079","category":"말투","text":"갑자기 목을 누가 조르는 것 같아서 숨통이 막힌다.","outside":[{"span":"목을 누가 조르는 것 같아서 숨통이 막힌","status":"present","name":"질식감"}]}
+{"id":"Y080","category":"말투","text":"그 순간에는 진짜 죽는 줄 알았어, 너무 무서웠다고.","outside":[{"span":"진짜 죽는 줄 알았어, 너무 무서웠","status":"present","name":"죽을 것 같은 공포"}]}
+{"id":"Y081","category":"말투","text":"코랑 목이 간질간질해 미치겄슈.","outside":[{"span":"코랑 목이 간질간질","status":"present","name":"코·목 가려움"}]}
+{"id":"Y082","category":"말투","text":"내 눈 속이 근질근질해서 계속 비비게 되네.","outside":[{"span":"눈 속이 근질근질","status":"present","name":"눈 가려움"}]}
+{"id":"Y083","category":"말투","text":"밤마다 오줌을 지려서 이불을 버린다오.","outside":[{"span":"밤마다 오줌을 지려서 이불을 버린","status":"present","name":"야뇨"}]}
+{"id":"Y084","category":"말투","text":"입이 쩍 안 벌어져. 밥 한 숟갈 넣기도 힘듦.","outside":[{"span":"입이 쩍 안 벌어져","status":"present","name":"입 벌리기 어려움"}]}
+{"id":"Y085","category":"말투","text":"웃으면 오른쪽 볼이 안 따라와서 얼굴이 삐뚤어 보여유.","outside":[{"span":"오른쪽 볼이 안 따라와","status":"present","name":"얼굴 근육 약화"}]}
+{"id":"Y086","category":"상태","text":"지금은 정강이가 아프지는 않아요.","outside":[{"span":"정강이가 아프지는 않","status":"absent","name":"통증/정강이"}]}
+{"id":"Y087","category":"상태","text":"겨드랑이에 멍울은 만져지지 않습니다.","outside":[{"span":"겨드랑이에 멍울은 만져지지 않","status":"absent","name":"혹·멍울/겨드랑이"}]}
+{"id":"Y088","category":"상태","text":"혀 밑에서 피가 난 것 같기도 한데 음식 색인지 잘 모르겠어요.","outside":[{"span":"혀 밑에서 피가 난 것 같기도 한데 음식 색인지 잘 모르겠","status":"uncertain","name":"출혈/혀 밑"}]}
+{"id":"Y089","category":"상태","text":"등이 뻐근한 건지 그냥 피곤한 건지 애매해요.","outside":[{"span":"등이 뻐근한 건지 그냥 피곤한 건지 애매해","status":"uncertain","name":"결림·뻐근함/등"}]}
+{"id":"Y090","category":"상태","text":"팔에 힘이 빠지는 증상은 전혀 없고 저리기만 해요.","outside":[{"span":"팔에 힘이 빠지는 증상은 전혀 없","status":"absent","name":"팔다리 힘 빠짐"}]}
+{"id":"Y091","category":"상태","text":"손 떨림은 없는데 새끼발가락이 떨리는지는 잘 모르겠어요.","outside":[{"span":"새끼발가락이 떨리는지는 잘 모르겠","status":"uncertain","name":"경련·떨림/새끼발가락"}]}
+{"id":"Y092","category":"상태","text":"발바닥이 차갑지는 않고 오히려 따뜻합니다.","outside":[{"span":"발바닥이 차갑지는 않","status":"absent","name":"시림·차가움/발바닥"}]}
+{"id":"Y093","category":"상태","text":"귀가 달아오르는 느낌은 이제 없어요.","outside":[{"span":"귀가 달아오르는 느낌은 이제 없어","status":"absent","name":"열감/귀"}]}
+{"id":"Y094","category":"상태","text":"귀에서 물이 나온 건지 샤워 물이 남은 건지 확실하지 않아요.","outside":[{"span":"귀에서 물이 나온 건지 샤워 물이 남은 건지 확실하지 않","status":"uncertain","name":"분비물/귀"}]}
+{"id":"Y095","category":"상태","text":"손톱 색은 변하지 않았고 갈라진 데도 없습니다.","outside":[{"span":"손톱 색은 변하지 않았","status":"absent","name":"변색/손발톱"},{"span":"갈라진 데도 없","status":"absent","name":"갈라짐·벗겨짐/손발톱"}]}
+{"id":"Y096","category":"상태","text":"밤에 숨이 찬 적은 없고 코막힘 때문에 깼어요.","outside":[{"span":"밤에 숨이 찬 적은 없","status":"absent","name":"야간 호흡곤란"}]}
+{"id":"Y097","category":"상태","text":"제가 침을 많이 흘리는 건지는 잘 모르겠어요. 베개가 조금 젖어 있긴 해요.","outside":[{"span":"침을 많이 흘리는 건지는 잘 모르겠","status":"uncertain","name":"침 과다"}]}
+{"id":"Y098","category":"상태","text":"눈꺼풀이 처진 것은 아니고 눈이 피곤하기만 해요.","outside":[{"span":"눈꺼풀이 처진 것은 아니","status":"absent","name":"눈꺼풀 처짐"}]}
+{"id":"Y099","category":"상태","text":"목이 굳은 느낌은 전혀 없지만 두통은 있습니다.","outside":[{"span":"목이 굳은 느낌은 전혀 없","status":"absent","name":"목 경직"}]}
+{"id":"Y100","category":"상태","text":"눈동자가 제대로 움직이는지 혼자 봐서는 모르겠어요.","outside":[{"span":"눈동자가 제대로 움직이는지 혼자 봐서는 모르겠","status":"uncertain","name":"안구 운동 이상"}]}
+{"id":"Y101","category":"상태","text":"제 몸이 낯설게 느껴지는 일은 없었습니다.","outside":[{"span":"제 몸이 낯설게 느껴지는 일은 없었","status":"absent","name":"이인감"}]}
+{"id":"Y102","category":"상태","text":"숨이 막히는 건지 가슴이 답답한 건지 구분이 잘 안 돼요.","outside":[{"span":"숨이 막히는 건지 가슴이 답답한 건지 구분이 잘 안 돼","status":"uncertain","name":"질식감"}]}
+{"id":"Y103","category":"상태","text":"죽을 것 같은 무서움은 없었고 조금 불안한 정도였어요.","outside":[{"span":"죽을 것 같은 무서움은 없었","status":"absent","name":"죽을 것 같은 공포"}]}
+{"id":"Y104","category":"상태","text":"코와 목이 가려운지는 애매하고 재채기만 계속 나요.","outside":[{"span":"코와 목이 가려운지는 애매","status":"uncertain","name":"코·목 가려움"}]}
+{"id":"Y105","category":"상태","text":"눈은 가렵지 않고 충혈만 조금 있습니다.","outside":[{"span":"눈은 가렵지 않","status":"absent","name":"눈 가려움"}]}
+{"id":"Y106","category":"상태","text":"밤에 소변을 지린 적은 전혀 없어요.","outside":[{"span":"밤에 소변을 지린 적은 전혀 없어","status":"absent","name":"야뇨"}]}
+{"id":"Y107","category":"상태","text":"입이 덜 벌어지는 건지 원래 이 정도였는지 모르겠어요.","outside":[{"span":"입이 덜 벌어지는 건지 원래 이 정도였는지 모르겠","status":"uncertain","name":"입 벌리기 어려움"}]}
+{"id":"Y108","category":"상태","text":"얼굴 한쪽에 힘이 빠지는 증상은 없습니다.","outside":[{"span":"얼굴 한쪽에 힘이 빠지는 증상은 없","status":"absent","name":"얼굴 근육 약화"}]}
+{"id":"Y109","category":"상태","text":"기분이 오락가락하는 건 잠을 못 자서 그런지 잘 모르겠어요.","outside":[{"span":"기분이 오락가락하는 건 잠을 못 자서 그런지 잘 모르겠","status":"uncertain","name":"기분 변화"}]}
+{"id":"Y110","category":"상태","text":"변이 하얗지는 않았어요. 소변도 평소 색이었습니다.","outside":[{"span":"변이 하얗지는 않았","status":"absent","name":"흰 변·진한 소변"}]}
+{"id":"Y111","category":"섞임","text":"사흘 전부터 열이 나고 머리가 아팠는데 어제부터는 손등이 쑤시기 시작했어요. 오늘 아침에는 손바닥에 물집처럼 껍질까지 벗겨졌습니다.","outside":[{"span":"손등이 쑤시기 시작했","status":"present","name":"통증/손등"},{"span":"손바닥에 물집처럼 껍질까지 벗겨졌","status":"present","name":"갈라짐·벗겨짐/손바닥"}]}
+{"id":"Y112","category":"섞임","text":"지난주에는 기침과 콧물만 있었는데 이틀 전부터 편도 옆에 딱딱한 알이 만져져요. 혀 위에서는 피도 조금 났습니다.","outside":[{"span":"편도 옆에 딱딱한 알이 만져져","status":"present","name":"혹·멍울/편도"},{"span":"혀 위에서는 피도 조금 났","status":"present","name":"출혈/혀 위"}]}
+{"id":"Y113","category":"섞임","text":"한 달 전부터 허리가 아프고 다리가 저렸습니다. 요 며칠은 발 바깥쪽이 찌르는 듯 아프고 넷째 발가락이 파랗게 변했어요.","outside":[{"span":"발 바깥쪽이 찌르는 듯 아프","status":"present","name":"통증/발 바깥쪽"},{"span":"넷째 발가락이 파랗게 변했","status":"present","name":"변색/넷째 발가락"}]}
+{"id":"Y114","category":"섞임","text":"처음에는 속이 쓰리고 메스꺼운 정도였어요. 그런데 어젯밤부터 아랫배 옆이 뜨겁게 느껴지고 사타구니에서 누런 액체가 묻어납니다.","outside":[{"span":"아랫배 옆이 뜨겁게 느껴지","status":"present","name":"열감/아랫배 옆"},{"span":"사타구니에서 누런 액체가 묻어납","status":"present","name":"분비물/사타구니"}]}
+{"id":"Y115","category":"섞임","text":"두 달 전부터 피곤하고 체중도 줄었는데 최근에는 목 옆이 늘 뻐근해요. 어제는 위팔 뒤쪽에 힘이 빠져 가방을 놓쳤습니다.","outside":[{"span":"목 옆이 늘 뻐근","status":"present","name":"결림·뻐근함/목 옆"},{"span":"위팔 뒤쪽에 힘이 빠져","status":"present","name":"힘 빠짐/위팔 뒤"}]}
+{"id":"Y116","category":"섞임","text":"아침부터 어지럽고 식은땀이 났어요. 점심 무렵엔 소음순이 파르르 떨리더니 지금은 치골 쪽이 얼음처럼 차갑습니다.","outside":[{"span":"소음순이 파르르 떨리","status":"present","name":"경련·떨림/소음순"},{"span":"치골 쪽이 얼음처럼 차갑","status":"present","name":"시림·차가움/치골"}]}
+{"id":"Y117","category":"섞임","text":"처음엔 눈이 충혈되고 시야가 흐린 것만 있었어요. 일주일 지나니 눈을 옆으로 돌릴 때 제대로 안 따라가고 왼쪽 눈꺼풀도 내려옵니다.","outside":[{"span":"눈을 옆으로 돌릴 때 제대로 안 따라가","status":"present","name":"안구 운동 이상"},{"span":"왼쪽 눈꺼풀도 내려옵","status":"present","name":"눈꺼풀 처짐"}]}
+{"id":"Y118","category":"섞임","text":"감기처럼 목이 아프고 쉰 목소리가 난 지 닷새 됐어요. 오늘은 목이 굳어서 턱을 가슴 쪽으로 못 숙이고 코 안도 몹시 가렵습니다.","outside":[{"span":"목이 굳어서 턱을 가슴 쪽으로 못 숙이","status":"present","name":"목 경직"},{"span":"코 안도 몹시 가렵","status":"present","name":"코·목 가려움"}]}
+{"id":"Y119","category":"섞임","text":"어제 낮부터 가슴이 답답하고 두근거렸어요. 밤에 누우니 숨이 더 차서 두 번 깼고, 숨통이 조이는 느낌도 점점 심해졌습니다.","outside":[{"span":"밤에 누우니 숨이 더 차서 두 번 깼","status":"present","name":"야간 호흡곤란"},{"span":"숨통이 조이는 느낌도 점점 심해졌","status":"present","name":"질식감"}]}
+{"id":"Y120","category":"섞임","text":"지난달부터 잠을 못 자고 불안했는데 이번 주에는 갑자기 죽을 것처럼 무서운 순간이 생겨요. 그때마다 제 목소리가 남의 목소리처럼 낯설게 들립니다.","outside":[{"span":"갑자기 죽을 것처럼 무서운 순간이 생겨","status":"present","name":"죽을 것 같은 공포"},{"span":"제 목소리가 남의 목소리처럼 낯설게 들립","status":"present","name":"이인감"}]}
+{"id":"Y121","category":"섞임","text":"처음에는 입안이 마르고 혀가 아팠습니다. 사흘 전부터 침이 오히려 계속 고이고 입을 벌릴 때도 예전만큼 안 벌어져요.","outside":[{"span":"침이 오히려 계속 고이","status":"present","name":"침 과다"},{"span":"입을 벌릴 때도 예전만큼 안 벌어져","status":"present","name":"입 벌리기 어려움"}]}
+{"id":"Y122","category":"섞임","text":"변비와 복부 팽만은 보름 전부터 있었어요. 이틀 전부터 변 색이 거의 흰색이 됐고 소변은 진한 갈색으로 변했습니다.","outside":[{"span":"변 색이 거의 흰색이 됐고 소변은 진한 갈색으로 변했","status":"present","name":"흰 변·진한 소변"}]}
+{"id":"Y123","category":"섞임","text":"열흘 전부터 손이 떨리고 자꾸 어지러웠어요. 이제는 계단을 오르면 양팔과 양다리에 힘이 빠지고 웃을 때 왼쪽 입가가 안 움직입니다.","outside":[{"span":"양팔과 양다리에 힘이 빠지","status":"present","name":"팔다리 힘 빠짐"},{"span":"웃을 때 왼쪽 입가가 안 움직입","status":"present","name":"얼굴 근육 약화"}]}
+{"id":"Y124","category":"섞임","text":"지난달부터 기분이 들떴다가 이유 없이 가라앉는 일이 잦아졌어요. 최근에는 밤에 소변을 못 참고 이불을 적시는 날도 생겼습니다.","outside":[{"span":"기분이 들떴다가 이유 없이 가라앉는 일이 잦아졌","status":"present","name":"기분 변화"},{"span":"밤에 소변을 못 참고 이불을 적시는 날도 생겼","status":"present","name":"야뇨"}]}
+{"id":"Y125","category":"섞임","text":"월요일부터 열이 나고 온몸이 아팠는데 수요일에는 왼쪽 옆가슴까지 콕콕 쑤셨어요. 오늘은 유방 피부가 갈색으로 변한 것 같습니다.","outside":[{"span":"왼쪽 옆가슴까지 콕콕 쑤셨","status":"present","name":"통증/옆가슴"},{"span":"유방 피부가 갈색으로 변한 것 같","status":"present","name":"변색/유방"}]}
+{"id":"Y126","category":"섞임","text":"한 주 전부터 소화가 안 되고 배가 더부룩했습니다. 어제부터는 배꼽 옆에 작은 혹이 잡히고 피부가 갈라져 진물이 납니다.","outside":[{"span":"배꼽 옆에 작은 혹이 잡히","status":"present","name":"혹·멍울/배"},{"span":"피부가 갈라져 진물이 납","status":"present","name":"갈라짐·벗겨짐/피부"}]}
+{"id":"Y127","category":"섞임","text":"사흘 동안 코피가 나고 머리가 아팠어요. 오늘 아침에는 코 옆 피부에서도 피가 배어 나오고 이마가 화끈하게 달아올랐습니다.","outside":[{"span":"코 옆 피부에서도 피가 배어 나오","status":"present","name":"출혈/피부"},{"span":"이마가 화끈하게 달아올랐","status":"present","name":"열감/이마"}]}
+{"id":"Y128","category":"섞임","text":"어깨 결림은 오래됐지만 나흘 전부터 등뼈 주변이 더 뻐근해졌어요. 동시에 오른쪽 검지에 힘이 잘 안 들어가 글씨 쓰기가 어렵습니다.","outside":[{"span":"등뼈 주변이 더 뻐근해졌","status":"present","name":"결림·뻐근함/등뼈"},{"span":"오른쪽 검지에 힘이 잘 안 들어가","status":"present","name":"힘 빠짐/검지"}]}
+{"id":"Y129","category":"섞임","text":"어젯밤부터 가슴 통증과 식은땀이 반복됐어요. 새벽에는 윗가슴 근육이 덜덜 떨리고 왼쪽 발등이 유난히 차가웠습니다.","outside":[{"span":"윗가슴 근육이 덜덜 떨리","status":"present","name":"경련·떨림/윗가슴"},{"span":"왼쪽 발등이 유난히 차가웠","status":"present","name":"시림·차가움/발등"}]}
+{"id":"Y130","category":"섞임","text":"며칠째 구토와 설사가 있었고 어제부터 입안이 말랐어요. 오늘 보니 요도에서 끈적한 분비물이 나오고 귀두 색도 검붉게 변했습니다.","outside":[{"span":"요도에서 끈적한 분비물이 나오","status":"present","name":"분비물/요도"},{"span":"귀두 색도 검붉게 변했","status":"present","name":"변색/귀두"}]}
+{"id":"Y131","category":"다른 사람","text":"저는 요즘 두통만 조금 있어요. 남편은 오른쪽 정강이가 계속 쑤신다고 합니다.","outside":[],"others_outside":[{"person":"남편","span":"오른쪽 정강이가 계속 쑤신"}]}
+{"id":"Y132","category":"다른 사람","text":"제 기침은 거의 나았는데 딸은 겨드랑이에 콩알 같은 게 만져진대요.","outside":[],"others_outside":[{"person":"딸","span":"겨드랑이에 콩알 같은 게 만져진"}]}
+{"id":"Y133","category":"다른 사람","text":"저는 특별히 아픈 데가 없습니다. 아버지가 요즘 밤마다 이불에 소변을 보셔서 걱정이에요.","outside":[],"others_outside":[{"person":"아버지","span":"밤마다 이불에 소변을 보셔"}]}
+{"id":"Y134","category":"다른 사람","text":"제 속쓰림 때문에 왔고요, 어머니는 한쪽 눈꺼풀이 자꾸 처진다고 하세요.","outside":[],"others_outside":[{"person":"어머니","span":"한쪽 눈꺼풀이 자꾸 처진"}]}
+{"id":"Y135","category":"다른 사람","text":"저는 콧물만 나는데 같이 사는 동생은 입을 크게 못 벌려서 밥 먹기 힘들대요.","outside":[],"others_outside":[{"person":"동생","span":"입을 크게 못 벌려"}]}
+{"id":"Y136","category":"다른 사람","text":"제 허리는 원래 아팠어요. 아내는 웃을 때 왼쪽 입꼬리가 안 올라간다고 합니다.","outside":[],"others_outside":[{"person":"아내","span":"웃을 때 왼쪽 입꼬리가 안 올라간"}]}
+{"id":"Y137","category":"다른 사람","text":"저는 불면 때문에 상담받으러 왔습니다. 형이 변이 하얗고 소변은 아주 진해졌다고 했어요.","outside":[],"others_outside":[{"person":"형","span":"변이 하얗고 소변은 아주 진해졌"}]}
+{"id":"Y138","category":"다른 사람","text":"제 손은 좀 저리지만 괜찮아요. 할머니가 목이 굳어서 고개를 못 숙이십니다.","outside":[],"others_outside":[{"person":"할머니","span":"목이 굳어서 고개를 못 숙이십"}]}
+{"id":"Y139","category":"다른 사람","text":"저는 열도 없고 멀쩡합니다. 친구가 자기 몸이 남의 몸처럼 느껴진다며 무서워해요.","outside":[],"others_outside":[{"person":"친구","span":"자기 몸이 남의 몸처럼 느껴진"}]}
+{"id":"Y140","category":"다른 사람","text":"제 가래는 줄었어요. 아들이 자려고 누우면 숨이 더 차서 앉아 잔다고 해요.","outside":[],"others_outside":[{"person":"아들","span":"자려고 누우면 숨이 더 차서 앉아 잔"}]}
+{"id":"Y141","category":"증상 아님","text":"요즘 일이 손에 안 잡혀서 책상 정리만 하고 있어요.","outside":[]}
+{"id":"Y142","category":"증상 아님","text":"친구가 약속에 늦어서 속이 터지는 줄 알았어요.","outside":[]}
+{"id":"Y143","category":"증상 아님","text":"오늘은 병원 오는 길이 막혀서 버스에서 한 시간을 보냈습니다.","outside":[]}
+{"id":"Y144","category":"증상 아님","text":"주말마다 등산을 하는데 이번에는 비가 와서 집에 있었어요.","outside":[]}
+{"id":"Y145","category":"증상 아님","text":"아침을 거르고 와서 진료가 끝나면 국수를 먹으려고요.","outside":[]}
+{"id":"Y146","category":"증상 아님","text":"새 신발이 마음에 쏙 들어서 같은 색으로 하나 더 샀어요.","outside":[]}
+{"id":"Y147","category":"증상 아님","text":"시험 결과를 기다리느라 마음이 콩밭에 가 있습니다.","outside":[]}
+{"id":"Y148","category":"증상 아님","text":"어젯밤 드라마를 끝까지 보느라 평소보다 늦게 잤어요.","outside":[]}
+{"id":"Y149","category":"증상 아님","text":"회사에서 새 프로젝트를 맡아서 일정표를 다시 짜는 중입니다.","outside":[]}
+{"id":"Y150","category":"증상 아님","text":"날씨가 풀리면 가족하고 바닷가로 여행을 가고 싶어요.","outside":[]}

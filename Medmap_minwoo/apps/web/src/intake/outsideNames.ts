@@ -60,11 +60,19 @@ export function nameSymptom(part: string): string {
   const named = longest([...vocabulary.symptoms, ...vocabulary.listedWords], part);
   if (named) return named.name;
   const kind = longest(vocabulary.kinds, part);
-  const site = longest(vocabulary.sites, part);
-  if (!kind || !site) return "기타";
-  return LISTED_KIND[kind.name] ?? (kind.name === "통증" ? LISTED_PAIN[site.name] : undefined)
-    ?? LISTED_AT_SITE[`${kind.name}/${site.name}`] ?? `${kind.name}/${site.name}`;
+  return kind ? kindAt(kind.name, part) ?? "기타" : "기타";
 }
+
+/** A kind at the site said in the part ("변색" + "발가락 끝이" → 변색/발가락), as the listed name where the rules have
+ * one; null when no site is said. */
+export function kindAt(kind: string, part: string): string | null {
+  const site = longest(vocabulary.sites, part);
+  if (!site) return null;
+  return LISTED_KIND[kind] ?? (kind === "통증" ? LISTED_PAIN[site.name] : undefined)
+    ?? LISTED_AT_SITE[`${kind}/${site.name}`] ?? `${kind}/${site.name}`;
+}
+
+export const isKind = (name: string) => vocabulary.kinds.some((kind) => kind.name === name);
 
 export const isListed = (name: string) => name in vocabulary.listed;
 

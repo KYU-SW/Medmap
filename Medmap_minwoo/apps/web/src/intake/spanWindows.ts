@@ -57,8 +57,8 @@ export async function tagLongText(text: string, allPieces: Piece[], tagWindow: T
     // the later window gave the first piece after the cut still continues it.
     const before = tags[cut - 1];
     if (cut > 0 && before !== "O" && tags[cut]?.startsWith("I-")) {
-      const status = before.slice(2);
-      for (let at = cut; at < tags.length && tags[at].startsWith("I-"); at += 1) tags[at] = `I-${status}`;
+      const status = before.slice(2).split("|")[0];
+      for (let at = cut; at < tags.length && tags[at].startsWith("I-"); at += 1) tags[at] = tags[at].replace(/^I-[a-z]+/, `I-${status}`);
     }
   }
   return {
@@ -69,9 +69,10 @@ export async function tagLongText(text: string, allPieces: Piece[], tagWindow: T
   };
 }
 
-/** Same as spans_from in train_spans.py: a B starts a span, following I of the same status continue it. */
+/** Same as spans_from in train_spans.py: a B starts a span, following I of the same status continue it. A tag may carry
+ * what the token says the span is ("B-present|변색", spanModel.ts); the span gets the one most of its tokens say. */
 export function spansFrom(text: string, pieces: Array<{ start: number; end: number }>, tags: string[]): ModelSpan[] {
-  const found: Array<Omit<ModelSpan, "text">> = [];
+  const found: Array<Omit<ModelSpan, "text"> & { votes: string[] }> = [];
   let open = false;
   pieces.forEach(({ start, end }, index) => {
     if (start === end) return;
@@ -79,15 +80,21 @@ export function spansFrom(text: string, pieces: Array<{ start: number; end: numb
       open = false;
       return;
     }
-    const [edge, status] = tags[index].split("-") as ["B" | "I", ModelSpan["status"]];
+    const [tag, what] = tags[index].split("|");
+    const [edge, status] = tag.split("-") as ["B" | "I", ModelSpan["status"]];
     if (edge === "I") {
       // An I with nothing to continue is a stray piece ("어요") and is dropped.
-      if (open && found[found.length - 1].status === status) found[found.length - 1].end = end;
-      else open = false;
+      if (open && found[found.length - 1].status === status) {
+        found[found.length - 1].end = end;
+        if (what) found[found.length - 1].votes.push(what);
+      } else open = false;
       return;
     }
-    found.push({ start, end, status });
+    found.push({ start, end, status, votes: what ? [what] : [] });
     open = true;
   });
-  return found.map((span) => ({ ...span, text: text.slice(span.start, span.end) }));
+  return found.map(({ votes, ...span }) => {
+    const what = votes.length ? votes.reduce((a, b, _, all) => (all.filter((v) => v === b).length > all.filter((v) => v === a).length ? b : a)) : undefined;
+    return { ...span, text: text.slice(span.start, span.end), ...(what ? { what } : {}) };
+  });
 }

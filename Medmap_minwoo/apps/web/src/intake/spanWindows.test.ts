@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tagLongText, windowStarts, type Piece, type TagWindow } from "./spanWindows";
+import { spansFrom, tagLongText, windowStarts, type Piece, type TagWindow } from "./spanWindows";
 
 // One piece per word; a fake model tags words by a table, so each test controls what every window "sees".
 function wordsOf(text: string): Piece[] {
@@ -96,5 +96,16 @@ describe("tagLongText", () => {
     expect(result.truncated).toBe(true);
     expect(result.windows).toBe(3);
     expect(text.slice(0, result.readUpTo).split(" ")).toHaveLength(20);
+  });
+});
+
+describe("spansFrom", () => {
+  it("gives a span what most of its tokens say, and none when the tags carry nothing", () => {
+    const text = "발가락 끝이 검붉게 변했어요";
+    const pieces = [{ start: 0, end: 3 }, { start: 4, end: 6 }, { start: 7, end: 10 }, { start: 11, end: 15 }];
+    expect(spansFrom(text, pieces, ["B-present|변색", "I-present|통증", "I-present|변색", "O"]))
+      .toEqual([{ start: 0, end: 10, status: "present", text: "발가락 끝이 검붉게", what: "변색" }]);
+    expect(spansFrom(text, pieces, ["B-present", "I-present", "O", "O"]))
+      .toEqual([{ start: 0, end: 6, status: "present", text: "발가락 끝이" }]);
   });
 });
