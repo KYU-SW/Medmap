@@ -16,6 +16,12 @@ type WhisperPlugin = {
 export const usesPhoneStt = Capacitor.isNativePlatform();
 export const Whisper = registerPlugin<WhisperPlugin>("Whisper");
 
+// Korean streaming Zipformer (ZipformerPlugin.java), for the doctor's runs of the 진료 대화 final pass.
+export const Zipformer = registerPlugin<{
+  status(): Promise<{ modelReady: boolean }>;
+  transcribe(options: { pcm16: string }): Promise<{ transcript: string; processing_seconds: number }>;
+}>("Zipformer");
+
 type DeviceSttPlugin = {
   support(): Promise<{ onDeviceAvailable: boolean; installed?: string[] }>;
   start(): Promise<void>;

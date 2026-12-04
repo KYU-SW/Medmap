@@ -9,6 +9,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(WhisperPlugin.class);
         registerPlugin(DeviceSttPlugin.class);
+        registerPlugin(ZipformerPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

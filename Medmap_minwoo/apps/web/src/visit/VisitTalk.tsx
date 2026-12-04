@@ -3,7 +3,7 @@
 // Audio never leaves the phone and is not kept; only the text is saved, on this phone.
 import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
-import { DeviceStt, deviceSttReady, Whisper, pcm16Base64, usesPhoneStt } from "../phoneStt";
+import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
 import { cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
 import { checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
@@ -419,11 +419,18 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     const speakers = whole?.speakers ?? finalSpeakers(all, patientSample.current!);
     const runs = speakerRuns(speakers, whole?.samples ?? all.map((item) => item.samples));
     const texts: string[] = [];
+    // The doctor's runs go to the Zipformer when it is on the phone: about as accurate as turbo for the doctor on
+    // the 7 role-play recordings (PC), and a fraction of the time. The patient's stay on turbo (2026-12-05 trial).
+    const zipformer = whole && usesPhoneStt && (await Zipformer.status().catch(() => ({ modelReady: false }))).modelReady;
     for (const [index, run] of runs.entries()) {
       setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${runs.length})`);
       const captions = whole ? "" : run.items.map((item) => all[item].caption).join(" ");
+      const turbo = () => toText(run.samples, false, !whole);
+      const text = zipformer && run.speaker === "doctor"
+        ? Zipformer.transcribe({ pcm16: pcm16Base64([run.samples]) }).then((result) => result.transcript, turbo)
+        : turbo();
       // "삼십 구도" → "39도", as on the symptom screen, so the record and the return rules read the number.
-      texts.push(spokenNumbersToDigits(await toText(run.samples, false, !whole).catch(() => captions)));
+      texts.push(spokenNumbersToDigits(await text.catch(() => captions)));
     }
     const said = (speaker: Speaker) => runs.flatMap((run, i) => (run.speaker === speaker ? [texts[i]] : [])).join(" ");
     const swap = rolesLookSwapped(said("doctor"), said("patient"));

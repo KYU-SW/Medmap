@@ -64,6 +64,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_android_ap
 - 말소리 찾기 모델(2026-12-04): `apps/web/public/models/vad.onnx`(Silero VAD v4, MIT, 0.6MB). sherpa-onnx가 배포하는
   `silero_vad.onnx`를 이름만 바꿔 넣는다. **Git에 없다.** 진료가 끝난 뒤 녹음 전체에서 말소리 구간을 다시 찾는 데 쓴다.
   파일이 없으면 녹음 중에 소리 크기로 나눈 마디를 그대로 쓴다(예전 방식).
+- 의사 말 받아쓰기 모델(2026-12-05): 한국어 실시간 Zipformer(`kangkyu/icefall-asr-ko-streaming-zipformer-174m`, Apache-2.0)의
+  chunk-64 int8 파일 4개(`encoder/decoder/joiner-epoch-99-avg-1-chunk-64-left-128.int8.onnx`, `tokens.txt`, 157MB)를
+  adb로 휴대폰 `/sdcard/Android/data/kr.medmap.app/files/zipformer-ko/`에 넣는다. 진료가 끝난 뒤 의사 말 묶음만 이 모델로 바꾸고
+  환자 말은 turbo로 바꾼다(의사 말은 turbo와 거의 같고 묶음당 0.5초, 환자 말은 turbo가 더 정확). 없으면 모두 turbo로 바꾼다.
+  실행에 필요한 sherpa-onnx Android 라이브러리 `apps/web/android/app/libs/sherpa-onnx-static-2.0.3.aar`(k2-fsa/sherpa-onnx 릴리스 v2.0.3의
+  `sherpa-onnx-static-link-onnxruntime-2.0.3.aar`, 38MB)도 **Git에 없다** — 이 파일이 없으면 안드로이드 빌드가 되지 않는다.
 
 ## 속도 (2026-10-06, 갤럭시 노트20 · 스냅드래곤 865, 같은 문장으로 측정)
 
