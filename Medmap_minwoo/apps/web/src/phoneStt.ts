@@ -21,7 +21,7 @@ type DeviceSttPlugin = {
   start(): Promise<void>;
   push(options: { pcm16: string }): Promise<void>;
   stop(): Promise<{ transcript: string }>;
-  addListener(event: "caption", listener: (event: { text: string }) => void): Promise<PluginListenerHandle>;
+  addListener(event: "caption", listener: (event: { text: string; segments?: string[]; current?: string }) => void): Promise<PluginListenerHandle>;
 };
 
 // Android's on-device recognizer (DeviceSttPlugin.java): captions as the patient speaks and a transcript right

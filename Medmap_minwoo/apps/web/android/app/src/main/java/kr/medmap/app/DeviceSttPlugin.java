@@ -280,6 +280,9 @@ public class DeviceSttPlugin extends Plugin {
                     if (!current.isEmpty()) parts.add(current);
                     JSObject event = new JSObject();
                     event.put("text", String.join(" ", parts));
+                    // The 진료 대화 screen tags each finished segment with who was speaking when it came.
+                    event.put("segments", new JSArray(committed));
+                    event.put("current", current);
                     notifyListeners("caption", event);
                 }
 

@@ -3,13 +3,13 @@
 // Audio never leaves the phone and is not kept; only the text is saved, on this phone.
 import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
-import { Whisper, pcm16Base64, usesPhoneStt } from "../phoneStt";
+import { DeviceStt, deviceSttReady, Whisper, pcm16Base64, usesPhoneStt } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, type LiveSpeaker, type Speaker } from "./conversation";
+import { cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
 import { checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
-import { loadVad } from "./vad";
+import { loadVad, type VadStream } from "./vad";
 import { loadVoiceModel, type VoiceModel } from "./voiceModel";
 import { spokenNumbersToDigits } from "../transcriptCheck";
 import type { VisitSummary } from "../visitSummary";
@@ -24,25 +24,84 @@ const SAMPLE_SECONDS = 6;
 // "medmap-test-audio") so the same role-play recording can be fed again to compare STT changes. Off for everyone else.
 const KEEP_AUDIO = typeof localStorage !== "undefined" && localStorage.getItem("medmap.keepTalkAudio") === "1";
 
-/** The final pass over the whole talk: Silero speech pieces, two voice groups, a speaker check every 0.5 s inside
- * each piece (conversation.ts). The group nearer the patient's sample is the patient. Null when the speech model is
- * not in this build or nothing was heard; the screen then keeps the live utterances. */
-async function wholeTalk(audio: Float32Array | undefined, voiceOf: VoiceModel, patientSample: Float32Array) {
-  const vad = audio && audio.length > 0 ? await loadVad() : null;
-  if (!vad || !audio) return null;
-  const segments = await vad(audio);
-  if (segments.length === 0) return null;
-  const found = await Promise.all(segments.map(([start, end]) => voiceOf(audio.subarray(start, end)).catch(() => null)));
-  const known = found.flatMap((voice, index) => (voice ? [{ voice, length: (segments[index][1] - segments[index][0]) / 16_000 }] : []));
-  if (known.length === 0) return null;
-  // A piece too short for a voice takes the voice of the piece before it (or after, at the start).
-  const voices = found.map((voice, index) => voice ?? found.slice(0, index).reverse().find(Boolean) ?? found.find(Boolean)!) as Float32Array[];
-  const centers = voiceCenters(known.map((k) => k.voice), known.map((k) => k.length));
-  const patientGroup = cosine(centers[0], patientSample) >= cosine(centers[1], patientSample) ? 0 : 1;
-  const pieces = await speakerPieces(audio, segments, voices, centers, voiceOf);
+/** The final pass over the whole talk, mostly done while the visit is recorded (2026-12-04, the phone took about
+ * 3.5 minutes after a 1.5-minute talk when it all waited for the end): Silero speech pieces as the sound comes in,
+ * the voice of every finished piece and of its 1.5 s windows (conversation.ts). At the end only the two voice groups,
+ * the speaker of each window and the last piece are left. The group nearer the patient's sample is the patient. */
+function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Float32Array) {
+  let audio = new Float32Array(60 * 16_000);
+  let length = 0;
+  let asked = 0; // finished pieces whose voices are on their way
+  const voices = new Map<string, Promise<Float32Array | null>>();
+  const voiceAt = (start: number, end: number) => {
+    const key = `${start}:${end}`;
+    let voice = voices.get(key);
+    if (!voice) {
+      voice = voiceOf(audio.slice(start, end)).catch(() => null);
+      voices.set(key, voice);
+    }
+    return voice;
+  };
+  const ask = (segments: Array<[number, number]>, upTo: number) => {
+    for (; asked < upTo; asked += 1) {
+      const [start, end] = segments[asked];
+      void voiceAt(start, end).then((voice) => { latest = liveSpeaker(voice, audio.subarray(start, end), patientSample); });
+      for (const [from, to] of voiceWindows(start, end)) void voiceAt(from, to);
+    }
+  };
+  let latest: LiveSpeaker = "unsure";
+  let pushing: Promise<void> = Promise.resolve();
+
+  /** Speakers and pieces for the given speech pieces (the whole talk at the end, the finished part while going on). */
+  async function build(segments: Array<[number, number]>) {
+    const found = await Promise.all(segments.map(([start, end]) => voiceAt(start, end)));
+    const known = found.flatMap((voice, index) => (voice ? [{ voice, length: (segments[index][1] - segments[index][0]) / 16_000 }] : []));
+    if (known.length < 2) return null;
+    // A piece too short for a voice takes the voice of the piece before it (or after, at the start).
+    const pieceVoices = found.map((voice, index) => voice ?? found.slice(0, index).reverse().find(Boolean) ?? found.find(Boolean)!) as Float32Array[];
+    const centers = voiceCenters(known.map((k) => k.voice), known.map((k) => k.length));
+    const patientGroup = cosine(centers[0], patientSample) >= cosine(centers[1], patientSample) ? 0 : 1;
+    const pieces = await speakerPieces(segments, pieceVoices, centers, voiceAt);
+    return {
+      speakers: pieces.map(([, , group]): Speaker => (group === patientGroup ? "patient" : "doctor")),
+      ranges: pieces.map(([start, end]): [number, number] => [start, end]),
+    };
+  }
+
+  // Not done here (2026-12-04 phone test): writing finished stretches with turbo while the visit goes on. On the
+  // Note20 it slowed everything running at the same time (turbo calls 16-40 s, live captions 8.6% -> 25.8% wrong)
+  // and early stretches were cut differently from the end, so nothing was saved.
+
   return {
-    speakers: pieces.map(([, , group]): Speaker => (group === patientGroup ? "patient" : "doctor")),
-    samples: pieces.map(([start, end]) => audio.subarray(start, end)),
+    /** Who spoke in the last finished piece, for the live captions. */
+    latest: () => latest,
+    push(chunk: Float32Array) {
+      if (length + chunk.length > audio.length) {
+        const bigger = new Float32Array(audio.length * 2);
+        bigger.set(audio.subarray(0, length));
+        audio = bigger;
+      }
+      audio.set(chunk, length);
+      length += chunk.length;
+      const total = length;
+      pushing = vad.push(chunk).then(() => {
+        const segments = vad.segments(total);
+        ask(segments, segments.length - 1); // the last piece may still be going on
+      });
+    },
+    /** Everything heard, for the test copy. */
+    heard: () => audio.slice(0, length),
+    async finish() {
+      await pushing;
+      const segments = vad.segments(length);
+      ask(segments, segments.length);
+      const built = segments.length > 0 ? await build(segments) : null;
+      if (!built) return null;
+      return {
+        speakers: built.speakers,
+        samples: built.ranges.map(([start, end]) => audio.slice(start, end)),
+      };
+    },
   };
 }
 
@@ -194,6 +253,11 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const queue = useRef<Promise<void>>(Promise.resolve());
   const waiting = useRef(0);
   const capture = useRef<{ stop: () => void } | null>(null);
+  const tracker = useRef<ReturnType<typeof wholeTalkTracker> | null>(null);
+  // Live captions from Android's on-device recognizer, as on the symptom screen (2026-12-04: the small whisper model
+  // the screen used before was far off what was said). Each finished segment keeps who was speaking when it came.
+  const device = useRef<{ remove: () => Promise<void> } | null>(null);
+  const [captions, setCaptions] = useState<Array<{ speaker: LiveSpeaker; text: string }>>([]);
   // Everything heard, sample then talk, kept in memory until the final pass (and on the phone only with KEEP_AUDIO).
   const rawAudio = useRef<Float32Array[][]>([]);
 
@@ -275,15 +339,44 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     const splitter = new UtteranceSplitter();
     utterances.current = [];
     setLive([]);
+    setCaptions([]);
+    const makeVad = await loadVad();
+    tracker.current = makeVad ? wholeTalkTracker(makeVad(), model.current!, patientSample.current!) : null;
+    device.current = null;
+    if (usesPhoneStt && await deviceSttReady()) {
+      try {
+        await DeviceStt.start();
+        const tags: LiveSpeaker[] = [];
+        device.current = await DeviceStt.addListener("caption", ({ segments = [], current = "" }) => {
+          const who = tracker.current?.latest() ?? utterances.current.at(-1)?.live ?? "unsure";
+          while (tags.length < segments.length) tags.push(who);
+          setCaptions([...segments.map((text, i) => ({ speaker: tags[i], text })), ...(current ? [{ speaker: who, text: current }] : [])]);
+        });
+      } catch {
+        device.current = null; // the small whisper model captions instead
+      }
+    }
     try {
-      await startCapture((chunk) => splitter.push(chunk).forEach(handle));
+      await startCapture((chunk) => {
+        tracker.current?.push(chunk);
+        if (device.current) void DeviceStt.push({ pcm16: pcm16Base64([chunk]) });
+        splitter.push(chunk).forEach(handle);
+      });
     } catch {
+      stopDevice();
       setPhase("intro");
       setMessage("마이크를 쓸 수 없습니다.");
       return;
     }
     capture.current = { stop: ((stop) => () => { stop(); splitter.flush().forEach(handle); })(capture.current!.stop) };
     setPhase("recording");
+  }
+
+  function stopDevice() {
+    if (!device.current) return;
+    void device.current.remove();
+    device.current = null;
+    void DeviceStt.stop().catch(() => undefined);
   }
 
   // Each utterance: whose voice, then a quick caption. Captions are skipped while the phone is behind; the final
@@ -293,10 +386,14 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     utterances.current.push(item);
     waiting.current += 1;
     queue.current = queue.current.then(async () => {
-      item.voice = await model.current!(samples).catch(() => null);
-      item.live = liveSpeaker(item.voice, samples, patientSample.current!);
+      if (tracker.current) {
+        item.live = tracker.current.latest(); // the tracker already works out the voices
+      } else {
+        item.voice = await model.current!(samples).catch(() => null);
+        item.live = liveSpeaker(item.voice, samples, patientSample.current!);
+      }
       setLive([...utterances.current]);
-      if (waiting.current <= 2) item.caption = await toText(samples, true).catch(() => "");
+      if (!device.current && waiting.current <= 2) item.caption = await toText(samples, true).catch(() => "");
       waiting.current -= 1;
       setLive([...utterances.current]);
     });
@@ -304,6 +401,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
 
   async function finishTalk() {
     capture.current?.stop();
+    stopDevice();
     setPhase("finishing");
     await queue.current;
     const all = utterances.current;
@@ -315,7 +413,9 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     const heard = rawAudio.current.slice(-2).map(joinChunks);
     if (KEEP_AUDIO) await keepTestAudio(heard).catch(() => undefined);
     rawAudio.current = [];
-    const whole = await wholeTalk(heard[1], model.current!, patientSample.current!);
+    setMessage("누가 말했는지 나누는 중");
+    const whole = (await tracker.current?.finish()) ?? null;
+    tracker.current = null;
     const speakers = whole?.speakers ?? finalSpeakers(all, patientSample.current!);
     const runs = speakerRuns(speakers, whole?.samples ?? all.map((item) => item.samples));
     const texts: string[] = [];
@@ -352,6 +452,10 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     if (shown?.id === id) setShown(null);
   }
 
+  const shownLive = device.current || captions.length > 0
+    ? captions
+    : live.map((item) => ({ speaker: item.live, text: item.caption }));
+
   return (
     <section className="visit-talk" aria-label="진료 대화">
       {(phase === "intro" || phase === "result") && (
@@ -367,13 +471,13 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
         <>
           {/* Live: rough captions, so only "came up" is shown; a denial waits for the accurate pass. Unsure lines count as the doctor's. */}
           <PrevisitCheck live items={checkAgainstPrevisit(summary,
-            live.filter((item) => item.live === "patient").map((item) => item.caption).join(" "),
-            live.filter((item) => item.live !== "patient").map((item) => item.caption).join(" "), false)
+            shownLive.filter((item) => item.speaker === "patient").map((item) => item.text).join(" "),
+            shownLive.filter((item) => item.speaker !== "patient").map((item) => item.text).join(" "), false)
             .map((item) => (item.state === "denied" ? { ...item, state: "talked" as const } : item))} />
           <ol className="talk-live" aria-live="polite">
-            {live.map((item, index) => (
-              <li key={index} className={`talk-line talk-line--${item.live}`}>
-                <strong>{WHO[item.live]}</strong> {item.caption || "…"}
+            {shownLive.map((item, index) => (
+              <li key={index} className={`talk-line talk-line--${item.speaker}`}>
+                <strong>{WHO[item.speaker]}</strong> {item.text || "…"}
               </li>
             ))}
           </ol>

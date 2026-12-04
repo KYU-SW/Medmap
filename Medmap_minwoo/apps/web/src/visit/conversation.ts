@@ -236,30 +236,38 @@ export function rolesLookSwapped(doctorText: string, patientText: string): boole
 const WINDOW_SECONDS = 1.5;
 const HOP_SECONDS = 0.5;
 
+/** The 1.5 s windows [start, end) of a speech piece, every 0.5 s; none for a piece too short to hold a change. */
+export function voiceWindows(start: number, end: number): Array<[number, number]> {
+  const win = WINDOW_SECONDS * SAMPLE_RATE;
+  const hop = HOP_SECONDS * SAMPLE_RATE;
+  const windows: Array<[number, number]> = [];
+  if (end - start < win + hop) return windows;
+  for (let t = start; t + win <= end; t += hop) windows.push([t, t + win]);
+  return windows;
+}
+
 /** Who speaks where inside each piece: a 1.5 s window every 0.5 s goes to the nearer group; one odd window between
  * two agreeing ones is ignored; the piece is cut where the speaker changes (around the middle of the first new
  * window). Returns [start, end, group] in samples, group 0 or 1. */
 export async function speakerPieces(
-  audio: Float32Array,
   segments: Array<[number, number]>,
   voices: Float32Array[],
   centers: [Float32Array, Float32Array],
-  voiceOf: (samples: Float32Array) => Promise<Float32Array | null>,
+  voiceAt: (start: number, end: number) => Promise<Float32Array | null>,
 ): Promise<Array<[number, number, 0 | 1]>> {
   const nearer = (v: Float32Array): 0 | 1 => (cosine(v, centers[0]) >= cosine(v, centers[1]) ? 0 : 1);
   const win = WINDOW_SECONDS * SAMPLE_RATE;
-  const hop = HOP_SECONDS * SAMPLE_RATE;
   const out: Array<[number, number, 0 | 1]> = [];
   for (const [index, [start, end]] of segments.entries()) {
-    if (end - start < win + hop) {
+    const windows = voiceWindows(start, end);
+    const starts = windows.map(([t]) => t);
+    if (starts.length === 0) {
       out.push([start, end, nearer(voices[index])]);
       continue;
     }
-    const starts: number[] = [];
-    for (let t = start; t + win <= end; t += hop) starts.push(t);
     const labels: Array<0 | 1> = [];
     for (const t of starts) {
-      const v = await voiceOf(audio.subarray(t, t + win));
+      const v = await voiceAt(t, t + win);
       labels.push(v ? nearer(v) : nearer(voices[index]));
     }
     for (let i = 1; i < labels.length - 1; i += 1) if (labels[i - 1] === labels[i + 1]) labels[i] = labels[i - 1];

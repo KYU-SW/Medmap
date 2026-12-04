@@ -111,8 +111,8 @@ describe("whole-recording speakers", () => {
     expect(centers[1][1]).toBeGreaterThan(centers[1][0]);
     // 6 s piece: doctor (A) 0–3 s, patient (B) 3–6 s; the fake voice reads the sign of the audio
     const audio = Float32Array.from({ length: 6 * RATE }, (_, i) => (i < 3 * RATE ? 1 : -1));
-    const voiceOf = async (s: Float32Array) => (s.reduce((n, x) => n + x, 0) >= 0 ? A : B);
-    const pieces = await speakerPieces(audio, [[0, 6 * RATE], [6 * RATE - 100, 6 * RATE]], [A, A], centers, voiceOf);
+    const voiceAt = async (start: number, end: number) => (audio.subarray(start, end).reduce((n, x) => n + x, 0) >= 0 ? A : B);
+    const pieces = await speakerPieces([[0, 6 * RATE], [6 * RATE - 100, 6 * RATE]], [A, A], centers, voiceAt);
     expect(pieces.map(([, , g]) => g)).toEqual([0, 1, 0]);
     expect(Math.abs(pieces[0][1] - 3 * RATE)).toBeLessThanOrEqual(RATE);
   });
