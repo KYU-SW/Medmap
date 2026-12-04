@@ -61,6 +61,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install_android_ap
   `3dspeaker_speech_eres2net_base_sv_zh-cn_3dspeaker_16k.onnx`를 이름만 바꿔 넣는다. **Git에 없다**(용량). 웹 빌드에 들어가 APK가 그만큼 커진다.
 - 입력은 앱이 직접 계산한 80칸 fbank(`src/visit/fbank.ts`), 출력은 512개 숫자의 목소리 특징. 라이선스는 아직 확인 전이다.
 - 파일이 없으면 진료 대화 화면이 "이 버전에는 목소리 판별 모델이 없어 진료 대화를 나눌 수 없습니다"라고 알리고, 다른 기능은 그대로 쓴다.
+- 말소리 찾기 모델(2026-12-04): `apps/web/public/models/vad.onnx`(Silero VAD v4, MIT, 0.6MB). sherpa-onnx가 배포하는
+  `silero_vad.onnx`를 이름만 바꿔 넣는다. **Git에 없다.** 진료가 끝난 뒤 녹음 전체에서 말소리 구간을 다시 찾는 데 쓴다.
+  파일이 없으면 녹음 중에 소리 크기로 나눈 마디를 그대로 쓴다(예전 방식).
 
 ## 속도 (2026-10-06, 갤럭시 노트20 · 스냅드래곤 865, 같은 문장으로 측정)
 

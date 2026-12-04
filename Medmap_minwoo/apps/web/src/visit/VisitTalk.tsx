@@ -5,17 +5,62 @@ import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
 import { Whisper, pcm16Base64, usesPhoneStt } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { finalSpeakers, liveSpeaker, sortDoctorNotes, speakerRuns, UtteranceSplitter, type LiveSpeaker, type Speaker } from "./conversation";
+import { cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, type LiveSpeaker, type Speaker } from "./conversation";
 import { checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
+import { loadVad } from "./vad";
 import { loadVoiceModel, type VoiceModel } from "./voiceModel";
+import { spokenNumbersToDigits } from "../transcriptCheck";
 import type { VisitSummary } from "../visitSummary";
 
 type Utterance = { start: number; samples: Float32Array; voice: Float32Array | null; live: LiveSpeaker; caption: string };
 type Phase = "intro" | "sample" | "recording" | "finishing" | "result";
 
 const SAMPLE_SECONDS = 6;
+
+// Developer testing only (2026-12-04 user decision): with localStorage "medmap.keepTalkAudio" = "1", set from the
+// developer tools (no button), the voice sample and the talk are also kept on this phone (IndexedDB
+// "medmap-test-audio") so the same role-play recording can be fed again to compare STT changes. Off for everyone else.
+const KEEP_AUDIO = typeof localStorage !== "undefined" && localStorage.getItem("medmap.keepTalkAudio") === "1";
+
+/** The final pass over the whole talk: Silero speech pieces, two voice groups, a speaker check every 0.5 s inside
+ * each piece (conversation.ts). The group nearer the patient's sample is the patient. Null when the speech model is
+ * not in this build or nothing was heard; the screen then keeps the live utterances. */
+async function wholeTalk(audio: Float32Array | undefined, voiceOf: VoiceModel, patientSample: Float32Array) {
+  const vad = audio && audio.length > 0 ? await loadVad() : null;
+  if (!vad || !audio) return null;
+  const segments = await vad(audio);
+  if (segments.length === 0) return null;
+  const found = await Promise.all(segments.map(([start, end]) => voiceOf(audio.subarray(start, end)).catch(() => null)));
+  const known = found.flatMap((voice, index) => (voice ? [{ voice, length: (segments[index][1] - segments[index][0]) / 16_000 }] : []));
+  if (known.length === 0) return null;
+  // A piece too short for a voice takes the voice of the piece before it (or after, at the start).
+  const voices = found.map((voice, index) => voice ?? found.slice(0, index).reverse().find(Boolean) ?? found.find(Boolean)!) as Float32Array[];
+  const centers = voiceCenters(known.map((k) => k.voice), known.map((k) => k.length));
+  const patientGroup = cosine(centers[0], patientSample) >= cosine(centers[1], patientSample) ? 0 : 1;
+  const pieces = await speakerPieces(audio, segments, voices, centers, voiceOf);
+  return {
+    speakers: pieces.map(([, , group]): Speaker => (group === patientGroup ? "patient" : "doctor")),
+    samples: pieces.map(([start, end]) => audio.subarray(start, end)),
+  };
+}
+
+function keepTestAudio([sample, talk]: Float32Array[]): Promise<void> {
+  const int16 = (samples: Float32Array | undefined) =>
+    Int16Array.from(samples ?? [], (value) => Math.max(-32768, Math.min(32767, Math.round(value * 32767))));
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open("medmap-test-audio", 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("talks", { autoIncrement: true });
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const store = open.result.transaction("talks", "readwrite");
+      store.objectStore("talks").add({ savedAt: new Date().toISOString(), sample: int16(sample), talk: int16(talk) });
+      store.oncomplete = () => resolve();
+      store.onerror = () => reject(store.error);
+    };
+  });
+}
 const TAP_URL = URL.createObjectURL(new Blob([`registerProcessor("medmap-tap", class extends AudioWorkletProcessor {
   block = new Float32Array(4096); filled = 0;
   process(inputs) {
@@ -30,9 +75,10 @@ const TAP_URL = URL.createObjectURL(new Blob([`registerProcessor("medmap-tap", c
 const WHO = { patient: "환자", doctor: "의사", unsure: "확인 중" } as const;
 
 // Phone: whisper.cpp on the phone (base for the live caption, turbo after). Browser: the PC server.
-async function toText(samples: Float32Array, quick: boolean): Promise<string> {
+async function toText(samples: Float32Array, quick: boolean, trim = true): Promise<string> {
   if (usesPhoneStt) {
-    const pcm16 = pcm16Base64([trimSilence(samples)]);
+    // trim: loudness-based edge cut for the live pieces; the VAD pieces are already cut and a quiet doctor fell under its bar
+    const pcm16 = pcm16Base64([trim ? trimSilence(samples) : samples]);
     const result = quick ? await Whisper.preview({ pcm16 }) : await Whisper.transcribe({ pcm16 });
     return tidyCaption(result.transcript);
   }
@@ -83,7 +129,23 @@ function PrevisitCheck({ items, live }: { items: CheckItem[]; live: boolean }) {
   );
 }
 
-function TalkResult({ talk }: { talk: Talk }) {
+/** Everything the result shows, from who said what; run again when the user swaps the two speakers. */
+function talkFrom(lines: Line[], summary: VisitSummary | null, id: string, createdAt: string): Talk {
+  const textOf = (speaker: Speaker) => lines.filter((line) => line.speaker === speaker).map((line) => line.text).join(" ");
+  const notes = sortDoctorNotes([textOf("doctor")]);
+  const check = checkAgainstPrevisit(summary, textOf("patient"), textOf("doctor"), notes["약과 먹는 법"].length > 0);
+  const followUp = {
+    visitedAt: createdAt,
+    rules: returnRulesOf(notes["다시 올 때"]),
+    medicineDays: medicineDaysOf(notes["약과 먹는 법"]),
+    symptoms: extractIntake(textOf("patient")).symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
+  };
+  return { id, createdAt, lines, check, followUp };
+}
+
+const SWAPPED = { patient: "doctor", doctor: "patient" } as const;
+
+function TalkResult({ talk, onSwap }: { talk: Talk; onSwap: () => void }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
   const symptoms = patientText ? extractIntake(patientText).symptoms : [];
@@ -115,6 +177,7 @@ function TalkResult({ talk }: { talk: Talk }) {
         </ol>
       </details>
       <p className="muted">누가 말했는지는 목소리로 자동으로 나눈 것이라 틀릴 수 있습니다.</p>
+      <button className="button--secondary" type="button" onClick={onSwap}>의사와 환자가 거꾸로 됐어요 · 바꾸기</button>
     </div>
   );
 }
@@ -131,6 +194,8 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const queue = useRef<Promise<void>>(Promise.resolve());
   const waiting = useRef(0);
   const capture = useRef<{ stop: () => void } | null>(null);
+  // Everything heard, sample then talk, kept in memory until the final pass (and on the phone only with KEEP_AUDIO).
+  const rawAudio = useRef<Float32Array[][]>([]);
 
   useEffect(() => () => capture.current?.stop(), []);
 
@@ -146,7 +211,12 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     const processor = new AudioWorkletNode(context, "medmap-tap");
     const silent = context.createGain();
     silent.gain.value = 0;
-    processor.port.onmessage = (event: MessageEvent<Float32Array>) => onChunk(event.data);
+    const kept: Float32Array[] = [];
+    rawAudio.current.push(kept);
+    processor.port.onmessage = (event: MessageEvent<Float32Array>) => {
+      kept.push(event.data);
+      onChunk(event.data);
+    };
     source.connect(processor);
     processor.connect(silent);
     silent.connect(context.destination);
@@ -164,6 +234,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
 
   async function recordSample() {
     setShown(null);
+    rawAudio.current = [];
     setMessage("목소리 판별 모델을 불러오는 중입니다.");
     model.current ??= await loadVoiceModel();
     if (!model.current) {
@@ -241,32 +312,37 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       setMessage("녹음된 대화가 없습니다.");
       return;
     }
-    const speakers = finalSpeakers(all, patientSample.current!);
-    const runs = speakerRuns(speakers, all.map((item) => item.samples));
+    const heard = rawAudio.current.slice(-2).map(joinChunks);
+    if (KEEP_AUDIO) await keepTestAudio(heard).catch(() => undefined);
+    rawAudio.current = [];
+    const whole = await wholeTalk(heard[1], model.current!, patientSample.current!);
+    const speakers = whole?.speakers ?? finalSpeakers(all, patientSample.current!);
+    const runs = speakerRuns(speakers, whole?.samples ?? all.map((item) => item.samples));
     const texts: string[] = [];
     for (const [index, run] of runs.entries()) {
       setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${runs.length})`);
-      const captions = run.items.map((item) => all[item].caption).join(" ");
-      texts.push(await toText(run.samples, false).catch(() => captions));
+      const captions = whole ? "" : run.items.map((item) => all[item].caption).join(" ");
+      // "삼십 구도" → "39도", as on the symptom screen, so the record and the return rules read the number.
+      texts.push(spokenNumbersToDigits(await toText(run.samples, false, !whole).catch(() => captions)));
     }
-    const lines = joinLines(runs.map((run) => run.speaker), texts);
-    const textOf = (speaker: Speaker) => lines.filter((line) => line.speaker === speaker).map((line) => line.text).join(" ");
-    const notes = sortDoctorNotes([textOf("doctor")]);
-    const check = checkAgainstPrevisit(summary, textOf("patient"), textOf("doctor"), notes["약과 먹는 법"].length > 0);
-    const createdAt = new Date().toISOString();
-    const followUp = {
-      visitedAt: createdAt,
-      rules: returnRulesOf(notes["다시 올 때"]),
-      medicineDays: medicineDaysOf(notes["약과 먹는 법"]),
-      symptoms: extractIntake(textOf("patient")).symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
-    };
-    const talk: Talk = { id: crypto.randomUUID(), createdAt, lines, check, followUp };
+    const said = (speaker: Speaker) => runs.flatMap((run, i) => (run.speaker === speaker ? [texts[i]] : [])).join(" ");
+    const swap = rolesLookSwapped(said("doctor"), said("patient"));
+    const lines = joinLines(runs.map((run) => (swap ? SWAPPED[run.speaker] : run.speaker)), texts);
+    const talk = talkFrom(lines, summary, crypto.randomUUID(), new Date().toISOString());
     const next = [talk, ...talks];
     setTalks(next);
     setMessage(saveTalks(next) ? "" : "이 휴대폰에 저장하지 못했습니다. 화면을 닫기 전에 내용을 확인해 주세요.");
     utterances.current = [];
     setShown(talk);
     setPhase("result");
+  }
+
+  function swapSpeakers(talk: Talk) {
+    const swapped = talkFrom(talk.lines.map((line) => ({ ...line, speaker: SWAPPED[line.speaker] })), summary, talk.id, talk.createdAt);
+    const next = talks.map((item) => (item.id === talk.id ? swapped : item));
+    setTalks(next);
+    saveTalks(next);
+    setShown(swapped);
   }
 
   function removeTalk(id: string) {
@@ -305,7 +381,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
           {phase === "recording" && <button className="cta" type="button" onClick={() => void finishTalk()}>진료 끝 · 정리하기</button>}
         </>
       )}
-      {shown && <TalkResult talk={shown} />}
+      {shown && <TalkResult talk={shown} onSwap={() => swapSpeakers(shown)} />}
       {talks.length > 0 && phase !== "recording" && phase !== "finishing" && (
         <details className="talk-saved">
           <summary>지난 진료 대화 {talks.length}개</summary>

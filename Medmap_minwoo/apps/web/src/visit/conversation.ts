@@ -164,6 +164,118 @@ export function finalSpeakers(
   return speakers;
 }
 
+// Final pass (2026-12-04): on 7 role-play recordings the live utterances (loudness, then one speaker per
+// utterance with the next short one taken as the other person) put 75.9% of speech under the right speaker and
+// left 29.5% of characters wrong; Silero speech + two voice groups + a speaker check every 0.5 s inside each piece
+// put 97.0% under the right speaker and 7.8% wrong. Nothing assumes the two take turns: a doctor may speak twice.
+
+const VAD_ON = 0.5;
+const VAD_PAUSE = 0.3; // seconds of no speech that end a piece; turns in a visit are often closer than 0.6 s
+const VAD_SHORTEST = 0.25;
+const VAD_LONGEST = 15;
+const VAD_PAD = 0.1; // kept before and after, so first and last sounds are not cut
+
+/** Speech pieces [start, end) in samples from Silero's probability per window. */
+export function speechSegments(probs: number[], window: number, total: number): Array<[number, number]> {
+  const seconds = (count: number) => (count * window) / SAMPLE_RATE;
+  const out: Array<[number, number]> = [];
+  const pad = Math.round(VAD_PAD * SAMPLE_RATE);
+  const close = (start: number, end: number) => {
+    if (seconds(end - start) >= VAD_SHORTEST) out.push([Math.max(0, start * window - pad), Math.min(total, end * window + pad)]);
+  };
+  let start = -1;
+  let lastSpeech = -1;
+  probs.forEach((prob, index) => {
+    if (prob >= VAD_ON) {
+      if (start < 0) start = index;
+      lastSpeech = index;
+      if (seconds(index + 1 - start) >= VAD_LONGEST) {
+        close(start, index + 1);
+        start = -1;
+      }
+    } else if (start >= 0 && seconds(index - lastSpeech) >= VAD_PAUSE) {
+      close(start, lastSpeech + 1);
+      start = -1;
+    }
+  });
+  if (start >= 0) close(start, lastSpeech + 1);
+  return out;
+}
+
+/** Two voice groups: start from the two least alike long pieces, then 2-means on cosine. */
+export function voiceCenters(voices: Float32Array[], lengths: number[]): [Float32Array, Float32Array] {
+  const pool = voices.filter((_, i) => lengths[i] >= SHORTEST_JUDGED);
+  const m = pool.length >= 2 ? pool : voices;
+  let [a, b] = [0, Math.min(1, m.length - 1)];
+  m.forEach((u, i) => m.forEach((v, j) => { if (j > i && cosine(u, v) < cosine(m[a], m[b])) [a, b] = [i, j]; }));
+  let centers: [Float32Array, Float32Array] = [m[a], m[b]];
+  for (let round = 0; round < 20; round += 1) {
+    const groups: Float32Array[][] = [[], []];
+    for (const v of m) groups[cosine(v, centers[0]) >= cosine(v, centers[1]) ? 0 : 1].push(v);
+    const next = groups.map((group, k) => (group.length ? mean(group) : centers[k])) as [Float32Array, Float32Array];
+    if (next.every((c, k) => cosine(c, centers[k]) > 0.99999)) break;
+    centers = next;
+  }
+  return centers;
+}
+
+// Which group is the doctor, from how each talks (2026-12-04): the doctor speaks up to the listener (-세요, -셨-) and
+// offers (드릴게요, 보겠습니다); the patient speaks plainly about themself (아파요, 했어요, 제가). On the 7 role-play
+// recordings the doctor's side scored +1.9 to +5.2 above the patient's, so a clear minus means the roles are swapped
+// (for example the doctor spoke during the 6 s voice sample).
+const DOCTOR_TALK = /세요|셨|시나요|십니까|시고|드릴|드리|겠습니다|봅시다|볼게요|합시다/g;
+const PATIENT_TALK = /했어요|아파요|아프고|같아요|거든요|저는|제가|저도|있어요|없어요|됐어요|났어요|먹었/g;
+const talkScore = (text: string) =>
+  (((text.match(DOCTOR_TALK) ?? []).length - (text.match(PATIENT_TALK) ?? []).length) / Math.max(1, text.length)) * 100;
+
+/** True when what the "doctor" side said sounds clearly more like a patient than what the "patient" side said. */
+export function rolesLookSwapped(doctorText: string, patientText: string): boolean {
+  return Boolean(doctorText && patientText) && talkScore(doctorText) - talkScore(patientText) <= -1.5;
+}
+
+const WINDOW_SECONDS = 1.5;
+const HOP_SECONDS = 0.5;
+
+/** Who speaks where inside each piece: a 1.5 s window every 0.5 s goes to the nearer group; one odd window between
+ * two agreeing ones is ignored; the piece is cut where the speaker changes (around the middle of the first new
+ * window). Returns [start, end, group] in samples, group 0 or 1. */
+export async function speakerPieces(
+  audio: Float32Array,
+  segments: Array<[number, number]>,
+  voices: Float32Array[],
+  centers: [Float32Array, Float32Array],
+  voiceOf: (samples: Float32Array) => Promise<Float32Array | null>,
+): Promise<Array<[number, number, 0 | 1]>> {
+  const nearer = (v: Float32Array): 0 | 1 => (cosine(v, centers[0]) >= cosine(v, centers[1]) ? 0 : 1);
+  const win = WINDOW_SECONDS * SAMPLE_RATE;
+  const hop = HOP_SECONDS * SAMPLE_RATE;
+  const out: Array<[number, number, 0 | 1]> = [];
+  for (const [index, [start, end]] of segments.entries()) {
+    if (end - start < win + hop) {
+      out.push([start, end, nearer(voices[index])]);
+      continue;
+    }
+    const starts: number[] = [];
+    for (let t = start; t + win <= end; t += hop) starts.push(t);
+    const labels: Array<0 | 1> = [];
+    for (const t of starts) {
+      const v = await voiceOf(audio.subarray(t, t + win));
+      labels.push(v ? nearer(v) : nearer(voices[index]));
+    }
+    for (let i = 1; i < labels.length - 1; i += 1) if (labels[i - 1] === labels[i + 1]) labels[i] = labels[i - 1];
+    let pieceStart = start;
+    let current = labels[0];
+    starts.forEach((t, i) => {
+      if (labels[i] === current) return;
+      const cut = t + win / 2;
+      out.push([pieceStart, cut, current]);
+      [pieceStart, current] = [cut, labels[i]];
+    });
+    out.push([pieceStart, end, current]);
+  }
+  return out;
+}
+
 const RUN_LONGEST = 28 * SAMPLE_RATE; // stay inside one 30 s whisper window
 const RUN_GAP = new Float32Array(0.3 * SAMPLE_RATE);
 

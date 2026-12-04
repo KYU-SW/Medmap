@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalSpeakers, liveSpeaker, sortDoctorNotes, speakerRuns, UtteranceSplitter } from "./conversation";
+import { finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
 import { fbank } from "./fbank";
 
 const RATE = 16_000;
@@ -93,5 +93,37 @@ describe("speakerRuns", () => {
       ["doctor", [0]], ["patient", [1, 2]], ["doctor", [3]], ["patient", [4]], ["patient", [5]]]);
     expect(runs[1].samples.length).toBe(3.3 * RATE);
     expect(runs[1].samples[2 * RATE + 0.3 * RATE]).toBe(tone(1)[0]);
+  });
+});
+
+describe("whole-recording speakers", () => {
+  it("speechSegments joins short gaps, splits long pauses, drops blips", () => {
+    // 512-sample windows = 32 ms; 0.3 s pause ≈ 10 windows
+    const probs = [...Array(20).fill(0.9), ...Array(5).fill(0.1), ...Array(20).fill(0.9), ...Array(15).fill(0.1), ...Array(3).fill(0.9), ...Array(15).fill(0.1)];
+    const total = probs.length * 512;
+    expect(speechSegments(probs, 512, total)).toEqual([[0, 45 * 512 + 1600]]);
+  });
+
+  it("voiceCenters finds two groups and speakerPieces cuts where the voice changes, even twice in a row", async () => {
+    const A = vector(1, 0.1), B = vector(0.1, 1);
+    const centers = voiceCenters([A, B, vector(0.9, 0.2), vector(0.2, 0.9)], [2, 2, 2, 2]);
+    expect(centers[0][0]).toBeGreaterThan(centers[0][1]);
+    expect(centers[1][1]).toBeGreaterThan(centers[1][0]);
+    // 6 s piece: doctor (A) 0–3 s, patient (B) 3–6 s; the fake voice reads the sign of the audio
+    const audio = Float32Array.from({ length: 6 * RATE }, (_, i) => (i < 3 * RATE ? 1 : -1));
+    const voiceOf = async (s: Float32Array) => (s.reduce((n, x) => n + x, 0) >= 0 ? A : B);
+    const pieces = await speakerPieces(audio, [[0, 6 * RATE], [6 * RATE - 100, 6 * RATE]], [A, A], centers, voiceOf);
+    expect(pieces.map(([, , g]) => g)).toEqual([0, 1, 0]);
+    expect(Math.abs(pieces[0][1] - 3 * RATE)).toBeLessThanOrEqual(RATE);
+  });
+});
+
+describe("rolesLookSwapped", () => {
+  const doctor = "언제부터 아프셨어요? 열은 없으세요? 약 처방해 드릴게요. 사흘 뒤에 다시 보겠습니다.";
+  const patient = "어제 저녁부터 배가 아파요. 제가 두 번 토했어요. 열은 없어요.";
+  it("keeps the roles when each side talks like its role, flips them when clearly reversed", () => {
+    expect(rolesLookSwapped(doctor, patient)).toBe(false);
+    expect(rolesLookSwapped(patient, doctor)).toBe(true);
+    expect(rolesLookSwapped("", doctor)).toBe(false);
   });
 });
