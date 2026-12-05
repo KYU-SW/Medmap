@@ -40,6 +40,12 @@ describe("factChanges", () => {
       "알레르기 추가: 페니실린",
     ]);
   });
+
+  it("takes a count in words and in digits as the same medicine", () => {
+    expect(factChanges(facts([], ["타이레놀 두 알"]), facts([], ["타이레놀 2알"]))).toEqual([]);
+    expect(factChanges(facts([], ["타이레놀 두 알"]), facts([], ["타이레놀 3알"])).map((change) => change.label))
+      .toEqual(["복용약 추가: 타이레놀 3알", "복용약 빼기: 타이레놀 두 알"]);
+  });
 });
 
 describe("spokenNumbersToDigits", () => {

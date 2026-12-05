@@ -97,3 +97,23 @@ describe("one onset for symptoms said together", () => {
     expect(read("어제부터 기침을 하고 머리가 너무 아파요 배도 같이 아팠어요", "복통")?.onset).toBe("어제부터");
   });
 });
+
+describe("how long after something is no onset", () => {
+  // "약을 먹고 1시간쯤 지나서 두드러기가 생겼어요" (2026-12-06, 진료 대화 v6): read as a start of "1시간" before.
+  it.each(["1시간쯤 지나서", "한 시간쯤 지나서", "2시간 후에", "30분 뒤에", "3일 만에", "2시간 정도 있다가"])("%s", (gap) => {
+    expect(read(`약을 먹었는데 ${gap} 팔에 두드러기가 생겼어요.`, "발진")?.onset ?? null).toBeNull();
+  });
+  it.each(["2시간 전부터", "3일째", "3일 전부터"])("%s still is", (onset) => {
+    expect(read(`${onset} 팔에 두드러기가 생겼어요.`, "발진")?.onset).toBe(onset);
+  });
+});
+
+describe("words before 없어요 and a denied change", () => {
+  // 진료 대화 role-play (2026-12-06): "열은 따로 없었어요" was read as a fever, "심해진 건 아니에요" as severe.
+  it.each(["열은 따로 없었어요.", "열은 특별히 없었어요.", "설사는 두 번 했는데 열은 따로 없었던 것 같아요."])("%s", (text) => {
+    expect(read(text, "발열")?.status).toBe("absent");
+  });
+  it("기침이 심해진 건 아니에요", () => {
+    expect(read("기침은 원래 가끔 하는데 이번에 특별히 심해진 건 아니에요.", "기침")?.severity ?? null).toBeNull();
+  });
+});

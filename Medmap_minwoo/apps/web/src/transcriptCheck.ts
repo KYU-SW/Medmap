@@ -35,6 +35,12 @@ function detailChanges(before: Symptom, after: Symptom): string[] {
     .map(([key, title]) => `${title}: ${shown(key, before[key])} → ${shown(key, after[key])}`);
 }
 
+// "타이레놀 두 알" and "타이레놀 2알" are the same line: one recognizer writes counts as words, the other as digits
+// (2026-12-06, 진료 대화 role-play v7), so lists are compared with counts as digits and no spaces.
+const NATIVE: Record<string, number> = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8, 아홉: 9, 열: 10 };
+const NATIVE_COUNT = /(?<![가-힣])(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)\s*(?=(?:알|정|포|캡슐|봉지|봉|개|번|회|스푼|방울|장)(?![가-힣]))/g;
+export const listKey = (item: string) => item.replace(NATIVE_COUNT, (_, word: string) => String(NATIVE[word])).replace(/\s+/g, "");
+
 /** What turbo (careful) would change in the on-device (quick) facts, in words for the patient. */
 export function factChanges<S extends Symptom>(quick: Facts<S>, careful: Facts<S>): FactChange<S>[] {
   const changes: FactChange<S>[] = [];
@@ -59,12 +65,15 @@ export function factChanges<S extends Symptom>(quick: Facts<S>, careful: Facts<S
   for (const [kind, title] of [["medications", "복용약"], ["allergies", "알레르기"], ["medical_history", "과거력"]] as const) {
     const mine = quick[kind] ?? [];
     const theirs = careful[kind] ?? [];
-    for (const value of theirs.filter((item) => !mine.includes(item))) {
+    const mineKeys = new Set(mine.map(listKey));
+    const theirKeys = new Set(theirs.map(listKey));
+    const added = theirs.filter((item) => !mineKeys.has(listKey(item)));
+    for (const value of added) {
       changes.push({ kind, value, add: true, label: `${title} 추가: ${value}` });
     }
     // Only a name turbo heard as another name is replaced ("스타일에 500mg" → "타이레놀 500mg").
-    if (!theirs.some((item) => !mine.includes(item))) continue;
-    for (const value of mine.filter((item) => !theirs.includes(item))) {
+    if (added.length === 0) continue;
+    for (const value of mine.filter((item) => !theirKeys.has(listKey(item)))) {
       changes.push({ kind, value, add: false, label: `${title} 빼기: ${value}` });
     }
   }

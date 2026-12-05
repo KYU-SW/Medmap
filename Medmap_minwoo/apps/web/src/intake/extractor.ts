@@ -269,7 +269,9 @@ const NOW_ADVERB = (
     String.raw`(?:(?:이제는?|이젠|지금은|현재는|요즘(?:은|에는)?|최근(?:에는|엔)?|아직(?:은|까지는?)?|원래(?:는)?|` +
     String.raw`평소(?:에는|에도|에)?|별로|딱히|그렇게|그다지|크게|많이|좀|자주|가끔|전혀|하나도|조금도|같이|함께|역시|또|` +
     // "가슴 통증은 확실히 없어요", "기침은 진짜 없어요": read as present before (2026-11-28 check of item 4).
-    String.raw`확실히|분명히?|정말(?:로)?|진짜(?:로)?|절대(?:로)?|완전히|아예)\s*)*`
+    String.raw`확실히|분명히?|정말(?:로)?|진짜(?:로)?|절대(?:로)?|완전히|아예|` +
+    // "열은 따로 없었어요": read as present (2026-12-06, 진료 대화 v1).
+    String.raw`따로|특별히|특히)\s*)*`
 );
 const PARTICLE = String.raw`(?:은|는|이|가|도|을|를)?`;
 const JOINT_PART = String.raw`무릎|어깨|발목|손목|팔꿈치|고관절|골반|손가락\s*관절|손가락|발가락|턱관절|턱|관절`;
@@ -1162,7 +1164,9 @@ const ONSET_PATTERN = pat(
     String.raw`(?:일주일|한\s*주|두\s*주|한\s*달|두\s*달)(?!\s*에)` +
     String.raw`(?:\s*(?:전부터|전|동안|째))?|` +
     String.raw`(?:\d+|일|이|삼|사|오|육|칠|팔|구|십)\s*` +
-    String.raw`(?:시간|일|주(?!일)|개월|달)(?!\s*에)(?:\s*(?:전부터|전|동안|째))?)`
+    // "약을 먹고 1시간쯤 지나서 생겼어요" says how long after something, not when it started (2026-12-06, v6).
+    String.raw`(?:시간|일|주(?!일)|개월|달)(?!\s*에)(?!\s*(?:쯤|정도|가량)?\s*(?:지나|후|뒤|만에|있다가))` +
+    String.raw`(?:\s*(?:전부터|전|동안|째))?)`
 );
 const MILD_SEVERITY = (
     String.raw`참을\s*만|견딜\s*만|살짝|가볍게|약하게|그럭저럭|별로\s*안\s*심|심하(?:지는|진|지)\s*않`
@@ -1175,7 +1179,10 @@ const STRONG_SEVERITY = (
 );
 const SEVERITY_PATTERN = pat(
     String.raw`${MILD_SEVERITY}|${MODERATE_SEVERITY}|${STRONG_SEVERITY}|` +
-    String.raw`매우\s*심(?:해|하|했)|너무\s*심(?:해|하|했)|심(?:해|하|했)|` +
+    // "심해진 건 아니에요" denies a change, not a degree (2026-12-06, 진료 대화 v7).
+    String.raw`매우\s*심(?:해|하|했)|너무\s*심(?:해|하|했)|심(?:해|하|했)(?!진\s*(?:건|게|거)\s*(?:아니|없))|` +
+    // "좀" is left out on purpose: in 13 golden sentences it is no degree ("열이 좀 내렸어요", "약 먹으면 좀 괜찮아져요"),
+    // tried and dropped 2026-12-06.
     String.raw`아주|매우|너무|많이|조금|약간`
 );
 const PAIN_SCORE_PATTERN = pat(
