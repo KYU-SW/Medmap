@@ -10,6 +10,7 @@ import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
 import { loadVad, type VadStream } from "./vad";
+import { homeVoice } from "./homeVoice";
 import { loadVoiceModel, type VoiceModel } from "./voiceModel";
 import { spokenNumbersToDigits } from "../transcriptCheck";
 import type { VisitSummary } from "../visitSummary";
@@ -388,6 +389,8 @@ function TalkResult({ talk, onSwap }: { talk: Talk; onSwap: () => void }) {
 export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [reminded, setReminded] = useState(false);
+  const [hasHomeVoice] = useState(() => homeVoice() !== null);
+  const [sampleLeft, setSampleLeft] = useState(SAMPLE_SECONDS);
   const [message, setMessage] = useState("");
   const [live, setLive] = useState<Utterance[]>([]);
   const [talks, setTalks] = useState<Talk[]>(loadTalks);
@@ -451,12 +454,22 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       setMessage("이 버전에는 목소리 판별 모델이 없어 진료 대화를 나눌 수 없습니다.");
       return;
     }
+    // The voice from earlier 증상 기록 recordings: only the patient spoke there, so no 6 s sample is needed here.
+    const saved = homeVoice();
+    if (saved) {
+      patientSample.current = saved;
+      setMessage("");
+      await startTalk();
+      return;
+    }
     const chunks: Float32Array[] = [];
     let heard = 0;
+    setSampleLeft(SAMPLE_SECONDS);
     try {
       await startCapture((chunk) => {
         chunks.push(chunk);
         heard += chunk.length;
+        setSampleLeft(Math.max(0, Math.ceil(SAMPLE_SECONDS - heard / 16_000)));
         if (heard >= SAMPLE_SECONDS * 16_000) void finishSample(chunks);
       });
     } catch {
@@ -652,7 +665,9 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
             <h2>진료 중 대화를 정리해 드려요</h2>
             <ol className="how-to">
               <li><strong>녹음해도 되는지 먼저 묻기</strong><span>의료진에게 대화를 녹음해도 되는지 물어봐 주세요.</span></li>
-              <li><strong>내 목소리 6초 들려주기</strong><span>"오늘 ○○ 때문에 왔어요"처럼 편하게 말하면, 의사 목소리와 구분하는 데 씁니다.</span></li>
+              {hasHomeVoice
+                ? <li><strong>내 목소리는 이미 알아요</strong><span>증상 기록 때 녹음한 목소리로 의사 목소리와 구분합니다. 바로 녹음이 시작돼요.</span></li>
+                : <li><strong>내 목소리 6초 들려주기</strong><span>녹음을 시작하면 {SAMPLE_SECONDS}초 동안 나 혼자 말해 주세요("오늘 ○○ 때문에 왔어요"처럼). 의사 목소리와 구분하는 데 씁니다.</span></li>}
               <li><strong>진료가 끝나면 정리하기</strong><span>의사가 한 말은 약·검사·다시 올 때로, 내가 한 말은 증상으로 나눠 정리합니다.</span></li>
             </ol>
           </div>}
@@ -663,8 +678,9 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       {phase === "sample" && (
         <div className="talk-sample" role="status">
           <span className="rec-dot" aria-hidden="true" />
-          <strong>지금 말해 주세요</strong>
-          <span>"오늘 ○○ 때문에 왔어요"처럼 6초 정도</span>
+          <strong>내 목소리를 들려주세요 · {sampleLeft}초</strong>
+          <span>의사 목소리와 내 목소리를 구분하려고, {SAMPLE_SECONDS}초 동안 내 목소리만 들어요.</span>
+          <span>이 동안은 나 혼자 말해 주세요. 예: "오늘 ○○ 때문에 왔어요"</span>
         </div>
       )}
       {(phase === "recording" || phase === "finishing") && (

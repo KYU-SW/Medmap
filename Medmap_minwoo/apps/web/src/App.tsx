@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { decryptSummary, encryptSummary, KEY_DIGITS, keyDigits, newKeyNumber } from "./qrCrypto";
-import { readSummary, type SummarySymptom } from "./summaryView";
+import { encryptSummary, newKeyNumber } from "./qrCrypto";
 import {
   deleteIntakeRecord,
   listIntakeRecords,
@@ -37,6 +36,7 @@ import { buildSymptomHistories, buildTimeline, type SymptomHistoryPoint } from "
 import { dayKey, monthGrid } from "./calendar";
 import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper } from "./phoneStt";
 import { extractIntake } from "./intake/extractor";
+import { rememberVoice } from "./visit/homeVoice";
 import { VisitTalk } from "./visit/VisitTalk";
 import { followUpAlerts } from "./visit/returnRules";
 import { loadTalks } from "./visit/talkStore";
@@ -61,8 +61,8 @@ import {
   type RecordGroup,
 } from "./recordGroups";
 
-type View = "home" | "record" | "review" | "summary" | "history" | "trends" | "profile" | "doctor" | "visit";
-const VIEWS: View[] = ["home", "record", "review", "summary", "history", "trends", "profile", "doctor", "visit"];
+type View = "home" | "record" | "review" | "summary" | "history" | "trends" | "profile" | "visit";
+const VIEWS: View[] = ["home", "record", "review", "summary", "history", "trends", "profile", "visit"];
 
 // One task per screen; the hash keeps the phone back button working.
 function readView(): View {
@@ -85,7 +85,7 @@ const presentFirst = <T extends { status: keyof typeof STATUS_ORDER }>(symptoms:
 const summaryDate = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
 const VIEW_TITLE: Record<View, string> = {
   home: "MedMap", record: "증상 기록", review: "정리된 내용 확인", summary: "진료 전 요약",
-  history: "지난 기록", trends: "지난 기록", profile: "기본 정보", doctor: "의사용 · QR 열기", visit: "진료 대화",
+  history: "지난 기록", trends: "지난 기록", profile: "기본 정보", visit: "진료 대화",
 };
 const TREND_BADGE = {
   improving: { tone: "better", label: "↓ 호전 중" },
@@ -201,57 +201,6 @@ const EMPTY_LIST_DRAFTS: ListDrafts = { medications: "", allergies: "", medical_
 const MAX_RECORDING_MS = 60_000;
 const LIVE_TRANSCRIPTION_INTERVAL_MS = 1_500;
 
-// The opened QR laid out for a doctor's quick look (2026-11-11): warnings first, current symptoms as cards with
-// onset / severity / change as tags, then medicines, allergies and history. Copy still gives the plain text.
-function DoctorSummary({ text }: { text: string }) {
-  const view = readSummary(text);
-  const tone = (value: string) => (/악화/.test(value) ? " tag--worse" : /호전/.test(value) ? " tag--better" : /심함|(?:[7-9]|10)\/10점/.test(value) ? " tag--severe" : "");
-  const card = (item: SummarySymptom, faded: boolean) => (
-    <li className={`doc-card${item.urgent ? " doc-card--urgent" : ""}${faded ? " doc-card--faded" : ""}`} key={item.name}>
-      <div className="doc-card__head">
-        <strong>{item.name}</strong>
-        {item.site && <span className="doc-card__site">{item.site}</span>}
-        {item.urgent && <span className="tag tag--urgent">위험 증상</span>}
-      </div>
-      {item.facts.length > 0 && (
-        <div className="doc-card__tags">
-          {item.facts.map(([label, value]) => (
-            <span className={`tag${tone(value)}`} key={label + value}>{label && <em>{label.replace("가장 심한 정도", "최고 정도")}</em>}{value}</span>
-          ))}
-        </div>
-      )}
-    </li>
-  );
-  return (
-    <div className="doc-summary">
-      {view.fields.map(([label, value]) => (
-        <p className="doc-summary__field" key={label}><span>{label}</span>{value}</p>
-      ))}
-      {view.urgent.length > 0 && <p className="doc-alert doc-alert--urgent">🚨 빨리 진료가 필요할 수 있는 증상: <strong>{view.urgent.join(", ")}</strong></p>}
-      {view.unsure.length > 0 && <p className="doc-alert">확실하지 않다고 했지만 확인이 필요한 위험 신호: <strong>{view.unsure.join(", ")}</strong></p>}
-      {view.severe.length > 0 && <p className="doc-alert">심하다고 한 증상: <strong>{view.severe.join(", ")}</strong></p>}
-      <h3 className="doc-summary__title">지금 있는 증상 <span className="count">{view.active.length}</span></h3>
-      {view.active.length === 0 ? <p className="muted">확인된 증상 없음</p> : <ul className="doc-cards">{view.active.map((item) => card(item, false))}</ul>}
-      {view.resolved.length > 0 && (
-        <>
-          <h3 className="doc-summary__title">사라진 증상</h3>
-          <ul className="doc-cards">{view.resolved.map((item) => card(item, true))}</ul>
-        </>
-      )}
-      <dl className="doc-lists">
-        {view.lists.map(([label, value]) => (
-          <div key={label} className={label === "알레르기" && value !== "확인되지 않음" ? "doc-lists__allergy" : undefined}>
-            <dt>{label}</dt>
-            <dd>{value === "확인되지 않음" ? <span className="muted">확인되지 않음</span> : value}</dd>
-          </div>
-        ))}
-      </dl>
-      {view.other.map((line) => <p key={line}>{line}</p>)}
-      <p className="muted doc-summary__note">환자가 확인한 기록의 요약이며 진단 결과가 아닙니다.</p>
-    </div>
-  );
-}
-
 export default function App() {
   const [status, setStatus] = useState<Status>("idle");
   const [showAllEpisodes, setShowAllEpisodes] = useState(false);
@@ -290,12 +239,6 @@ export default function App() {
   const [summaryQrCode, setSummaryQrCode] = useState("");
   // The number that opens this QR: shown to the patient only, kept nowhere else (2026-11-11 encrypted QR).
   const [summaryQrNumber, setSummaryQrNumber] = useState("");
-  // Doctor screen: the QR's text (camera, scanner or pasted), the number the patient says, and what it opened to.
-  const [doctorQr, setDoctorQr] = useState("");
-  const [doctorNumber, setDoctorNumber] = useState("");
-  const [doctorSummary, setDoctorSummary] = useState("");
-  const [doctorMessage, setDoctorMessage] = useState("");
-  const [doctorBusy, setDoctorBusy] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState<Date | null>(null);
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [selectedHistory, setSelectedHistory] = useState<string | null>(null);
@@ -598,13 +541,12 @@ export default function App() {
           setStatus("done");
           setMessage("변환 결과를 확인하고 틀린 부분을 직접 수정해 주세요. 정밀 인식으로 한 번 더 확인하고 있습니다.");
           // turbo checks the same audio while the patient reads; the result is compared in extractMedicalInformation.
-          turboCheckRef.current = {
-            deviceText,
-            done: false,
-            turbo: Whisper.transcribe({ pcm16: pcm16Base64([trimSilence(recording)]) })
-              .then((result) => spokenNumbersToDigits(result.transcript))
-              .catch(() => null),
-          };
+          const turbo = Whisper.transcribe({ pcm16: pcm16Base64([trimSilence(recording)]) })
+            .then((result) => spokenNumbersToDigits(result.transcript))
+            .catch(() => null);
+          turboCheckRef.current = { deviceText, done: false, turbo };
+          // after turbo, so the voice model never slows the check down
+          void turbo.finally(() => rememberVoice(recording).catch(() => undefined));
           return;
         }
       } catch {
@@ -620,6 +562,7 @@ export default function App() {
       setConfirmed(false);
       setStatus("done");
       setMessage("변환 결과를 확인하고 틀린 부분을 직접 수정해 주세요.");
+      void rememberVoice(recording).catch(() => undefined);
     } catch (error) {
       setStatus("error");
       setMessage(error instanceof Error ? error.message : "음성 변환에 실패했습니다.");
@@ -1170,40 +1113,6 @@ export default function App() {
     }
   }
 
-  // Doctor screen. Nothing leaves the device: the QR is opened here with the number the patient says.
-  async function openDoctorQr() {
-    setDoctorBusy(true);
-    setDoctorSummary("");
-    try {
-      setDoctorSummary(await decryptSummary(doctorQr, doctorNumber));
-      setDoctorMessage("");
-    } catch (error) {
-      setDoctorMessage(error instanceof Error ? error.message : "QR을 열지 못했습니다.");
-    } finally {
-      setDoctorBusy(false);
-    }
-  }
-
-  // A photo of the QR (or the phone camera via capture), read by the platform's BarcodeDetector where there is one.
-  async function readDoctorQrPhoto(file: File | undefined) {
-    if (!file) return;
-    const Detector = (window as unknown as { BarcodeDetector?: new (options: { formats: string[] }) => {
-      detect(image: ImageBitmap): Promise<Array<{ rawValue: string }>>;
-    } }).BarcodeDetector;
-    if (!Detector) {
-      setDoctorMessage("이 기기는 사진에서 QR을 읽지 못해요. 카메라 앱이나 스캐너로 읽은 글을 위 칸에 붙여넣어 주세요.");
-      return;
-    }
-    try {
-      const [found] = await new Detector({ formats: ["qr_code"] }).detect(await createImageBitmap(file));
-      if (!found) throw new Error();
-      setDoctorQr(found.rawValue);
-      setDoctorMessage("QR을 읽었어요. 환자가 불러 주는 번호를 넣어 주세요.");
-    } catch {
-      setDoctorMessage("사진에서 QR을 찾지 못했어요. 다시 찍어 주세요.");
-    }
-  }
-
   function printVisitSummary() {
     setSummaryMessage("인쇄 화면에서 대상을 PDF로 저장으로 선택해 주세요.");
     document.querySelectorAll(".visit-summary-symptoms details").forEach((item) => { (item as HTMLDetailsElement).open = true; });
@@ -1324,7 +1233,6 @@ export default function App() {
                 ["visit", "mic", "진료 대화", "진료 중 대화를 녹음해 의사 말과 내 말을 나눠 정리", false],
                 ["history", "calendar", "지난 기록", `${visibleRecords.length}개 · 달력과 증상별 변화`, false],
                 ["profile", "user", "기본 정보", profileText(profile) || "나이·성별·흡연·음주 (선택)", false],
-                ["doctor", "qr", "의사용 · QR 열기", "환자의 암호화 QR과 번호로 요약 보기", false],
               ] as const).map(([target, icon, label, hint, disabled]) => (
                 <button className="menu-list__item" type="button" key={target} onClick={() => go(target)} disabled={disabled}>
                   <span className="menu-list__icon"><ActionIcon name={icon} size={22} /></span>
@@ -1357,58 +1265,6 @@ export default function App() {
           </>
         )}
         {view === "visit" && <VisitTalk summary={visitSummary} />}
-        {view === "doctor" && (
-          <section className="doctor-open" aria-label="암호화 QR 열기">
-            <p className="lead">환자의 QR을 읽고, 환자가 불러 주는 12자리 번호를 넣으면 진료 전 요약이 보입니다. 이 기기 안에서만 풀며 아무 데도 보내지 않습니다.</p>
-            <label htmlFor="doctor-qr">QR 내용</label>
-            <textarea
-              id="doctor-qr"
-              rows={3}
-              value={doctorQr}
-              placeholder="스캐너로 읽거나, 카메라 앱으로 읽은 글을 붙여넣으세요 (MM1.로 시작)"
-              onChange={(event) => { setDoctorQr(event.target.value); setDoctorSummary(""); }}
-            />
-            <label className="button--secondary fold-button doctor-open__photo">
-              QR 사진 찍기 · 고르기
-              <input type="file" accept="image/*" capture="environment" hidden
-                onChange={(event) => { void readDoctorQrPhoto(event.target.files?.[0]); event.target.value = ""; }} />
-            </label>
-            <label htmlFor="doctor-number">환자가 불러 준 번호 (숫자 12자리)</label>
-            <input
-              id="doctor-number"
-              inputMode="numeric"
-              autoComplete="off"
-              value={doctorNumber}
-              placeholder="예: 4821-0937-5562"
-              onChange={(event) => { setDoctorNumber(event.target.value); setDoctorSummary(""); }}
-            />
-            <button
-              className="primary-wide"
-              type="button"
-              disabled={doctorBusy || !doctorQr.trim() || keyDigits(doctorNumber).length !== KEY_DIGITS}
-              onClick={() => void openDoctorQr()}
-            >
-              {doctorBusy ? "여는 중…" : "요약 열기"}
-            </button>
-            {doctorMessage && <p className="record-message" role="status">{doctorMessage}</p>}
-            {doctorSummary && (
-              <>
-                <DoctorSummary text={doctorSummary} />
-                <div className="button-row">
-                  <button type="button" onClick={() => void navigator.clipboard.writeText(doctorSummary)
-                    .then(() => setDoctorMessage("요약을 복사했어요. EMR에 붙여넣으세요."))
-                    .catch(() => setDoctorMessage("복사하지 못했어요. 글을 길게 눌러 복사해 주세요."))}>
-                    요약 복사
-                  </button>
-                  <button className="button--secondary" type="button"
-                    onClick={() => { setDoctorQr(""); setDoctorNumber(""); setDoctorSummary(""); setDoctorMessage(""); }}>
-                    지우기
-                  </button>
-                </div>
-              </>
-            )}
-          </section>
-        )}
         {view === "profile" && (
         <section className="patient-profile">
           <p className="lead">진료 전 요약에 함께 적힙니다. 모두 선택 사항이며 이 휴대폰에만 저장됩니다.</p>
