@@ -309,6 +309,37 @@ summary:focus-visible,
   font-size: 13px;
 }
 
+.episode-days {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.episode-days li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--color-muted);
+}
+
+.episode-days span {
+  color: var(--color-muted-foreground);
+  font-size: 13px;
+}
+
+.episode-days strong {
+  font-size: 15px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+
+.home-status .text-button {
+  margin-top: 6px;
+}
+
 .home-status .chips li {
   border-color: var(--color-border);
   background: var(--color-muted);
@@ -1080,6 +1111,69 @@ textarea::placeholder {
 .symptom-row__head strong {
   margin-right: 2px;
   font-size: 18px;
+}
+
+summary.symptom-row__head {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.symptom-row__head::-webkit-details-marker {
+  display: none;
+}
+
+summary.symptom-row__head::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-right: 2px solid var(--color-muted-foreground);
+  border-bottom: 2px solid var(--color-muted-foreground);
+  transform: rotate(45deg);
+  transition: transform 0.15s;
+}
+
+details[open] > summary.symptom-row__head::after {
+  transform: rotate(-135deg);
+}
+
+.symptom-row__brief {
+  flex-basis: 100%;
+  order: 3;
+  color: var(--color-muted-foreground);
+  font-size: 14px;
+}
+
+.symptom-list--folded {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.symptom-list--folded .symptom-row {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 0;
+}
+
+.symptom-list--folded .symptom-row + .symptom-row {
+  border-top: 1px solid var(--color-border);
+}
+
+.symptom-list--folded .symptom-row__head strong {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.symptom-list--folded summary.symptom-row__head {
+  min-height: 40px;
+}
+
+.symptom-list--folded .symptom-row__brief {
+  flex-basis: auto;
+  order: 0;
 }
 
 /* One line ("시작 어제부터 · 정도 심함") instead of a label row over a value row (2026-11-11, shorter cards). */
@@ -2211,4 +2305,330 @@ textarea::placeholder {
 
 .follow-up-notice p {
   margin: 0;
+}
+
+/* 진료 대화 화면 다듬기 (2026-12-05) */
+.talk-intro {
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+.talk-intro h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.visit-talk .cta {
+  margin: 0;
+}
+
+.cta--stop {
+  background: var(--color-destructive);
+  box-shadow: 0 6px 16px rgb(185 28 28 / 25%);
+}
+
+.cta--stop:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.stop-square {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.rec-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-destructive);
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes rec-pulse {
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot { animation: none; }
+}
+
+.talk-sample {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 20px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-soft);
+}
+
+.talk-sample strong {
+  font-size: 18px;
+}
+
+.talk-sample > span:last-child {
+  grid-column: 2;
+  color: var(--color-muted-foreground);
+  font-size: 14px;
+}
+
+.talk-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-weight: 700;
+}
+
+.talk-status__hint {
+  flex-basis: 100%;
+  color: var(--color-muted-foreground);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.previsit-check {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+.previsit-check__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.previsit-check__head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.previsit-check__head span {
+  color: var(--color-muted-foreground);
+  font-size: 13px;
+}
+
+.previsit-check__bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-muted);
+}
+
+.previsit-check__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 0.3s;
+}
+
+.previsit-check__more summary {
+  padding: 6px 0;
+  color: var(--color-primary-strong);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.previsit-check__more ul {
+  margin-top: 4px;
+}
+
+.talk-swap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 12px;
+  color: var(--color-muted-foreground);
+  font-size: 13px;
+}
+
+.previsit-check .check-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 10px;
+}
+
+.previsit-check .check-item > strong {
+  grid-area: 1 / 1;
+}
+
+.previsit-check .check-item > .muted {
+  grid-area: 2 / 1;
+  font-size: 13px;
+}
+
+.previsit-check .check-item__state {
+  grid-area: 1 / 2 / 3 / 3;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-card);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.talk-saved summary {
+  padding: 8px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.talk-saved li button {
+  margin-top: 0;
+}
+
+.talk-saved li .button--delete {
+  flex: none;
+  width: auto;
+}
+
+.visit-summary-symptoms .symptom-list--folded li {
+  margin: 0;
+}
+
+.summary-more {
+  margin-top: 8px;
+}
+
+.summary-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-primary-strong);
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary-more[open] > summary {
+  margin-bottom: 8px;
+}
+
+.episode-fold {
+  margin-top: 12px;
+}
+
+.timeline-entry .symptom-list--folded .symptom-row__head {
+  min-height: 36px;
+}
+
+.timeline-entry .symptom-list--folded li {
+  margin: 0;
+}
+
+.timeline-entry .symptom-list--folded {
+  padding-left: 0;
+}
+
+/* 진료 대화 시작 안내 창 (2026-12-05) */
+.remind-sheet {
+  width: min(92vw, 420px);
+  max-height: 85vh;
+  padding: 20px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  color: var(--color-foreground);
+  background: var(--color-card);
+  box-shadow: 0 20px 48px rgb(15 42 51 / 25%);
+}
+
+.remind-sheet::backdrop {
+  background: rgb(15 42 51 / 45%);
+}
+
+.remind-sheet h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+
+.remind-sheet ul {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.remind-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-muted);
+}
+
+.remind-item--alert {
+  background: var(--color-destructive-soft);
+}
+
+.remind-item__kind {
+  grid-row: span 2;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-muted-foreground);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.remind-item--alert .remind-item__kind {
+  color: var(--color-destructive);
+}
+
+.remind-item strong {
+  font-size: 16px;
+}
+
+.remind-item .muted {
+  grid-column: 2;
+  font-size: 13px;
+}
+
+.remind-sheet .cta {
+  min-height: 52px;
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.previsit-check__group h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.previsit-check__group h3 span {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  font-size: 12px;
 }

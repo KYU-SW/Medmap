@@ -18,8 +18,16 @@ describe("symptomOptions", () => {
 
 describe("onset dates", () => {
   it("formats the stated onset with its calendar date", () => {
-    expect(formatOnset("어제부터", "2026-10-01")).toBe("어제부터 (10월 1일)");
+    expect(formatOnset("어제부터", "2026-10-01")).toBe("10월 1일부터");
+    expect(formatOnset("오늘 아침", "2026-11-11")).toBe("11월 11일 아침");
+    expect(formatOnset("3일 전부터", "2026-11-08")).toBe("11월 8일부터");
+    expect(formatOnset("2일 전 저녁부터", "2026-11-08")).toBe("11월 8일 저녁부터");
+    expect(formatOnset("아침", "2026-11-17")).toBe("11월 17일 아침");
+    expect(formatOnset("지난주 화요일", "2026-11-04")).toBe("11월 4일");
+    expect(formatOnset("11월 3일부터", "2026-11-03")).toBe("11월 3일부터");
     expect(formatOnset("2주 전부터", null)).toBe("2주 전부터");
+    expect(formatOnset("2주 전부터", null, "2026-11-17T10:00:00")).toBe("2주 전부터 (11월 17일 기록 기준)");
+    expect(formatOnset("1달", null, "2026-11-17T10:00:00")).toBe("1달");
     expect(formatOnset(null, "2026-10-01")).toBeNull();
   });
 

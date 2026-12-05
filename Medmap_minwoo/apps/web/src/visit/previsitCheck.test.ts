@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSymptomEpisodes } from "../symptomEpisodes";
 import { record, symptom } from "../testRecords";
 import { buildVisitSummary } from "../visitSummary";
-import { checkAgainstPrevisit } from "./previsitCheck";
+import { byRank, checkAgainstPrevisit } from "./previsitCheck";
 
 const records = [
   record("a", "2026-12-01T09:00:00.000Z", [symptom("두통"), symptom("가슴 답답함"), symptom("기침")],
@@ -33,6 +33,16 @@ describe("checkAgainstPrevisit", () => {
     expect(state(items)["가슴 답답함"][0]).toBe("talked");
     expect(state(items)["흉통"][0]).toBe("talked");
     expect(state(items)["페니실린"]).toEqual(["unsaid", false]);
+  });
+
+  it("puts allergies, then danger signs, then severe symptoms, then medicines, then the rest", () => {
+    const more = [...records, record("c", "2026-12-03T09:00:00.000Z", [symptom("복통", { severity: "심함", trend: "worsening" })])];
+    const items = checkAgainstPrevisit(buildVisitSummary(more, buildSymptomEpisodes(more)), "", "", false);
+    const order = [...items].sort(byRank).map((item) => item.name);
+    expect(order[0]).toBe("페니실린");
+    expect(order.indexOf("흉통")).toBeLessThan(order.indexOf("복통"));
+    expect(order.indexOf("복통")).toBeLessThan(order.indexOf("혈압약"));
+    expect(order.indexOf("혈압약")).toBeLessThan(order.indexOf("기침"));
   });
 
   it("has nothing to check without records", () => {

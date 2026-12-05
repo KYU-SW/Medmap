@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
 import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
-import { checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
+import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
+import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
 import { loadVad, type VadStream } from "./vad";
@@ -30,6 +30,8 @@ const KEEP_AUDIO = typeof localStorage !== "undefined" && localStorage.getItem("
  * the speaker of each window and the last piece are left. The group nearer the patient's sample is the patient. */
 // 2026-12-05 phone: 2 threads cleanup 26-66 s, 1 thread 31-61 s with live captions no better (21.3% vs 12.0%).
 const AHEAD_THREADS = 2;
+// About how long after a word is said it shows in the built-in recognizer's guess, in samples.
+const WORD_LAG = 8_000;
 const runKey = (ranges: Array<[number, number]>) => ranges.map(([start, end]) => `${start}:${end}`).join(",");
 
 function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Float32Array) {
@@ -37,21 +39,44 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
   let length = 0;
   let asked = 0; // finished pieces whose voices are on their way
   const voices = new Map<string, Promise<Float32Array | null>>();
-  const voiceAt = (start: number, end: number) => {
+  const voiceAt = (start: number, end: number, urgent = false) => {
     const key = `${start}:${end}`;
     let voice = voices.get(key);
     if (!voice) {
-      voice = voiceOf(audio.slice(start, end)).catch(() => null);
+      voice = voiceOf(audio.slice(start, end), urgent).catch(() => null);
       voices.set(key, voice);
     }
     return voice;
   };
+  // Voices already worked out, by where they are in the talk, for who said each live caption word (speakerAt).
+  type Heard = { start: number; end: number; voice: Float32Array };
+  const heardPieces: Heard[] = [];
+  const heardWindows: Heard[] = [];
   const ask = (segments: Array<[number, number]>, upTo: number) => {
     for (; asked < upTo; asked += 1) {
       const [start, end] = segments[asked];
-      void voiceAt(start, end).then((voice) => { latest = liveSpeaker(voice, audio.subarray(start, end), patientSample); });
-      for (const [from, to] of voiceWindows(start, end)) void voiceAt(from, to);
+      void voiceAt(start, end, true).then((voice) => {
+        latest = liveSpeaker(voice, audio.subarray(start, end), patientSample);
+        if (voice) heardPieces.push({ start, end, voice });
+      });
+      for (const [from, to] of voiceWindows(start, end)) {
+        void voiceAt(from, to).then((voice) => { if (voice) heardWindows.push({ start: from, end: to, voice }); });
+      }
     }
+  };
+  // The two voice groups from the pieces heard so far (over a second long), worked out again when there are more.
+  let groups: { centers: [Float32Array, Float32Array]; patient: 0 | 1 } | null = null;
+  let groupedFrom = 0;
+  const speakerOf = ({ start, end, voice }: Heard): LiveSpeaker => {
+    const long = heardPieces.filter((piece) => piece.end - piece.start >= 16_000);
+    if (long.length < 2) return liveSpeaker(voice, audio.subarray(start, end), patientSample);
+    if (long.length !== groupedFrom) {
+      const centers = voiceCenters(long.map((piece) => piece.voice), long.map((piece) => (piece.end - piece.start) / 16_000));
+      groups = { centers, patient: cosine(centers[0], patientSample) >= cosine(centers[1], patientSample) ? 0 : 1 };
+      groupedFrom = long.length;
+    }
+    const group = cosine(voice, groups!.centers[0]) >= cosine(voice, groups!.centers[1]) ? 0 : 1;
+    return group === groups!.patient ? "patient" : "doctor";
   };
   let latest: LiveSpeaker = "unsure";
   let pushing: Promise<void> = Promise.resolve();
@@ -101,6 +126,20 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
   return {
     /** Who spoke in the last finished piece, for the live captions. */
     latest: () => latest,
+    /** How much of the talk has come in, in samples. */
+    heardLength: () => length,
+    /** Who was speaking at this sample, from the nearest 1.5 s window around it, else the piece it is in (or one
+     * within 0.5 s, for a word said just before a pause); unsure while nothing there has a voice yet. */
+    speakerAt(at: number): LiveSpeaker {
+      let best: Heard | undefined;
+      for (const window of heardWindows) {
+        if (window.start <= at && at < window.end
+          && (!best || Math.abs((window.start + window.end) / 2 - at) < Math.abs((best.start + best.end) / 2 - at))) best = window;
+      }
+      best ??= heardPieces.find((piece) => piece.start <= at && at < piece.end)
+        ?? heardPieces.find((piece) => piece.start - 8_000 <= at && at < piece.end + 8_000);
+      return best ? speakerOf(best) : "unsure";
+    },
     push(chunk: Float32Array) {
       if (length + chunk.length > audio.length) {
         const bigger = new Float32Array(audio.length * 2);
@@ -194,29 +233,100 @@ function joinLines(speakers: Speaker[], texts: string[]): Line[] {
   return lines;
 }
 
+const MIC_ICON = (
+  <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+    <rect x="9" y="2" width="6" height="12" rx="3" /><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4" />
+  </svg>
+);
+
 const STATE_MARK = { talked: "✓ 이야기함", unsaid: "이야기하지 않음", denied: "진료 중에 없다고 함" } as const;
 
-/** Before-the-visit items: unsaid important ones first, then other unsaid, then "없다고 함", then the covered. */
+const KIND_LABEL = { 알레르기: "알레르기", "위험 신호": "증상", 증상: "증상", 복용약: "복용약" } as const;
+const TOP = 5;
+
+function CheckRow({ item }: { item: CheckItem }) {
+  return (
+    <li className={`check-item check-item--${item.state}${item.important ? " check-item--important" : ""}`}>
+      {/* under an "아직 이야기하지 않은" heading the state goes without saying; only a danger sign gets a tag */}
+      {(item.state !== "unsaid" || item.kind === "위험 신호") && (
+        <span className="check-item__state">{item.state === "unsaid" ? "위험 신호" : STATE_MARK[item.state]}</span>
+      )}
+      <strong>{item.name}</strong> <span className="muted">{item.note}</span>
+    </li>
+  );
+}
+
+/** Up to five rows, the rest behind a button (2026-12-05 user: never list everything from top to bottom). */
+function TopRows({ items, more }: { items: CheckItem[]; more: string }) {
+  const sorted = [...items].sort(byRank);
+  const rest = sorted.slice(TOP);
+  return (
+    <>
+      <ul>{sorted.slice(0, TOP).map((item) => <CheckRow key={item.kind + item.name} item={item} />)}</ul>
+      {rest.length > 0 && (
+        <details className="previsit-check__more">
+          <summary>{more} {rest.length}개 더 보기</summary>
+          <ul>{rest.map((item) => <CheckRow key={item.kind + item.name} item={item} />)}</ul>
+        </details>
+      )}
+    </>
+  );
+}
+
+/** Before-the-visit items: what is still unsaid, split into 증상 / 복용약 / 알레르기, most important first; what was
+ * already said folded at the bottom (2026-12-05 user request). */
 function PrevisitCheck({ items, live }: { items: CheckItem[]; live: boolean }) {
   if (items.length === 0) return null;
-  const order = (item: CheckItem) => (item.state === "unsaid" ? (item.important ? 0 : 1) : item.state === "denied" ? 2 : 3);
-  const sorted = [...items].sort((a, b) => order(a) - order(b));
+  const said = items.filter((item) => item.state !== "unsaid");
   const unsaid = items.filter((item) => item.state === "unsaid");
+  const groups = (["알레르기", "증상", "복용약"] as const)
+    .map((label) => [label, unsaid.filter((item) => KIND_LABEL[item.kind] === label)] as const)
+    .filter(([, group]) => group.length > 0);
   return (
     <section className="previsit-check" aria-label="진료 전 기록 확인">
-      <h2>{live ? "진료 전에 기록한 것" : "진료 전 기록과 비교"}</h2>
-      {!live && (unsaid.length > 0
-        ? <p className={unsaid.some((item) => item.important) ? "severe-notice" : "muted"}>진료 전에 기록했지만 진료 중에 이야기하지 않은 것이 {unsaid.length}개 있습니다. 필요하면 의사에게 다시 물어보세요.</p>
-        : <p className="muted">진료 전에 기록한 것을 모두 이야기했습니다.</p>)}
+      <div className="previsit-check__head">
+        <h2>{live ? "진료 전에 기록한 것" : "진료 전 기록과 비교"}</h2>
+        <span>{items.length}개 중 {said.length}개 이야기함</span>
+      </div>
+      <div className="previsit-check__bar" aria-hidden="true"><span style={{ width: `${(said.length / items.length) * 100}%` }} /></div>
+      {!live && unsaid.some((item) => item.important) && <p className="severe-notice">꼭 말해야 할 것을 이야기하지 않았습니다. 의사에게 다시 물어보세요.</p>}
+      {groups.map(([label, group]) => (
+        <div key={label} className="previsit-check__group">
+          <h3>아직 이야기하지 않은 {label} <span>{group.length}</span></h3>
+          <TopRows items={group} more={label} />
+        </div>
+      ))}
+      {said.length > 0 && (
+        <details className="previsit-check__more">
+          <summary>이야기한 것 {said.length}개 보기</summary>
+          <ul>{said.map((item) => <CheckRow key={item.kind + item.name} item={item} />)}</ul>
+        </details>
+      )}
+    </section>
+  );
+}
+
+/** Shown when the 진료 대화 screen opens: the few things not to leave out, most important first (2026-12-05). */
+function RemindSheet({ items, onClose }: { items: CheckItem[]; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => { if (!dialog.current?.open) dialog.current?.showModal(); }, []);
+  const top = [...items].sort(byRank).slice(0, TOP);
+  return (
+    <dialog ref={dialog} className="remind-sheet" aria-labelledby="remind-title" onClose={onClose}>
+      <h2 id="remind-title">진료 때 꼭 말하세요</h2>
+      <p className="muted">기록한 것 중 의사가 먼저 알아야 할 것부터 골랐어요.</p>
       <ul>
-        {sorted.map((item) => (
-          <li key={item.kind + item.name} className={`check-item check-item--${item.state}${item.important ? " check-item--important" : ""}`}>
-            <span className="check-item__state">{STATE_MARK[item.state]}</span>
-            <strong>{item.name}</strong> <span className="muted">{item.kind} · {item.note}</span>
+        {top.map((item) => (
+          <li key={item.kind + item.name} className={`remind-item remind-item--${item.kind === "알레르기" || item.kind === "위험 신호" ? "alert" : "plain"}`}>
+            <span className="remind-item__kind">{item.kind}</span>
+            <strong>{item.name}</strong>
+            {item.note && <span className="muted">{item.note}</span>}
           </li>
         ))}
       </ul>
-    </section>
+      {items.length > TOP && <p className="muted">나머지 {items.length - TOP}개는 녹음 중 화면에서 볼 수 있어요.</p>}
+      <form method="dialog"><button className="cta" type="submit">확인했어요</button></form>
+    </dialog>
   );
 }
 
@@ -267,14 +377,17 @@ function TalkResult({ talk, onSwap }: { talk: Talk; onSwap: () => void }) {
           ))}
         </ol>
       </details>
-      <p className="muted">누가 말했는지는 목소리로 자동으로 나눈 것이라 틀릴 수 있습니다.</p>
-      <button className="button--secondary" type="button" onClick={onSwap}>의사와 환자가 거꾸로 됐어요 · 바꾸기</button>
+      <div className="talk-swap">
+        <span>누가 말했는지는 목소리로 나눈 것이라 틀릴 수 있어요.</span>
+        <button className="text-button" type="button" onClick={onSwap}>의사·환자 바꾸기</button>
+      </div>
     </div>
   );
 }
 
 export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const [phase, setPhase] = useState<Phase>("intro");
+  const [reminded, setReminded] = useState(false);
   const [message, setMessage] = useState("");
   const [live, setLive] = useState<Utterance[]>([]);
   const [talks, setTalks] = useState<Talk[]>(loadTalks);
@@ -290,6 +403,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   // the screen used before was far off what was said). Each finished segment keeps who was speaking when it came.
   const device = useRef<{ remove: () => Promise<void> } | null>(null);
   const [captions, setCaptions] = useState<Array<{ speaker: LiveSpeaker; text: string }>>([]);
+  const redraw = useRef<number | null>(null);
   // Everything heard, sample then talk, kept in memory until the final pass (and on the phone only with KEEP_AUDIO).
   const rawAudio = useRef<Float32Array[][]>([]);
 
@@ -356,8 +470,11 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   async function finishSample(chunks: Float32Array[]) {
     if (!capture.current) return;
     capture.current.stop();
-    const speech = trimSilence(joinChunks(chunks));
-    const voice = hasSpeech(speech) && speech.length >= 2 * 16_000 ? await model.current!(speech) : null;
+    // Speech is judged on the whole 6 s: trimmed, a sample spoken without a pause had no quiet left to compare with
+    // and was taken for silence (2026-12-05, role-play v3).
+    const heard = joinChunks(chunks);
+    const speech = trimSilence(heard);
+    const voice = hasSpeech(heard) && speech.length >= 2 * 16_000 ? await model.current!(speech) : null;
     if (!voice) {
       setPhase("intro");
       setMessage("목소리가 잘 들리지 않았습니다. 조용한 곳에서 다시 말해 주세요.");
@@ -379,11 +496,34 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       try {
         await DeviceStt.start();
         const tags: LiveSpeaker[] = [];
+        // Each word with where in the talk it first showed in the recognizer's guess (WORD_LAG before, as the guess
+        // comes a little after the word is said); its speaker is asked again on every redraw (captionLines).
+        const sentences: Array<Array<{ text: string; at: number }>> = [];
+        let guess: Array<{ text: string; at: number }> = [];
+        (window as unknown as { __liveWords?: unknown }).__liveWords = sentences; // read by the phone test (visit_talk.py)
+        const draw = () => {
+          const talk = tracker.current;
+          if (talk) setCaptions(captionLines([...sentences, guess], (at) => talk.speakerAt(at)));
+        };
         device.current = await DeviceStt.addListener("caption", ({ segments = [], current = "" }) => {
-          const who = tracker.current?.latest() ?? utterances.current.at(-1)?.live ?? "unsure";
-          while (tags.length < segments.length) tags.push(who);
-          setCaptions([...segments.map((text, i) => ({ speaker: tags[i], text })), ...(current ? [{ speaker: who, text: current }] : [])]);
+          const talk = tracker.current;
+          if (!talk) {
+            const who = utterances.current.at(-1)?.live ?? "unsure";
+            while (tags.length < segments.length) tags.push(who);
+            setCaptions([...segments.map((text, i) => ({ speaker: tags[i], text })), ...(current ? [{ speaker: who, text: current }] : [])]);
+            return;
+          }
+          const now = Math.max(0, talk.heardLength() - WORD_LAG);
+          let before = guess;
+          while (sentences.length < segments.length) { // a finished sentence keeps the times its words showed up at
+            const words = segments[sentences.length].split(/\s+/).filter(Boolean);
+            sentences.push(words.map((text, i) => ({ text, at: before[i]?.at ?? before.at(-1)?.at ?? now })));
+            before = [];
+          }
+          guess = current.split(/\s+/).filter(Boolean).map((text, i) => ({ text, at: before[i]?.at ?? now }));
+          draw();
         });
+        redraw.current = window.setInterval(draw, 1000); // voices worked out since move words to the right speaker
       } catch {
         device.current = null; // the small whisper model captions instead
       }
@@ -405,6 +545,8 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   }
 
   function stopDevice() {
+    if (redraw.current !== null) window.clearInterval(redraw.current);
+    redraw.current = null;
     if (!device.current) return;
     void device.current.remove();
     device.current = null;
@@ -502,15 +644,36 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     <section className="visit-talk" aria-label="진료 대화">
       {(phase === "intro" || phase === "result") && (
         <>
-          <p className="lead">진료 중 대화를 녹음해 의사가 한 말과 내가 한 말을 나눠 정리합니다. 녹음 전에 의료진에게 녹음해도 되는지 먼저 물어봐 주세요.</p>
-          <button className="cta" type="button" onClick={() => void recordSample()}>진료 대화 녹음 시작</button>
-          <p className="muted">시작하면 먼저 환자분 목소리를 6초 듣습니다. "오늘 ○○ 때문에 왔어요"처럼 편하게 말해 주세요.</p>
+          {phase === "intro" && !reminded && summary && (() => {
+            const items = checkAgainstPrevisit(summary, "", "", false);
+            return items.length > 0 && <RemindSheet items={items} onClose={() => setReminded(true)} />;
+          })()}
+          {phase === "intro" && <div className="talk-intro">
+            <h2>진료 중 대화를 정리해 드려요</h2>
+            <ol className="how-to">
+              <li><strong>녹음해도 되는지 먼저 묻기</strong><span>의료진에게 대화를 녹음해도 되는지 물어봐 주세요.</span></li>
+              <li><strong>내 목소리 6초 들려주기</strong><span>"오늘 ○○ 때문에 왔어요"처럼 편하게 말하면, 의사 목소리와 구분하는 데 씁니다.</span></li>
+              <li><strong>진료가 끝나면 정리하기</strong><span>의사가 한 말은 약·검사·다시 올 때로, 내가 한 말은 증상으로 나눠 정리합니다.</span></li>
+            </ol>
+          </div>}
+          <button className="cta" type="button" onClick={() => void recordSample()}>{MIC_ICON}진료 대화 녹음 시작</button>
         </>
       )}
       {message && <p className="muted" role="status">{message}</p>}
-      {phase === "sample" && <p className="lead" role="status">환자분이 말해 주세요… (6초)</p>}
+      {phase === "sample" && (
+        <div className="talk-sample" role="status">
+          <span className="rec-dot" aria-hidden="true" />
+          <strong>지금 말해 주세요</strong>
+          <span>"오늘 ○○ 때문에 왔어요"처럼 6초 정도</span>
+        </div>
+      )}
       {(phase === "recording" || phase === "finishing") && (
         <>
+          <div className="talk-status" role="status">
+            <span className="rec-dot" aria-hidden="true" />
+            {phase === "recording" ? "녹음 중" : "정리 중"}
+            <span className="talk-status__hint">화면 글은 미리 보기예요. 끝나면 다시 정확하게 정리합니다.</span>
+          </div>
           {/* Live: rough captions, so only "came up" is shown; a denial waits for the accurate pass. Unsure lines count as the doctor's. */}
           <PrevisitCheck live items={checkAgainstPrevisit(summary,
             shownLive.filter((item) => item.speaker === "patient").map((item) => item.text).join(" "),
@@ -523,8 +686,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
               </li>
             ))}
           </ol>
-          <p className="muted">화면의 글과 누가 말했는지는 대충 보여 주는 것입니다. 끝나면 정확하게 다시 정리합니다.</p>
-          {phase === "recording" && <button className="cta" type="button" onClick={() => void finishTalk()}>진료 끝 · 정리하기</button>}
+          {phase === "recording" && <button className="cta cta--stop" type="button" onClick={() => void finishTalk()}><span className="stop-square" aria-hidden="true" />진료 끝 · 정리하기</button>}
         </>
       )}
       {shown && <TalkResult talk={shown} onSwap={() => swapSpeakers(shown)} />}
@@ -535,7 +697,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
             {talks.map((talk) => (
               <li key={talk.id}>
                 <button className="button--secondary" type="button" onClick={() => { setShown(talk); setPhase("result"); }}>
-                  {new Intl.DateTimeFormat("ko-KR", { dateStyle: "medium", timeStyle: "short" }).format(new Date(talk.createdAt))}
+                  {new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(talk.createdAt))}
                 </button>
                 <button className="button--delete" type="button" onClick={() => removeTalk(talk.id)}>삭제</button>
               </li>

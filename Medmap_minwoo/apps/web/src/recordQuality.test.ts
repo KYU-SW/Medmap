@@ -12,7 +12,7 @@ describe("record quality", () => {
     ];
     const episodes = buildSymptomEpisodes(records);
     expect(episodes[0].statedOnsetDate).toBe("2026-10-01");
-    expect(visitSummaryText(buildVisitSummary(records, episodes)!)).toContain("시작: 어제부터 (10월 1일)");
+    expect(visitSummaryText(buildVisitSummary(records, episodes)!)).toContain("시작: 10월 1일부터");
   });
 
   it("orders moderate severity between mild and severe", () => {

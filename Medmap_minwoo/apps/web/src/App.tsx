@@ -46,7 +46,7 @@ import { AI_MESSAGES, runAiAssist, type AiState } from "./intake/aiAssist";
 import { applyListChanges, describeChanges, factChanges, spokenNumbersToDigits, type FactChange } from "./transcriptCheck";
 import type { PluginListenerHandle } from "@capacitor/core";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "./speechAudio";
-import { buildSymptomEpisodes } from "./symptomEpisodes";
+import { buildSymptomEpisodes, severityValue, type SymptomEpisode } from "./symptomEpisodes";
 import { buildVisitSummary, episodePeriod, profileText, visitSummaryText, wasUrgent } from "./visitSummary";
 import {
   createRecordGroup,
@@ -254,6 +254,7 @@ function DoctorSummary({ text }: { text: string }) {
 
 export default function App() {
   const [status, setStatus] = useState<Status>("idle");
+  const [showAllEpisodes, setShowAllEpisodes] = useState(false);
   const [transcript, setTranscript] = useState("");
   const [message, setMessage] = useState("버튼을 누르고 증상을 말해 주세요.");
   const [intake, setIntake] = useState<IntakeResult | null>(null);
@@ -1060,10 +1061,52 @@ export default function App() {
   const shownDayEntries = timeline.filter((entry) => dayKey(entry.createdAt) === shownDay);
   const todayKey = dayKey(new Date());
   const activeEpisodes = symptomEpisodes.filter((episode) => episode.status === "active");
+  const episodeDays = [...activeEpisodes.reduce((days, episode) => {
+    const period = episodePeriod(episode);
+    return days.set(period, [...(days.get(period) ?? []), episode.name]);
+  }, new Map<string, string[]>())];
   const moveMonth = (offset: number) =>
     setCalendarMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + offset, 1));
   const profile = recordGroups.find((group) => group.id === currentRecordGroupId)?.profile ?? {};
   const visitSummary = buildVisitSummary(visibleRecords, symptomEpisodes, profile);
+  // Summary: the five most pressing current symptoms in sight, the rest one tap away (2026-12-05 user request).
+  // Danger signs first, then worsening, then the worst severity, then the latest started.
+  const pressing = (symptom: SymptomEpisode) =>
+    (wasUrgent(symptom) ? 4 : 0) + (symptom.latestTrend === "worsening" ? 2 : 0) + (severityValue(symptom.peakSeverity) ?? 0);
+  const summaryActive = (visitSummary?.symptoms ?? []).filter((symptom) => symptom.status === "active")
+    .map((symptom, index) => ({ symptom, index }))
+    .sort((a, b) => pressing(b.symptom) - pressing(a.symptom) || a.index - b.index)
+    .map(({ symptom }) => symptom);
+  const summaryTop = summaryActive.slice(0, 5);
+  const summaryRest = summaryActive.slice(5);
+  const summaryRow = (symptom: SymptomEpisode) => (
+    <li key={`summary-${symptom.id}`} className="symptom-row">
+      {/* folded to one line so ten symptoms fit on a screen; tap opens the details (2026-12-05) */}
+      <details>
+      <summary className="symptom-row__head">
+        <strong>{symptom.name}</strong>
+        {symptom.latestTrend && (
+          <span className={`trend trend--${TREND_BADGE[symptom.latestTrend].tone}`}>
+            {TREND_BADGE[symptom.latestTrend].label}
+          </span>
+        )}
+        <span className="symptom-row__brief">
+          {[symptom.bodySite, formatOnset(symptom.statedOnset, symptom.statedOnsetDate, symptom.statedOnsetAt), symptom.peakSeverity].filter(Boolean).join(" · ")}
+        </span>
+      </summary>
+      <dl className="facts">
+        {symptom.bodySite && <div><dt>부위</dt><dd>{symptom.bodySite}</dd></div>}
+        <div><dt>시작</dt><dd>{formatOnset(symptom.statedOnset, symptom.statedOnsetDate, symptom.statedOnsetAt) || "확인되지 않음"}</dd></div>
+        <div><dt>가장 심한 정도</dt><dd>{symptom.peakSeverity || "확인되지 않음"}</dd></div>
+        {tracksFrequency(symptom.name) && symptom.frequencies.length > 0 && (
+          <div><dt>횟수</dt><dd>{symptom.frequencies.join(", ")}</dd></div>
+        )}
+        {symptom.details.length > 0 && <div><dt>특징</dt><dd>{symptom.details.join(", ")}</dd></div>}
+        <div><dt>기록</dt><dd>{symptom.recordCount}회</dd></div>
+      </dl>
+      </details>
+    </li>
+  );
   const step = view === "record" ? 1 : view === "review" ? 2 : view === "summary" ? 3 : 0;
   // The doctor's "come back if…" from a recent visit, met by what is being recorded now (2026-12-03).
   const followUps = view === "review" && intake
@@ -1163,6 +1206,7 @@ export default function App() {
 
   function printVisitSummary() {
     setSummaryMessage("인쇄 화면에서 대상을 PDF로 저장으로 선택해 주세요.");
+    document.querySelectorAll(".visit-summary-symptoms details").forEach((item) => { (item as HTMLDetailsElement).open = true; });
     window.print();
   }
 
@@ -1244,11 +1288,19 @@ export default function App() {
               )}
             </div>
             {activeEpisodes.length > 0 ? (
-              <ul className="chips">
-                {activeEpisodes.map((episode) => (
-                  <li key={episode.id}><strong>{episode.name}</strong> {episodePeriod(episode)}</li>
-                ))}
-              </ul>
+              <>
+                {/* one line per start day, so ten symptoms read as two or three lines (2026-12-05) */}
+                <ul className="episode-days">
+                  {episodeDays.slice(0, showAllEpisodes ? undefined : 3).map(([period, names]) => (
+                    <li key={period}><span>{period}</span><strong>{names.join(" · ")}</strong></li>
+                  ))}
+                </ul>
+                {episodeDays.length > 3 && (
+                  <button className="text-button" type="button" onClick={() => setShowAllEpisodes((open) => !open)}>
+                    {showAllEpisodes ? "접기" : `${episodeDays.slice(3).reduce((sum, [, names]) => sum + names.length, 0)}개 더 보기`}
+                  </button>
+                )}
+              </>
             ) : (
               latestEntry ? <p className="muted">진행 중인 증상이 없습니다.</p> : (
                 <ol className="how-to">
@@ -1912,33 +1964,18 @@ export default function App() {
               )}
               <div className="visit-summary-symptoms">
                 <strong>지금 있는 증상</strong>
-                {visitSummary.symptoms.every((symptom) => symptom.status !== "active") && (
+                {summaryActive.length === 0 && (
                   <p className="empty-result">지금 있는 증상이 없습니다.</p>
                 )}
-                <ul className="symptom-list">
-                  {visitSummary.symptoms.filter((symptom) => symptom.status === "active").map((symptom) => (
-                    <li key={`summary-${symptom.id}`} className="symptom-row">
-                      <div className="symptom-row__head">
-                        <strong>{symptom.name}</strong>
-                        {symptom.latestTrend && (
-                          <span className={`trend trend--${TREND_BADGE[symptom.latestTrend].tone}`}>
-                            {TREND_BADGE[symptom.latestTrend].label}
-                          </span>
-                        )}
-                      </div>
-                      <dl className="facts">
-                        {symptom.bodySite && <div><dt>부위</dt><dd>{symptom.bodySite}</dd></div>}
-                        <div><dt>시작</dt><dd>{formatOnset(symptom.statedOnset, symptom.statedOnsetDate) || "확인되지 않음"}</dd></div>
-                        <div><dt>가장 심한 정도</dt><dd>{symptom.peakSeverity || "확인되지 않음"}</dd></div>
-                        {tracksFrequency(symptom.name) && symptom.frequencies.length > 0 && (
-                          <div><dt>횟수</dt><dd>{symptom.frequencies.join(", ")}</dd></div>
-                        )}
-                        {symptom.details.length > 0 && <div><dt>특징</dt><dd>{symptom.details.join(", ")}</dd></div>}
-                        <div><dt>기록</dt><dd>{symptom.recordCount}회</dd></div>
-                      </dl>
-                    </li>
-                  ))}
+                <ul className="symptom-list symptom-list--folded">
+                  {summaryTop.map(summaryRow)}
                 </ul>
+                {summaryRest.length > 0 && (
+                  <details className="summary-more">
+                    <summary>나머지 증상 {summaryRest.length}개 더 보기</summary>
+                    <ul className="symptom-list symptom-list--folded">{summaryRest.map(summaryRow)}</ul>
+                  </details>
+                )}
                 {visitSummary.symptoms.some((symptom) => symptom.status === "resolved") && (
                   <>
                     <strong className="resolved-title">사라진 증상</strong>
@@ -2114,8 +2151,14 @@ export default function App() {
             <span><i className="calendar__swatch" />증상 기간</span>
           </p>
           {symptomEpisodes.length > 0 && (
+            // folded: 18 lines pushed the day's records far down (2026-12-05 user request)
+            <details className="summary-more episode-fold">
+              <summary>
+                증상 기간 보기 · 진행 중 {symptomEpisodes.filter((episode) => episode.status === "active").length}개
+                {symptomEpisodes.some((episode) => episode.status !== "active") && ` · 끝남 ${symptomEpisodes.filter((episode) => episode.status !== "active").length}개`}
+              </summary>
             <ul className="episode-lines">
-              {symptomEpisodes.map((episode) => (
+              {[...symptomEpisodes].sort((a, b) => Number(a.status !== "active") - Number(b.status !== "active")).map((episode) => (
                 <li key={episode.id}>
                   <strong>{episode.name}</strong>
                   <span className={`episode-status episode-status--${episode.status}`}>
@@ -2128,6 +2171,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
+            </details>
           )}
         </section>
         <section className="timeline" aria-label="선택한 날의 기록">
@@ -2144,7 +2188,8 @@ export default function App() {
               {entry.symptoms.length === 0 ? (
                 <p>확인된 증상이 없습니다.</p>
               ) : (
-                <ul className="symptom-list">
+                // one line each, unknown parts left out: a day's ten cards filled several screens (2026-12-05 user request)
+                <ul className="symptom-list symptom-list--folded">
                   {presentFirst(entry.symptoms).map(([symptom, index]) => (
                     <li key={`${entry.id}-${symptom.name}-${index}`} className="symptom-row">
                       <div className="symptom-row__head">
@@ -2152,15 +2197,13 @@ export default function App() {
                         <span className={`trend trend--${symptom.tone}`}>
                           {TONE_MARK[symptom.tone]} {CHANGE_LABEL[symptom.change] ?? symptom.change}
                         </span>
+                        {symptom.status === "present" && (
+                          <span className="symptom-row__brief">
+                            {[detailedSite(symptom.body_site) && symptom.body_site, formatOnset(symptom.onset, symptom.onset_date, entry.createdAt),
+                              symptom.severity, tracksFrequency(symptom.name) && symptom.frequency].filter(Boolean).join(" · ")}
+                          </span>
+                        )}
                       </div>
-                      {symptom.status === "present" && (
-                        <dl className="facts">
-                          {detailedSite(symptom.body_site) && <div><dt>부위</dt><dd>{symptom.body_site}</dd></div>}
-                          <div><dt>시작</dt><dd>{formatOnset(symptom.onset, symptom.onset_date) || "확인되지 않음"}</dd></div>
-                          <div><dt>정도</dt><dd>{symptom.severity || "확인되지 않음"}</dd></div>
-                          {tracksFrequency(symptom.name) && symptom.frequency && <div><dt>횟수</dt><dd>{symptom.frequency}</dd></div>}
-                        </dl>
-                      )}
                     </li>
                   ))}
                 </ul>
@@ -2212,7 +2255,7 @@ export default function App() {
                         <strong>{symptom.name}</strong>
                         {` · ${symptom.status === "present" ? "있음" : symptom.status === "absent" ? "없음" : "확실하지 않음"}`}
                         {detailedSite(symptom.body_site) && ` · 부위: ${symptom.body_site}`}
-                        {symptom.status === "present" && ` · 시작: ${formatOnset(symptom.onset, symptom.onset_date) || "확인되지 않음"}`}
+                        {symptom.status === "present" && ` · 시작: ${formatOnset(symptom.onset, symptom.onset_date, record.createdAt) || "확인되지 않음"}`}
                         {symptom.status === "present" && ` · 정도: ${symptom.severity || "확인되지 않음"}`}
                         {symptom.status === "present" && symptom.trend && ` · 변화: ${symptom.trend === "improving" ? "호전 중" : symptom.trend === "worsening" ? "악화 중" : "변화 없음"}`}
                         {tracksFrequency(symptom.name) && symptom.status === "present" && symptom.frequency && ` · 횟수: ${symptom.frequency}`}

@@ -335,3 +335,26 @@ export function sortDoctorNotes(lines: string[]): DoctorNotes {
   }
   return notes;
 }
+
+/** The live caption words as lines by speaker (2026-12-05: the whole caption sentence took the speaker of the last
+ * finished piece, right 40.5% of the time on the 7 role-play recordings). Each word has the sample where it first
+ * showed in the recognizer's guess; who spoke there is asked again on every redraw, so a voice worked out later still
+ * moves the word. A word with no speaker yet goes with the word before (or after), one word alone between two of
+ * the other speaker goes with them, and a line also ends where the recognizer ended a sentence. */
+export function captionLines(
+  sentences: Array<Array<{ text: string; at: number }>>,
+  speakerAt: (at: number) => LiveSpeaker,
+): Array<{ speaker: LiveSpeaker; text: string }> {
+  const words = sentences.flatMap((sentence, index) => sentence.map((word, place) => ({ ...word, starts: place === 0 && index > 0 })));
+  const who = words.map((word) => speakerAt(word.at));
+  for (let i = 1; i < who.length; i += 1) if (who[i] === "unsure") who[i] = who[i - 1];
+  for (let i = who.length - 2; i >= 0; i -= 1) if (who[i] === "unsure") who[i] = who[i + 1];
+  for (let i = 1; i + 1 < who.length; i += 1) if (who[i - 1] === who[i + 1] && who[i] !== who[i - 1]) who[i] = who[i - 1];
+  const lines: Array<{ speaker: LiveSpeaker; text: string }> = [];
+  words.forEach((word, i) => {
+    const last = lines.at(-1);
+    if (last && last.speaker === who[i] && !word.starts) last.text += ` ${word.text}`;
+    else lines.push({ speaker: who[i], text: word.text });
+  });
+  return lines;
+}

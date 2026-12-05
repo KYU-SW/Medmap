@@ -6,7 +6,8 @@ import { fbank } from "./fbank.ts";
 
 ort.env.wasm.numThreads = 1;
 
-export type VoiceModel = (samples: Float32Array) => Promise<Float32Array | null>;
+/** urgent: ahead of the others waiting (the live captions need each piece's voice soon, its windows can wait). */
+export type VoiceModel = (samples: Float32Array, urgent?: boolean) => Promise<Float32Array | null>;
 
 export async function createVoiceModel(model: Uint8Array): Promise<VoiceModel> {
   const session = await ort.InferenceSession.create(model);
@@ -24,6 +25,7 @@ export async function createVoiceModel(model: Uint8Array): Promise<VoiceModel> {
   };
 }
 
+const WORKERS = 2;
 let loading: Promise<VoiceModel | null> | null = null;
 
 /** Loaded once; null when the file is not in this build or would not load. */
@@ -37,23 +39,45 @@ export function loadVoiceModel(): Promise<VoiceModel | null> {
         import("../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url"),
       ]);
       ort.env.wasm.wasmPaths = { wasm, mjs }; // vad.ts runs on the page with the same files
-      // In a worker, so its runs never hold up the page (and the audio it passes on) — see voiceWorker.ts.
-      const worker = new Worker(new URL("./voiceWorker.ts", import.meta.url), { type: "module" });
+      // In workers, so their runs never hold up the page (and the audio it passes on) — see voiceWorker.ts. Two of
+      // them, one request each at a time, urgent ones first (2026-12-05 phone: with one, the 1.5 s windows fell about
+      // 40 s behind by the end of a talk, and the live speakers of the last minute waited for them).
+      const workers = Array.from({ length: WORKERS }, () => new Worker(new URL("./voiceWorker.ts", import.meta.url), { type: "module" }));
+      const idle = [...workers];
       const waiting = new Map<number, { resolve: (voice: Float32Array | null) => void; reject: (error: Error) => void }>();
+      const queues: Array<Array<(worker: Worker) => void>> = [[], []];
       let next = 0;
-      worker.onmessage = ({ data }: MessageEvent<{ id: number; voice?: Float32Array | null; error?: string }>) => {
-        const call = waiting.get(data.id)!;
-        waiting.delete(data.id);
-        if (data.error) call.reject(new Error(data.error));
-        else call.resolve(data.voice ?? null);
+      const pump = () => {
+        while (idle.length > 0) {
+          const send = queues[0].shift() ?? queues[1].shift();
+          if (!send) return;
+          send(idle.pop()!);
+        }
       };
-      const ask = (message: object) => new Promise<Float32Array | null>((resolve, reject) => {
+      for (const worker of workers) {
+        worker.onmessage = ({ data }: MessageEvent<{ id: number; voice?: Float32Array | null; error?: string }>) => {
+          const call = waiting.get(data.id)!;
+          waiting.delete(data.id);
+          if (data.error) call.reject(new Error(data.error));
+          else call.resolve(data.voice ?? null);
+          idle.push(worker);
+          pump();
+        };
+      }
+      const post = (worker: Worker, message: object) => new Promise<Float32Array | null>((resolve, reject) => {
         const id = next++;
         waiting.set(id, { resolve, reject });
         worker.postMessage({ id, ...message });
       });
-      await ask({ bytes: new Uint8Array(await response.arrayBuffer()), paths: { wasm, mjs } });
-      return (samples) => ask({ samples });
+      const ask = (message: object, urgent = false) => new Promise<Float32Array | null>((resolve, reject) => {
+        queues[urgent ? 0 : 1].push((worker) => { post(worker, message).then(resolve, reject); });
+        pump();
+      });
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      idle.length = 0;
+      await Promise.all(workers.map((worker) => post(worker, { bytes, paths: { wasm, mjs } })));
+      idle.push(...workers);
+      return (samples, urgent) => ask({ samples }, urgent);
     } catch {
       return null;
     }

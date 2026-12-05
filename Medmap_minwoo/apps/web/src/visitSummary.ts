@@ -97,7 +97,7 @@ export function visitSummaryText(summary: VisitSummary): string {
   // Current symptoms first in full; resolved ones stay as one short line because their course still matters.
   const activeLines = summary.symptoms.filter((symptom) => symptom.status === "active").map((symptom) =>
     `- ${symptom.name}${symptom.bodySite ? `(${symptom.bodySite})` : ""}`
-      + `: 시작: ${formatOnset(symptom.statedOnset, symptom.statedOnsetDate) || "확인되지 않음"}`
+      + `: 시작: ${formatOnset(symptom.statedOnset, symptom.statedOnsetDate, symptom.statedOnsetAt) || "확인되지 않음"}`
       + ` / 가장 심한 정도: ${symptom.peakSeverity || "확인되지 않음"}`
       + (symptom.latestTrend
         ? ` / 최근 변화: ${symptom.latestTrend === "improving" ? "호전 중" : symptom.latestTrend === "worsening" ? "악화 중" : "변화 없음"}`

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
+import { type LiveSpeaker, captionLines, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
 import { fbank } from "./fbank";
 
 const RATE = 16_000;
@@ -125,5 +125,27 @@ describe("rolesLookSwapped", () => {
     expect(rolesLookSwapped(doctor, patient)).toBe(false);
     expect(rolesLookSwapped(patient, doctor)).toBe(true);
     expect(rolesLookSwapped("", doctor)).toBe(false);
+  });
+});
+
+describe("captionLines", () => {
+  const words = (text: string, from: number) => text.split(" ").map((word, i) => ({ text: word, at: from + i }));
+  // doctor speaks before 10, the patient from 10
+  const speakerAt = (at: number): LiveSpeaker => (at < 0 ? "unsure" : at < 10 ? "doctor" : "patient");
+
+  it("cuts one recognized sentence where the speaker changes", () => {
+    expect(captionLines([words("어디가 아프세요 배가 아파요", 8)], speakerAt)).toEqual([
+      { speaker: "doctor", text: "어디가 아프세요" },
+      { speaker: "patient", text: "배가 아파요" },
+    ]);
+  });
+
+  it("gives an unknown word the speaker next to it and ignores one odd word", () => {
+    expect(captionLines([words("네 그래요", -5), words("언제부터", 12)], speakerAt)).toEqual([
+      { speaker: "patient", text: "네 그래요" },
+      { speaker: "patient", text: "언제부터" },
+    ]);
+    const odd = (at: number): LiveSpeaker => (at === 2 ? "patient" : "doctor");
+    expect(captionLines([words("하나 둘 셋 넷", 0)], odd)).toEqual([{ speaker: "doctor", text: "하나 둘 셋 넷" }]);
   });
 });

@@ -12,6 +12,8 @@ export type SymptomEpisode = {
   endedAt: string | null;
   statedOnset: string | null;
   statedOnsetDate: string | null;
+  // when the onset was said: "2주 전" counts from that day (2026-12-05)
+  statedOnsetAt?: string;
   bodySite: string | null;
   peakSeverity: string | null;
   frequencies: string[];
@@ -21,7 +23,7 @@ export type SymptomEpisode = {
   details: string[];
 };
 
-function severityValue(severity: string | null): number | null {
+export function severityValue(severity: string | null): number | null {
   if (!severity) return null;
   if (severity === "경미함") return 0.25;
   if (severity === "중간") return 0.5;
@@ -57,6 +59,7 @@ function startEpisode(
     endedAt: null,
     statedOnset: symptom.onset,
     statedOnsetDate: symptom.onset_date ?? null,
+    statedOnsetAt: record.createdAt,
     bodySite: detailedSite(symptom.body_site),
     peakSeverity: symptom.severity,
     frequencies: symptom.frequency ? [symptom.frequency] : [],
@@ -94,6 +97,7 @@ export function buildSymptomEpisodes(records: StoredIntakeRecord[]): SymptomEpis
         if (!open.statedOnset && symptom.onset) {
           open.statedOnset = symptom.onset;
           open.statedOnsetDate = symptom.onset_date ?? null;
+          open.statedOnsetAt = record.createdAt;
         }
         continue;
       }

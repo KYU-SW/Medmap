@@ -27,10 +27,22 @@ export function detailedSite(site: string | null | undefined): string | null {
   return site && !DEFAULT_SITES.has(site) ? site : null;
 }
 
-export function formatOnset(onset: string | null | undefined, onsetDate?: string | null): string | null {
+// Words that count from the day the patient spoke ("오늘", "3일 전"): shown later they read as counting from today
+// (2026-12-05 user: "오늘 아침 (11월 11일)" seen on 12월 5일), so a known date replaces them.
+const RELATIVE_DAY = /오늘|방금|어젯밤|어제|그저께|그제|\d+\s*(?:시간|일|주|달|개월|년)\s*(?:전|째)|(?:지난|저번|이번)\s*주|[월화수목금토일]요일/g;
+
+export function formatOnset(onset: string | null | undefined, onsetDate?: string | null, recordedAt?: string | null): string | null {
   if (!onset) return null;
   const date = onsetDate?.match(/^\d{4}-(\d{2})-(\d{2})$/);
-  return date ? `${onset} (${Number(date[1])}월 ${Number(date[2])}일)` : onset;
+  if (date) {
+    const day = `${Number(date[1])}월 ${Number(date[2])}일`;
+    if (/\d+\s*월\s*\d+\s*일/.test(onset)) return onset;
+    const rest = onset.replace(RELATIVE_DAY, " ").replace(/\s+/g, " ").trim();
+    return !rest ? day : /^(?:부터|쯤|경|께)/.test(rest) ? day + rest : `${day} ${rest}`;
+  }
+  if (!recordedAt || onset.search(RELATIVE_DAY) < 0) return onset;
+  const said = new Date(recordedAt);
+  return `${onset} (${said.getMonth() + 1}월 ${said.getDate()}일 기록 기준)`;
 }
 
 // Whole-body symptoms or ones whose name already says where: no 부위 field on the review card (2026-11-11 user request,
