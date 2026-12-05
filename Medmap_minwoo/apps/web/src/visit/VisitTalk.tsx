@@ -28,6 +28,10 @@ const KEEP_AUDIO = typeof localStorage !== "undefined" && localStorage.getItem("
  * 3.5 minutes after a 1.5-minute talk when it all waited for the end): Silero speech pieces as the sound comes in,
  * the voice of every finished piece and of its 1.5 s windows (conversation.ts). At the end only the two voice groups,
  * the speaker of each window and the last piece are left. The group nearer the patient's sample is the patient. */
+// 2026-12-05 phone: 2 threads cleanup 26-66 s, 1 thread 31-61 s with live captions no better (21.3% vs 12.0%).
+const AHEAD_THREADS = 2;
+const runKey = (ranges: Array<[number, number]>) => ranges.map(([start, end]) => `${start}:${end}`).join(",");
+
 function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Float32Array) {
   let audio = new Float32Array(60 * 16_000);
   let length = 0;
@@ -68,9 +72,31 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
     };
   }
 
-  // Not done here (2026-12-04 phone test): writing finished stretches with turbo while the visit goes on. On the
-  // Note20 it slowed everything running at the same time (turbo calls 16-40 s, live captions 8.6% -> 25.8% wrong)
-  // and early stretches were cut differently from the end, so nothing was saved.
+  // The patient's finished runs are written with turbo while the visit goes on (2026-12-05), keyed by their exact
+  // audio pieces: at the end a patient run cut the same way takes that text instead of waiting for turbo. On the 7
+  // role-play recordings (PC, local-cache/visit-scenarios/ahead_sim.py) 50 of 59 final patient runs were cut the same
+  // way when checked every 5 s after the first 20 s. One write at a time on AHEAD_THREADS, so the live captions keep up
+  // (2026-12-04: 4 threads and every finished stretch slowed everything and nothing was reused).
+  const written = new Map<string, Promise<string>>();
+  let checkedAt = 20 * 16_000;
+  let writing = false;
+  async function writeAhead(segments: Array<[number, number]>) {
+    writing = true;
+    try {
+      const built = await build(segments);
+      if (!built) return;
+      const runs = speakerRuns(built.speakers, built.ranges.map(([start, end]) => audio.subarray(start, end)));
+      for (const run of runs.slice(0, -1)) { // the last run may go on
+        const key = runKey(run.items.map((item) => built.ranges[item]));
+        if (run.speaker !== "patient" || written.has(key)) continue;
+        const text = Whisper.transcribe({ pcm16: pcm16Base64([run.samples]), threads: AHEAD_THREADS, background: true }).then((result) => tidyCaption(result.transcript));
+        written.set(key, text);
+        await text.catch(() => written.delete(key));
+      }
+    } finally {
+      writing = false;
+    }
+  }
 
   return {
     /** Who spoke in the last finished piece, for the live captions. */
@@ -87,6 +113,10 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       pushing = vad.push(chunk).then(() => {
         const segments = vad.segments(total);
         ask(segments, segments.length - 1); // the last piece may still be going on
+        if (usesPhoneStt && !writing && total >= checkedAt) {
+          checkedAt = total + 5 * 16_000;
+          void writeAhead(segments.slice(0, -1));
+        }
       });
     },
     /** Everything heard, for the test copy. */
@@ -100,6 +130,8 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       return {
         speakers: built.speakers,
         samples: built.ranges.map(([start, end]) => audio.slice(start, end)),
+        /** The text written while recording for a run made of these pieces, if any. */
+        written: (items: number[]) => written.get(runKey(items.map((item) => built.ranges[item]))),
       };
     },
   };
@@ -426,7 +458,10 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       setMessage(`대화를 정확하게 다시 글로 바꾸는 중 (${index + 1}/${runs.length})`);
       const captions = whole ? "" : run.items.map((item) => all[item].caption).join(" ");
       const turbo = () => toText(run.samples, false, !whole);
-      const text = zipformer && run.speaker === "doctor"
+      const ahead = run.speaker === "patient" ? whole?.written(run.items) : undefined;
+      const text = ahead
+        ? ahead.catch(turbo)
+        : zipformer && run.speaker === "doctor"
         ? Zipformer.transcribe({ pcm16: pcm16Base64([run.samples]) }).then((result) => result.transcript, turbo)
         : turbo();
       // "삼십 구도" → "39도", as on the symptom screen, so the record and the return rules read the number.

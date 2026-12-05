@@ -1,5 +1,6 @@
 package kr.medmap.app;
 
+import android.os.Process;
 import android.os.SystemClock;
 import android.util.Base64;
 
@@ -76,6 +77,9 @@ public class WhisperPlugin extends Plugin {
     private void run(PluginCall call, boolean preview) {
         String pcm16 = call.getString("pcm16");
         int threads = call.getInt("threads", 4);
+        // background: the 진료 대화 writing ahead while recording, below the live captions (2026-12-06: at normal
+        // priority the built-in recognizer lost sentences in the middle of the talk). The whisper threads inherit it.
+        boolean background = Boolean.TRUE.equals(call.getBoolean("background", false));
         if (pcm16 == null || pcm16.isEmpty()) {
             call.reject("녹음된 음성이 없습니다.");
             return;
@@ -104,6 +108,7 @@ public class WhisperPlugin extends Plugin {
                 float[] samples = new float[pcm.remaining()];
                 for (int i = 0; i < samples.length; i++) samples[i] = pcm.get(i) / 32768f;
 
+                Process.setThreadPriority(background ? Process.THREAD_PRIORITY_BACKGROUND : Process.THREAD_PRIORITY_DEFAULT);
                 byte[] text = nativeTranscribe(handle, samples, threads, preview);
                 if (text == null) {
                     call.reject("음성을 글자로 바꾸지 못했습니다.");

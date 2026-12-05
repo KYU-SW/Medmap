@@ -1,7 +1,7 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from "@capacitor/core";
 
 type WhisperPlugin = {
-  transcribe(options: { pcm16: string; threads?: number }): Promise<{
+  transcribe(options: { pcm16: string; threads?: number; background?: boolean }): Promise<{
     transcript: string;
     load_seconds: number;
     processing_seconds: number;
