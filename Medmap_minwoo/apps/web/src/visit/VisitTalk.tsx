@@ -11,6 +11,7 @@ import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
 import { loadVad, type VadStream } from "./vad";
 import { homeVoice } from "./homeVoice";
+import { fixSoundAlike } from "./soundAlike";
 import { loadVoiceModel, type VoiceModel } from "./voiceModel";
 import { spokenNumbersToDigits } from "../transcriptCheck";
 import type { VisitSummary } from "../visitSummary";
@@ -347,7 +348,7 @@ function talkFrom(lines: Line[], summary: VisitSummary | null, id: string, creat
 
 const SWAPPED = { patient: "doctor", doctor: "patient" } as const;
 
-function TalkResult({ talk, onSwap }: { talk: Talk; onSwap: () => void }) {
+function TalkResult({ talk, onSwap }: { talk: Talk; onSwap?: () => void }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
   const symptoms = patientText ? extractIntake(patientText).symptoms : [];
@@ -378,10 +379,10 @@ function TalkResult({ talk, onSwap }: { talk: Talk; onSwap: () => void }) {
           ))}
         </ol>
       </details>
-      <div className="talk-swap">
+      {onSwap && <div className="talk-swap">
         <span>누가 말했는지는 목소리로 나눈 것이라 틀릴 수 있어요.</span>
         <button className="text-button" type="button" onClick={onSwap}>의사·환자 바꾸기</button>
-      </div>
+      </div>}
     </div>
   );
 }
@@ -393,6 +394,8 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const [sampleLeft, setSampleLeft] = useState(SAMPLE_SECONDS);
   const [message, setMessage] = useState("");
   const [live, setLive] = useState<Utterance[]>([]);
+  // While the accurate pass runs, the result made from the live captions (2026-12-06): read at once, not saved.
+  const [draft, setDraft] = useState<Talk | null>(null);
   const [talks, setTalks] = useState<Talk[]>(loadTalks);
   const [shown, setShown] = useState<Talk | null>(null);
   const model = useRef<VoiceModel | null>(null);
@@ -590,9 +593,15 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     capture.current?.stop();
     stopDevice();
     setPhase("finishing");
+    const rough = shownLive.filter((line) => line.text);
+    if (rough.length > 0) {
+      setDraft(talkFrom(joinLines(rough.map((line) => (line.speaker === "patient" ? "patient" : "doctor")),
+        rough.map((line) => fixSoundAlike(spokenNumbersToDigits(line.text)))), summary, "draft", new Date().toISOString()));
+    }
     await queue.current;
     const all = utterances.current;
     if (all.length === 0) {
+      setDraft(null);
       setPhase("intro");
       setMessage("녹음된 대화가 없습니다.");
       return;
@@ -620,7 +629,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
         ? Zipformer.transcribe({ pcm16: pcm16Base64([run.samples]) }).then((result) => result.transcript, turbo)
         : turbo();
       // "삼십 구도" → "39도", as on the symptom screen, so the record and the return rules read the number.
-      texts.push(spokenNumbersToDigits(await text.catch(() => captions)));
+      texts.push(fixSoundAlike(spokenNumbersToDigits(await text.catch(() => captions))));
     }
     const said = (speaker: Speaker) => runs.flatMap((run, i) => (run.speaker === speaker ? [texts[i]] : [])).join(" ");
     const swap = rolesLookSwapped(said("doctor"), said("patient"));
@@ -630,6 +639,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     setTalks(next);
     setMessage(saveTalks(next) ? "" : "이 휴대폰에 저장하지 못했습니다. 화면을 닫기 전에 내용을 확인해 주세요.");
     utterances.current = [];
+    setDraft(null);
     setShown(talk);
     setPhase("result");
   }
@@ -688,20 +698,23 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
           <div className="talk-status" role="status">
             <span className="rec-dot" aria-hidden="true" />
             {phase === "recording" ? "녹음 중" : "정리 중"}
-            <span className="talk-status__hint">화면 글은 미리 보기예요. 끝나면 다시 정확하게 정리합니다.</span>
+            <span className="talk-status__hint">{draft
+              ? "녹음 중 받아 적은 글로 먼저 보여 드려요. 정확한 정리가 끝나면 바로 바뀝니다."
+              : "화면 글은 미리 보기예요. 끝나면 다시 정확하게 정리합니다."}</span>
           </div>
+          {draft && <TalkResult talk={draft} />}
           {/* Live: rough captions, so only "came up" is shown; a denial waits for the accurate pass. Unsure lines count as the doctor's. */}
-          <PrevisitCheck live items={checkAgainstPrevisit(summary,
+          {!draft && <PrevisitCheck live items={checkAgainstPrevisit(summary,
             shownLive.filter((item) => item.speaker === "patient").map((item) => item.text).join(" "),
             shownLive.filter((item) => item.speaker !== "patient").map((item) => item.text).join(" "), false)
-            .map((item) => (item.state === "denied" ? { ...item, state: "talked" as const } : item))} />
-          <ol className="talk-live" aria-live="polite">
+            .map((item) => (item.state === "denied" ? { ...item, state: "talked" as const } : item))} />}
+          {!draft && <ol className="talk-live" aria-live="polite">
             {shownLive.map((item, index) => (
               <li key={index} className={`talk-line talk-line--${item.speaker}`}>
                 <strong>{WHO[item.speaker]}</strong> {item.text || "…"}
               </li>
             ))}
-          </ol>
+          </ol>}
           {phase === "recording" && <button className="cta cta--stop" type="button" onClick={() => void finishTalk()}><span className="stop-square" aria-hidden="true" />진료 끝 · 정리하기</button>}
         </>
       )}

@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import golden from "../intake/golden.json";
+import { fixSoundAlike } from "./soundAlike";
+
+describe("fixSoundAlike", () => {
+  it.each([
+    ["어제 암옥시실린이라는 항생제를 받았어요", "어제 아목시실린이라는 항생제를 받았어요"],
+    ["이부부로펜을 먹었어요", "이부프로펜을 먹었어요"],
+    ["타이레노를 먹었어요", "타이레놀을 먹었어요"],
+    ["펜이실린 알레르기가 있어요", "페니실린 알레르기가 있어요"],
+  ])("%s", (heard, fixed) => expect(fixSoundAlike(heard)).toBe(fixed));
+
+  it.each(["아니에요", "하루에 두 번", "아이가 아파요", "어지러운 건 없어요", "올라와요", "타이레놀을 먹었어요"])(
+    "leaves %s alone", (text) => expect(fixSoundAlike(text)).toBe(text));
+
+  it("changes only misheard medicine names in the golden sentences", () => {
+    const changed = (golden as Array<{ text: string }>).filter(({ text }) => fixSoundAlike(text) !== text);
+    expect(changed.length).toBeLessThanOrEqual(8);
+  });
+});

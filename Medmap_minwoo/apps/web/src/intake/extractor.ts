@@ -1212,7 +1212,8 @@ const MEDICATION_NAME_PATTERN = pat(
     String.raw`(?<![가-힣])(?:${GENERIC_MEDICINE_FORMS.join("|")}))` +
     String.raw`(?=(?:과|와|을|를|도|은|는|이랑|랑|하고)?(?:\s|$))`
 );
-const KNOWN_MEDICATION_PATTERN = pat(
+// Exported for the sound-alike fix of 진료 대화 text (visit/soundAlike.ts).
+export const KNOWN_MEDICATION_SOURCE = (
     String.raw`타이레놀|아세트아미노펜|이부프로펜|애드빌|게보린|판피린|판콜(?:에이|에스)?|펜잘|부루펜|탁센|낙센|` +
     String.raw`아스피린|아목시실린|오구멘틴|세파클러|클래리스로마이신|지르텍|알레그라|코대원|시네츄라|` +
     String.raw`베아제|훼스탈|겔포스|개비스콘|스멕타|로페라마이드|넥시움|메트포르민|리피토|노바스크|` +
@@ -1225,6 +1226,7 @@ const KNOWN_MEDICATION_PATTERN = pat(
     String.raw`다이아벡스|아마릴|트라젠타|포시가|자디앙|크레스토|아토젯|플라빅스|자렐토|졸피뎀|스틸녹스|` +
     String.raw`자낙스|렉사프로`
 );
+const KNOWN_MEDICATION_PATTERN = pat(KNOWN_MEDICATION_SOURCE);
 // Generic drug name endings, e.g. 세팔렉신 is not listed but 아지트로마이신 ends in 마이신.
 const DRUG_NAME_PATTERN = pat(
     String.raw`(?<![가-힣])[가-힣]{2,10}(?:마이신|실린|프로펜|스타틴|사르탄|프라졸|디핀|세핀|파린|플록사신|` +
