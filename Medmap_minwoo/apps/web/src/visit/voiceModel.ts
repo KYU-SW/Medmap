@@ -36,8 +36,24 @@ export function loadVoiceModel(): Promise<VoiceModel | null> {
         import("../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url"),
         import("../../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url"),
       ]);
-      ort.env.wasm.wasmPaths = { wasm, mjs };
-      return await createVoiceModel(new Uint8Array(await response.arrayBuffer()));
+      ort.env.wasm.wasmPaths = { wasm, mjs }; // vad.ts runs on the page with the same files
+      // In a worker, so its runs never hold up the page (and the audio it passes on) — see voiceWorker.ts.
+      const worker = new Worker(new URL("./voiceWorker.ts", import.meta.url), { type: "module" });
+      const waiting = new Map<number, { resolve: (voice: Float32Array | null) => void; reject: (error: Error) => void }>();
+      let next = 0;
+      worker.onmessage = ({ data }: MessageEvent<{ id: number; voice?: Float32Array | null; error?: string }>) => {
+        const call = waiting.get(data.id)!;
+        waiting.delete(data.id);
+        if (data.error) call.reject(new Error(data.error));
+        else call.resolve(data.voice ?? null);
+      };
+      const ask = (message: object) => new Promise<Float32Array | null>((resolve, reject) => {
+        const id = next++;
+        waiting.set(id, { resolve, reject });
+        worker.postMessage({ id, ...message });
+      });
+      await ask({ bytes: new Uint8Array(await response.arrayBuffer()), paths: { wasm, mjs } });
+      return (samples) => ask({ samples });
     } catch {
       return null;
     }
