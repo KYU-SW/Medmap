@@ -666,6 +666,23 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   // Speech heard but no words came (the phone's recognizer went silent, 2026-12-06): say so instead of rows of "…".
   const noCaptions = phase === "recording" && live.length >= 3 && shownLive.every((line) => !line.text);
 
+  // New captions scroll into view, with the end button under them (2026-12-06 user request), unless the patient has
+  // scrolled up to read: then the screen stays put until they come back down.
+  const stopButton = useRef<HTMLButtonElement>(null);
+  const following = useRef(true);
+  useEffect(() => {
+    const check = () => {
+      const box = stopButton.current?.getBoundingClientRect();
+      if (box) following.current = box.bottom <= window.innerHeight + 160;
+    };
+    document.addEventListener("scroll", check, true);
+    return () => document.removeEventListener("scroll", check, true);
+  }, []);
+  const lastCaption = shownLive.at(-1)?.text;
+  useEffect(() => {
+    if (phase === "recording" && following.current) stopButton.current?.scrollIntoView({ block: "end" });
+  }, [phase, shownLive.length, lastCaption]);
+
   return (
     <section className="visit-talk" aria-label="진료 대화">
       {(phase === "intro" || phase === "result") && (
@@ -698,11 +715,11 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
       )}
       {(phase === "recording" || phase === "finishing") && (
         <>
-          <div className="talk-status" role="status">
-            <span className="rec-dot" aria-hidden="true" />
-            {phase === "recording" ? "녹음 중" : "정리 중"}
+          <div className={`talk-status${phase === "finishing" ? " talk-status--finishing" : ""}`} role="status">
+            <span className={phase === "recording" ? "rec-dot" : "work-spinner"} aria-hidden="true" />
+            {phase === "recording" ? "녹음 중" : "정확하게 다시 정리하는 중…"}
             <span className="talk-status__hint">{draft
-              ? "녹음 중 받아 적은 글로 먼저 보여 드려요. 정확한 정리가 끝나면 바로 바뀝니다."
+              ? "지금 보이는 결과는 녹음 중 받아 적은 글이에요. 정리가 끝나면 이 표시가 사라지고 결과가 바뀝니다."
               : noCaptions
                 ? "지금은 자막을 받아 오지 못하고 있어요. 녹음은 계속되고, 끝나면 정확하게 정리합니다."
                 : "화면 글은 미리 보기예요. 끝나면 다시 정확하게 정리합니다."}</span>
@@ -720,7 +737,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
               </li>
             ))}
           </ol>}
-          {phase === "recording" && <button className="cta cta--stop" type="button" onClick={() => void finishTalk()}><span className="stop-square" aria-hidden="true" />진료 끝 · 정리하기</button>}
+          {phase === "recording" && <button ref={stopButton} className="cta cta--stop" type="button" onClick={() => void finishTalk()}><span className="stop-square" aria-hidden="true" />진료 끝 · 정리하기</button>}
         </>
       )}
       {shown && <TalkResult talk={shown} onSwap={() => swapSpeakers(shown)} />}

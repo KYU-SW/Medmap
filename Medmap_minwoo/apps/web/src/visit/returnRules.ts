@@ -14,7 +14,25 @@ export type VisitFollowUp = {
   medicineDays: number | null; // "사흘 치"
   symptoms: string[]; // what the patient came with (said as present in the visit)
 };
-export type FollowUpAlert = { sentence: string; reason: string };
+// part: only the bit of the doctor's turn that the record meets, shown first; the whole turn is behind "전체 말 보기".
+export type FollowUpAlert = { sentence: string; part: string; reason: string };
+
+// What the doctor says about coming back or getting help.
+const RETURN_WORDS = /다시\s*오|오세요|오십시오|응급실|진료\s*받|병원에\s*(?:오|가)|연락|119/;
+
+/** The doctor's turn comes from the voice model as one run of words with no punctuation (2026-12-06 phone: 280-300
+ * letters, questions and all), so it is split where a sentence ends ("…오세요 ", "…합니다 ") and only the sentences
+ * about coming back are kept. */
+function returnParts(sentence: string): string[] {
+  return sentence.split(/(?<=[.?!요다죠])\s+/).map((part) => part.trim()).filter((part) => RETURN_WORDS.test(part));
+}
+
+/** The return sentences that say what the record meets, or all return sentences, or the whole turn. */
+function partOf(sentence: string, says: (part: string) => boolean): string {
+  const parts = returnParts(sentence);
+  const hit = parts.filter(says);
+  return (hit.length ? hit : parts).join(" ") || sentence;
+}
 
 const DAY_WORDS: Record<string, number> = {
   하루: 1, 이틀: 2, 사흘: 3, 나흘: 4, 닷새: 5, 엿새: 6, 이레: 7, 일주일: 7, 열흘: 10, 보름: 15,
@@ -78,16 +96,27 @@ export function followUpAlerts(
       const fever = present.find((symptom) => symptom.name === "발열");
       const hot = temperature(fever?.severity);
       if (rule.feverAt !== null && hot !== null && hot >= rule.feverAt) {
-        alerts.push({ sentence: rule.sentence, reason: `지금 기록한 체온 ${hot}℃` });
+        const part = partOf(rule.sentence, (text) => /\d{2}(?:\.\d)?\s*도/.test(text));
+        alerts.push({ sentence: rule.sentence, part, reason: `지금 기록한 체온 ${hot}℃` });
       } else if (rule.symptoms.some(has)) {
-        alerts.push({ sentence: rule.sentence, reason: `지금 기록한 ${rule.symptoms.filter(has).join(", ")}` });
+        // Only symptoms the return sentences name: the doctor's questions ("속이 메스껍거나 구토한 적은 있으세요")
+        // are in the same turn and are not a reason to go back.
+        const said = (text: string) => extractIntake(text).symptoms
+          .filter((symptom) => symptom.status === "present" && has(symptom.name)).map((symptom) => symptom.name);
+        const parts = returnParts(rule.sentence);
+        const met = parts.length ? [...new Set(parts.flatMap(said))] : rule.symptoms.filter(has);
+        if (met.length > 0) {
+          alerts.push({ sentence: rule.sentence, part: partOf(rule.sentence, (text) => said(text).length > 0), reason: `지금 기록한 ${met.join(", ")}` });
+        }
       } else if (rule.days !== null && age >= rule.days && lasting.length > 0) {
-        alerts.push({ sentence: rule.sentence, reason: `진료 ${Math.floor(age)}일 뒤에도 ${lasting.join(", ")}` });
+        alerts.push({ sentence: rule.sentence, part: partOf(rule.sentence, (text) => daysOf(text) !== null), reason: `진료 ${Math.floor(age)}일 뒤에도 ${lasting.join(", ")}` });
       }
     }
     if (visit.medicineDays !== null && age >= visit.medicineDays && lasting.length > 0) {
-      alerts.push({ sentence: `약 ${visit.medicineDays}일 치를 받았어요.`, reason: `약을 다 먹을 때가 지났는데 지금도 ${lasting.join(", ")}` });
+      const sentence = `약 ${visit.medicineDays}일 치를 받았어요.`;
+      alerts.push({ sentence, part: sentence, reason: `약을 다 먹을 때가 지났는데 지금도 ${lasting.join(", ")}` });
     }
   }
-  return alerts;
+  // The same advice from two visits (a talk recorded twice) is shown once.
+  return alerts.filter((alert, index) => alerts.findIndex((other) => other.part === alert.part && other.reason === alert.reason) === index);
 }

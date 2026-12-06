@@ -1425,10 +1425,20 @@ export default function App() {
               <div className="follow-up-notice" role="alert">
                 <strong>지난 진료에서 의사가 이렇게 말했어요</strong>
                 <ul>
-                  {followUps.map((alert, index) => (
-                    <li key={index}>“{alert.sentence}” <span>— {alert.reason}</span></li>
+                  {/* Only the bit the record meets; the doctor's whole turn behind 전체 말 보기 (2026-12-06), top five. */}
+                  {followUps.slice(0, 5).map((alert, index) => (
+                    <li key={index}>
+                      “{alert.part}” <span>— {alert.reason}</span>
+                      {alert.part !== alert.sentence && (
+                        <details className="follow-up-whole">
+                          <summary>전체 말 보기</summary>
+                          <p>{alert.sentence}</p>
+                        </details>
+                      )}
+                    </li>
                   ))}
                 </ul>
+                {followUps.length > 5 && <p>같은 안내가 {followUps.length - 5}개 더 있어요.</p>}
                 <p>병원에 다시 가거나 전화로 물어보세요.</p>
               </div>
             )}

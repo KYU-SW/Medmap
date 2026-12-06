@@ -2128,6 +2128,19 @@ details[open] > summary.symptom-row__head::after {
   margin: 0;
 }
 
+.follow-up-whole summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.follow-up-whole p {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}
+
 /* 진료 대화 화면 다듬기 (2026-12-05) */
 .talk-intro {
   padding: 16px;
@@ -2197,12 +2210,44 @@ details[open] > summary.symptom-row__head::after {
   font-size: 14px;
 }
 
+/* Stays at the top of the screen while recording and while the accurate pass runs (2026-12-06 user: the status at
+   the top went unseen once the captions had scrolled it away). */
 .talk-status {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 8%);
   font-weight: 700;
+}
+
+.talk-status--finishing {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.work-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-primary);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: work-spin 0.9s linear infinite;
+}
+
+@keyframes work-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-spinner { animation: none; }
 }
 
 .talk-status__hint {
