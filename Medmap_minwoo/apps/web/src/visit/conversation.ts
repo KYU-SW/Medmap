@@ -324,11 +324,18 @@ const NOTE_KINDS: Array<[keyof DoctorNotes, RegExp]> = [
   ["생활 안내", /하지\s*마|피하|드시지\s*마|마시지\s*마|쉬세요|쉬시|물\s*(?:을\s*)?많이|운동|금주|금연|술|담배|주의|조심|찜질|안정/],
 ];
 
+/** A line cut into sentences. The final transcript comes as one run of words with no punctuation (2026-12-06 phone:
+ * a doctor's turn of 280-300 letters, questions and all), so a sentence also ends after a word ending 요·다·죠·까
+ * ("…오세요 ", "…합니다 "); "둘 다 없어요" stays whole, as 다 alone is a word there. */
+export function sentencesOf(line: string): string[] {
+  return line.split(/(?<=[.?!]|[가-힣][요다죠까])\s+/).map((part) => part.trim()).filter(Boolean);
+}
+
 /** The doctor's lines sorted by what they are about. */
 export function sortDoctorNotes(lines: string[]): DoctorNotes {
   const notes: DoctorNotes = { 진단: [], 검사: [], "약과 먹는 법": [], "다시 올 때": [], "생활 안내": [], "그 밖의 말": [] };
   for (const line of lines) {
-    for (const sentence of line.split(/(?<=[.?!])\s+/).map((part) => part.trim()).filter(Boolean)) {
+    for (const sentence of sentencesOf(line)) {
       const kind = NOTE_KINDS.find(([, pattern]) => pattern.test(sentence))?.[0] ?? "그 밖의 말";
       notes[kind].push(sentence);
     }

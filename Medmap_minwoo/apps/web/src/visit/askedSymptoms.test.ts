@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { askedSymptoms } from "./askedSymptoms";
+
+const talk = (...pairs: string[]) => pairs.map((text, i) => ({ speaker: i % 2 ? "patient" as const : "doctor" as const, text }));
+const statusOf = (lines: ReturnType<typeof talk>) => Object.fromEntries(askedSymptoms(lines).map((s) => [s.name, [s.status, s.how]]));
+
+describe("askedSymptoms", () => {
+  it("reads one denial for every symptom asked together", () => {
+    expect(statusOf(talk("두통이나 발열, 기침은 없으세요?", "네, 그런 건 전혀 없어요."))).toEqual({
+      두통: ["absent", "grouped_denial"], 발열: ["absent", "grouped_denial"], 기침: ["absent", "grouped_denial"],
+    });
+  });
+
+  it("takes a how-many question as the symptom being there", () => {
+    expect(statusOf(talk("구토는 몇 번 하셨어요?", "어제 두 번 했어요."))).toEqual({ 구토: ["present", "presupposed"] });
+  });
+
+  it("reads each symptom the answer names", () => {
+    expect(statusOf(talk("설사나 열은 없으세요?", "설사는 오늘 두 번 했는데 열은 없었어요."))).toEqual({
+      설사: ["present", "named"], 발열: ["absent", "named"],
+    });
+  });
+
+  it("leaves a bare yes unresolved and does not take advice for a question", () => {
+    expect(statusOf(talk("기침은 언제부터 하셨어요?", "네."))).toEqual({ 기침: ["unresolved", undefined] });
+    expect(askedSymptoms(talk("열이 39도 넘으면 다시 오세요.", "네."))).toEqual([]);
+  });
+});

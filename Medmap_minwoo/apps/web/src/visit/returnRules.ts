@@ -1,6 +1,7 @@
 // The doctor's "come back if…" and how long the medicine lasts, kept from the visit and checked each time the
 // patient records symptoms at home (2026-12-03): "열이 39도 넘으면 다시 오세요" meets a later "열이 39.5도".
 import { extractIntake } from "../intake/extractor";
+import { sentencesOf } from "./conversation";
 
 export type ReturnRule = {
   sentence: string; // the doctor's own words, shown back to the patient
@@ -20,11 +21,9 @@ export type FollowUpAlert = { sentence: string; part: string; reason: string };
 // What the doctor says about coming back or getting help.
 const RETURN_WORDS = /다시\s*오|오세요|오십시오|응급실|진료\s*받|병원에\s*(?:오|가)|연락|119/;
 
-/** The doctor's turn comes from the voice model as one run of words with no punctuation (2026-12-06 phone: 280-300
- * letters, questions and all), so it is split where a sentence ends ("…오세요 ", "…합니다 ") and only the sentences
- * about coming back are kept. */
+/** Only the sentences of the doctor's turn about coming back. */
 function returnParts(sentence: string): string[] {
-  return sentence.split(/(?<=[.?!요다죠])\s+/).map((part) => part.trim()).filter((part) => RETURN_WORDS.test(part));
+  return sentencesOf(sentence).filter((part) => RETURN_WORDS.test(part));
 }
 
 /** The return sentences that say what the record meets, or all return sentences, or the whole turn. */

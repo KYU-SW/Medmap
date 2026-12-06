@@ -9,6 +9,7 @@ import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sor
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
+import { askedSymptoms, type AskedSymptom } from "./askedSymptoms";
 import { loadVad, type VadStream } from "./vad";
 import { homeVoice } from "./homeVoice";
 import { fixSoundAlike } from "./soundAlike";
@@ -348,6 +349,41 @@ function talkFrom(lines: Line[], summary: VisitSummary | null, id: string, creat
 
 const SWAPPED = { patient: "doctor", doctor: "patient" } as const;
 
+const ASKED_LABEL = { present: "있다고 답함", absent: "없다고 답함", uncertain: "확실하지 않음", unresolved: "답을 읽지 못함" } as const;
+const ASKED_ORDER = ["present", "uncertain", "unresolved", "absent"] as const;
+
+function AskedRow({ item }: { item: AskedSymptom }) {
+  return (
+    <li className={`asked-row asked-row--${item.status}`}>
+      <details>
+        <summary><strong>{item.name}</strong> <span className="asked-row__status">{ASKED_LABEL[item.status]}</span></summary>
+        <p><span className="muted">의사</span> {item.question}</p>
+        <p><span className="muted">나</span> {item.answer ?? "바로 이어진 답이 없어요."}</p>
+      </details>
+    </li>
+  );
+}
+
+/** What the doctor asked about and how it was answered (spec step 1-2): a reading for reference, the words behind each. */
+function AskedList({ lines }: { lines: Line[] }) {
+  const items = askedSymptoms(lines).sort((a, b) => ASKED_ORDER.indexOf(a.status) - ASKED_ORDER.indexOf(b.status));
+  if (items.length === 0) return null;
+  const rest = items.slice(TOP);
+  return (
+    <section className="asked-list" aria-label="의사가 물은 증상">
+      <h2>의사가 물은 증상</h2>
+      <p className="muted">대화에서 읽은 것이라 틀릴 수 있어요. 눌러서 실제 질문과 답을 확인하세요.</p>
+      <ul>{items.slice(0, TOP).map((item) => <AskedRow key={item.name} item={item} />)}</ul>
+      {rest.length > 0 && (
+        <details className="previsit-check__more">
+          <summary>물은 증상 {rest.length}개 더 보기</summary>
+          <ul>{rest.map((item) => <AskedRow key={item.name} item={item} />)}</ul>
+        </details>
+      )}
+    </section>
+  );
+}
+
 function TalkResult({ talk, onSwap }: { talk: Talk; onSwap?: () => void }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
@@ -371,6 +407,7 @@ function TalkResult({ talk, onSwap }: { talk: Talk; onSwap?: () => void }) {
           ))}
         </ul>
       ) : <p className="muted">정리된 증상이 없습니다.</p>}
+      <AskedList lines={talk.lines} />
       <details className="talk-transcript">
         <summary>대화 전체 보기</summary>
         <ol>

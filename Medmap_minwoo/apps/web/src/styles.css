@@ -2564,3 +2564,40 @@ details[open] > summary.symptom-row__head::after {
 .info-grid--rows .info-block--empty .info-block__empty {
   font-size: 14px;
 }
+
+/* 의사가 물은 증상 (2026-12-06): one row per symptom, the question and answer behind it */
+.asked-list ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.asked-row {
+  --kind: var(--color-muted-foreground);
+  border-left: 4px solid var(--kind);
+  border-radius: 8px;
+  background: var(--color-card);
+  padding: 8px 12px;
+}
+
+.asked-row--present { --kind: var(--color-primary); }
+.asked-row--uncertain,
+.asked-row--unresolved { --kind: var(--color-warning); }
+
+.asked-row summary {
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.asked-row__status {
+  color: var(--kind);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.asked-row p {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
