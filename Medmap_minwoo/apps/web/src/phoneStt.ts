@@ -36,12 +36,21 @@ export const DeviceStt = registerPlugin<DeviceSttPlugin>("DeviceStt");
 
 let deviceReady: Promise<boolean> | null = null;
 
+/** Rejects after ms. Android's on-device recognizer has hung without ever answering (2026-12-06, the phone test), and
+ *  the screen then waited forever; with this it goes on without the live captions. */
+export function within<T>(promise: Promise<T>, ms = 5000): Promise<T> {
+  return Promise.race([promise, new Promise<T>((_, reject) => setTimeout(() => reject(new Error("no answer")), ms))]);
+}
+
 /** Whether this phone recognizes Korean on the device (Android 13+ with the offline language pack). */
 export function deviceSttReady(): Promise<boolean> {
   deviceReady ??= usesPhoneStt
-    ? DeviceStt.support()
+    ? within(DeviceStt.support())
       .then((support) => support.onDeviceAvailable && (support.installed ?? []).includes("ko-KR"))
-      .catch(() => false)
+      .catch(() => {
+        deviceReady = null; // asked again next time: the recognizer may answer once it recovers
+        return false;
+      })
     : Promise.resolve(false);
   return deviceReady;
 }

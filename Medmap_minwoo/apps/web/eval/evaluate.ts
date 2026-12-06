@@ -6,6 +6,7 @@
 // With a model's saved predictions (train/train.py): --model <file> scores the model's symptoms alone,
 // --hybrid <file> keeps the rules' symptoms, adds the model's new ones and takes the model's status where they differ.
 import { readFileSync } from "node:fs";
+import { dangerHints } from "../src/intake/dangerHints.ts";
 import { extractIntake, type IntakeExtraction, type SymptomObservation } from "../src/intake/extractor.ts";
 
 type GoldSymptom = {
@@ -89,6 +90,10 @@ const profile = { gold: 0, right: 0 };
 const unlisted = { gold: 0, flagged: 0 };
 let dangerGold = 0;
 let dangerMissed = 0;
+// Shown to the patient some way (read as present or unsure, or by the safety net), and sentences the net wrongly flags.
+let dangerSilent = 0;
+let hintedWithoutDanger = 0;
+let sentencesWithoutDanger = 0;
 // A danger symptom the patient was unsure of must not be dropped (2026-11-27): kept as 확실하지 않음, or as 있음.
 let unsureDangerGold = 0;
 let unsureDangerDropped = 0;
@@ -131,6 +136,10 @@ for (const item of items) {
   const gold = item.symptoms ?? [];
   const predicted = new Map(result.symptoms.map((symptom) => [symptom.name, symptom]));
   const category = tally(byCategory, item.category);
+  if (!gold.some((want) => DANGER.has(want.name) && want.status !== "absent")) {
+    sentencesWithoutDanger += 1;
+    if (dangerHints(item.text, extracted).length) hintedWithoutDanger += 1;
+  }
 
   for (const want of gold) {
     const got = predicted.get(want.name);
@@ -139,6 +148,7 @@ for (const item of items) {
     if (want.status === "present" && DANGER.has(want.name)) {
       dangerGold += 1;
       if (got?.status !== "present") dangerMissed += 1;
+      if (got?.status !== "present" && got?.status !== "uncertain" && !dangerHints(item.text, extracted).length) dangerSilent += 1;
     }
     if (want.status === "uncertain" && DANGER.has(want.name)) {
       unsureDangerGold += 1;
@@ -225,6 +235,8 @@ for (const [status, label] of [["present", "있음"], ["absent", "없음"], ["un
   if (entry) console.log(`  ${label} 증상을 맞는 상태로 찾음: ${ratio(entry)}`);
 }
 console.log(`  위험 증상(있음) 놓침: ${dangerMissed}/${dangerGold}`);
+console.log(`  위험 증상(있음) 아무 표시 없이 사라짐(확인 필요·안전망 포함): ${dangerSilent}/${dangerGold}`);
+console.log(`  위험 증상 없는 문장에 안전망이 뜸: ${hintedWithoutDanger}/${sentencesWithoutDanger}`);
 console.log(`  위험 증상(확실하지 않음) 버림: ${unsureDangerDropped}/${unsureDangerGold}`);
 console.log(`  특징: 정답 ${details.gold}개 중 맞는 증상에 붙음 ${details.right}, 다른 증상에만 붙음 ${details.elsewhere}, 정답에 없는 특징 ${details.extra}개`);
 console.log("\n[증상 세부 정보] 이름을 찾은 증상 중");

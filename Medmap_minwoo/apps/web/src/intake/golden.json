@@ -9554,7 +9554,9 @@
     "smoking": null,
     "drinking": null
    },
-   "unrecognized_fragments": [],
+   "unrecognized_fragments": [
+    "목이 조금 간질거리는 정도예요"
+   ],
    "needs_user_confirmation": true
   }
  },
@@ -18668,6 +18670,7 @@
     "drinking": null
    },
    "unrecognized_fragments": [
+    "온몸이 쑤셨어요",
     "다른 약간 먹지 않아요"
    ],
    "needs_user_confirmation": true
@@ -18772,6 +18775,7 @@
     "drinking": null
    },
    "unrecognized_fragments": [
+    "온몸이 쑤셨어요",
     "다른 약은 먹지 않아요"
    ],
    "needs_user_confirmation": true
@@ -20266,7 +20270,9 @@
     "smoking": null,
     "drinking": null
    },
-   "unrecognized_fragments": [],
+   "unrecognized_fragments": [
+    "2주 전부터 다리가 붙고"
+   ],
    "needs_user_confirmation": true
   }
  },
@@ -21572,6 +21578,7 @@
     "drinking": null
    },
    "unrecognized_fragments": [
+    "온몸이 쑤셨어요.",
     "다른 약은 먹지 않아요."
    ],
    "needs_user_confirmation": true
@@ -23941,7 +23948,9 @@
     "smoking": null,
     "drinking": null
    },
-   "unrecognized_fragments": [],
+   "unrecognized_fragments": [
+    "유방에 몽우리가 잡혀요."
+   ],
    "needs_user_confirmation": true
   }
  },
@@ -24807,6 +24816,7 @@
     "drinking": null
    },
    "unrecognized_fragments": [
+    "기지개를 펴면 가슴에서 두두둑하고",
     "소리가 나요."
    ],
    "needs_user_confirmation": true
@@ -27474,7 +27484,9 @@
     "smoking": null,
     "drinking": null
    },
-   "unrecognized_fragments": [],
+   "unrecognized_fragments": [
+    "눈이 깜빡깜빡해요."
+   ],
    "needs_user_confirmation": true
   }
  },
@@ -27998,7 +28010,9 @@
     "smoking": null,
     "drinking": null
    },
-   "unrecognized_fragments": [],
+   "unrecognized_fragments": [
+    "배가 터질 것 같아요."
+   ],
    "needs_user_confirmation": true
   }
  },

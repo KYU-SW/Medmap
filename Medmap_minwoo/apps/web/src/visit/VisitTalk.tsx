@@ -3,7 +3,7 @@
 // Audio never leaves the phone and is not kept; only the text is saved, on this phone.
 import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
-import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt } from "../phoneStt";
+import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt, within } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
 import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
@@ -510,7 +510,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     device.current = null;
     if (usesPhoneStt && await deviceSttReady()) {
       try {
-        await DeviceStt.start();
+        await within(DeviceStt.start());
         const tags: LiveSpeaker[] = [];
         // Each word with where in the talk it first showed in the recognizer's guess (WORD_LAG before, as the guess
         // comes a little after the word is said); its speaker is asked again on every redraw (captionLines).
@@ -541,6 +541,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
         });
         redraw.current = window.setInterval(draw, 1000); // voices worked out since move words to the right speaker
       } catch {
+        void DeviceStt.stop().catch(() => undefined); // a start that answers late must not keep listening
         device.current = null; // the small whisper model captions instead
       }
     }
@@ -662,6 +663,8 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   const shownLive = device.current || captions.length > 0
     ? captions
     : live.map((item) => ({ speaker: item.live, text: item.caption }));
+  // Speech heard but no words came (the phone's recognizer went silent, 2026-12-06): say so instead of rows of "…".
+  const noCaptions = phase === "recording" && live.length >= 3 && shownLive.every((line) => !line.text);
 
   return (
     <section className="visit-talk" aria-label="진료 대화">
@@ -700,7 +703,9 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
             {phase === "recording" ? "녹음 중" : "정리 중"}
             <span className="talk-status__hint">{draft
               ? "녹음 중 받아 적은 글로 먼저 보여 드려요. 정확한 정리가 끝나면 바로 바뀝니다."
-              : "화면 글은 미리 보기예요. 끝나면 다시 정확하게 정리합니다."}</span>
+              : noCaptions
+                ? "지금은 자막을 받아 오지 못하고 있어요. 녹음은 계속되고, 끝나면 정확하게 정리합니다."
+                : "화면 글은 미리 보기예요. 끝나면 다시 정확하게 정리합니다."}</span>
           </div>
           {draft && <TalkResult talk={draft} />}
           {/* Live: rough captions, so only "came up" is shown; a denial waits for the accurate pass. Unsure lines count as the doctor's. */}

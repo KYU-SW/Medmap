@@ -420,7 +420,10 @@ const RULES: Rule[] = [
         pat(
             String.raw`흉통|(?:가슴|흉부)(?:에)?\s*통증|가슴(?:\s*(?:밑|아래)(?:\s*쪽)?)?(?:이|은|도|을)?\s*(?:${INLINE_ONSET}\s*)?${INTENSITY_PHRASE}` +
             // Not "가슴이 터질 것 같이 기뻐요", "가슴이 찢어질 것 같아요": as often a feeling as a pain.
-            String.raw`(?:아프|아파|아팠|아픈|찌르|찌릿|콕콕|쑤시|쑤셔|쥐어짜|${PAIN_DESCRIPTOR})(?<!(?:터질|찢어질)\s*(?:것|듯))`
+            String.raw`(?:아프|아파|아팠|아픈|찌르|찌릿|콕콕|쑤시|쑤셔|쥐어짜|${PAIN_DESCRIPTOR})(?<!(?:터질|찢어질)\s*(?:것|듯))|` +
+            // How the chest pain feels, said between 가슴 and the pain ("가슴 한가운데가 돌로 눌리는 것처럼 아파요",
+            // "가슴 오른편이 칼로 베듯 아픕니다"), as in chest-pain warning signs (pressing, squeezing, tearing). 2026-12-06.
+            String.raw`(?<![가-힣])(?:가슴|흉부)[^,.!?]{0,14}?(?:눌리|짓눌|짓누르|쥐어짜|조이|조여|베듯|베는|찢어지듯|타는\s*듯|뻐개)[^,.!?]{0,10}?(?:아프|아파|아팠|아픕|아픈|통증)`
         ),
         pat(
             String.raw`(?:흉통|(?:가슴|흉부)\s*통증)${PARTICLE}\s*${ABSENT_ENDING}|` +
@@ -729,7 +732,9 @@ const RULES: Rule[] = [
             String.raw`객혈|각혈|(?:기침|가래)(?:할\s*때|하면|에|에서)?\s*(?:피|핏덩이)(?:가|도)?\s*(?:섞|나|묻)|` +
             // "기침할 때마다 피가 나와", "기침할 때 가끔씩 피가 섞여", "기침하면서 피가 나오긴" (2026-11-06)
             String.raw`기침(?:할\s*때(?:마다)?|하면(?:서)?|하면서)\s*${INTENSITY_PHRASE}(?:피|핏덩이|핏방울)(?:가|도|이)?\s*${INTENSITY_PHRASE}(?:섞|나|묻)|` +
-            String.raw`기침(?:을|이)?\s*${INTENSITY_PHRASE}(?:세게\s*)?(?:하다가|하는데|하니까|하면서)\s*${INTENSITY_PHRASE}(?:피|핏덩이|핏방울)(?:가|도|이)?\s*${INTENSITY_PHRASE}(?:섞|나|묻)|피(?:가)?\s*섞인\s*(?:가래|기침)|피기침|(?:목|목구멍)에서\s*피(?:가)?\s*(?:올라|넘어)`
+            String.raw`기침(?:을|이)?\s*${INTENSITY_PHRASE}(?:세게\s*)?(?:하다가|하는데|하니까|하면서)\s*${INTENSITY_PHRASE}(?:피|핏덩이|핏방울)(?:가|도|이)?\s*${INTENSITY_PHRASE}(?:섞|나|묻)|피(?:가)?\s*섞인\s*(?:가래|기침)|피기침|(?:목|목구멍)에서\s*피(?:가)?\s*(?:올라|넘어)|` +
+            // "기침했더니 휴지에 선홍색 피가 묻어나왔습니다", "캑캑대다가 피까지 뱉었어요" (2026-12-06)
+            String.raw`(?:기침|캑캑|가래)[^,.!?]{0,16}?(?:피|핏덩이|핏덩어리|핏방울)(?:가|를|까지|도|이)?\s*[^,.!?]{0,8}?(?:섞|나오|나와|나왔|묻|튀|뱉|올라)`
         ),
         pat(String.raw`(?:객혈|각혈)${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
@@ -738,8 +743,11 @@ const RULES: Rule[] = [
         // "피를 토한 것 같기도 해요" (2026-11-27): unsure, but a danger symptom to keep.
         pat(String.raw`토혈|피(?:를)?\s*토했|피(?:를)?\s*토해|피(?:를)?\s*토한|토(?:에|한\s*것에)\s*피|피가\s*섞인\s*구토|토할\s*때\s*피|` +
           // "구토할 때마다 피가 섞여", "피 섞인 구토" (2026-11-06)
-          String.raw`구토(?:할\s*때(?:마다)?|하면서)\s*${INTENSITY_PHRASE}피|피\s*섞인\s*구토`),
-        pat(String.raw`토혈${PARTICLE}\s*${ABSENT_ENDING}|피(?:는|를|도)?\s*(?:안\s*토(?:했|해)|토하지\s*않)|피(?:를|는)?\s*토한\s*적(?:은|이|도)?\s*없`),
+          String.raw`구토(?:할\s*때(?:마다)?|하면서)\s*${INTENSITY_PHRASE}피|피\s*섞인\s*구토|` +
+          // Blood in what came up, a few words apart ("토했는데 음식물 사이로 피가", "게웠는데 토한 물이 온통 붉은 피",
+          // "토했는데 검은 핏덩어리가"); 2026-12-06.
+          String.raw`(?:토했|토해|토한|토를|구토|게워|게웠|게운)[^,.!?]{0,16}?(?:피|핏덩이|핏덩어리)(?!\s*(?:검사|수치))|(?:피|핏덩이|핏덩어리)(?:를|가)?\s*(?:게워|게웠|토했|토해)`),
+        pat(String.raw`토혈${PARTICLE}\s*${ABSENT_ENDING}|피(?:를|는)?\s*(?:게운|토한)\s*(?:일|적)(?:은|이|도)?\s*없|피(?:는|를|도)?\s*(?:안\s*토(?:했|해)|토하지\s*않)|피(?:를|는)?\s*토한\s*적(?:은|이|도)?\s*없`),
     ),
     rule(
         "혈변",
@@ -751,7 +759,9 @@ const RULES: Rule[] = [
             // Red said alone: "변에 붉은색이 섞여", "변을 보면 빨간 색이 있긴 한데" (training dev half). Read since 혈변
             // left the red 119 notice (user decision, 2026-11-27); the patient confirms it. Not 소변.
             String.raw`(?<![가-힣])(?:대변|변)(?:에|에서|을\s*보면|을?\s*볼\s*때)\s*${INTENSITY_PHRASE}(?:가끔\s*)?(?:빨간|붉은|시뻘건|새빨간)\s*(?:색|게|것|빛)?|` +
-            String.raw`(?<![가-힣])(?:대변|변)(?:이|도)?\s*${INTENSITY_PHRASE}(?:빨개|빨갛|붉어|붉게)`
+            String.raw`(?<![가-힣])(?:대변|변)(?:이|도)?\s*${INTENSITY_PHRASE}(?:빨개|빨갛|붉어|붉게)|` +
+            // Blood seen on wiping or in the bowl ("변을 보고 닦는데 빨간 피가", "변기에 피가 뚝뚝"); 2026-12-06.
+            String.raw`(?<![가-힣])(?:대변|변)(?:을|이|에|겉에)?[^,.!?]{0,14}?(?:빨간|붉은|검붉은|새빨간|시뻘건)?\s*피(?:가|를|도|까지)|변기(?:에|물)[^,.!?]{0,10}?(?:피|빨갛|빨간)`
         ),
         pat(String.raw`혈변${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
@@ -786,8 +796,11 @@ const RULES: Rule[] = [
     ),
     rule(
         "기절",
-        pat(String.raw`기절|실신|까무러|의식(?:이)?\s*없|정신(?:을)?\s*잃|의식(?:을)?\s*잃|쓰러졌|쓰러진\s*적`),
-        pat(String.raw`(?:기절|실신)(?:한\s*적)?${PARTICLE}\s*${ABSENT_ENDING}|쓰러진\s*적(?:은|도)?\s*없`),
+        pat(String.raw`기절|실신|까무러|의식(?:이)?\s*없|정신(?:을|이)?\s*(?:완전히\s*|잠깐\s*|순간\s*|그만\s*)?잃|의식(?:을)?\s*(?:완전히\s*|잠깐\s*)?잃|쓰러졌|쓰러진\s*적`),
+        // What nearly happened or only felt like it is not a faint: "기절하는 줄 알았지만", "쓰러질 뻔했다는 얘기고",
+        // "정신 잃은 건 아녜요", "의식은 잃지 않았어요" (2026-12-06).
+        pat(String.raw`(?:기절|실신)(?:한\s*적)?${PARTICLE}\s*${ABSENT_ENDING}|쓰러진\s*적(?:은|도)?\s*없|(?:기절|실신)(?:하는|할|한)\s*(?:줄|뻔|것\s*같은\s*기분)|쓰러질\s*뻔|` +
+          String.raw`(?:정신|의식)(?:을|은)?\s*잃(?:은\s*건\s*(?:아니|아녜|아냐)|지(?:는|도)?\s*않)`),
     ),
     rule(
         "마비",
@@ -795,9 +808,14 @@ const RULES: Rule[] = [
             String.raw`마비|(?:팔|다리|한쪽|얼굴|손|발|팔다리)(?:이|에|가|도)?\s*(?:갑자기\s*)?` +
             String.raw`(?:힘이\s*(?:빠|없|안\s*들)|안\s*움직|움직이지\s*않)|얼굴(?:이)?\s*(?:한쪽으로\s*)?(?:처졌|돌아갔|비뚤어)|` +
             // "얼굴 한쪽이 처진 것 같기도 해요", "입이 한쪽으로 돌아갔어요" (2026-11-28 check of item 4)
-            String.raw`(?:얼굴|입)(?:\s*(?:한쪽|한\s*쪽|반쪽))?(?:이|가)?\s*(?:한쪽으로\s*)?${INTENSITY_PHRASE}(?:처졌|처진|처져|처지|돌아갔|돌아간|비뚤어|비뚤|일그러)`
+            String.raw`(?:얼굴|입)(?:\s*(?:한쪽|한\s*쪽|반쪽))?(?:이|가)?\s*(?:한쪽으로\s*)?${INTENSITY_PHRASE}(?:처졌|처진|처져|처지|돌아갔|돌아간|비뚤어|비뚤|일그러)|` +
+            // Weakness of a limb or one side said with words between ("오른팔하고 오른다리에 갑자기 힘이 하나도 안 들어가요",
+            // "오른쪽 몸 절반이 먹먹하고 힘이 쭉 빠졌어요", "팔과 다리가 갑자기 축 늘어져서", "다리를 질질 끌게 되고"),
+            // as in stroke warning signs (BE-FAST); 2026-12-06. Not the whole body ("온몸에 힘이 없어요" is tiredness).
+            String.raw`(?:팔|다리|손|발|팔다리|몸\s*(?:절반|반쪽|한쪽|한\s*쪽))(?:이|에|가|도|과|와|하고|을|를)?[^,.!?]{0,14}?` +
+            String.raw`(?:힘이\s*(?:하나도\s*|전혀\s*|쭉\s*|확\s*|잘\s*)?(?:안\s*들어|빠졌|빠져|없어졌)|(?:제대로\s*)?안\s*움직여|축\s*늘어|질질\s*끌)`
         ),
-        pat(String.raw`마비${PARTICLE}\s*${ABSENT_ENDING}`),
+        pat(String.raw`마비${PARTICLE}\s*${ABSENT_ENDING}|마비(?:된|가\s*온)\s*(?:곳|데|건|적)(?:은|이|도)?\s*(?:없|아니|아녜)|(?:힘|힘은)\s*(?:멀쩡|괜찮)`),
     ),
     rule(
         "말 어눌함",
@@ -807,7 +825,9 @@ const RULES: Rule[] = [
           // "혀가 무거워서 말이 잘 안 나와요", "혀가 꼬여요" (training dev half, 2026-11-27)
           String.raw`(?<![가-힣])혀(?:가|도)?\s*${INTENSITY_PHRASE}(?:무거|꼬여|꼬이|굳|잘\s*안\s*돌)|` +
           String.raw`(?<![가-힣])말(?:하는\s*(?:게|것이?|것도)|할\s*때)\s*${INTENSITY_PHRASE}(?:자꾸\s*)?(?:어눌|꼬여|꼬이|엉키|부정확|불명확|끊어지|끊어져|끊기|끊겨|잘\s*안\s*나)|` +
-          String.raw`(?<![가-힣])말하기(?:가)?\s*${INTENSITY_PHRASE}힘들`),
+          String.raw`(?<![가-힣])말하기(?:가)?\s*${INTENSITY_PHRASE}힘들|` +
+          // "발음이 안 되고 말이 뭉개져요", "발음이 새고 단어가 자꾸 뭉개집니다" (2026-12-06)
+          String.raw`(?<![가-힣])발음(?:이|도)?\s*${INTENSITY_PHRASE}(?:새|샌|안\s*되|안\s*돼|뭉개)|(?<![가-힣])(?:말|단어|말소리)(?:이|가|도)?\s*${INTENSITY_PHRASE}(?:자꾸\s*)?뭉개`),
         pat(String.raw`(?<![가-힣])(?:말|발음)(?:은|도)?\s*(?:괜찮|정상|또렷)`),
     ),
     rule(
@@ -836,7 +856,7 @@ const RULES: Rule[] = [
         // "경기를 했어요", "거품을 물었어요", "눈이 뒤집혔어요" (119 emergency-call expressions); not a match (축구 경기).
         pat(String.raw`(?<!(?:축구|야구|농구|배구|게임|시합|운동|테니스|골프)\s*)(?<![가-힣])경기(?:를|가)?\s*(?:했|해|하더|하면서|일으|나서|났)|` +
           String.raw`(?:입에\s*)?거품(?:을)?\s*물|눈(?:이)?\s*뒤집|(?<!위|근육\s*)(?<!${MUSCLE_CRAMP_BEFORE})경련|발작|(?:몸|팔|다리)(?:이|가)?\s*(?:뻣뻣해지|뒤틀리)`),
-        pat(String.raw`(?:경련|발작)${PARTICLE}\s*${ABSENT_ENDING}`),
+        pat(String.raw`(?:경련|발작)${PARTICLE}\s*${ABSENT_ENDING}|(?:경련|발작)(?:은|는)\s*(?:아니|아녜|아냐)`),
     ),
     rule(
         "관절 통증",
@@ -1361,11 +1381,21 @@ const MEDICAL_SIGNAL_PATTERN = pat(
     // "씹히는 것 같은 소리가 나요", "먹는 게 전혀 없어요", "귀소리".
     String.raw`뒤집힐|뒤집힌|뒤집어|불어\s*오|불어올|막힌\s*(?:것|듯)|씹히는|소리가\s*(?:좀\s*|자꾸\s*)?(?:나|들)|먹는\s*게\s*(?:전혀\s*|거의\s*)?없|귀소리|부서|갈라|오그라|물집`
 );
+// A body part said as the subject or place of a clause ("귀에서 소리가 애매하게 들려요", "변도 제대로 안 나와요" aside):
+// the signal words above are one by one and carried poorly to sentences not seen (HANDOFF 12-06), a body part does not
+// depend on how the feeling is put. Body parts are vocabulary.json sites; one-syllable ones too easily something else are left out.
+const BODY_SITE_SIGNAL_PATTERN = pat(
+    String.raw`(?<![가-힣])(?:오줌\s*나오는\s*곳|가운데\s*발가락|어깨\s*위\s*근육|엉덩이\s*안쪽|아래쪽\s*가슴|허리\s*옆\s*뼈|아래\s*어금니|머리\s*꼭대기|넷째\s*손가락|둘째\s*손가락|가운뎃손가락|셋째\s*손가락|아래팔\s*안쪽|갈비뼈\s*아래|허리\s*뒤\s*옆|뒤통수\s*아래|뒷머리\s*아래|둘째\s*발가락|셋째\s*발가락|넷째\s*발가락|가슴\s*아래|클리토리스|등\s*가운데|발\s*바깥쪽|무릎\s*뒤쪽|갈비뼈\s*옆|아래\s*이빨|아래\s*치아|위\s*어금니|새끼손가락|집게손가락|손목\s*바깥|손목\s*안쪽|아랫배\s*옆|아래\s*잇몸|엄지발가락|가슴\s*위쪽|늑골\s*아래|허벅지\s*뒤|아래턱\s*끝|새끼발가락|엄지손가락|혓바닥\s*위|골반\s*옆|사타구니|겨드랑이|발목\s*뒤|아킬레스|가슴\s*밑|무릎\s*뒤|골반\s*위|넓적다리|허벅다리|목\s*옆쪽|가슴\s*옆|위\s*이빨|위\s*치아|약손가락|손목\s*등|팔\s*안쪽|손목\s*안|아랫잇몸|위\s*잇몸|엉덩관절|갈비\s*밑|뒷허벅지|햄스트링|볼\s*안쪽|신장\s*쪽|아랫입술|어깻죽지|혀\s*아래|턱\s*아래|발뒤꿈치|관자놀이|정강이뼈|팔\s*뒤쪽|위팔\s*뒤|질\s*입구|몸\s*전체|골반뼈|엉덩뼈|서혜부|겨드랑|편도선|뒷머리|뒤통수|후두부|목덜미|아래팔|울대뼈|꼬리뼈|허리뼈|입꼬리|입아귀|발\s*옆|팔꿈치|허벅지|대퇴부|목\s*옆|옆가슴|갈비뼈|아랫니|정수리|엉덩이|궁둥이|옆구리|장골와|윗잇몸|대음순|고관절|윗가슴|처녀막|볼따구|볼때기|볼\s*안|윗입술|턱\s*끝|종아리|장딴지|턱관절|아래턱|눈두덩|날개뼈|견갑골|귓바퀴|입천장|손바닥|소음순|목구멍|목\s*안|발바닥|불두덩|젖가슴|혀\s*위|혀\s*밑|턱\s*밑|뒤꿈치|측두부|등\s*쪽|정강이|기관지|승모근|외음부|상복부|손가락|발가락|혓바닥|어금니|액와|편도|항문|똥꼬|뒷목|팔뚝|전완|알통|위팔|입안|울대|후두|발목|음핵|미골|목뼈|경추|등뼈|흉추|요추|허리|입가|팔굽|오금|장골|대퇴|옆목|윗니|약지|검지|발등|손등|볼기|둔부|이마|무릎|귀두|골반|볼살|볼이|볼에|광대|콩팥|목젖|턱끝|콧속|콧등|눈알|귓속|구개|질벽|인두|치골|음경|성기|음낭|유방|고환|불알|등짝|경골|숨통|요도|복부|뱃속|배꼽|입술|어깨|명치|윗배|머리|두피|가슴|다리|잇몸|이빨|치아|앞니|손톱|발톱|피부|살갗|온몸|전신|뺨|턱|코|눈|귀|등|배|목|팔|손|발|혀)(?:이|가|은|는|도|에|에서|쪽|쪽이|쪽에|이랑|만)(?=[\s,.!?]|$)`,
+);
+// A body part said to be fine is not a symptom to ask about ("머리가 원래 좋아요", "코는 괜찮아요", "배가 불러요").
+const BODY_FINE_PATTERN = pat(String.raw`괜찮|좋아|좋고|좋은|좋다|나아|편해|편하|기뻐|기쁘|불러|부르다|멀쩡|정상|튼튼|건강`);
 const UNCERTAIN_PATTERN = pat(
     // "발음이 이상한가 싶기도 해요", "아픈가 싶어요", "피가 있나 싶은데" (2026-11-28 check of item 4): only right after the
     // symptom's own word. Not a cause in doubt ("빈혈인가 싶기도", "그런 건가 싶어") nor "먹고 싶어요".
     String.raw`모르겠|잘\s*모르|확실(?:하지|치|하진)\s*않|헷갈|긴가민가|애매|같기도|(?:픈|운|한|른|진|난)가\s*싶|있나\s*싶|(?<!(?:인|그런|이런|저런)\s*)건가\s*싶|` +
-    String.raw`있는지\s*없는지|인지\s*아닌지|기억(?:이)?\s*(?:잘\s*)?안\s*나`
+    String.raw`있는지\s*없는지|인지\s*아닌지|기억(?:이)?\s*(?:잘\s*)?안\s*나|` +
+    // "몰겠어요" (spoken 모르겠어요), "자신이 없어요", "확신이 안 서요" (2026-12-06)
+    String.raw`몰겠|모르겄|자신(?:이)?\s*없|확신(?:이)?\s*(?:안\s*서|안\s*들|없)`
 );
 const AGE_PATTERN = pat(
     String.raw`(?<![\d.])(\d{1,3})\s*(?:살|세)(?!\s*때)(?:이에요|예요|입니다|이고|인데|이요|요)?|나이(?:는|가)?\s*(\d{1,3})|` +
@@ -2256,7 +2286,8 @@ export function extractIntake(input: string, referenceDate: string | null = null
   const unrecognizedFragments: string[] = [];
   for (const [start, end] of subclauseSpans(normalized)) {
     const fragment = normalized.slice(start, end).trim();
-    if (!fragment || !MEDICAL_SIGNAL_PATTERN.search(fragment)) continue;
+    if (!fragment || !(MEDICAL_SIGNAL_PATTERN.search(fragment)
+      || (BODY_SITE_SIGNAL_PATTERN.search(fragment) && !BODY_FINE_PATTERN.search(fragment)))) continue;
     // A name read through knownSpelling ("펜이실린" as 페니실린) counts too, by the word as heard.
     const heardAs = fragment.split(/\s+/).map((word) => knownSpelling(word.replace(/(?:이|가|은|는|을|를|도|에)$/, "")));
     // A clause with any word read counts as read. Showing what is left of it instead was tried on 2026-11-28 and

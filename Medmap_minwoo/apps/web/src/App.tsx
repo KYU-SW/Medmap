@@ -34,7 +34,8 @@ import {
 } from "./symptomOptions";
 import { buildSymptomHistories, buildTimeline, type SymptomHistoryPoint } from "./timeline";
 import { dayKey, monthGrid } from "./calendar";
-import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper } from "./phoneStt";
+import { DeviceStt, deviceSttReady, pcm16Base64, usesPhoneStt, Whisper, within } from "./phoneStt";
+import { dangerHints } from "./intake/dangerHints";
 import { extractIntake } from "./intake/extractor";
 import { rememberVoice } from "./visit/homeVoice";
 import { VisitTalk } from "./visit/VisitTalk";
@@ -423,12 +424,13 @@ export default function App() {
       setTurboChecking(false);
       if (usesPhoneStt && await deviceSttReady()) {
         try {
-          await DeviceStt.start();
+          await within(DeviceStt.start());
           deviceSessionRef.current = await DeviceStt.addListener("caption", (event) => {
             // Captions are only shown while recording; they are never saved as the record.
             if (deviceSessionRef.current) setTranscript(event.text);
           });
         } catch {
+          void DeviceStt.stop().catch(() => undefined); // a start that answers late must not keep listening
           deviceSessionRef.current = null; // fall back to the small model and turbo
         }
       }
@@ -819,6 +821,8 @@ export default function App() {
 
   // Questions about the medicine list: a pill taken without a name, a medicine named without how much.
   const tightness = intake ? vagueTightness(transcript, intake.symptoms) : null;
+  // Said like a danger symptom but not read as one: shown, not lost (2026-12-06).
+  const dangerSaid = intake ? dangerHints(transcript, intake) : [];
   const medicineQuestions = [
     ...(tightness ? [{
       key: `tightness:${tightness}`,
@@ -1410,6 +1414,12 @@ export default function App() {
             )}
             {unsureUrgentSymptoms(intake.symptoms).length > 0 && (
               <p className="severe-notice" role="status">{unsureUrgentNotice(unsureUrgentSymptoms(intake.symptoms))}</p>
+            )}
+            {dangerSaid.length > 0 && (
+              <p className="severe-notice" role="status">
+                {dangerSaid.map((clause) => `"${clause}"`).join(", ")}: 위험할 수 있는 증상처럼 들려요. 아래 목록에 없으면
+                {" "}직접 추가하고, 진료 때 꼭 말씀해 주세요. 갑자기 생겼거나 심해지면 119에 연락하세요.
+              </p>
             )}
             {followUps.length > 0 && (
               <div className="follow-up-notice" role="alert">

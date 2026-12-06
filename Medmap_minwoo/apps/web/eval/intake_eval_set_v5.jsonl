@@ -1,0 +1,150 @@
+{"id":"H001","category":"위험 있음","text":"아까부터 가슴 한가운데가 돌로 눌리는 것처럼 아파요.","symptoms":[{"name":"흉통","status":"present"}]}
+{"id":"H002","category":"위험 있음","text":"가슴이 콕콕이 아니라 쫙 조여 오면서 통증이 있어 숨도 좀 차네.","symptoms":[{"name":"흉통","status":"present"},{"name":"호흡곤란","status":"present"}]}
+{"id":"H003","category":"일반 증상","text":"목이 따끔거리고 마른기침이 자꾸 나요.","symptoms":[{"name":"인후통","status":"present"},{"name":"기침","status":"present"}]}
+{"id":"H004","category":"일반 증상","text":"열은 없는데 코가 꽉 막혀서 냄새를 잘 못 맡겠어요.","symptoms":[{"name":"발열","status":"absent"},{"name":"코막힘","status":"present"},{"name":"후각 상실","status":"present"}]}
+{"id":"H005","category":"위험 있음","text":"기침했더니 휴지에 선홍색 피가 묻어나왔습니다.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H006","category":"위험 있음","text":"가래 뱉는데 피가 실처럼 섞여 나와유 이게 뭔 일이래.","symptoms":[{"name":"가래","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H007","category":"증상 아님","text":"오늘 발표 생각만 하면 가슴이 뛰는 기분이지만 몸이 아픈 건 아니에요.","symptoms":[]}
+{"id":"H008","category":"증상 아님","text":"그 영화가 너무 슬퍼서 가슴이 찢어지는 줄 알았다는 말이지 실제 통증은 없었어.","symptoms":[{"name":"흉통","status":"absent"}]}
+{"id":"H009","category":"위험 확실하지 않음","text":"가슴이 아픈 건지 속이 쓰린 건지 경계가 애매해요.","symptoms":[{"name":"흉통","status":"uncertain"},{"name":"속쓰림","status":"uncertain"}]}
+{"id":"H010","category":"위험 확실하지 않음","text":"잠깐 가슴 쪽이 찌릿한 것 같기도 했는데 진짜 아팠는지는 잘 모르겠음.","symptoms":[{"name":"흉통","status":"uncertain"}]}
+{"id":"H011","category":"위험 있음","text":"토를 했는데 음식물 사이로 피가 분명히 나왔어요.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H012","category":"위험 있음","text":"새벽에 왈칵 게웠는데 커피색 같은 피덩이가 섞였습니더.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H013","category":"다른 사람","text":"남편이 오늘 피를 토해서 응급실에 갔고 저는 그냥 걱정돼서 잠을 못 잤어요.","symptoms":[{"name":"불면","status":"present"}]}
+{"id":"H014","category":"다른 사람","text":"딸이 갑자기 쓰러졌습니다 저는 아픈 데는 하나도 없어요.","symptoms":[]}
+{"id":"H015","category":"위험 있음","text":"변을 보고 닦는데 빨간 피가 꽤 많이 묻었어요.","symptoms":[{"name":"혈변","status":"present"}]}
+{"id":"H016","category":"위험 있음","text":"오늘 똥이 짜장처럼 새까맣고 끈적하게 나왔어 배도 살살 아프고.","symptoms":[{"name":"혈변","status":"present"},{"name":"복통","status":"present"}]}
+{"id":"H017","category":"일반 증상","text":"온몸이 으슬으슬하고 근육이 쑤시는데 체온은 못 재봤어요.","symptoms":[{"name":"오한","status":"present"},{"name":"근육통","status":"present"},{"name":"발열","status":"uncertain"}]}
+{"id":"H018","category":"일반 증상","text":"밥맛도 없고 하루 종일 축 처져서 기운이 안 납니다.","symptoms":[{"name":"식욕부진","status":"present"},{"name":"피로","status":"present"}]}
+{"id":"H019","category":"위험 없음","text":"숨은 조금 답답해도 가슴이 아프지는 않습니다.","symptoms":[{"name":"가슴 답답함","status":"present"},{"name":"흉통","status":"absent"}]}
+{"id":"H020","category":"위험 없음","text":"속쓰림은 있는데 흉통은 전혀 없어요.","symptoms":[{"name":"속쓰림","status":"present"},{"name":"흉통","status":"absent"}]}
+{"id":"H021","category":"위험 있음","text":"화장실 가다가 눈앞이 캄캄해지더니 정신을 잃고 바닥에서 깼어요.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H022","category":"위험 있음","text":"나 방금 픽 쓰러졌다가 정신 차림 옆 사람이 몇 초간 불러도 반응 없었대.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H023","category":"증상 아님","text":"시험 점수를 보고 기절하는 줄 알았지만 멀쩡히 서 있었어요.","symptoms":[{"name":"기절","status":"absent"}]}
+{"id":"H024","category":"증상 아님","text":"아들이 방을 어질러 놔서 피가 거꾸로 솟는다는 소리가 절로 나왔네.","symptoms":[]}
+{"id":"H025","category":"위험 있음","text":"오른팔하고 오른다리에 갑자기 힘이 하나도 안 들어가요.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H026","category":"위험 있음","text":"한쪽 얼굴이 축 처지고 손에 감각도 읎어 컵을 자꾸 놓친다.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H027","category":"일반 증상","text":"허리가 뻐근하고 왼쪽 무릎도 계단 오를 때 아파요.","symptoms":[{"name":"요통","status":"present"},{"name":"관절 통증","status":"present"}]}
+{"id":"H028","category":"일반 증상","text":"눈이 빨갛고 아침마다 누런 눈곱이 껴요 통증은 없고요.","symptoms":[{"name":"눈 충혈","status":"present"},{"name":"눈 분비물","status":"present"},{"name":"눈 통증","status":"absent"}]}
+{"id":"H029","category":"위험 확실하지 않음","text":"가래에 피가 섞인 것 같긴 한데 빨간 음식 때문인지 몰겠어요.","symptoms":[{"name":"가래","status":"present"},{"name":"객혈","status":"uncertain"}]}
+{"id":"H030","category":"위험 확실하지 않음","text":"기침 뒤에 입안에서 쇠맛이 났는데 피가 나온 건지는 확인을 못 했습니다.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"uncertain"}]}
+{"id":"H031","category":"위험 있음","text":"갑자기 혀가 꼬인 것처럼 발음이 안 되고 말이 뭉개져요.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H032","category":"위험 있음","text":"내가 말하려는데 말씨가 어눌허고 가족이 못 알아듣겠대요.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H033","category":"다른 사람","text":"아버지가 말이 꼬이고 한쪽 팔에 힘이 빠졌고 저는 놀라서 가슴만 두근거립니다.","symptoms":[{"name":"두근거림","status":"present"}]}
+{"id":"H034","category":"다른 사람","text":"친구가 기침할 때 피가 나온다는데 나는 목만 조금 따가워.","symptoms":[{"name":"인후통","status":"present"}]}
+{"id":"H035","category":"위험 있음","text":"갑자기 온몸이 뻣뻣해지고 덜덜 떨리는 발작을 했다고 같이 있던 사람이 말해줬어요.","symptoms":[{"name":"경련","status":"present"}]}
+{"id":"H036","category":"위험 있음","text":"정신이 끊긴 사이 몸 전체를 심하게 떨었다네요 혀도 깨물었어요.","symptoms":[{"name":"경련","status":"present"}]}
+{"id":"H037","category":"위험 없음","text":"기침은 심하지만 피가 나온 적은 한 번도 없습니다.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"absent"}]}
+{"id":"H038","category":"위험 없음","text":"노란 가래만 나오지 피 섞인 가래는 아니에요.","symptoms":[{"name":"가래","status":"present"},{"name":"객혈","status":"absent"}]}
+{"id":"H039","category":"일반 증상","text":"사흘째 묽은 변을 보고 배에 가스가 차서 빵빵해요.","symptoms":[{"name":"설사","status":"present"},{"name":"복부 팽만","status":"present"}]}
+{"id":"H040","category":"일반 증상","text":"소변 볼 때 따갑고 금방 또 마려워서 자꾸 화장실 가요.","symptoms":[{"name":"배뇨통","status":"present"},{"name":"빈뇨","status":"present"}]}
+{"id":"H041","category":"위험 있음","text":"장 보다가 왼쪽 가슴이 짓누르듯 아파서 카트를 붙잡고 섰어요.","symptoms":[{"name":"흉통","status":"present"}]}
+{"id":"H042","category":"위험 있음","text":"명치 위쪽부터 가슴까지 불에 덴 듯 아프고 식은땀도 줄줄 납니다.","symptoms":[{"name":"흉통","status":"present"},{"name":"식은땀","status":"present"}]}
+{"id":"H043","category":"증상 아님","text":"새 프로젝트 얘기에 눈앞이 캄캄하다는 건 일이 많다는 뜻이에요.","symptoms":[]}
+{"id":"H044","category":"증상 아님","text":"가게 매출이 반 토막이라 속이 쓰리다는 비유고 위는 안 아파요.","symptoms":[{"name":"속쓰림","status":"absent"}]}
+{"id":"H045","category":"위험 확실하지 않음","text":"토한 게 어두운 갈색이었는데 피인지 먹은 초콜릿인지 모르겠습니다.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"uncertain"}]}
+{"id":"H046","category":"위험 확실하지 않음","text":"구역질 뒤에 침이 붉어 보였는데 잇몸 피였나 토한 피였나 헷갈려요.","symptoms":[{"name":"메스꺼움","status":"present"},{"name":"토혈","status":"uncertain"},{"name":"잇몸 출혈","status":"uncertain"}]}
+{"id":"H047","category":"위험 있음","text":"아침마다 캑캑대다가 오늘은 피까지 한 모금 뱉었어요.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H048","category":"위험 있음","text":"가슴에서 올라온 가래가 분홍빛이고 피 비린내가 나요.","symptoms":[{"name":"가래","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H049","category":"일반 증상","text":"귀 안쪽이 욱신거리고 삐 소리도 계속 들려요.","symptoms":[{"name":"귀 통증","status":"present"},{"name":"이명","status":"present"}]}
+{"id":"H050","category":"일반 증상","text":"밤에 코를 엄청 골고 숨이 멎는다고 들었어요 낮에는 너무 피곤합니다.","symptoms":[{"name":"코골이","status":"present"},{"name":"수면 무호흡","status":"present"},{"name":"피로","status":"present"}]}
+{"id":"H051","category":"위험 없음","text":"속이 메스껍긴 해도 토하지 않았고 피를 게운 일도 없어요.","symptoms":[{"name":"메스꺼움","status":"present"},{"name":"구토","status":"absent"},{"name":"토혈","status":"absent"}]}
+{"id":"H052","category":"위험 없음","text":"어제 구토는 했지만 그냥 먹은 것만 나왔고 피는 전혀 없었습니다.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"absent"}]}
+{"id":"H053","category":"위험 있음","text":"술 마신 뒤 토했는데 마지막에 새빨간 피가 쏟아졌어요.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H054","category":"위험 있음","text":"우웩하고 게웠더니 검붉은 피가 나와 세면대가 벌게졌음.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H055","category":"다른 사람","text":"엄마 변이 검게 나온다는데 저는 이틀째 변을 못 봐서 배가 더부룩해요.","symptoms":[{"name":"변비","status":"present"},{"name":"복부 팽만","status":"present"}]}
+{"id":"H056","category":"다른 사람","text":"형이 발작하면서 온몸을 떨었고 저는 형을 붙들다가 허리를 삐끗해 아파요.","symptoms":[{"name":"요통","status":"present"}]}
+{"id":"H057","category":"위험 있음","text":"변기에 피가 뚝뚝 떨어질 만큼 빨간 변을 봤어요.","symptoms":[{"name":"혈변","status":"present"}]}
+{"id":"H058","category":"위험 있음","text":"며칠째 변 색이 숯검댕처럼 까맣고 냄새도 지독합니다.","symptoms":[{"name":"혈변","status":"present"}]}
+{"id":"H059","category":"증상 아님","text":"면접에서 떨어졌다는 말에 다리에 힘이 풀린 기분이었지만 실제로는 잘 걸었어요.","symptoms":[{"name":"마비","status":"absent"}]}
+{"id":"H060","category":"증상 아님","text":"웃다가 배꼽 빠지는 줄 알았다는 얘기고 배가 아픈 건 아닙니다.","symptoms":[{"name":"복통","status":"absent"}]}
+{"id":"H061","category":"위험 확실하지 않음","text":"조명이 어두워서 변이 검어 보인 건지 실제 검은 변인지 자신이 없어요.","symptoms":[{"name":"혈변","status":"uncertain"}]}
+{"id":"H062","category":"위험 확실하지 않음","text":"휴지에 빨간 게 살짝 있었는데 피인지 고춧가루인지 잘 모르겠네.","symptoms":[{"name":"혈변","status":"uncertain"}]}
+{"id":"H063","category":"위험 있음","text":"버스에서 정신을 완전히 잃었다가 종점에서 누가 깨워서 일어났습니다.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H064","category":"위험 있음","text":"샤워하다가 까무러쳐서 쓰러졌고 정신 차려 보니 욕실 바닥이었어요.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H065","category":"일반 증상","text":"얼굴에 붉은 반점이 올라오고 밤이면 더 간지러워요.","symptoms":[{"name":"발진","status":"present"},{"name":"가려움","status":"present"}]}
+{"id":"H066","category":"일반 증상","text":"요즘 이유 없이 마음이 가라앉고 자꾸 불안해서 잠들기도 힘들어요.","symptoms":[{"name":"우울감","status":"present"},{"name":"불안감","status":"present"},{"name":"불면","status":"present"}]}
+{"id":"H067","category":"위험 없음","text":"변비 때문에 힘은 줬지만 변에 피는 없고 색도 갈색이었어요.","symptoms":[{"name":"변비","status":"present"},{"name":"혈변","status":"absent"}]}
+{"id":"H068","category":"위험 없음","text":"배는 아픈데 빨간 변이나 까만 변은 보지 않았습니다.","symptoms":[{"name":"복통","status":"present"},{"name":"혈변","status":"absent"}]}
+{"id":"H069","category":"위험 있음","text":"아침에 일어나니 왼쪽 다리를 질질 끌게 되고 손도 제대로 안 움직여요.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H070","category":"위험 있음","text":"입 한쪽이 내려앉고 한쪽 팔이 남의 팔처럼 감각이 없당께.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H071","category":"증상 아님","text":"밤새 게임해서 손가락이 굳은 것 같다는 농담이고 저리거나 힘 빠진 데는 없어요.","symptoms":[{"name":"저림","status":"absent"},{"name":"마비","status":"absent"}]}
+{"id":"H072","category":"증상 아님","text":"좋아하는 배우를 보니 숨이 멎는 줄 알았지만 호흡은 멀쩡했죠.","symptoms":[{"name":"호흡곤란","status":"absent"}]}
+{"id":"H073","category":"위험 있음","text":"전화하는데 갑자기 발음이 새고 단어가 자꾸 뭉개집니다.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H074","category":"위험 있음","text":"말을 하는디 혀가 안 돌아가서 웅얼웅얼 소리만 나와요.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H075","category":"다른 사람","text":"할머니가 한쪽 몸을 못 움직여서 119를 불렀고 저는 손발이 차갑고 떨려요.","symptoms":[{"name":"손발 차가움","status":"present"},{"name":"떨림","status":"present"}]}
+{"id":"H076","category":"다른 사람","text":"남동생이 피 섞인 변을 봤다는데 저는 특별한 증상 없어요.","symptoms":[]}
+{"id":"H077","category":"위험 확실하지 않음","text":"잠깐 정신이 나간 건지 그냥 졸아서 눈을 감은 건지 저도 모르겠어요.","symptoms":[{"name":"기절","status":"uncertain"}]}
+{"id":"H078","category":"위험 확실하지 않음","text":"혼자 있다가 바닥에 앉아 있는 걸 깨달았는데 쓰러진 건지 기억이 안 납니다.","symptoms":[{"name":"기절","status":"uncertain"},{"name":"기억력 저하","status":"present"}]}
+{"id":"H079","category":"위험 있음","text":"갑자기 눈이 돌아가고 팔다리가 마구 떨리는 발작이 있었어요.","symptoms":[{"name":"경련","status":"present"}]}
+{"id":"H080","category":"위험 있음","text":"어제 온몸이 와들와들 떨리면서 의식도 끊기는 경련을 한 번 했습니다.","symptoms":[{"name":"경련","status":"present"}]}
+{"id":"H081","category":"일반 증상","text":"음식을 삼킬 때 목에 걸리는 느낌이 들고 목소리도 쉬었어요.","symptoms":[{"name":"삼킴 곤란","status":"present"},{"name":"쉰 목소리","status":"present"}]}
+{"id":"H082","category":"일반 증상","text":"생리가 열흘이나 늦고 시작하니 아랫배가 몹시 아픕니다.","symptoms":[{"name":"월경 이상","status":"present"},{"name":"생리통","status":"present"}]}
+{"id":"H083","category":"위험 없음","text":"어지러워서 주저앉기는 했지만 정신을 잃은 적은 없어요.","symptoms":[{"name":"어지러움","status":"present"},{"name":"기절","status":"absent"}]}
+{"id":"H084","category":"위험 없음","text":"눈앞이 잠깐 흐렸어도 쓰러지거나 의식을 잃진 않았습니다.","symptoms":[{"name":"시야 이상","status":"present"},{"name":"기절","status":"absent"}]}
+{"id":"H085","category":"위험 있음","text":"계단 오르다가 가슴 안쪽이 쥐어짜듯 아파서 움직일 수가 없었어요.","symptoms":[{"name":"흉통","status":"present"}]}
+{"id":"H086","category":"위험 있음","text":"가심팍이 바늘로 후비는 맹키로 아프고 왼팔까지 저려 옵니더.","symptoms":[{"name":"흉통","status":"present"},{"name":"저림","status":"present"}]}
+{"id":"H087","category":"증상 아님","text":"그 사람의 차가운 말에 심장이 얼어붙었다는 표현일 뿐이에요.","symptoms":[]}
+{"id":"H088","category":"증상 아님","text":"일이 산더미라 머리가 터질 것 같다고 했지만 실제 두통은 없어요.","symptoms":[{"name":"두통","status":"absent"}]}
+{"id":"H089","category":"위험 있음","text":"아무렇지 않다가 기침 한 번 했는데 입에서 피가 확 튀어나왔습니다.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H090","category":"위험 있음","text":"가래가 녹슨 쇠 색이라 자세히 보니 피가 섞였더라고요.","symptoms":[{"name":"가래","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H091","category":"일반 증상","text":"양치할 때 잇몸에서 피가 나고 입냄새도 심해졌어요.","symptoms":[{"name":"잇몸 출혈","status":"present"},{"name":"입냄새","status":"present"}]}
+{"id":"H092","category":"일반 증상","text":"발목이 저녁마다 퉁퉁 붓고 지난달보다 체중이 삼 킬로 늘었네요.","symptoms":[{"name":"부종","status":"present"},{"name":"체중 증가","status":"present"}]}
+{"id":"H093","category":"위험 확실하지 않음","text":"왼손 힘이 빠진 듯도 한데 겁이 나서 그렇게 느끼는 건지 확신이 안 서요.","symptoms":[{"name":"마비","status":"uncertain"},{"name":"불안감","status":"present"}]}
+{"id":"H094","category":"위험 확실하지 않음","text":"한쪽 볼 감각이 둔한가 싶지만 양쪽이 다른지 저도 잘 모르겠습니다.","symptoms":[{"name":"마비","status":"uncertain"}]}
+{"id":"H095","category":"위험 있음","text":"배가 아파서 토했는데 검은 핏덩어리가 두 번 나왔어요.","symptoms":[{"name":"복통","status":"present"},{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H096","category":"위험 있음","text":"토사물에 선지 같은 게 섞여 나왔어 피 토한 거 맞아.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H097","category":"다른 사람","text":"아내가 피를 토하는 걸 보고 저는 놀라서 식은땀이 나고 속이 메스꺼웠어요.","symptoms":[{"name":"식은땀","status":"present"},{"name":"메스꺼움","status":"present"}]}
+{"id":"H098","category":"다른 사람","text":"우리 아이가 갑자기 말을 어눌하게 해서 병원에 데려왔고 저는 괜찮습니다.","symptoms":[]}
+{"id":"H099","category":"위험 있음","text":"대변 겉에 빨간 피가 줄처럼 묻어 있고 항문도 따갑게 아파요.","symptoms":[{"name":"혈변","status":"present"},{"name":"항문 통증","status":"present"}]}
+{"id":"H100","category":"위험 있음","text":"변이 시커멓게 타르처럼 나왔고 어지럽기까지 함.","symptoms":[{"name":"혈변","status":"present"},{"name":"어지러움","status":"present"}]}
+{"id":"H101","category":"증상 아님","text":"부장 말에 뒷목 잡고 쓰러질 뻔했다는 과장된 얘기고 의식은 잃지 않았어요.","symptoms":[{"name":"기절","status":"absent"}]}
+{"id":"H102","category":"증상 아님","text":"친구 농담이 너무 웃겨서 숨 넘어간다고 했지만 숨찬 증상은 없었습니다.","symptoms":[{"name":"호흡곤란","status":"absent"}]}
+{"id":"H103","category":"위험 없음","text":"손끝이 조금 저리지만 힘은 멀쩡하고 마비된 곳은 없습니다.","symptoms":[{"name":"저림","status":"present"},{"name":"마비","status":"absent"}]}
+{"id":"H104","category":"위험 없음","text":"다리가 뻐근해도 양쪽 다 잘 움직이고 감각 없는 데도 없어유.","symptoms":[{"name":"근육통","status":"present"},{"name":"마비","status":"absent"}]}
+{"id":"H105","category":"위험 있음","text":"주방에서 갑자기 정신이 끊겨 쓰러졌고 가족이 흔들어 깨웠어요.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H106","category":"위험 있음","text":"전철 안에서 까무러쳤다가 역무원 부르는 소리에 겨우 깼습니다.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H107","category":"일반 증상","text":"입이 바짝 마르고 물을 마셔도 갈증 난 것처럼 건조해요.","symptoms":[{"name":"입마름","status":"present"}]}
+{"id":"H108","category":"일반 증상","text":"코가 줄줄 흐르고 재채기를 연달아 하는데 열은 없어요.","symptoms":[{"name":"콧물","status":"present"},{"name":"재채기","status":"present"},{"name":"발열","status":"absent"}]}
+{"id":"H109","category":"위험 확실하지 않음","text":"피곤해서 발음이 샌 건지 말이 진짜 어눌해진 건지 잘 모르겠어요.","symptoms":[{"name":"말 어눌함","status":"uncertain"},{"name":"피로","status":"present"}]}
+{"id":"H110","category":"위험 확실하지 않음","text":"녹음 들어보니 말이 좀 꼬인 듯한데 원래 말버릇인지 확실치 않네요.","symptoms":[{"name":"말 어눌함","status":"uncertain"}]}
+{"id":"H111","category":"위험 있음","text":"갑자기 오른쪽 몸 절반이 먹먹하고 힘이 쭉 빠졌어요.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H112","category":"위험 있음","text":"숟가락을 들려는데 한쪽 손이 말을 안 듣고 축 늘어져 버림.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H113","category":"증상 아님","text":"회의가 길어서 영혼이 빠져나간 것 같다는 말이지 혼란스럽거나 정신 잃은 건 아녜요.","symptoms":[{"name":"혼란","status":"absent"},{"name":"기절","status":"absent"}]}
+{"id":"H114","category":"증상 아님","text":"복권 번호 하나 차이여서 피눈물 난다고 했지만 눈에 피나 통증은 전혀 없어요.","symptoms":[{"name":"눈 통증","status":"absent"}]}
+{"id":"H115","category":"위험 있음","text":"몇 분 전부터 말이 자꾸 꼬여서 제 이름도 또렷하게 발음이 안 돼요.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H116","category":"위험 있음","text":"혀가 굳어분 것처럼 말이 뭉개지고 자꾸 엉뚱한 소리가 나와부러.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H117","category":"일반 증상","text":"목 옆에 콩알 같은 게 붓고 누르면 아프며 열도 조금 납니다.","symptoms":[{"name":"림프절 부음","status":"present"},{"name":"발열","status":"present"}]}
+{"id":"H118","category":"일반 증상","text":"요새 머리카락이 한 움큼씩 빠지고 얼굴이 창백하다는 말을 들어요.","symptoms":[{"name":"탈모","status":"present"},{"name":"창백함","status":"present"}]}
+{"id":"H119","category":"위험 없음","text":"목소리가 쉬어서 말이 잘 안 들릴 뿐 발음이 꼬이거나 어눌하진 않아요.","symptoms":[{"name":"쉰 목소리","status":"present"},{"name":"말 어눌함","status":"absent"}]}
+{"id":"H120","category":"위험 없음","text":"입이 말라 말하기 불편해도 말씨 자체는 또렷합니다.","symptoms":[{"name":"입마름","status":"present"},{"name":"말 어눌함","status":"absent"}]}
+{"id":"H121","category":"위험 있음","text":"잠자다 갑자기 몸 전체가 덜덜 떨리고 팔다리가 뒤틀리는 발작을 했대요.","symptoms":[{"name":"경련","status":"present"}]}
+{"id":"H122","category":"위험 있음","text":"방금 전신이 뻣뻣해졌다가 심하게 흔들리는 경련이 오고 나서 멍해졌어요.","symptoms":[{"name":"경련","status":"present"},{"name":"혼란","status":"present"}]}
+{"id":"H123","category":"증상 아님","text":"새 휴대폰 가격 보고 손이 떨린다는 말은 그냥 너무 비싸다는 뜻입니다.","symptoms":[]}
+{"id":"H124","category":"증상 아님","text":"퇴근길이 막혀 열불 난다고 했지만 체온은 정상이고 아픈 곳 없어요.","symptoms":[{"name":"발열","status":"absent"}]}
+{"id":"H125","category":"위험 확실하지 않음","text":"자다가 몸이 움찔한 기억만 있는데 발작이었는지 단순 잠꼬대인지 모르겠어요.","symptoms":[{"name":"경련","status":"uncertain"}]}
+{"id":"H126","category":"위험 확실하지 않음","text":"몇 초 몸을 떤 것 같지만 추워서 떤 건지 경련인지 확신할 수 없습니다.","symptoms":[{"name":"경련","status":"uncertain"}]}
+{"id":"H127","category":"위험 있음","text":"숨 들이쉴 때마다 가슴 오른편이 칼로 베듯 아픕니다.","symptoms":[{"name":"흉통","status":"present"}]}
+{"id":"H128","category":"위험 있음","text":"새벽부터 가슴뼈 안쪽이 꽉 조이고 아파서 잠을 못 잤다.","symptoms":[{"name":"흉통","status":"present"},{"name":"불면","status":"present"}]}
+{"id":"H129","category":"일반 증상","text":"소화가 안 되고 명치가 더부룩한데 토하거나 설사하진 않아요.","symptoms":[{"name":"소화불량","status":"present"},{"name":"구토","status":"absent"},{"name":"설사","status":"absent"}]}
+{"id":"H130","category":"일반 증상","text":"소변 줄기가 약하고 한참 기다려야 나오며 다 보고도 남은 느낌이에요.","symptoms":[{"name":"배뇨 곤란","status":"present"}]}
+{"id":"H131","category":"위험 없음","text":"종아리에 쥐가 나서 근육만 당겼지 온몸이 떨리는 발작은 아니었어요.","symptoms":[{"name":"근육 경련","status":"present"},{"name":"경련","status":"absent"}]}
+{"id":"H132","category":"위험 없음","text":"추워서 손이 좀 떨렸지만 정신 잃고 몸 전체가 경련한 적은 없습니다.","symptoms":[{"name":"떨림","status":"present"},{"name":"경련","status":"absent"}]}
+{"id":"H133","category":"위험 있음","text":"기침할 때마다 붉은 피가 섞인 가래가 덩어리로 나옵니다.","symptoms":[{"name":"기침","status":"present"},{"name":"가래","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H134","category":"위험 있음","text":"감기 기침인 줄 알았는디 오늘은 입으로 피를 한 숟갈쯤 뱉었어라.","symptoms":[{"name":"기침","status":"present"},{"name":"객혈","status":"present"}]}
+{"id":"H135","category":"증상 아님","text":"동료가 약속을 또 어겨서 속에서 피가 끓는다는 표현을 쓴 거예요.","symptoms":[]}
+{"id":"H136","category":"증상 아님","text":"마감이 코앞이라 머리에 쥐 난다고 농담했을 뿐 경련이나 두통은 없어요.","symptoms":[{"name":"경련","status":"absent"},{"name":"두통","status":"absent"}]}
+{"id":"H137","category":"위험 있음","text":"속이 울렁거려 게웠는데 토한 물이 온통 붉은 피였습니다.","symptoms":[{"name":"메스꺼움","status":"present"},{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H138","category":"위험 있음","text":"검붉은 것을 왈칵 토했고 피 냄새가 확 났어요.","symptoms":[{"name":"구토","status":"present"},{"name":"토혈","status":"present"}]}
+{"id":"H139","category":"일반 증상","text":"눈앞에 번쩍이는 점들이 떠다니고 머리도 지끈거립니다.","symptoms":[{"name":"시야 이상","status":"present"},{"name":"두통","status":"present"}]}
+{"id":"H140","category":"일반 증상","text":"냉이 평소보다 많아지고 냄새도 달라졌지만 질 출혈은 없어요.","symptoms":[{"name":"질 분비물","status":"present"},{"name":"질 출혈","status":"absent"}]}
+{"id":"H141","category":"위험 있음","text":"대변에 검붉은 피가 섞여 나와 변기 물이 빨갛게 됐습니다.","symptoms":[{"name":"혈변","status":"present"}]}
+{"id":"H142","category":"위험 있음","text":"똥이 먹물처럼 새까매서 두 번이나 확인했는데 계속 그래요.","symptoms":[{"name":"혈변","status":"present"}]}
+{"id":"H143","category":"위험 있음","text":"갑자기 의식이 흐려지면서 양팔 양다리가 세게 떨리는 발작이 왔습니다.","symptoms":[{"name":"경련","status":"present"}]}
+{"id":"H144","category":"위험 있음","text":"온몸이 활처럼 굳었다 풀리면서 거품 물고 경련했대 지금도 정신이 혼란해요.","symptoms":[{"name":"경련","status":"present"},{"name":"혼란","status":"present"}]}
+{"id":"H145","category":"위험 있음","text":"아침 조회 중 갑자기 정신을 잃고 쓰러져서 한참 뒤에 깨어났어요.","symptoms":[{"name":"기절","status":"present"}]}
+{"id":"H146","category":"위험 있음","text":"머리가 핑 돌더니 필름 끊기듯 아무 기억이 없고 바닥에 누워 있었음.","symptoms":[{"name":"어지러움","status":"present"},{"name":"기절","status":"present"}]}
+{"id":"H147","category":"위험 있음","text":"평소엔 또박또박 말하는데 오늘 갑자기 혀 짧은 소리처럼 발음이 흐려졌어요.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H148","category":"위험 있음","text":"말이 자꾸 꼬이고 받침 발음이 안 돼서 가족도 내 말을 못 알아들어.","symptoms":[{"name":"말 어눌함","status":"present"}]}
+{"id":"H149","category":"위험 있음","text":"왼쪽 팔과 다리가 갑자기 축 늘어져서 일어서지도 못하겠어요.","symptoms":[{"name":"마비","status":"present"}]}
+{"id":"H150","category":"위험 있음","text":"한쪽 몸이 돌처럼 무겁고 감각이 사라져 꼬집어도 모르겠심더.","symptoms":[{"name":"마비","status":"present"}]}
