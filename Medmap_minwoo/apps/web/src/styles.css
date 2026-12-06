@@ -2638,3 +2638,164 @@ details[open] > summary.symptom-row__head::after {
 .asked-change-notice p {
   margin: 4px 0 0;
 }
+
+/* ---------- What can be pressed looks pressable (2026-12-06 user request) ----------
+ * Every 펼치기 (details summary) is a bordered button with an arrow that turns when open; quiet text actions get an
+ * outline; read-only chips lose their outline so they no longer look like buttons. */
+.history > summary,
+.record-group-picker summary,
+.follow-up-whole summary,
+.previsit-check__more summary,
+.talk-saved > summary,
+.turbo-text summary,
+.talk-transcript > summary,
+.summary-more > summary,
+.asked-change-notice summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-primary-strong);
+  background: var(--color-card);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.history > summary::-webkit-details-marker,
+.record-group-picker summary::-webkit-details-marker,
+.follow-up-whole summary::-webkit-details-marker,
+.previsit-check__more summary::-webkit-details-marker,
+.talk-saved > summary::-webkit-details-marker,
+.turbo-text summary::-webkit-details-marker,
+.talk-transcript > summary::-webkit-details-marker,
+.summary-more > summary::-webkit-details-marker,
+.asked-change-notice summary::-webkit-details-marker,
+.asked-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.history > summary::after,
+.record-group-picker summary::after,
+.follow-up-whole summary::after,
+.previsit-check__more summary::after,
+.talk-saved > summary::after,
+.turbo-text summary::after,
+.talk-transcript > summary::after,
+.summary-more > summary::after,
+.asked-change-notice summary::after,
+.asked-row summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: -4px 4px 0 auto;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+:is(.history, .record-group-picker, .follow-up-whole, .previsit-check__more, .talk-saved, .turbo-text, .talk-transcript, .summary-more, .asked-change-notice details, .asked-row details)[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(-135deg);
+}
+
+.history > summary:hover,
+.record-group-picker summary:hover,
+.follow-up-whole summary:hover,
+.previsit-check__more summary:hover,
+.talk-saved > summary:hover,
+.turbo-text summary:hover,
+.talk-transcript > summary:hover,
+.summary-more > summary:hover,
+.asked-change-notice summary:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+:is(.history, .record-group-picker, .follow-up-whole, .previsit-check__more, .talk-saved, .turbo-text, .talk-transcript, .summary-more, .asked-change-notice details)[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* the box was drawn around the whole history; the summary is the box now */
+.history {
+  padding: 0;
+  border: 0;
+}
+
+/* a row that opens: the whole row is the target, the arrow says so */
+.asked-row summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  color: var(--color-foreground);
+}
+
+.asked-row details[open] > summary {
+  margin-bottom: 0;
+}
+
+.text-button {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-primary-strong);
+  background: var(--color-card);
+}
+
+.text-button:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary-strong);
+  background: var(--color-primary-soft);
+}
+
+.text-button--danger {
+  border-color: #e7b9b9;
+}
+
+.text-button--danger:hover:not(:disabled) {
+  background: var(--color-destructive-soft);
+}
+
+.observation-edit__toggle {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+/* read-only chips: filled, no outline */
+.chips li,
+.info-block--allergy .chips li {
+  border-color: transparent;
+  background: var(--color-muted);
+}
+
+.info-grid--rows .info-block--allergy .chips li {
+  background: #fbe2e2;
+}
+
+/* "PDF로 저 / 장": tile words do not break in the middle */
+.action-tile__label,
+.action-tile__hint {
+  word-break: keep-all;
+}
+
+/* two 펼치기 buttons in a row do not touch */
+.previsit-check__more,
+.talk-transcript,
+.follow-up-whole,
+.talk-saved,
+.turbo-text {
+  margin-top: 8px;
+}
