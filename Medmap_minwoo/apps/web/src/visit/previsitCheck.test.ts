@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildSymptomEpisodes } from "../symptomEpisodes";
 import { record, symptom } from "../testRecords";
 import { buildVisitSummary } from "../visitSummary";
+import { askedSymptoms } from "./askedSymptoms";
 import { byRank, checkAgainstPrevisit } from "./previsitCheck";
 
 const records = [
@@ -28,11 +29,14 @@ describe("checkAgainstPrevisit", () => {
     });
   });
 
-  it("counts a symptom the doctor asked about as covered", () => {
+  it("keeps a symptom the doctor only asked about apart from one the patient answered", () => {
     const items = checkAgainstPrevisit(summary, "네.", "가슴이 답답하지는 않아요? 가슴 통증은요?", false);
-    expect(state(items)["가슴 답답함"][0]).toBe("talked");
-    expect(state(items)["흉통"][0]).toBe("talked");
+    expect(state(items)["가슴 답답함"][0]).toBe("asked");
+    expect(state(items)["흉통"][0]).toBe("asked");
     expect(state(items)["페니실린"]).toEqual(["unsaid", false]);
+    const lines = [{ speaker: "doctor" as const, text: "두통이나 기침은 없으세요?" }, { speaker: "patient" as const, text: "둘 다 없어요." }];
+    const answered = checkAgainstPrevisit(summary, "둘 다 없어요.", lines[0].text, false, askedSymptoms(lines));
+    expect(state(answered).두통[0]).toBe("denied");
   });
 
   it("puts allergies, then danger signs, then severe symptoms, then medicines, then the rest", () => {

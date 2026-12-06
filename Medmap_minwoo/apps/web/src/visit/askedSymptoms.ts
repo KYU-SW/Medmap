@@ -60,3 +60,40 @@ export function askedSymptoms(lines: Array<{ speaker: Speaker; text: string }>):
   });
   return [...found.values()];
 }
+
+// A reading the patient corrected (spec: 환자는 틀린 연결만 수정), kept only while the same question is still there.
+export type AskedEdit = { name: string; question: string; status: Exclude<AskedStatus, "unresolved"> };
+
+export function withEdits(asked: AskedSymptom[], edits: AskedEdit[] = []): Array<AskedSymptom & { edited?: true }> {
+  return asked.map((item) => {
+    const edit = edits.find((one) => one.name === item.name && one.question === item.question);
+    return edit ? { ...item, status: edit.status, edited: true as const } : item;
+  });
+}
+
+export type AskedChange = { name: string; visitedAt: string; question: string; answer: string | null };
+
+/** Symptoms the patient said were not there at a visit in the last 30 days that a new record now has (spec step 3).
+ * Unread or never-asked symptoms make no card: a new symptom is just a new record. */
+export function askedChanges(
+  visits: Array<{ createdAt: string; lines: Array<{ speaker: Speaker; text: string }>; askedEdits?: AskedEdit[] }>,
+  symptoms: Array<{ name: string; status: string }>,
+  now: Date,
+): AskedChange[] {
+  const present = new Set(symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name));
+  const changes: AskedChange[] = [];
+  const seen = new Set<string>();
+  for (const visit of [...visits].sort((a, b) => b.createdAt.localeCompare(a.createdAt))) {
+    const age = (now.getTime() - new Date(visit.createdAt).getTime()) / 86_400_000;
+    if (age < 0 || age > 30) continue;
+    for (const item of withEdits(askedSymptoms(visit.lines), visit.askedEdits)) {
+      // the latest visit that read an answer speaks for a symptom asked at two
+      if (item.status === "unresolved" || seen.has(item.name)) continue;
+      seen.add(item.name);
+      if (item.status === "absent" && present.has(item.name)) {
+        changes.push({ name: item.name, visitedAt: visit.createdAt, question: item.question, answer: item.answer });
+      }
+    }
+  }
+  return changes;
+}

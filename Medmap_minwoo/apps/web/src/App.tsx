@@ -40,6 +40,7 @@ import { extractIntake } from "./intake/extractor";
 import { rememberVoice } from "./visit/homeVoice";
 import { VisitTalk } from "./visit/VisitTalk";
 import { followUpAlerts } from "./visit/returnRules";
+import { askedChanges } from "./visit/askedSymptoms";
 import { loadTalks } from "./visit/talkStore";
 import { sourcePhrase, type OutsideSymptom } from "./intake/outsideSymptoms";
 import { loadSpanModel } from "./intake/spanModel";
@@ -1056,6 +1057,8 @@ export default function App() {
   );
   const step = view === "record" ? 1 : view === "review" ? 2 : view === "summary" ? 3 : 0;
   // The doctor's "come back if…" from a recent visit, met by what is being recorded now (2026-12-03).
+  // 진료 때 없다고 답한 증상이 지금 기록에 있음 (2026-12-06 spec step 3)
+  const changes = view === "review" && intake ? askedChanges(loadTalks(), intake.symptoms, new Date()) : [];
   const followUps = view === "review" && intake
     ? followUpAlerts(loadTalks().flatMap((talk) => (talk.followUp ? [talk.followUp] : [])), intake.symptoms, new Date())
     : [];
@@ -1420,6 +1423,25 @@ export default function App() {
                 {dangerSaid.map((clause) => `"${clause}"`).join(", ")}: 위험할 수 있는 증상처럼 들려요. 아래 목록에 없으면
                 {" "}직접 추가하고, 진료 때 꼭 말씀해 주세요. 갑자기 생겼거나 심해지면 119에 연락하세요.
               </p>
+            )}
+            {changes.length > 0 && (
+              <div className="asked-change-notice">
+                <strong>진료 때 없다고 답한 증상이 새로 기록됐어요</strong>
+                <ul>
+                  {changes.slice(0, 5).map((change) => (
+                    <li key={change.name}>
+                      <b>{change.name}</b> <span className="muted">{shortDate.format(new Date(change.visitedAt))} 진료</span>
+                      <details className="follow-up-whole">
+                        <summary>그때 질문과 답 보기</summary>
+                        <p>의사: “{change.question}”</p>
+                        <p>나: “{change.answer ?? ""}”</p>
+                      </details>
+                    </li>
+                  ))}
+                </ul>
+                {changes.length > 5 && <p>{changes.length - 5}개 더 있어요.</p>}
+                <p>다음 진료 때 이 변화를 알려 주세요. 갑자기 심해지면 병원에 바로 연락하세요.</p>
+              </div>
             )}
             {followUps.length > 0 && (
               <div className="follow-up-notice" role="alert">

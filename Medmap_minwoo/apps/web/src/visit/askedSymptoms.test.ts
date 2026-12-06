@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askedSymptoms } from "./askedSymptoms";
+import { askedChanges, askedSymptoms } from "./askedSymptoms";
 
 const talk = (...pairs: string[]) => pairs.map((text, i) => ({ speaker: i % 2 ? "patient" as const : "doctor" as const, text }));
 const statusOf = (lines: ReturnType<typeof talk>) => Object.fromEntries(askedSymptoms(lines).map((s) => [s.name, [s.status, s.how]]));
@@ -24,5 +24,22 @@ describe("askedSymptoms", () => {
   it("leaves a bare yes unresolved and does not take advice for a question", () => {
     expect(statusOf(talk("기침은 언제부터 하셨어요?", "네."))).toEqual({ 기침: ["unresolved", undefined] });
     expect(askedSymptoms(talk("열이 39도 넘으면 다시 오세요.", "네."))).toEqual([]);
+  });
+});
+
+describe("askedChanges", () => {
+  const visit = { createdAt: "2026-12-01T09:00:00.000Z", lines: talk("숨이 차거나 기침은 없으세요?", "둘 다 없어요.") };
+  const now = new Date("2026-12-03T09:00:00.000Z");
+
+  it("finds a symptom said to be absent at the visit and recorded later", () => {
+    expect(askedChanges([visit], [{ name: "호흡곤란", status: "present" }], now).map((change) => change.name)).toEqual(["호흡곤란"]);
+  });
+
+  it("follows the patient's correction and ignores old visits and unread answers", () => {
+    const edited = { ...visit, askedEdits: [{ name: "호흡곤란", question: "숨이 차거나 기침은 없으세요?", status: "present" as const }] };
+    expect(askedChanges([edited], [{ name: "호흡곤란", status: "present" }], now)).toEqual([]);
+    expect(askedChanges([visit], [{ name: "기침", status: "present" }], new Date("2027-01-20T09:00:00.000Z"))).toEqual([]);
+    const unread = { ...visit, lines: talk("숨이 차세요?", "네.") };
+    expect(askedChanges([unread], [{ name: "호흡곤란", status: "present" }], now)).toEqual([]);
   });
 });

@@ -9,7 +9,7 @@ import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sor
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
-import { askedSymptoms, type AskedSymptom } from "./askedSymptoms";
+import { askedSymptoms, withEdits, type AskedEdit, type AskedSymptom } from "./askedSymptoms";
 import { loadVad, type VadStream } from "./vad";
 import { homeVoice } from "./homeVoice";
 import { fixSoundAlike } from "./soundAlike";
@@ -242,7 +242,7 @@ const MIC_ICON = (
   </svg>
 );
 
-const STATE_MARK = { talked: "✓ 이야기함", unsaid: "이야기하지 않음", denied: "진료 중에 없다고 함" } as const;
+const STATE_MARK = { talked: "✓ 이야기함", unsaid: "이야기하지 않음", denied: "진료 중에 없다고 함", asked: "의사가 물었지만 답은 확인 필요" } as const;
 
 const KIND_LABEL = { 알레르기: "알레르기", "위험 신호": "증상", 증상: "증상", 복용약: "복용약" } as const;
 const TOP = 5;
@@ -334,17 +334,18 @@ function RemindSheet({ items, onClose }: { items: CheckItem[]; onClose: () => vo
 }
 
 /** Everything the result shows, from who said what; run again when the user swaps the two speakers. */
-function talkFrom(lines: Line[], summary: VisitSummary | null, id: string, createdAt: string): Talk {
+function talkFrom(lines: Line[], summary: VisitSummary | null, id: string, createdAt: string, askedEdits?: AskedEdit[]): Talk {
   const textOf = (speaker: Speaker) => lines.filter((line) => line.speaker === speaker).map((line) => line.text).join(" ");
   const notes = sortDoctorNotes([textOf("doctor")]);
-  const check = checkAgainstPrevisit(summary, textOf("patient"), textOf("doctor"), notes["약과 먹는 법"].length > 0);
+  const asked = withEdits(askedSymptoms(lines), askedEdits);
+  const check = checkAgainstPrevisit(summary, textOf("patient"), textOf("doctor"), notes["약과 먹는 법"].length > 0, asked);
   const followUp = {
     visitedAt: createdAt,
     rules: returnRulesOf(notes["다시 올 때"]),
     medicineDays: medicineDaysOf(notes["약과 먹는 법"]),
     symptoms: extractIntake(textOf("patient")).symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
   };
-  return { id, createdAt, lines, check, followUp };
+  return { id, createdAt, lines, check, followUp, ...(askedEdits?.length ? { askedEdits } : {}) };
 }
 
 const SWAPPED = { patient: "doctor", doctor: "patient" } as const;
@@ -352,39 +353,53 @@ const SWAPPED = { patient: "doctor", doctor: "patient" } as const;
 const ASKED_LABEL = { present: "있다고 답함", absent: "없다고 답함", uncertain: "확실하지 않음", unresolved: "답을 읽지 못함" } as const;
 const ASKED_ORDER = ["present", "uncertain", "unresolved", "absent"] as const;
 
-function AskedRow({ item }: { item: AskedSymptom }) {
+const EDIT_CHOICES = [["present", "있었음"], ["absent", "없었음"], ["uncertain", "모르겠음"]] as const;
+type Asked = AskedSymptom & { edited?: true };
+
+function AskedRow({ item, onEdit }: { item: Asked; onEdit?: (edit: AskedEdit) => void }) {
   return (
     <li className={`asked-row asked-row--${item.status}`}>
       <details>
-        <summary><strong>{item.name}</strong> <span className="asked-row__status">{ASKED_LABEL[item.status]}</span></summary>
+        <summary>
+          <strong>{item.name}</strong> <span className="asked-row__status">{item.edited ? "내가 고침 · " : ""}{ASKED_LABEL[item.status]}</span>
+        </summary>
         <p><span className="muted">의사</span> {item.question}</p>
         <p><span className="muted">나</span> {item.answer ?? "바로 이어진 답이 없어요."}</p>
+        {onEdit && (
+          <div className="asked-row__edit" role="group" aria-label={`${item.name} 진료 때 답 고치기`}>
+            <span className="muted">진료 때 내 답은</span>
+            {EDIT_CHOICES.map(([status, label]) => (
+              <button key={status} type="button" className="chip-button" aria-pressed={item.status === status}
+                onClick={() => onEdit({ name: item.name, question: item.question, status })}>{label}</button>
+            ))}
+          </div>
+        )}
       </details>
     </li>
   );
 }
 
 /** What the doctor asked about and how it was answered (spec step 1-2): a reading for reference, the words behind each. */
-function AskedList({ lines }: { lines: Line[] }) {
-  const items = askedSymptoms(lines).sort((a, b) => ASKED_ORDER.indexOf(a.status) - ASKED_ORDER.indexOf(b.status));
+function AskedList({ talk, onEdit }: { talk: Talk; onEdit?: (edit: AskedEdit) => void }) {
+  const items = withEdits(askedSymptoms(talk.lines), talk.askedEdits).sort((a, b) => ASKED_ORDER.indexOf(a.status) - ASKED_ORDER.indexOf(b.status));
   if (items.length === 0) return null;
   const rest = items.slice(TOP);
   return (
     <section className="asked-list" aria-label="의사가 물은 증상">
       <h2>의사가 물은 증상</h2>
-      <p className="muted">대화에서 읽은 것이라 틀릴 수 있어요. 눌러서 실제 질문과 답을 확인하세요.</p>
-      <ul>{items.slice(0, TOP).map((item) => <AskedRow key={item.name} item={item} />)}</ul>
+      <p className="muted">대화에서 읽은 것이라 틀릴 수 있어요. 눌러서 실제 질문과 답을 확인하고, 틀렸으면 고치세요.</p>
+      <ul>{items.slice(0, TOP).map((item) => <AskedRow key={item.name} item={item} onEdit={onEdit} />)}</ul>
       {rest.length > 0 && (
         <details className="previsit-check__more">
           <summary>물은 증상 {rest.length}개 더 보기</summary>
-          <ul>{rest.map((item) => <AskedRow key={item.name} item={item} />)}</ul>
+          <ul>{rest.map((item) => <AskedRow key={item.name} item={item} onEdit={onEdit} />)}</ul>
         </details>
       )}
     </section>
   );
 }
 
-function TalkResult({ talk, onSwap }: { talk: Talk; onSwap?: () => void }) {
+function TalkResult({ talk, onSwap, onEdit }: { talk: Talk; onSwap?: () => void; onEdit?: (edit: AskedEdit) => void }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
   const symptoms = patientText ? extractIntake(patientText).symptoms : [];
@@ -407,7 +422,7 @@ function TalkResult({ talk, onSwap }: { talk: Talk; onSwap?: () => void }) {
           ))}
         </ul>
       ) : <p className="muted">정리된 증상이 없습니다.</p>}
-      <AskedList lines={talk.lines} />
+      <AskedList talk={talk} onEdit={onEdit} />
       <details className="talk-transcript">
         <summary>대화 전체 보기</summary>
         <ol>
@@ -683,11 +698,24 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   }
 
   function swapSpeakers(talk: Talk) {
-    const swapped = talkFrom(talk.lines.map((line) => ({ ...line, speaker: SWAPPED[line.speaker] })), summary, talk.id, talk.createdAt);
+    const swapped = talkFrom(talk.lines.map((line) => ({ ...line, speaker: SWAPPED[line.speaker] })), summary, talk.id, talk.createdAt, talk.askedEdits);
     const next = talks.map((item) => (item.id === talk.id ? swapped : item));
     setTalks(next);
     saveTalks(next);
     setShown(swapped);
+  }
+
+  /** The patient's correction of one 의사가 물은 증상 reading; the 진료 전 check keeps its state at the visit except
+   * for that symptom (the summary may have moved on since). */
+  function editAsked(talk: Talk, edit: AskedEdit) {
+    const askedEdits = [...(talk.askedEdits ?? []).filter((one) => one.name !== edit.name || one.question !== edit.question), edit];
+    const check = talk.check?.map((item) => (item.kind === "증상" || item.kind === "위험 신호") && item.name === edit.name
+      ? { ...item, state: edit.status === "absent" ? "denied" as const : "talked" as const } : item);
+    const edited = { ...talk, askedEdits, check };
+    const next = talks.map((item) => (item.id === talk.id ? edited : item));
+    setTalks(next);
+    setMessage(saveTalks(next) ? "" : "이 휴대폰에 저장하지 못했습니다.");
+    setShown(edited);
   }
 
   function removeTalk(id: string) {
@@ -777,7 +805,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
           {phase === "recording" && <button ref={stopButton} className="cta cta--stop" type="button" onClick={() => void finishTalk()}><span className="stop-square" aria-hidden="true" />진료 끝 · 정리하기</button>}
         </>
       )}
-      {shown && <TalkResult talk={shown} onSwap={() => swapSpeakers(shown)} />}
+      {shown && <TalkResult talk={shown} onSwap={() => swapSpeakers(shown)} onEdit={(edit) => editAsked(shown, edit)} />}
       {talks.length > 0 && phase !== "recording" && phase !== "finishing" && (
         <details className="talk-saved">
           <summary>지난 진료 대화 {talks.length}개</summary>
