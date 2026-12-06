@@ -2498,3 +2498,69 @@ details[open] > summary.symptom-row__head::after {
   color: var(--color-warning);
   font-size: 12px;
 }
+
+/* 진료 전 요약: 사라진 증상 and the other records each start a section with a line above (2026-12-06 user: the boxes
+   below the current symptoms all looked alike). */
+.visit-summary-symptoms > strong,
+.resolved-title,
+.summary-section-title {
+  display: block;
+  color: var(--color-foreground);
+  font-size: 16px;
+}
+
+.resolved-title,
+.summary-section-title {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px solid var(--color-border);
+}
+
+.info-grid--rows {
+  gap: 0;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-card);
+}
+
+.info-grid--rows .info-block {
+  --kind: var(--color-border-strong);
+  border: 0;
+  border-left: 4px solid var(--kind);
+  border-radius: 0;
+  background: transparent;
+}
+
+.info-grid--rows .info-block + .info-block {
+  border-top: 1px solid var(--color-border);
+}
+
+.info-grid--rows .info-block h3 {
+  color: var(--kind);
+  font-size: 14px;
+}
+
+.info-grid--rows .info-block--allergy { --kind: var(--color-destructive); }
+.info-grid--rows .info-block--allergy:not(.info-block--empty) { background: var(--color-destructive-soft); }
+.info-grid--rows .info-block--medication { --kind: var(--color-primary); }
+.info-grid--rows .info-block--history { --kind: #5b4bb7; }
+.info-grid--rows .info-block--uncertain { --kind: var(--color-warning); }
+.info-grid--rows .info-block--others { --kind: var(--color-muted-foreground); }
+
+/* Nothing recorded: one short line. */
+.info-grid--rows .info-block--empty {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.info-grid--rows .info-block--empty h3 {
+  margin: 0;
+}
+
+.info-grid--rows .info-block--empty .info-block__empty {
+  font-size: 14px;
+}

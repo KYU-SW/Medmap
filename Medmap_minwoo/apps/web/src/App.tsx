@@ -1854,7 +1854,7 @@ export default function App() {
                 )}
                 {visitSummary.symptoms.some((symptom) => symptom.status === "resolved") && (
                   <>
-                    <strong className="resolved-title">사라진 증상</strong>
+                    <strong className="resolved-title">사라진 증상 <span className="count">{visitSummary.symptoms.filter((symptom) => symptom.status === "resolved").length}</span></strong>
                     <ul className="resolved-list">
                       {visitSummary.symptoms.filter((symptom) => symptom.status === "resolved").map((symptom) => (
                         <li key={`resolved-${symptom.id}`} className={wasUrgent(symptom) ? "resolved-list__urgent" : undefined}>
@@ -1871,7 +1871,9 @@ export default function App() {
                   </>
                 )}
               </div>
-              <div className="info-grid">
+              {/* One card, a row per kind with a colour bar, so the kinds are told apart (2026-12-06 user). */}
+              <strong className="summary-section-title">약 · 알레르기 · 그 밖의 기록</strong>
+              <div className="info-grid info-grid--rows">
                 <ChipBlock title="알레르기" kind="allergy" items={visitSummary.allergies} />
                 <ChipBlock title="기록 기간 중 복용약" kind="medication" items={visitSummary.medications} />
                 <ChipBlock title="과거력" kind="history" items={visitSummary.medicalHistory} />
