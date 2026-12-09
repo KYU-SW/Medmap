@@ -357,13 +357,14 @@ const RULES: Rule[] = [
             // "숨 쉬는 게 좀 힘들어졌어", "숨 쉴 때 좀 힘들어요" (2026-11-06)
             String.raw`숨\s*(?:쉬는\s*(?:게|것이?|것도)|쉴\s*때(?:마다)?)\s*${INTENSITY_PHRASE}(?:힘들|어렵|어려|불편|답답)|` +
             String.raw`숨쉬기가\s*(?:전보다\s*)?편해졌|` +
-            String.raw`호흡곤란(?:이|은|도)?\s*(?:${IMPROVEMENT_PHRASE})?|` +
+            // "호흡 곤란" as STT spaces it (2026-12-10, 진료 대화 v7 on the PC).
+            String.raw`호흡\s*곤란(?:이|은|도)?\s*(?:${IMPROVEMENT_PHRASE})?|` +
             String.raw`숨찬\s*증상(?:이|은|도)?\s*${IMPROVEMENT_PHRASE}`
         ),
         pat(
             String.raw`숨(?:은|이|도)?\s*${NOW_ADVERB}(?:안\s*차|차지\s*않)|` +
             String.raw`숨\s*(?:쉬는\s*(?:것|건|거|데)|쉬기)(?:은|는|도|가|에)?\s*${NOW_ADVERB}(?:괜찮(?!아졌)|문제\s*없|불편하지\s*않)|` +
-            String.raw`(?:호흡곤란|숨찬\s*증상)(?:은|이|도)?\s*${NOW_ADVERB}(?:없|${RESOLVED_STATE})`
+            String.raw`(?:호흡\s*곤란|숨찬\s*증상)(?:은|이|도)?\s*${NOW_ADVERB}(?:없|${RESOLVED_STATE})`
         ),
     ),
     rule(

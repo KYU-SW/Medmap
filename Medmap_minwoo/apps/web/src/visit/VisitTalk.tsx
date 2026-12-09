@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
 import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt, within } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, keepAhead, type Built, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
+import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
@@ -115,47 +115,51 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
   let checkedAt = (usesPhoneStt ? 20 : 2) * 16_000;
   let writing = false;
   let ended = false;
-  /** PC: the texts written ahead that cover these pieces from the start, longest first, and the first piece left. */
-  const coveredFrom = (ranges: Array<[number, number]>) => {
-    const texts: Array<Promise<string>> = [];
-    let at = 0;
-    while (at < ranges.length) {
+  type Ranges = Array<[number, number]>;
+  /** PC: these pieces as texts written ahead (longest first) and the stretches between them not written yet, in order.
+   * Any stretch (2026-12-10), not only from the start: a run whose first piece was cut otherwise at the end kept
+   * nothing written and was all written again. */
+  const partsOf = (ranges: Ranges) => {
+    const parts: Array<Promise<string> | Ranges> = [];
+    let gap: Ranges = [];
+    for (let at = 0; at < ranges.length;) {
       let to = ranges.length;
       while (to > at && !written.has(runKey(ranges.slice(at, to)))) to -= 1;
-      if (to === at) break;
-      texts.push(written.get(runKey(ranges.slice(at, to)))!);
+      if (to === at) { gap.push(ranges[at]); at += 1; continue; }
+      if (gap.length) { parts.push(gap); gap = []; }
+      parts.push(written.get(runKey(ranges.slice(at, to)))!);
       at = to;
     }
-    return { texts, at };
+    if (gap.length) parts.push(gap);
+    return parts;
   };
+  const gapsOf = (ranges: Ranges) => partsOf(ranges).filter((part): part is Ranges => Array.isArray(part));
   /** The pieces as one run: joined as speakerRuns joins them (all of them must fit in one run). */
-  const joined = (ranges: Array<[number, number]>) =>
+  const joined = (ranges: Ranges) =>
     speakerRuns(ranges.map((): Speaker => "doctor"), ranges.map(([start, end]) => audio.subarray(start, end)));
   /** PC: the text of these pieces from what is written, the pieces not written yet sent now. */
-  const textOf = (ranges: Array<[number, number]>): Promise<string> => {
-    const { texts, at } = coveredFrom(ranges);
-    const rest = ranges.slice(at);
-    const all = [...texts, ...joined(rest).map((run) => toText(run.samples, false, false))];
-    return all.length === 1 ? all[0] : Promise.all(all).then((parts) => parts.filter(Boolean).join(" "));
+  const textOf = (ranges: Ranges): Promise<string> => {
+    const all = partsOf(ranges).flatMap((part) =>
+      (Array.isArray(part) ? joined(part).map((run) => toText(run.samples, false, false)) : [part]));
+    return all.length === 1 ? all[0] : Promise.all(all).then((texts) => texts.filter(Boolean).join(" "));
   };
   /** PC: writes the pieces not written yet, as one or more runs. */
-  async function writeRest(ranges: Array<[number, number]>) {
-    const rest = ranges.slice(coveredFrom(ranges).at);
-    for (const run of joined(rest)) {
-      if (ended) return;
-      const key = runKey(run.items.map((item) => rest[item]));
-      const text = toText(run.samples, false, false);
-      written.set(key, text);
-      await text.catch(() => written.delete(key));
+  async function writeRest(ranges: Ranges) {
+    for (const gap of gapsOf(ranges)) {
+      for (const run of joined(gap)) {
+        if (ended) return;
+        const key = runKey(run.items.map((item) => gap[item]));
+        const text = toText(run.samples, false, false);
+        written.set(key, text);
+        await text.catch(() => written.delete(key));
+      }
     }
   }
-  let lastAhead: { segments: Array<[number, number]>; built: Built } | null = null;
   async function writeAhead(segments: Array<[number, number]>) {
     writing = true;
     try {
       const built = await build(segments);
       if (!built) return;
-      if (!usesPhoneStt) lastAhead = { segments, built };
       const runs = speakerRuns(built.speakers, built.ranges.map(([start, end]) => audio.subarray(start, end)));
       const rangesOf = (run: { items: number[] }) => run.items.map((item) => built.ranges[item]);
       for (const run of runs.slice(0, -1)) { // the last run may go on
@@ -176,14 +180,13 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       const tail = runs.at(-1);
       if (!usesPhoneStt && tail) {
         const ranges = rangesOf(tail);
-        const rest = ranges.slice(coveredFrom(ranges).at);
-        if (rest.reduce((sum, [start, end]) => sum + end - start, 0) >= TAIL_PART) await writeRest(ranges);
+        if (gapsOf(ranges).flat().reduce((sum, [start, end]) => sum + end - start, 0) >= TAIL_PART) await writeRest(ranges);
       }
       // PC (2026-12-09): the screen shows these lines, cut and split by speaker as the final pass does, in place of
       // the live pieces (cut by loudness, a question and its answer often in one piece under one speaker).
       if (onWritten) {
         const done = runs.slice(0, -1);
-        const texts = await Promise.all(done.map((run) => (coveredFrom(rangesOf(run)).at === run.items.length ? textOf(rangesOf(run)) : Promise.resolve("")).catch(() => "")));
+        const texts = await Promise.all(done.map((run) => (gapsOf(rangesOf(run)).length === 0 ? textOf(rangesOf(run)) : Promise.resolve("")).catch(() => "")));
         onWritten({
           lines: done.map((run, index) => ({ speaker: run.speaker, text: texts[index] })),
           end: done.length > 0 ? built.ranges[done.at(-1)!.items.at(-1)!][1] : 0,
@@ -237,9 +240,10 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       await pushing;
       const segments = vad.segments(length);
       ask(segments, segments.length);
-      const fresh = segments.length > 0 ? await build(segments) : null;
-      if (!fresh) return null;
-      const built = lastAhead ? keepAhead(segments, fresh, lastAhead) : fresh;
+      // The whole talk decided again (2026-12-10): keeping the write-ahead's speakers (keepAhead) cut v4's finish
+      // 8.0 -> 6.1 s but froze an early wrong guess ("어떤 느낌으로 아프세요?" as the patient's, speakers 96.4 -> 93.1%).
+      const built = segments.length > 0 ? await build(segments) : null;
+      if (!built) return null;
       return {
         speakers: built.speakers,
         samples: built.ranges.map(([start, end]) => audio.slice(start, end)),
@@ -247,7 +251,7 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
         written: (items: number[]) => {
           const ranges = items.map((item) => built.ranges[item]);
           // PC: the parts written while recording, and the rest sent now.
-          return usesPhoneStt || coveredFrom(ranges).at === 0 ? written.get(runKey(ranges)) : textOf(ranges);
+          return usesPhoneStt || partsOf(ranges).every((part) => Array.isArray(part)) ? written.get(runKey(ranges)) : textOf(ranges);
         },
       };
     },

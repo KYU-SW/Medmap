@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type LiveSpeaker, captionLines, finalSpeakers, keepAhead, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
+import { type LiveSpeaker, captionLines, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
 import { fbank } from "./fbank";
 
 const RATE = 16_000;
@@ -156,19 +156,5 @@ describe("captionLines", () => {
     ]);
     const odd = (at: number): LiveSpeaker => (at === 2 ? "patient" : "doctor");
     expect(captionLines([words("하나 둘 셋 넷", 0)], odd)).toEqual([{ speaker: "doctor", text: "하나 둘 셋 넷" }]);
-  });
-});
-
-describe("keepAhead", () => {
-  const ahead = { segments: [[0, 10], [20, 30]] as Array<[number, number]>,
-    built: { speakers: ["doctor", "patient", "patient"] as const, ranges: [[0, 10], [20, 25], [25, 30]] as Array<[number, number]> } };
-  it("keeps the pieces the write-ahead had, takes the end's for the new ones", () => {
-    const fresh = { speakers: ["patient", "doctor", "doctor"] as const, ranges: [[0, 10], [20, 30], [40, 50]] as Array<[number, number]> };
-    expect(keepAhead([[0, 10], [20, 30], [40, 50]], { ...fresh, speakers: [...fresh.speakers] }, { ...ahead, built: { ...ahead.built, speakers: [...ahead.built.speakers] } }))
-      .toEqual({ speakers: ["doctor", "patient", "patient", "doctor"], ranges: [[0, 10], [20, 25], [25, 30], [40, 50]] });
-  });
-  it("takes the end's whole when the first piece changed", () => {
-    const fresh = { speakers: ["patient" as const], ranges: [[0, 12]] as Array<[number, number]> };
-    expect(keepAhead([[0, 12]], fresh, { ...ahead, built: { ...ahead.built, speakers: [...ahead.built.speakers] } })).toBe(fresh);
   });
 });

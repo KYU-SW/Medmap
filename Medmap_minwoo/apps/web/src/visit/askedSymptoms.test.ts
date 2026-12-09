@@ -25,6 +25,20 @@ describe("askedSymptoms", () => {
     expect(statusOf(talk("기침은 언제부터 하셨어요?", "네."))).toEqual({ 기침: ["unresolved", undefined] });
     expect(askedSymptoms(talk("열이 39도 넘으면 다시 오세요.", "네."))).toEqual([]);
   });
+
+  it("reads a symptom word STT bent in the question when the answer names it (2026-12-10)", () => {
+    expect(statusOf(talk("코토나 복통은 없으세요?", "속이 조금 메스껍긴 한데 토하거나 배가 아프진 않아요.")))
+      .toMatchObject({ 구토: ["absent", "named"], 복통: ["absent", "named"] });
+    expect(statusOf(talk("배침은 어떠세요?", "어제부터 기침이 더 심해졌어요."))).toMatchObject({ 기침: ["present", "named"] });
+    // the answer must name it: a bent word alone could be either of two symptoms
+    expect(askedSymptoms(talk("두토는 지금도 있으세요?", "지금은 괜찮아요."))).toEqual([]);
+    // and the question must sound like it
+    expect(statusOf(talk("잠은 잘 주무세요?", "기침 때문에 잘 못 자요."))).not.toHaveProperty("기침");
+  });
+
+  it("takes 둘 다 없어요 for both when STT spoiled one of the two", () => {
+    expect(statusOf(talk("두통이나 부통은 없으세요?", "네 둘 다 없어요."))).toEqual({ 두통: ["absent", "grouped_denial"] });
+  });
 });
 
 describe("askedChanges", () => {

@@ -8,9 +8,12 @@ describe("fixSoundAlike", () => {
     ["이부부로펜을 먹었어요", "이부프로펜을 먹었어요"],
     ["타이레노를 먹었어요", "타이레놀을 먹었어요"],
     ["펜이실린 알레르기가 있어요", "페니실린 알레르기가 있어요"],
+    ["어제 다른 병원에서 암oxicillin이라는 항생제를 처방받았어요", "어제 다른 병원에서 아목시실린이라는 항생제를 처방받았어요"],
+    ["Tylenol을 먹었어요", "타이레놀을 먹었어요"],
+    ["penicillin 알레르기가 있어요", "페니실린 알레르기가 있어요"],
   ])("%s", (heard, fixed) => expect(fixSoundAlike(heard)).toBe(fixed));
 
-  it.each(["아니에요", "하루에 두 번", "아이가 아파요", "어지러운 건 없어요", "올라와요", "타이레놀을 먹었어요"])(
+  it.each(["아니에요", "하루에 두 번", "아이가 아파요", "어지러운 건 없어요", "올라와요", "타이레놀을 먹었어요", "CT 찍었어요", "MRI는 안 했어요"])(
     "leaves %s alone", (text) => expect(fixSoundAlike(text)).toBe(text));
 
   it("changes only misheard medicine names in the golden sentences", () => {
