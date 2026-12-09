@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
 import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt, within } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
+import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, keepAhead, type Built, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
@@ -149,24 +149,7 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       await text.catch(() => written.delete(key));
     }
   }
-  type Built = NonNullable<Awaited<ReturnType<typeof build>>>;
   let lastAhead: { segments: Array<[number, number]>; built: Built } | null = null;
-  /** PC (2026-12-09): the speech pieces the last write-ahead had keep the speakers and cuts it gave them; only the newer
-   * ones take the end's. Deciding all again flipped short questions (1-2 s) between builds and re-cut the runs around
-   * them, so v4 wrote 5-12 runs again at the end (7-8 s) though they were written while recording. */
-  function keepAhead(segments: Array<[number, number]>, fresh: Built, ahead: { segments: Array<[number, number]>; built: Built }): Built {
-    let same = 0;
-    while (same < ahead.segments.length && same < segments.length
-      && ahead.segments[same][0] === segments[same][0] && ahead.segments[same][1] === segments[same][1]) same += 1;
-    if (same === 0) return fresh;
-    const end = segments[same - 1][1];
-    const old = ahead.built.ranges.flatMap((range, index) => (range[1] <= end ? [index] : []));
-    const now = fresh.ranges.flatMap((range, index) => (range[0] >= end ? [index] : []));
-    return {
-      speakers: [...old.map((index) => ahead.built.speakers[index]), ...now.map((index) => fresh.speakers[index])],
-      ranges: [...old.map((index) => ahead.built.ranges[index]), ...now.map((index) => fresh.ranges[index])],
-    };
-  }
   async function writeAhead(segments: Array<[number, number]>) {
     writing = true;
     try {

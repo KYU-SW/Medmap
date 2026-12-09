@@ -432,6 +432,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_api.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_web_desktop.ps1
 ```
 
+- `setup_api.ps1`은 Python 3.11~3.13(없으면 python.org에서 3.12 설치)으로 서버 환경을 만들고, 진료 대화에 쓰는 말소리 찾기·목소리 모델(`vad.onnx`, `voice.onnx`, sherpa-onnx 공개 파일)을 받아 해시를 확인합니다.
+  NVIDIA 그래픽카드가 있으면 정확 받아쓰기(Qwen3-ASR)도 설치하고, 모델(약 4.4GB)은 서버가 처음 쓸 때 받습니다. 그래픽카드가 없으면 CPU로 받아 적어 진료 대화가 느리고 덜 정확합니다.
+- 화면에는 Node.js 22 이상이 필요하고, `run_web_desktop.ps1`이 처음 실행 때 화면 패키지를 설치합니다.
+
 - 🤖 안드로이드 앱 빌드·설치: [docs/ANDROID_APP.md](docs/ANDROID_APP.md) (`scripts\install_android_app.ps1`). AI 모델 파일은 저장소에 없어서,
   없으면 규칙만으로 정리하는 앱이 설치되고 스크립트가 경고합니다.
 - 📱 휴대폰 브라우저로 시험하기: [docs/MOBILE_TEST.md](docs/MOBILE_TEST.md), [docs/TEMPORARY_REMOTE_TEST.md](docs/TEMPORARY_REMOTE_TEST.md)
@@ -701,6 +705,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_web_desktop.ps
 - 🎯 끝난 문장은 한국어 Qwen3-ASR(`TeamUNIVA/qwen3_asr_1.7b_ko`, 그래픽카드)로 정확하게: 상황극 7개 글자 오류 7.3% → 6.0%, 환자 말 사실 오류 45개 중 8 → 4(`pip install .[accurate]`, 없으면 turbo 그대로)
 - 🔉 말소리 구간 기준을 주변 소리의 2.5배 → 1.3배로 낮춰 조용한 의사 질문이 자막에서 빠지지 않게(자막 글자 오류 25.3% → 7.0%)
 - ⏱️ "진료 끝" 뒤 정리 시간 줄이기: 녹음 중 이어지는 말도 6초씩 미리 받아 적고, 남은 덩이는 한꺼번에 보내 서버가 한 번에 받아 적음(6덩이 3.6초 → 0.9초), 미리 정한 의사·환자 나눔을 끝에서 그대로 써서 다시 받아 적지 않음 → 7개 녹음 중앙값 4.4초 → 약 3초
+- 🛠️ `setup_api.ps1`: Codex 없는 PC에서도 Python 3.11~3.13으로 설치, 진료 대화 모델(`vad.onnx`·`voice.onnx`) 자동 내려받기·해시 확인, NVIDIA 그래픽카드면 Qwen3-ASR까지 설치, `run_web_desktop.ps1`은 처음 실행 때 화면 패키지 설치
 - 📝 `식은 땀`(띄어 적은 받아쓰기)도 식은땀으로, `지금 좀 더 심해져서 7점`·`조금 괜찮아지는 것 같아요` 같은 정도 말 읽기 보강
 
 </details>
