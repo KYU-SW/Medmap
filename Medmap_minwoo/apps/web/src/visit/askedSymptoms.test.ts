@@ -26,6 +26,20 @@ describe("askedSymptoms", () => {
     expect(askedSymptoms(talk("열이 39도 넘으면 다시 오세요.", "네."))).toEqual([]);
   });
 
+  it("reads a short answer to a yes-no question about one symptom (2026-12-10)", () => {
+    expect(statusOf(talk("열은 없으셨어요?", "있었어요."))).toEqual({ 발열: ["present", "short_answer"] });
+    expect(statusOf(talk("구토는 하셨어요?", "아니요 안 했어요."))).toEqual({ 구토: ["absent", "short_answer"] });
+    expect(statusOf(talk("설사는 없으세요?", "네."))).toEqual({ 설사: ["absent", "short_answer"] });
+    expect(askedSymptoms(talk("설사는 없으세요?", "네."))[0].confirm).toBe(true);
+    expect(askedSymptoms(talk("구토는 하셨어요?", "아니요 안 했어요."))[0].confirm).toBeUndefined();
+    expect(statusOf(talk("설사는 없으세요?", "아니요."))).toEqual({ 설사: ["unresolved", undefined] });
+    expect(statusOf(talk("콧물은 나세요?", "네."))).toEqual({ 콧물: ["present", "short_answer"] });
+    expect(statusOf(talk("기침은 지금도 있으세요?", "있었어요."))).toEqual({ 기침: ["unresolved", undefined] });
+    expect(statusOf(talk("숨이 차지는 않으세요?", "그건 잘 모르겠어요."))).toEqual({ 호흡곤란: ["uncertain", "short_answer"] });
+    expect(statusOf(talk("열은 있었나요?", "어제 저녁에는 38.5도였어요."))).toEqual({ 발열: ["present", "short_answer"] });
+    expect(statusOf(talk("구토도 하셨나요?", "어제 두 번 했어요."))).toEqual({ 구토: ["present", "short_answer"] });
+  });
+
   it("reads a symptom word STT bent in the question when the answer names it (2026-12-10)", () => {
     expect(statusOf(talk("코토나 복통은 없으세요?", "속이 조금 메스껍긴 한데 토하거나 배가 아프진 않아요.")))
       .toMatchObject({ 구토: ["absent", "named"], 복통: ["absent", "named"] });

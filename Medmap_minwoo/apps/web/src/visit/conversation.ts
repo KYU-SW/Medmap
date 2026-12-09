@@ -375,3 +375,25 @@ export function captionLines(
   return lines;
 }
 
+
+// A question that honours the one asked ("숨이 차지는 않으세요?", "드셨어요?", "있으십니까?"): the doctor's, in a visit;
+// the patient does not honour themselves. Ends in "?" (both recognizers write it).
+const HONOURING_QUESTION = /(?:시|세|셨|십)[가-힣]{0,3}\?$/;
+
+/** The doctor's questions that ended up in the patient's lines, given back to the doctor (2026-12-10): a short question
+ * between two of the patient's sentences often has no pause before or after it, so it went with them, and the
+ * patient's line then read the question as the patient's own word ("…숨이 차지는 않으세요?" → 호흡곤란 absent,
+ * 진료 대화 v4 live screen). */
+export function doctorQuestionsOut<T extends { speaker: Speaker | "unsure"; text: string }>(lines: T[]): T[] {
+  const out: T[] = [];
+  const add = (line: T, speaker: T["speaker"], text: string) => {
+    const last = out[out.length - 1];
+    if (last && last.speaker === speaker) last.text = `${last.text} ${text}`;
+    else out.push({ ...line, speaker, text });
+  };
+  for (const line of lines) {
+    if (line.speaker !== "patient") { add(line, line.speaker, line.text); continue; }
+    for (const sentence of sentencesOf(line.text)) add(line, HONOURING_QUESTION.test(sentence) ? "doctor" : "patient", sentence);
+  }
+  return out;
+}

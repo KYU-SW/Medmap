@@ -2597,6 +2597,12 @@ details[open] > summary.symptom-row__head::after {
   font-weight: 700;
 }
 
+.asked-row__confirm {
+  color: var(--color-warning);
+  font-size: 14px;
+  font-weight: 700;
+}
+
 .asked-row p {
   margin: 6px 0 0;
   font-size: 14px;

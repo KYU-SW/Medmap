@@ -45,7 +45,7 @@ export function checkAgainstPrevisit(
     const said = answer.get(name) ?? patient.symptoms.find((symptom) => symptom.name === name)?.status;
     if (said === "absent") return "denied";
     if (said) return "talked";
-    return doctor.symptoms.some((symptom) => symptom.name === name) ? "asked" : "unsaid";
+    return doctor.symptoms.some((symptom) => symptom.name === name) || doctor.not_had?.some((item) => item.name === name) ? "asked" : "unsaid";
   };
   const items: CheckItem[] = [];
   for (const episode of summary.symptoms.filter((item) => item.status === "active")) {

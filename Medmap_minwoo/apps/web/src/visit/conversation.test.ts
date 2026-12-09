@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type LiveSpeaker, captionLines, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
+import { type LiveSpeaker, captionLines, doctorQuestionsOut, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
 import { fbank } from "./fbank";
 
 const RATE = 16_000;
@@ -156,5 +156,23 @@ describe("captionLines", () => {
     ]);
     const odd = (at: number): LiveSpeaker => (at === 2 ? "patient" : "doctor");
     expect(captionLines([words("하나 둘 셋 넷", 0)], odd)).toEqual([{ speaker: "doctor", text: "하나 둘 셋 넷" }]);
+  });
+});
+
+describe("doctorQuestionsOut", () => {
+  it("gives a doctor's question in the patient's line back to the doctor", () => {
+    expect(doctorQuestionsOut([
+      { speaker: "doctor" as const, text: "통증이 팔로 퍼지나요?" },
+      { speaker: "patient" as const, text: "왼쪽 팔까지 아파요. 식은땀이 나거나 숨이 차지는 않으세요? 식은땀이 조금 났고 숨도 약간 차요." },
+    ])).toEqual([
+      { speaker: "doctor", text: "통증이 팔로 퍼지나요?" },
+      { speaker: "patient", text: "왼쪽 팔까지 아파요." },
+      { speaker: "doctor", text: "식은땀이 나거나 숨이 차지는 않으세요?" },
+      { speaker: "patient", text: "식은땀이 조금 났고 숨도 약간 차요." },
+    ]);
+  });
+  it("leaves the patient's own questions", () => {
+    const lines = [{ speaker: "patient" as const, text: "약은 언제 먹어야 돼요? 운동해도 되나요?" }];
+    expect(doctorQuestionsOut(lines)).toEqual(lines);
   });
 });

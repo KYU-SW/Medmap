@@ -7,7 +7,10 @@ const HANGUL = /^[가-힣]+$/;
 // Medicine and allergy names only, three syllables at least. Symptom words are said bent ("어지러운", "올라와요") and
 // were turned into their names ("어지러움", "올라왔요") in 27 of the 983 golden sentences, so they are left alone;
 // a two-syllable name is a letter away from too many everyday words.
-const TERMS = [...new Set([...KNOWN_MEDICATION_SOURCE.split("|"), "알레르기", "페니실린", "아목시실린", "세팔로스포린"])]
+// Also the doctor's diagnosis and test words the quick captions bent ("편도통", "하우생제", 2026-12-10), nouns that are
+// not said bent; not 호흡기 ("호흡이") or 전해질 ("전해 줄게요"), a letter from everyday words.
+const MEDICAL = ["편두통", "위장염", "장염", "항생제", "심전도", "엑스레이", "산소포화도", "과민반응", "이상반응", "응급실", "소염제", "해열제", "진통제"];
+const TERMS = [...new Set([...KNOWN_MEDICATION_SOURCE.split("|"), "알레르기", "페니실린", "아목시실린", "세팔로스포린", ...MEDICAL])]
   .filter((term) => HANGUL.test(term) && term.length >= 3);
 
 // The particle after a replaced name follows its last syllable: 타이레노를 → 타이레놀을.

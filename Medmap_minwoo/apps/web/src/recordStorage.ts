@@ -15,6 +15,7 @@ export type StoredIntakeRecord = {
       trend?: "improving" | "worsening" | "unchanged" | null;
       source_text: string;
       details?: string[];
+      was_present?: true;
     }>;
     medications: string[];
     allergies: string[];

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { extractIntake } from "../intake/extractor";
 import { DeviceStt, deviceSttReady, Whisper, Zipformer, pcm16Base64, usesPhoneStt, within } from "../phoneStt";
 import { encodeMonoWav, hasSpeech, joinChunks, tidyCaption, trimSilence } from "../speechAudio";
-import { captionLines, cosine, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
+import { captionLines, cosine, doctorQuestionsOut, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, UtteranceSplitter, voiceCenters, voiceWindows, type LiveSpeaker, type Speaker } from "./conversation";
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
@@ -36,7 +36,7 @@ const AHEAD_THREADS = 2;
 // About how long after a word is said it shows in the built-in recognizer's guess, in samples.
 const WORD_LAG = 8_000;
 // PC: the run still going on is written ahead once this much of it (in samples) is finished and not written.
-const TAIL_PART = 6 * 16_000;
+const TAIL_PART = 3 * 16_000; // 6 s left the doctor's last words in quick captions on screen (2026-12-10)
 const runKey = (ranges: Array<[number, number]>) => ranges.map(([start, end]) => `${start}:${end}`).join(",");
 
 /** The finished part of the talk as written ahead (PC): its lines and where it ends, in samples. */
@@ -187,10 +187,29 @@ function wholeTalkTracker(vad: VadStream, voiceOf: VoiceModel, patientSample: Fl
       if (onWritten) {
         const done = runs.slice(0, -1);
         const texts = await Promise.all(done.map((run) => (gapsOf(rangesOf(run)).length === 0 ? textOf(rangesOf(run)) : Promise.resolve("")).catch(() => "")));
-        onWritten({
-          lines: done.map((run, index) => ({ speaker: run.speaker, text: texts[index] })),
-          end: done.length > 0 ? built.ranges[done.at(-1)!.items.at(-1)!][1] : 0,
-        });
+        const lines = done.map((run, index) => ({ speaker: run.speaker, text: texts[index] }));
+        let end = done.length > 0 ? built.ranges[done.at(-1)!.items.at(-1)!][1] : 0;
+        // PC (2026-12-10): also the part of the run still going on that is written already. The doctor's closing
+        // explanation stayed in quick captions until it ended ("편도통", "해렴", "하우생제": 6 of 28 medical terms off
+        // on the 7 role-play talks' live screen as they ended, all right in the accurate lines).
+        if (!usesPhoneStt && tail) {
+          const ranges = rangesOf(tail);
+          const parts: Array<Promise<string>> = [];
+          let at = 0;
+          while (at < ranges.length) { // the written stretches from its start, longest first
+            let to = ranges.length;
+            while (to > at && !written.has(runKey(ranges.slice(at, to)))) to -= 1;
+            if (to === at) break;
+            parts.push(written.get(runKey(ranges.slice(at, to)))!);
+            at = to;
+          }
+          const text = at > 0 ? (await Promise.all(parts.map((part) => part.catch(() => "")))).filter(Boolean).join(" ") : "";
+          if (text) {
+            lines.push({ speaker: tail.speaker, text });
+            end = ranges[at - 1][1];
+          }
+        }
+        onWritten({ lines, end });
       }
     } finally {
       writing = false;
@@ -300,6 +319,14 @@ async function toText(samples: Float32Array, quick: boolean, trim = true): Promi
   const data = await response.json();
   if (!response.ok) throw new Error(data.detail ?? "음성 변환 실패");
   return String(data.transcript ?? "").trim();
+}
+
+// The live lines with misheard medicine and diagnosis words fixed as the final lines are (2026-12-10), each text once.
+const fixedTexts = new Map<string, string>();
+function liveFixed(text: string): string {
+  let fixed = fixedTexts.get(text);
+  if (fixed === undefined) fixedTexts.set(text, (fixed = fixSoundAlike(text)));
+  return fixed;
 }
 
 /** Consecutive utterances of one speaker read as one line. */
@@ -441,6 +468,7 @@ function AskedRow({ item, onEdit }: { item: Asked; onEdit?: (edit: AskedEdit) =>
       <details>
         <summary>
           <strong>{item.name}</strong> <span className="asked-row__status">{item.edited ? "내가 고침 · " : ""}{ASKED_LABEL[item.status]}</span>
+          {item.confirm && !item.edited && <span className="asked-row__confirm"> · “{item.answer?.replace(/[.!?]/g, "").trim()}”로만 답해 확인 필요</span>}
         </summary>
         <p><span className="muted">의사</span> {item.question}</p>
         <p><span className="muted">나</span> {item.answer ?? "바로 이어진 답이 없어요."}</p>
@@ -460,7 +488,9 @@ function AskedRow({ item, onEdit }: { item: Asked; onEdit?: (edit: AskedEdit) =>
 
 /** What the doctor asked about and how it was answered (spec step 1-2): a reading for reference, the words behind each. */
 function AskedList({ talk, onEdit }: { talk: Talk; onEdit?: (edit: AskedEdit) => void }) {
-  const items = withEdits(askedSymptoms(talk.lines), talk.askedEdits).sort((a, b) => ASKED_ORDER.indexOf(a.status) - ASKED_ORDER.indexOf(b.status));
+  // To check first: a reading from a bare 네·아니요 goes up with the unread ones (2026-12-10).
+  const rank = (item: Asked) => (item.confirm && !item.edited ? ASKED_ORDER.indexOf("unresolved") : ASKED_ORDER.indexOf(item.status));
+  const items = withEdits(askedSymptoms(talk.lines), talk.askedEdits).sort((a, b) => rank(a) - rank(b));
   if (items.length === 0) return null;
   const rest = items.slice(TOP);
   return (
@@ -481,7 +511,9 @@ function AskedList({ talk, onEdit }: { talk: Talk; onEdit?: (edit: AskedEdit) =>
 function TalkResult({ talk, onSwap, onEdit }: { talk: Talk; onSwap?: () => void; onEdit?: (edit: AskedEdit) => void }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
-  const symptoms = patientText ? extractIntake(patientText).symptoms : [];
+  const read = patientText ? extractIntake(patientText) : null;
+  const symptoms = read?.symptoms ?? [];
+  const notHad = read?.not_had ?? [];
   return (
     <div className="talk-result">
       {talk.check && <PrevisitCheck items={talk.check} live={false} />}
@@ -494,10 +526,13 @@ function TalkResult({ talk, onSwap, onEdit }: { talk: Talk; onSwap?: () => void;
       ))}
       {Object.values(notes).every((sentences) => sentences.length === 0) && <p className="muted">의사가 한 말을 찾지 못했습니다.</p>}
       <h2>내가 말한 증상</h2>
-      {symptoms.length > 0 ? (
+      {symptoms.length + notHad.length > 0 ? (
         <ul className="chips">
           {symptoms.map((symptom, index) => (
-            <li key={index}><strong>{symptom.name}</strong> {symptom.status === "present" ? "" : symptom.status === "absent" ? "없음" : "확실하지 않음"}</li>
+            <li key={index}><strong>{symptom.name}</strong> {symptom.status === "present" ? "" : symptom.status === "absent" ? (symptom.was_present ? "있었다가 지금은 없음" : "없음") : "확실하지 않음"}</li>
+          ))}
+          {notHad.map((item, index) => (
+            <li key={`not-${index}`}><strong>{item.name}</strong> {item.kind === "hypothetical" ? "걱정만 함" : "조건으로만 말함"}</li>
           ))}
         </ul>
       ) : <p className="muted">정리된 증상이 없습니다.</p>}
@@ -803,7 +838,7 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
     }
     const said = (speaker: Speaker) => runs.flatMap((run, i) => (run.speaker === speaker ? [texts[i]] : [])).join(" ");
     const swap = rolesLookSwapped(said("doctor"), said("patient"));
-    const lines = joinLines(runs.map((run) => (swap ? SWAPPED[run.speaker] : run.speaker)), texts);
+    const lines = doctorQuestionsOut(joinLines(runs.map((run) => (swap ? SWAPPED[run.speaker] : run.speaker)), texts));
     const talk = talkFrom(lines, summary, crypto.randomUUID(), new Date().toISOString());
     const next = [talk, ...talks];
     setTalks(next);
@@ -852,12 +887,12 @@ export function VisitTalk({ summary }: { summary: VisitSummary | null }) {
   };
   const shownLive = device.current || captions.length > 0
     ? captions
-    : [
+    : doctorQuestionsOut([
       ...(ahead?.lines ?? []),
       ...live.filter((item) => !ahead || item.start * 16_000 + item.samples.length / 2 > ahead.end)
         .map((item) => ({ speaker: speakerOfLine(item), text: item.caption })),
       ...(partial?.text ? [partial] : []),
-    ];
+    ]).map((line) => ({ ...line, text: liveFixed(line.text) }));
   // Speech heard but no words came (the phone's recognizer went silent, 2026-12-06): say so instead of rows of "…".
   const noCaptions = phase === "recording" && live.length >= 3 && shownLive.every((line) => !line.text);
 

@@ -16,7 +16,13 @@ export type SymptomObservation = {
   // What makes it worse or better, where it spreads, how long one bout lasts, whether it comes and goes:
   // "누우면 심해짐", "왼팔까지 퍼짐", "한 번에 5분쯤", "오락가락함" (2026-11-27). Only there when said.
   details?: string[];
+  // Gone now but had before: "어제는 열이 났는데 지금은 없어요", "두드러기는 다 가라앉았어요" (2026-12-10). Only on absent.
+  was_present?: true;
 };
+
+// Said but not had (2026-12-10, after i2b2 assertion classes): feared ("열이 날까 봐 걱정돼요") or only in a condition of
+// what to do ("열이 나면 해열제 먹으라고 하셨어요"). Kept apart so the record does not read them as symptoms.
+export type NotHadSymptom = { name: string; kind: "hypothetical" | "conditional"; source_text: string };
 
 export type OtherPersonSymptom = { person: string; symptom: string; source_text: string };
 
@@ -34,6 +40,7 @@ export type IntakeExtraction = {
   allergies: string[];
   medical_history: string[];
   others_symptoms: OtherPersonSymptom[];
+  not_had?: NotHadSymptom[];
   profile: PatientProfileHints;
   unrecognized_fragments: string[];
   needs_user_confirmation: boolean;
@@ -1993,7 +2000,7 @@ function isNegatedInList(text: string, evidence: Evidence): boolean {
   return Boolean(listed || GONE_NOW_PATTERN.match(after));
 }
 
-type Found = { rule: Rule; evidence: Evidence; absent: boolean };
+type Found = { rule: Rule; evidence: Evidence; absent: boolean; before?: boolean };
 
 /** Read the patient's words. referenceDate is the patient's local date ("2026-10-09"), for onsets like "어제부터". */
 // The P, R and T of the OPQRST pain history, which pick-from-a-list symptom checkers ask one by one and free speech
@@ -2141,15 +2148,35 @@ export function extractIntake(input: string, referenceDate: string | null = null
   let matches: Found[] = [];
   // The patient's own words come first: in "아이는 열이 없어요. 저는 열이 나요." the child's "없어요" must not settle
   // the patient's fever. Someone else's words are used only when the patient said nothing of that symptom.
-  const own = (found: Match) => otherPersonFor(normalized, found.start) === null;
+  // "열이 날까 봐 걱정돼요": a symptom feared, not had (2026-12-10, held-out phrasings; i2b2 calls it hypothetical).
+  // Only the words right before "까 봐": in "폐렴일까 봐요. 기침이 계속 나요" the cough is there.
+  const notHadKind = (found: Match): NotHadSymptom["kind"] | null => {
+    const after = normalized.slice(found.end, found.end + 40);
+    if (search(String.raw`^(?:[이가은는도]\s*)?[가-힣]{0,3}까\s*(?:봐|걱정|겁|두려)`, after)) return "hypothetical";
+    // "열이 나면 해열제 먹으라고 하셨어요": a condition of an instruction. Not "열이 나면 머리도 아파요".
+    if (search(String.raw`^(?:[이가은는도]\s*)?[가-힣]{0,3}면\s[^.?!]{0,25}?(?:라고|래요|라셨|하라|으라|세요|셔야|해야|하면\s*돼)`, after)) return "conditional";
+    return null;
+  };
+  const real = (found: Match) => notHadKind(found) === null;
+  const notHad: NotHadSymptom[] = [];
+  const own = (found: Match) => otherPersonFor(normalized, found.start) === null && real(found);
   for (const symptomRule of RULES) {
     const ownMention = firstSymptomMatch(symptomRule.mention, normalized, own);
     const ownAbsent = firstSymptomMatch(symptomRule.absent, normalized, own);
     const [mention, absent] = ownMention || ownAbsent
       ? [ownMention, ownAbsent]
-      : [firstSymptomMatch(symptomRule.mention, normalized), firstSymptomMatch(symptomRule.absent, normalized)];
+      : [firstSymptomMatch(symptomRule.mention, normalized, real), firstSymptomMatch(symptomRule.absent, normalized, real)];
     const evidence = absent ?? mention;
-    if (evidence) matches.push({ rule: symptomRule, evidence: evidenceOf(evidence), absent: absent !== null });
+    if (evidence) {
+      // "어제는 열이 났는데 지금은 열이 없어요": said there before it was said gone.
+      // Said in the past ("났는데"), not "열이나 콧물 콧물은 없어요" (STT said the word twice).
+      const before = absent !== null && mention !== null && mention.end <= absent.start
+        && search(String.raw`(?:었|았|났|했|됐|였|팠)`, normalized.slice(mention.start, absent.start)) !== null;
+      matches.push({ rule: symptomRule, evidence: evidenceOf(evidence), absent: absent !== null, before });
+    } else {
+      const said = firstSymptomMatch(symptomRule.mention, normalized, (found) => notHadKind(found) !== null);
+      if (said && otherPersonFor(normalized, said.start) === null) notHad.push({ name: symptomRule.name, kind: notHadKind(said)!, source_text: said.text });
+    }
   }
   const [carriedMatches, carriedSpans] = carriedSubjectMatches(normalized, matches);
   matches.push(...carriedMatches);
@@ -2159,7 +2186,11 @@ export function extractIntake(input: string, referenceDate: string | null = null
       || fullmatch("이거|그거|저거|이것|그것|뭔가|뭘|뭐|뭐든지?|아무거나|아무것이나|음식|밥", reaction.groups[1]!)));
   matches = matches
     .filter(({ evidence }) => !reactions.some((reaction) => reaction.start <= evidence.start && evidence.start < reaction.end))
-    .map((item) => ({ ...item, absent: item.absent || isNegatedInList(normalized, item.evidence) }));
+    .map((item) => {
+      if (item.absent) return item;
+      const after = normalized.slice(item.evidence.end);
+      return { ...item, absent: isNegatedInList(normalized, item.evidence), before: item.before || GONE_NOW_PATTERN.match(after) !== null };
+    });
 
   const positions = matches.map(({ evidence }): Span => [evidence.start, evidence.end]).sort(compareSpans);
   // Every later mention too ("배가 아픈 정도는 7점"): a score or count said there belongs to that symptom.
@@ -2173,7 +2204,7 @@ export function extractIntake(input: string, referenceDate: string | null = null
   const countedPositions = uniqueSortedSpans([...FREQUENCY_SYMPTOMS].flatMap((name) => mentions.get(name) ?? []));
   let symptomPositions: Array<[number, SymptomObservation]> = [];
   const onsetSpans: Array<[number, number, string | null]> = [];
-  for (const { rule: symptomRule, evidence, absent } of matches) {
+  for (const { rule: symptomRule, evidence, absent, before } of matches) {
     let isAbsent = absent;
     const positionIndex = positions.findIndex((span) => sameSpan(span, [evidence.start, evidence.end]));
     const previousEnd = positionIndex > 0 ? positions[positionIndex - 1][1] : 0;
@@ -2221,6 +2252,7 @@ export function extractIntake(input: string, referenceDate: string | null = null
       frequency: isAbsent ? null : frequency,
       trend: isAbsent ? null : trend,
       source_text: evidence.text,
+      ...(isAbsent && !isUncertain && (before || search(RESOLVED_STATE, evidence.text) || search("괜찮아졌$", evidence.text)) ? { was_present: true as const } : {}),
     }]);
   }
   const ordered = [...symptomPositions].sort((a, b) => a[0] - b[0]);
@@ -2311,6 +2343,7 @@ export function extractIntake(input: string, referenceDate: string | null = null
     allergies,
     medical_history: medicalHistory,
     others_symptoms: othersSymptoms,
+    ...(notHad.length > 0 ? { not_had: notHad } : {}),
     profile: extractProfile(normalized),
     unrecognized_fragments: unrecognizedFragments,
     needs_user_confirmation: true,

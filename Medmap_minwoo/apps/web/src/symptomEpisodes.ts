@@ -109,6 +109,9 @@ export function buildSymptomEpisodes(records: StoredIntakeRecord[]): SymptomEpis
         open.recordCount += 1;
         completedEpisodes.push(open);
         openEpisodes.delete(symptom.name);
+      } else if (symptom.was_present) {
+        // "어제는 열이 났는데 지금은 없어요" in one record: had and gone, so the doctor sees it among the resolved.
+        completedEpisodes.push({ ...startEpisode(record, symptom, sequence++), status: "resolved", endedAt: record.createdAt });
       }
     }
   }

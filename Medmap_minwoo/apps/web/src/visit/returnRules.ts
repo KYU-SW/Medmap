@@ -60,15 +60,21 @@ export function medicineDaysOf(sentences: string[]): number | null {
   return null;
 }
 
+// The symptoms a return sentence names: there, or the condition of what to do ("열이 나면 다시 오세요"), which the
+// patient's record keeps apart as not had (2026-12-10).
+const namedIn = (text: string) => {
+  const read = extractIntake(text);
+  return [...new Set([...read.symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
+    ...(read.not_had ?? []).filter((item) => item.kind === "conditional").map((item) => item.name)])];
+};
+
 /** One rule per "다시 올 때" sentence. The fever counts only from its temperature, so 발열 alone is not a symptom
  * trigger then. */
 export function returnRulesOf(sentences: string[]): ReturnRule[] {
   return sentences.map((sentence) => {
     const fever = sentence.match(/(\d{2}(?:\.\d)?)\s*도\s*(?:가|를|이)?\s*(?:넘|이상|를\s*넘|까지)/);
     const feverAt = fever ? Number(fever[1]) : null;
-    const symptoms = extractIntake(sentence).symptoms
-      .filter((symptom) => symptom.status === "present" && !(feverAt !== null && symptom.name === "발열"))
-      .map((symptom) => symptom.name);
+    const symptoms = namedIn(sentence).filter((name) => !(feverAt !== null && name === "발열"));
     return { sentence, symptoms, feverAt, days: daysOf(sentence) };
   }).filter((rule) => rule.symptoms.length > 0 || rule.feverAt !== null || rule.days !== null);
 }
@@ -100,8 +106,7 @@ export function followUpAlerts(
       } else if (rule.symptoms.some(has)) {
         // Only symptoms the return sentences name: the doctor's questions ("속이 메스껍거나 구토한 적은 있으세요")
         // are in the same turn and are not a reason to go back.
-        const said = (text: string) => extractIntake(text).symptoms
-          .filter((symptom) => symptom.status === "present" && has(symptom.name)).map((symptom) => symptom.name);
+        const said = (text: string) => namedIn(text).filter(has);
         const parts = returnParts(rule.sentence);
         const met = parts.length ? [...new Set(parts.flatMap(said))] : rule.symptoms.filter(has);
         if (met.length > 0) {

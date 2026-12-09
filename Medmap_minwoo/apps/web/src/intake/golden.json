@@ -9080,7 +9080,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "머리도 아팠"
+     "source_text": "머리도 아팠",
+     "was_present": true
     },
     {
      "name": "발열",
@@ -9376,7 +9377,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "숨 쉬기가 괜찮아졌"
+     "source_text": "숨 쉬기가 괜찮아졌",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -9408,7 +9410,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "배는 괜찮아졌"
+     "source_text": "배는 괜찮아졌",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -9953,7 +9956,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "열은 났"
+     "source_text": "열은 났",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -9985,7 +9989,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "설사"
+     "source_text": "설사",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -10421,7 +10426,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "열은 "
+     "source_text": "열은 ",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -10464,7 +10470,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "머리는 아팠"
+     "source_text": "머리는 아팠",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -10791,7 +10798,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "배가 아팠"
+     "source_text": "배가 아팠",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -11254,7 +11262,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "머리 아팠"
+     "source_text": "머리 아팠",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -14778,7 +14787,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "코피는 멈췄"
+     "source_text": "코피는 멈췄",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -16804,7 +16814,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "복통은 사라졌"
+     "source_text": "복통은 사라졌",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -16868,7 +16879,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "복통은 사라졌"
+     "source_text": "복통은 사라졌",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -16900,7 +16912,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "복통은 완전히 가라앉았"
+     "source_text": "복통은 완전히 가라앉았",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -16932,7 +16945,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "복통은 다 나았"
+     "source_text": "복통은 다 나았",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -17124,7 +17138,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "기침이 이제 멈췄"
+     "source_text": "기침이 이제 멈췄",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -17252,7 +17267,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "복통은 지금은 사라졌"
+     "source_text": "복통은 지금은 사라졌",
+     "was_present": true
     }
    ],
    "medications": [],
@@ -18640,7 +18656,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "머리는 아팠"
+     "source_text": "머리는 아팠",
+     "was_present": true
     },
     {
      "name": "복통",
@@ -18734,7 +18751,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "머리는 아팠"
+     "source_text": "머리는 아팠",
+     "was_present": true
     },
     {
      "name": "복통",
@@ -19086,7 +19104,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "열은 "
+     "source_text": "열은 ",
+     "was_present": true
     },
     {
      "name": "오한",
@@ -19133,7 +19152,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "열은 "
+     "source_text": "열은 ",
+     "was_present": true
     },
     {
      "name": "오한",
@@ -19569,7 +19589,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "설사"
+     "source_text": "설사",
+     "was_present": true
     },
     {
      "name": "눈 충혈",
@@ -19677,7 +19698,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "설사"
+     "source_text": "설사",
+     "was_present": true
     },
     {
      "name": "눈 충혈",
@@ -21537,7 +21559,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "머리는 아팠"
+     "source_text": "머리는 아팠",
+     "was_present": true
     },
     {
      "name": "복통",
@@ -21769,7 +21792,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "열은 "
+     "source_text": "열은 ",
+     "was_present": true
     },
     {
      "name": "오한",
@@ -22016,7 +22040,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "설사"
+     "source_text": "설사",
+     "was_present": true
     },
     {
      "name": "눈 충혈",
@@ -34009,7 +34034,8 @@
      "severity": null,
      "frequency": null,
      "trend": null,
-     "source_text": "기침은 "
+     "source_text": "기침은 ",
+     "was_present": true
     }
    ],
    "medications": [],

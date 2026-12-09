@@ -172,6 +172,7 @@ type SymptomObservation = {
   trend: "improving" | "worsening" | "unchanged" | null;
   source_text: string;
   details?: string[];
+  was_present?: true; // gone now, had before (2026-12-10)
 };
 
 type IntakeResult = {
@@ -180,6 +181,8 @@ type IntakeResult = {
   allergies: string[];
   medical_history: string[];
   others_symptoms: OtherPersonSymptom[];
+  // Said but not had: feared ("열이 날까 봐") or a condition of what to do ("열이 나면 … 먹으래요"), 2026-12-10.
+  not_had?: Array<{ name: string; kind: "hypothetical" | "conditional"; source_text: string }>;
   // Basic information said in this transcript; saved to the record group after review.
   profile: PatientProfile;
   unrecognized_fragments: string[];
@@ -806,6 +809,22 @@ export default function App() {
           frequency: null,
           trend: null,
           source_text: item.source_text,
+        }],
+      };
+    });
+    setConfirmed(false);
+  }
+
+  function moveNotHadToPatient(index: number) {
+    setIntake((current) => {
+      if (!current?.not_had) return current;
+      const item = current.not_had[index];
+      return {
+        ...current,
+        not_had: current.not_had.filter((_, itemIndex) => itemIndex !== index),
+        symptoms: [...current.symptoms, {
+          name: item.name, status: "present", body_site: null, onset: null, onset_date: null,
+          severity: null, frequency: null, trend: null, source_text: item.source_text,
         }],
       };
     });
@@ -1483,7 +1502,7 @@ export default function App() {
                 )}
                 <div className="observation-header">
                   <strong className="observation-name">{symptom.name || "새 증상"}</strong>
-                  <span className={`badge badge--${symptom.status}`}>{STATUS_LABEL[symptom.status]}</span>
+                  <span className={`badge badge--${symptom.status}`}>{STATUS_LABEL[symptom.status]}{symptom.was_present ? " · 전에 있었음" : ""}</span>
                   {detailedSite(symptom.body_site) && <span className="badge badge--site">{symptom.body_site}</span>}
                   {symptom.status === "present" && symptom.trend && (
                     <span className={`trend trend--${TREND_BADGE[symptom.trend].tone}`}>{TREND_BADGE[symptom.trend].label}</span>
@@ -1532,6 +1551,7 @@ export default function App() {
                     value={symptom.status}
                     onChange={(event) => updateSymptom(index, {
                       status: event.target.value as SymptomObservation["status"],
+                      was_present: undefined,
                     })}
                   >
                     <option value="present">있음</option>
@@ -1807,6 +1827,20 @@ export default function App() {
                     </button>
                     <button className="text-button text-button--danger" type="button" onClick={() => removeOther(index)}>
                       삭제
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            {(intake.not_had?.length ?? 0) > 0 && (
+              <div className="others-review">
+                <strong>증상으로 세지 않은 말</strong>
+                <p>걱정하거나 조건으로만 말한 것이라 증상에 넣지 않았습니다. 실제로 있는 증상이면 옮겨 주세요.</p>
+                {intake.not_had!.map((item, index) => (
+                  <div className="others-item" key={`${item.name}-${index}`}>
+                    <span>{item.name} · {item.kind === "hypothetical" ? "걱정만 함" : "조건으로만 말함"} (“{item.source_text}”)</span>
+                    <button className="chip-button" type="button" onClick={() => moveNotHadToPatient(index)}>
+                      있는 증상으로
                     </button>
                   </div>
                 ))}

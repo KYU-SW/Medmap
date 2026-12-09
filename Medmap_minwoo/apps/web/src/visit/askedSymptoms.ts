@@ -11,7 +11,10 @@ export type AskedSymptom = {
   question: string; // the doctor's question sentence
   answer: string | null; // the patient's next line, when the question was the last thing the doctor said
   status: AskedStatus;
-  how?: "named" | "grouped_denial" | "presupposed";
+  how?: "named" | "grouped_denial" | "presupposed" | "short_answer";
+  // Read from a bare 네·예·아니요 alone (2026-12-10, Codex review): it may be only "I'm listening", so the screen asks the
+  // patient to check it.
+  confirm?: true;
 };
 
 // Asked, not told: "?" (lost in the transcript), a question ending, or a question word. Told: "…면 다시 오세요".
@@ -43,7 +46,7 @@ function heardIn(question: string, name: string): boolean {
   });
 }
 
-function judge(name: string, asked: string[], question: string, answer: string): Pick<AskedSymptom, "status" | "how"> {
+function judge(name: string, asked: string[], question: string, answer: string): Pick<AskedSymptom, "status" | "how" | "confirm"> {
   const read = extractIntake(answer).symptoms.find((symptom) => symptom.name === name);
   if (read && ["present", "absent", "uncertain"].includes(read.status)) {
     return { status: read.status as AskedStatus, how: "named" };
@@ -54,6 +57,37 @@ function judge(name: string, asked: string[], question: string, answer: string):
   if (asked.length === 1 && PRESUPPOSED.test(question)) {
     if (DENIAL.test(answer)) return { status: "absent", how: "presupposed" };
     if (AMOUNT.test(answer)) return { status: "present", how: "presupposed" };
+  }
+  if (asked.length === 1 && namesIn(answer).length === 0) return shortAnswer(name, question, answer);
+  return { status: "unresolved" };
+}
+
+// A short answer that names nothing (2026-12-10, held-out phrasings and Codex review, after Du et al. 2019 reading a
+// symptom's status from the question and its answer together): only the whole answer in one of these forms counts.
+const SHORT_YES = /^(?:네\s*)?(?:(?:조금|약간|좀|가끔|자주|많이|계속)\s*)?(?:있어요|있었어요|있긴\s*해요|났어요|나요|나와요|했어요|해요|조금요|약간요|좀요|가끔요|자주요|많이요|그래요)$/;
+const SHORT_NO = /^(?:(?:아니요|아뇨|네)\s*)?(?:(?:전혀|별로|딱히)\s*)?(?:없어요|없었어요|없습니다|안\s*(?:했어요|해요|나요|났어요|나와요)|않아요|안\s*그래요)$/;
+const SHORT_UNSURE = /^(?:(?:글쎄요|음)\s*)?(?:(?:그건|잘)\s*)*모르겠어요$/;
+// "없으세요?", "않으세요?", "안 나세요?": a bare 네 agrees with the "not there" (Korean answers the question's own
+// claim), so it is read as absent; the screen keeps the words next to it. A bare 아니요 there stays unread.
+const NEGATIVE_QUESTION = /(?:없|않|안\s*\S+)(?:으)?(?:세요|셨어요|으셨어요|나요|어요|았어요|었어요)\??$/;
+const COUNT = /\d+\s*(?:번|회)|(?:한|두|세|네|다섯|여섯)\s*(?:번|차례)/;
+
+function shortAnswer(name: string, question: string, answer: string): Pick<AskedSymptom, "status" | "how" | "confirm"> {
+  const words = answer.replace(/[.,!?~…]/g, " ").replace(/\s+/g, " ").trim();
+  const now = /지금|현재|요즘/.test(question);
+  if (SHORT_UNSURE.test(words)) return { status: "uncertain", how: "short_answer" };
+  // "언제부터 하셨어요?" → "네.": a yes or no answers only a yes-no question.
+  if (/언제|몇|어느|얼마나|어떠|어떻게|어떤|뭐|무슨|왜/.test(question)) return { status: "unresolved" };
+  if (/^(?:아니요|아뇨)$/.test(words) && !NEGATIVE_QUESTION.test(question)) return { status: "absent", how: "short_answer", confirm: true };
+  if (SHORT_NO.test(words)) return { status: "absent", how: "short_answer" };
+  if (/^(?:네|예)$/.test(words)) return { status: NEGATIVE_QUESTION.test(question) ? "absent" : "present", how: "short_answer", confirm: true };
+  // "지금도 있으세요?" → "있었어요": had it, not said it is there now.
+  if (SHORT_YES.test(words) && !(now && /었어요|났어요|했어요/.test(words))) return { status: "present", how: "short_answer" };
+  // "구토도 하셨나요?" → "어제 두 번 했어요", "열은 있었나요?" → "38.5도였어요"
+  if (!DENIAL.test(answer) && COUNT.test(answer) && /했|나왔|봤|토했/.test(answer)) return { status: "present", how: "short_answer" };
+  const degrees = answer.match(/(3[5-9]|4[0-2])(?:\.(\d))?\s*도/);
+  if (name === "발열" && degrees && !DENIAL.test(answer)) {
+    return { status: Number(`${degrees[1]}.${degrees[2] ?? 0}`) >= 37.5 ? "present" : "unresolved", how: "short_answer" };
   }
   return { status: "unresolved" };
 }
