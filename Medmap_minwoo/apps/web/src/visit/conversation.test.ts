@@ -34,6 +34,15 @@ describe("UtteranceSplitter", () => {
     expect(splitter.push(tone(1))).toHaveLength(0);
     expect(splitter.flush()).toHaveLength(1);
   });
+
+  it("keeps a quiet speaker under 2.5 times the room's level (2026-12-09)", () => {
+    const room = (seconds: number) => Float32Array.from({ length: seconds * RATE }, (_, i) => 0.03 * Math.sin(i));
+    const soft = (seconds: number) => Float32Array.from({ length: seconds * RATE }, (_, i) => 0.05 * Math.sin(i / 5));
+    const splitter = new UtteranceSplitter();
+    const found = splitter.push(join(room(10), soft(1.5), room(1)));
+    expect(found).toHaveLength(1);
+    expect(found[0].start).toBeCloseTo(9.7, 1);
+  });
 });
 
 describe("who spoke", () => {

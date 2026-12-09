@@ -24,7 +24,7 @@ MAX_AUDIO_BYTES = 25 * 1024 * 1024
 
 
 @router.post("/transcribe", response_model=TranscriptionResponse)
-async def transcribe(file: UploadFile = File(...)) -> TranscriptionResponse:
+async def transcribe(file: UploadFile = File(...), quick: bool = False) -> TranscriptionResponse:
     content_type = (file.content_type or "").split(";", 1)[0].strip().lower()
     if content_type not in ALLOWED_CONTENT_TYPES:
         raise HTTPException(
@@ -51,6 +51,7 @@ async def transcribe(file: UploadFile = File(...)) -> TranscriptionResponse:
             get_stt_service().transcribe,
             audio,
             content_type,
+            quick,
         )
     except NoSpeechDetectedError as exc:
         raise HTTPException(

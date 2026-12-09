@@ -13,6 +13,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The PC 진료 대화's accurate pass (Qwen3-ASR, GPU). torch first from the CUDA index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+accurate = [
+  "qwen-asr==0.0.6",
+]
 dev = [
   "httpx>=0.28,<1.0",
   "pytest>=8.3,<9.0",

@@ -21,6 +21,11 @@ if ($nvidiaBins.Count -ge 2) {
     if (-not $env:MEDMAP_STT_DEVICE) { $env:MEDMAP_STT_DEVICE = 'cuda' }
     if (-not $env:MEDMAP_STT_COMPUTE_TYPE) { $env:MEDMAP_STT_COMPUTE_TYPE = 'float16' }
     Write-Host 'MedMap STT device: NVIDIA GPU (CUDA, float16)'
+    # Finished sentences through the Korean Qwen3-ASR when it is installed (pip install .[accurate], 2026-12-09).
+    if (-not $env:MEDMAP_STT_ACCURATE_MODEL -and (Test-Path -LiteralPath (Join-Path $medmapApi '.venv\Lib\site-packages\qwen_asr'))) {
+        $env:MEDMAP_STT_ACCURATE_MODEL = 'TeamUNIVA/qwen3_asr_1.7b_ko'
+    }
+    if ($env:MEDMAP_STT_ACCURATE_MODEL) { Write-Host "MedMap STT accurate model: $env:MEDMAP_STT_ACCURATE_MODEL" }
 } else {
     if (-not $env:MEDMAP_STT_DEVICE) { $env:MEDMAP_STT_DEVICE = 'cpu' }
     if (-not $env:MEDMAP_STT_COMPUTE_TYPE) { $env:MEDMAP_STT_COMPUTE_TYPE = 'int8' }

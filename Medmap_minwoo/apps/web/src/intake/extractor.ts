@@ -680,9 +680,9 @@ const RULES: Rule[] = [
     ),
     rule(
         "식은땀",
-        pat(String.raw`식은땀|진땀|(?<![가-힣])땀(?:이|을|도)?\s*(?:나|났|흘|흐르)`),
+        pat(String.raw`식은\s*땀|진땀|(?<![가-힣])땀(?:이|을|도)?\s*(?:나|났|흘|흐르)`),
         pat(
-            String.raw`식은땀${PARTICLE}\s*${ABSENT_ENDING}|(?<![가-힣])땀(?:은|이|도)?\s*${NOW_ADVERB}(?:안\s*나|나지\s*않)`
+            String.raw`식은\s*땀${PARTICLE}\s*${ABSENT_ENDING}|(?<![가-힣])땀(?:은|이|도)?\s*${NOW_ADVERB}(?:안\s*나|나지\s*않)`
         ),
     ),
     rule(
@@ -1020,10 +1020,10 @@ const RULES: Rule[] = [
     ),
     rule(
         "땀 과다",
-        // How much ("땀이 비 오듯 나요"); 식은땀 and a plain "땀이 나요" stay 식은땀.
-        pat(String.raw`다한증|(?<![가-힣])땀(?:이|을|도)?\s*` +
+        // How much ("땀이 비 오듯 나요"); 식은땀 and a plain "땀이 나요" stay 식은땀, also spaced as STT writes it ("식은 땀이 조금 났고", 2026-12-09).
+        pat(String.raw`다한증|(?<![가-힣]|식은\s)땀(?:이|을|도)?\s*` +
           String.raw`(?:${INTENSITY_WORD}\s*|평소보다\s*|평상시보다\s*|훨씬\s*|(?:비|물)\s*(?:오|흐르)듯(?:이)?\s*|줄줄\s*|폭포처럼\s*|뻘뻘\s*|지나치게\s*|끊임없이\s*)+(?:나|났|흘|흐르|많)|` +
-          String.raw`(?<![가-힣])땀(?:이)?\s*(?:왜\s*이렇게\s*)?많(?:아|이|은|다)|(?<![가-힣])땀(?:이)?\s*${INTENSITY_PHRASE}(?:넘쳐|넘치)`),
+          String.raw`(?<![가-힣]|식은\s)땀(?:이)?\s*(?:왜\s*이렇게\s*)?많(?:아|이|은|다)|(?<![가-힣]|식은\s)땀(?:이)?\s*${INTENSITY_PHRASE}(?:넘쳐|넘치)`),
         pat(String.raw`(?<![가-힣])땀(?:이|은|도)?\s*많이\s*나는\s*편(?:은|이)?\s*아니|다한증${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
     rule(
@@ -1645,6 +1645,9 @@ function textBetween(text: string, found: Match, start: number, end: number): st
   return "";
 }
 
+// The "now" before a second score: "지금은 4점", and as said in the 진료 대화 "지금 좀 더 심해져서 7점" (2026-12-09).
+const NOW_SCORE_LEAD = String.raw`(?:지금은?|현재는?|이제는?)(?:\s*(?:좀|조금|더|많이|심해져서|나아져서|좋아져서|괜찮아져서))*\s*(?:한\s*)?`;
+
 function severityForSymptom(text: string, start: number, end: number, symptomPositions: Span[]): string | null {
   const ownerFor = (found: Match): Span => {
     const overlapping = symptomPositions.filter((position) => found.start < position[1] && found.end > position[0]);
@@ -1664,7 +1667,8 @@ function severityForSymptom(text: string, start: number, end: number, symptomPos
   const candidates: Match[] = [];
   for (const found of [...SEVERITY_PATTERN.finditer(text), ...PAIN_SCORE_PATTERN.finditer(text)]) {
     if (found.pattern === SEVERITY_PATTERN
-        && matchStart(String.raw`졌|\s*(?:괜찮아졌|나아졌|호전됐|좋아졌|덜해졌|줄었|완화됐|편해졌)`, text.slice(found.end))) {
+        // Also "조금 괜찮아지는 것 같아요", "좀 나아져요" (2026-12-09, 진료 대화 v2 on the PC).
+        && matchStart(String.raw`졌|\s*(?:(?:괜찮아|나아|좋아|덜해|편해)(?:졌|져|지)|호전됐|줄었|완화됐)`, text.slice(found.end))) {
       continue;
     }
     // "많이 먹으면 배가 아파요", "오래 걸을 때": the word says how much of something else, not how bad (2026-11-28).
@@ -1676,7 +1680,7 @@ function severityForSymptom(text: string, start: number, end: number, symptomPos
     // "처음엔 7점이었는데 지금은 4점": the second score is the "now" of the first, read with it below
     // ("7/10점 → 4/10점"), not a score of its own for whatever symptom comes next.
     if (found.pattern === PAIN_SCORE_PATTERN
-        && search(String.raw`\d\s*(?:점|정도)[^.!?。]{0,25}(?:지금은|현재는|이제는?)\s*(?:한\s*)?$`, text.slice(0, found.start))) {
+        && search(String.raw`\d\s*(?:점|정도)[^.!?。]{0,25}${NOW_SCORE_LEAD}$`, text.slice(0, found.start))) {
       continue;
     }
     const owner = ownerFor(found);
@@ -1686,13 +1690,15 @@ function severityForSymptom(text: string, start: number, end: number, symptomPos
     // A score often comes in the next sentence ("아팠어요 아픈 정도는 8"), so only a full stop separates,
     // unless the score names what it rates ("아파요. 아픈 정도는 7점": turbo adds the full stop).
     // Also a sentence that opens with how bad it is: "배가 아파요. 참기 힘들 정도예요", "... 처음엔 7점이었는데".
-    const stops = between.split(/[.!?。]/);
+    // A sentence ending with no full stop counts as one (STT large-v3 drops them: "심해졌어요 밤에 잠을 못 잘 정도예요",
+    // 2026-12-09). Only 요/죠/니다: a word ending in 다 also sits inside a sentence ("어제보다 더 심해요").
+    const stops = between.split(/[.!?。]|(?<=[가-힣](?:요|죠|니다))\s+/);
     const opensNext = stops.length === 2
       && fullmatch(String.raw`\s*(?:처음(?:엔|에는)?|아까는?)?\s*`, stops[stops.length - 1])
       && !fullmatch("아주|매우|너무|많이|조금|약간", found.text);
     const refersBack = found.start >= end
       && (matchStart("(?:고통|통증|아픈|아픔|강도)", found.text) || opensNext);
-    if (/[.!?。]/.test(between) && !refersBack) continue;
+    if (stops.length > 1 && !refersBack) continue;
     candidates.push(found);
   }
   if (!candidates.length) return null;
@@ -1704,7 +1710,7 @@ function severityForSymptom(text: string, start: number, end: number, symptomPos
     // "6점 아니 4점": the patient corrected themselves.
     const corrected = matchStart(String.raw`\s*,?\s*(?:이)?\s*아니(?:고|라)?\s*,?\s*(\d{1,3})\s*(?:점|정도)`, rest);
     if (corrected) severity = `${corrected.groups[1]}/${scale}`;
-    const now = search(String.raw`(?:지금은|현재는|이제는?)\s*(?:한\s*)?(\d{1,3})\s*(?:점|정도)`, rest);
+    const now = search(String.raw`${NOW_SCORE_LEAD}(\d{1,3})\s*(?:점|정도)`, rest);
     if (now) severity = `${severity} → ${now.groups[1]}/${severity.split("/")[1]}`;
   }
   return severity;

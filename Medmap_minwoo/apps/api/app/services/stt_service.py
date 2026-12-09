@@ -1,3 +1,4 @@
+from concurrent.futures import Future
 from dataclasses import dataclass
 from io import BytesIO
 import os
@@ -17,7 +18,7 @@ class Transcription:
 
 
 class SpeechToTextService(Protocol):
-    def transcribe(self, audio: bytes, content_type: str) -> Transcription:
+    def transcribe(self, audio: bytes, content_type: str, quick: bool = False) -> Transcription:
         """Convert audio to text without persisting the audio or transcript."""
 
 
@@ -54,14 +55,24 @@ class FasterWhisperService:
         device: str = "cpu",
         compute_type: str = "int8",
         hotwords: str | None = None,
+        accurate_model: str | None = None,
     ) -> None:
         self.model_name = model_name
         self.device = device
         self.compute_type = compute_type
         self.hotwords = hotwords
+        # A Qwen3-ASR model for the finished sentences (not quick), GPU only (2026-12-09). Korean fine-tune
+        # TeamUNIVA/qwen3_asr_1.7b_ko on the 7 진료 대화: characters wrong 7.3% -> 6.0%, doctor's lines 4.9% -> 3.0%,
+        # facts wrong 8 -> 4 of 45 ("여름 있었나요" -> "열은 있었나요"). About 0.6 s a sentence; captions stay on turbo.
+        self.accurate_model = accurate_model
+        self._accurate = None
         self._model = None
         self._model_lock = Lock()
         self._inference_lock = Lock()
+        # Accurate requests waiting for the model, written together in one call (2026-12-09): the end of the PC
+        # 진료 대화 sends the runs left at once, and 6 runs took 0.9 s in one call against 3.6 s one by one.
+        self._waiting: list[tuple[object, Future]] = []
+        self._waiting_lock = Lock()
 
     def _get_model(self):
         if self._model is not None:
@@ -88,10 +99,64 @@ class FasterWhisperService:
                     ) from exc
         return self._model
 
-    def transcribe(self, audio: bytes, content_type: str) -> Transcription:
+    def _get_accurate(self):
+        if self._accurate is None:
+            with self._model_lock:
+                if self._accurate is None:
+                    try:
+                        self._get_model()  # sets HF_HOME
+                        import torch
+                        from qwen_asr import Qwen3ASRModel
+
+                        self._accurate = Qwen3ASRModel.from_pretrained(
+                            self.accurate_model, dtype=torch.bfloat16, device_map="cuda:0", max_new_tokens=256
+                        )
+                    except Exception as exc:
+                        raise SpeechModelUnavailableError(
+                            "정확 받아쓰기 모델을 불러오지 못했습니다. 실행 환경을 확인해 주세요."
+                        ) from exc
+        return self._accurate
+
+    def _transcribe_accurate(self, audio: bytes) -> Transcription:
+        from faster_whisper import decode_audio
+
+        model = self._get_accurate()
+        started_at = perf_counter()
+        try:
+            samples = decode_audio(BytesIO(audio), sampling_rate=16000)
+            mine: Future = Future()
+            with self._waiting_lock:
+                self._waiting.append((samples, mine))
+            with self._inference_lock:
+                if not mine.done():  # else an earlier holder of the lock wrote it with its own
+                    with self._waiting_lock:
+                        batch, self._waiting = self._waiting, []
+                    try:
+                        results = model.transcribe(audio=[(one, 16000) for one, _ in batch], language=["Korean"] * len(batch))
+                        for (_, waiting), result in zip(batch, results):
+                            waiting.set_result(result.text.strip())
+                    except Exception as exc:
+                        for _, waiting in batch:
+                            waiting.set_exception(exc)
+            text = mine.result()
+        except Exception as exc:
+            raise SpeechModelUnavailableError("음성을 변환하지 못했습니다. 잠시 후 다시 시도해 주세요.") from exc
+        if not text:
+            raise NoSpeechDetectedError("말소리를 찾지 못했습니다. 다시 녹음해 주세요.")
+        return Transcription(
+            text=text,
+            duration_seconds=len(samples) / 16000,
+            processing_seconds=perf_counter() - started_at,
+        )
+
+    def transcribe(self, audio: bytes, content_type: str, quick: bool = False) -> Transcription:
+        """quick: the caption of a sentence still being said (PC 진료 대화, 2026-12-09), greedy and without the
+        VAD filter: about 0.12 s on the GPU for a sentence (local-cache/visit-scenarios, 864 tries)."""
         del content_type  # PyAV detects the container from the in-memory audio stream.
         if not audio:
             raise NoSpeechDetectedError("음성 데이터가 비어 있습니다.")
+        if self.accurate_model and not quick:
+            return self._transcribe_accurate(audio)
 
         model = self._get_model()
         started_at = perf_counter()
@@ -101,8 +166,9 @@ class FasterWhisperService:
                     BytesIO(audio),
                     language="ko",
                     task="transcribe",
-                    beam_size=5,
-                    vad_filter=True,
+                    beam_size=1 if quick else 5,
+                    vad_filter=not quick,
+                    without_timestamps=quick,
                     condition_on_previous_text=False,
                     hotwords=self.hotwords,
                 )
@@ -147,6 +213,8 @@ class FasterWhisperService:
             condition_on_previous_text=False,
         )
         list(segments)
+        if self.accurate_model:
+            self._get_accurate()
 
 
 _service: FasterWhisperService | None = None
@@ -162,5 +230,6 @@ def get_stt_service() -> FasterWhisperService:
             device=device,
             compute_type=os.getenv("MEDMAP_STT_COMPUTE_TYPE", default_compute_type),
             hotwords=resolve_hotwords(os.getenv("MEDMAP_STT_HOTWORDS")),
+            accurate_model=(os.getenv("MEDMAP_STT_ACCURATE_MODEL") or None) if device == "cuda" else None,
         )
     return _service

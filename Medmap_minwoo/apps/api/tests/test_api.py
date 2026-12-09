@@ -40,7 +40,7 @@ def test_accepts_webm_type_with_codec_parameter(monkeypatch) -> None:
         processing_seconds: float = 0.2
 
     class FakeService:
-        def transcribe(self, audio: bytes, content_type: str) -> Result:
+        def transcribe(self, audio: bytes, content_type: str, quick: bool = False) -> Result:
             assert content_type == "audio/webm"
             return Result()
 
@@ -62,7 +62,7 @@ def test_returns_transcript_from_service(monkeypatch) -> None:
         processing_seconds: float = 0.4
 
     class FakeService:
-        def transcribe(self, audio: bytes, content_type: str) -> Result:
+        def transcribe(self, audio: bytes, content_type: str, quick: bool = False) -> Result:
             assert audio == b"fake audio"
             assert content_type == "audio/webm"
             return Result()
@@ -80,3 +80,39 @@ def test_returns_transcript_from_service(monkeypatch) -> None:
         "duration_seconds": 2.5,
         "processing_seconds": 0.4,
     }
+
+
+def test_quick_caption_is_passed_to_the_service(monkeypatch) -> None:
+    @dataclass(frozen=True)
+    class Result:
+        text: str = "어제부터"
+        language: str = "ko"
+        duration_seconds: float = 0.5
+        processing_seconds: float = 0.1
+
+    seen: list[bool] = []
+
+    class FakeService:
+        def transcribe(self, audio: bytes, content_type: str, quick: bool = False) -> Result:
+            seen.append(quick)
+            return Result()
+
+    monkeypatch.setattr(stt, "get_stt_service", lambda: FakeService())
+    for query in ("?quick=true", ""):
+        client.post(f"/v1/stt/transcribe{query}", files={"file": ("a.wav", b"fake audio", "audio/wav")})
+    assert seen == [True, False]
+
+
+def test_accurate_model_writes_only_finished_sentences(monkeypatch):
+    from app.services.stt_service import FasterWhisperService, Transcription
+
+    service = FasterWhisperService(accurate_model="TeamUNIVA/qwen3_asr_1.7b_ko")
+    monkeypatch.setattr(service, "_transcribe_accurate", lambda audio: Transcription(text="accurate"))
+    monkeypatch.setattr(service, "_get_model", lambda: (_ for _ in ()).throw(AssertionError("turbo")))
+    assert service.transcribe(b"x", "audio/wav").text == "accurate"
+    try:
+        service.transcribe(b"x", "audio/wav", quick=True)
+    except AssertionError as error:
+        assert str(error) == "turbo"  # captions stay on turbo
+    else:
+        raise AssertionError("quick went to the accurate model")
