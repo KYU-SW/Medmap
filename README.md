@@ -152,7 +152,7 @@ MIMIC-IV 응급실, 개발 분할에서 모델·조건을 고정한 뒤 처음 �
 | 시험 | 개수 | 명령 |
 |---|---|---|
 | 공개 데모(발화 해석·지침 판정·다음 확인·상충·취약성·Rome) | 80 | `pytest -q demo/tests` |
-| 웹(의사 화면·환자 앱·어휘·설명 조합·건강 지도·PC 진료 대화) | 418 | `cd MedMap/code/medmap-web && npm ci && npm run build && npx vitest run` |
+| 웹(의사 화면·환자 앱·어휘·설명 조합·건강 지도·PC 진료 대화) | 419 | `cd MedMap/code/medmap-web && npm ci && npm run build && npx vitest run` |
 | 통합 서버(연결·중계·방문 기록·FHIR·진단 검토 엔진) | 128 | `cd MedMap/code/integration && PYTHONPATH=..:. python -m unittest discover -s tests` |
 | 백엔드(문진·음성·인계) | 410(건너뜀 6: 실제 음성 모델·GPU 필요) | `cd MedMap/code && python -m unittest discover -s tests` |
 | 저장소 검사(개인·절대 경로 0건 · 문서 상대 링크) | 2단계 | `bash scripts/check_no_personal_paths.sh` · `python3 scripts/check_doc_links.py` |

@@ -38,7 +38,12 @@ export default function SymptomCourse({ timeline, findings, transcript, today, c
     return out
   }, [transcript, today])
   const all = useMemo(() => [...(timeline || []), ...live], [timeline, live])
-  const cols = useMemo(() => (all.length ? days(all.map((e) => e.date).sort()[0], today) : []), [all, today])
+  const cols = useMemo(() => {
+    if (!all.length) return []
+    const ds = all.map((e) => e.date).sort()
+    const end = ds[ds.length - 1] > today ? ds[ds.length - 1] : today // 진료일 뒤에 온 환자 앱 기록(시연 날짜 고정 등)도 열이 있어야 보인다
+    return days(ds[0], end)
+  }, [all, today])
   const rows = useMemo(() => {
     // 같은 개념(통합 어휘)은 한 행 — 환자 앱 '숨이 참'·대본 '숨참', 가슴 부위 '통증'·'가슴 통증'. 행 이름 = 그 묶음에서 가장 많이 쓴 이름
     const keyOf = (e) => symptomMeta(e.symptom, { words: e.words, body_site: e.body_site })?.concept || `RAW:${e.symptom}`
