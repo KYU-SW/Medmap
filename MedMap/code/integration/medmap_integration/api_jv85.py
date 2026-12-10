@@ -163,7 +163,7 @@ def jv_verify(body: VerifyBody) -> dict:
         if len(_SESSIONS) >= MAX_SESSIONS:
             _SESSIONS.pop(next(iter(_SESSIONS)))
         _SESSIONS[sid] = [{"version": 1, "at": datetime.now(timezone.utc).isoformat(), "case": case, "policy": body.policy, "source": body.source, "result": out}]
-    return {"session_id": sid, "version": 1, "source": body.source, "research_only": True, "result": out, "kb89": _kb89(out)}
+    return {"session_id": sid, "version": 1, "source": body.source, "research_only": True, "result": out, "kb89": _kb89(out), "learned90": _learned90(case, out)}
 
 
 @router.post("/v1/integration/jv/{sid}/update")
@@ -182,7 +182,7 @@ def jv_update(sid: str, body: UpdateBody) -> dict:
              "result": out, "added": new}
     with _LOCK:
         hist.append(entry)   # 추가만 — 이전 판 보존
-    return {"session_id": sid, "version": entry["version"], "research_only": True, "result": out, "kb89": _kb89(out)}
+    return {"session_id": sid, "version": entry["version"], "research_only": True, "result": out, "kb89": _kb89(out), "learned90": _learned90(case2, out)}
 
 
 class UtteranceBody(BaseModel):
@@ -239,6 +239,12 @@ def _verify_public(text: str, t0: float) -> dict:
     if r.get("status") == "OK":
         out["public_review"] = {"judgment": r.get("judgment"), **(r.get("review") or {})}
     return out
+
+
+def _learned90(case, result) -> dict:
+    """90회차 판단 검증 학습판(MEDMAP_LEARNED90 모델 파일이 있을 때만). 판정 결과는 바꾸지 않는 부가 표시."""
+    from . import learned90
+    return learned90.attach(case, result)
 
 
 def _kb89(result: dict) -> dict:
@@ -310,7 +316,7 @@ def jv_verify_utterance(body: UtteranceBody) -> dict:
         _SESSIONS[sid] = [{"version": 1, "at": datetime.now(timezone.utc).isoformat(), "case": out["case"], "policy": body.policy,
                            "source": "UTTERANCE_" + body.source, "result": out["result"]}]
     return {"status": "OK", "session_id": sid, "version": 1, "source": "UTTERANCE_" + body.source, "research_only": True, "parsed": out["parsed"],
-            "result": out["result"], "kb89": _kb89(out["result"]), "timing_ms": dict(out.get("timing_ms") or {}, server_total=server_ms)}
+            "result": out["result"], "kb89": _kb89(out["result"]), "learned90": _learned90(out.get("case"), out["result"]), "timing_ms": dict(out.get("timing_ms") or {}, server_total=server_ms)}
 
 
 @router.get("/v1/integration/jv/{sid}/history")

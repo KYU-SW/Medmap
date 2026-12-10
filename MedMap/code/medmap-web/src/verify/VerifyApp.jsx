@@ -82,6 +82,27 @@ function Axes({ ax, names }) {
   )
 }
 
+// 90회차: 판단 검증 학습판 — 실제 응급실 자료(MIMIC-IV)로 학습한 모델의 재검토 위험도·대안 질환·확인할 검사(서버 MEDMAP_LEARNED90 이 있을 때만)
+const pctx = (x) => `${Math.round(x * 100)}%`
+export function Learned90({ l }) {
+  if (!l || !Object.keys(l).length) return null
+  if (!l.applicable) return <section className="jv-card" data-testid="jv-learned"><h2>판단 검증 학습판</h2><p>{l.reason}</p></section>
+  return (
+    <section className="jv-card" data-testid="jv-learned">
+      <h2>판단 검증 학습판 <span className="jv-hint">실제 응급실 기록 {l.n_train?.toLocaleString?.() ?? l.n_train}건으로 학습</span></h2>
+      <p data-testid="jv-learned-risk" className={l.alert ? 'jv-warn' : undefined}>
+        {`'${l.judgment_ko}' 판단이 입원 뒤 바뀔 위험 ${pctx(l.risk)} — 학습 자료 중 ${l.percentile >= 0.5 ? `상위 ${pctx(1 - l.percentile)}` : `하위 ${pctx(l.percentile)}`}${l.alert ? ' · 재검토 권고' : ''}`}
+      </p>
+      {l.alternatives?.length > 0 && <p data-testid="jv-learned-alt">{`바뀐다면 가능성 높은 질환: ${l.alternatives.map((a) => `${a.label_ko} ${pctx(a.prob)}`).join(' · ')}`}</p>}
+      {(() => {
+        const useful = (l.tests ?? []).filter((t) => t.expected_change >= 0.01) // 위험도를 1%p 미만으로 바꾸는 검사는 추천하지 않음
+        return <p data-testid="jv-learned-tests">{useful.length ? `결과에 따라 판단이 가장 크게 바뀌는 검사: ${useful.map((t) => `${t.label_ko}(위험도 ±${pctx(t.expected_change)})`).join(' · ')}` : '결과에 따라 이 판단을 크게(1%p 이상) 바꿀 추가 검사 없음'}</p>
+      })()}
+      <p className="jv-hint" data-testid="jv-learned-inputs">{`지침 근거 검토: ${l.medmap_concern ? '근거 부족·반대 근거 있음(아래 판정)' : '근거 문제 없음'} · 모델이 본 입력 ${l.inputs_used}종`}</p>
+    </section>
+  )
+}
+
 // 89회차: 판정 취약성(바뀌려면 틀려야 하는 기록 사실 최소 수)과 진단 기준·기각 동시 충족(상충). 공개·전체판 공통.
 function Kb89({ fragility, conflict }) {
   if (!fragility?.min_flips && !conflict) return null
@@ -278,6 +299,7 @@ export default function VerifyApp({ api = { jvVerify, jvUpdate, jvVerifyUtteranc
                 <li>{`반영한 정보: ${cur.changes.caused_by.join(', ')}`}</li>
               </ul>
             </section>)}
+          <Learned90 l={res?.learned90} />
           <Kb89 fragility={res?.kb89?.fragility} conflict={res?.kb89?.conflict} />
           <Result r={cur} />
           <section className="jv-card" data-testid="jv-update">
