@@ -105,6 +105,16 @@ export function testKeys(view, state) {
   return keys
 }
 
+// 다음 단계로 낼 검사: 아직 공유·결과가 없고, 가르는 병이 모두 의사가 이미 확정·배제한 병인 검사는 제외
+// (예: CT 로 폐색전증 확정 뒤 D-dimer — 지침상 D-dimer 는 CT 전 가능성 낮음·중간일 때 거르는 검사)
+export function pickNextTest(view, state) {
+  const latest = new Map()
+  for (const s of state.statements || []) latest.set(s.label, s)
+  const settled = (d) => ['CONFIRMED', 'RULED_OUT'].includes(latest.get(d)?.certainty)
+  return [...testKeys(view, state)].find((k) => !state.shares[k] && !Object.values(state.results).some((r) => r.key === k)
+    && !((TESTS[k]?.distinguishes || []).length && TESTS[k].distinguishes.every(settled))) || null
+}
+
 export function NextSteps({ view, state, suggested, asked, onShare, onPreview, onResult, onOrder, delivery = {}, onResend, showQuestions = true }) {
   const qs = (view?.information || []).filter((i) => INFO_ITEMS[i.literal]?.kind === 'QUESTION' && i.changes)
   const keys = testKeys(view, state)

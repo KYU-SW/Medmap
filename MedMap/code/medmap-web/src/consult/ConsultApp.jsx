@@ -6,7 +6,7 @@ import './consult.css'
 import { linkApi, listVisits } from '../api/integrationClient.js'
 import LinkPanel from './LinkPanel.jsx'
 import { withAppPrevisit } from './previsitImport.js'
-import { NextSteps, testKeys } from './Actions.jsx'
+import { NextSteps, pickNextTest } from './Actions.jsx'
 import { BestQuestion, DxBoard, KnownConditions } from './DecisionPanel.jsx'
 import { AdherenceServer, PatientBand, PatientReports, PinnedList, PrevCompare, RiskSignals, TestsPanel, TreatmentLog, visitStatus, Vitals } from './Clinical.jsx'
 import Messenger from './Messenger.jsx'
@@ -44,7 +44,7 @@ function Workspace({ patient, scenario, visit, prevVisit, priorVisits, followup,
   const asked = [...state.findings.values()].filter((f) => f.source === 'CONVERSATION').map((f) => f.id)
   const live = srcState === 'playing' || srcState === 'stepping'
   const status = visitStatus(state)
-  const nextTest = [...testKeys(engine.view, state)].find((k) => !state.shares[k] && !Object.values(state.results).some((r) => r.key === k)) || null // 지난 방문 결과·의뢰가 있는 검사는 다음 단계로 내지 않음
+  const nextTest = pickNextTest(engine.view, state) // 지난 방문 결과·의뢰가 있는 검사, 이미 확정·배제한 병만 가르는 검사는 다음 단계로 내지 않음
   const sendToPatient = (k) => {
     share(k)
     window.open('#/share', 'medmap-share', 'width=760,height=920')
