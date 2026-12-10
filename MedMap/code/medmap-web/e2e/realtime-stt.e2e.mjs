@@ -12,10 +12,10 @@ import { createRequire } from 'node:module'
 import { writeFileSync } from 'node:fs'
 
 const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright')
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright')
 const BASE = process.env.MEDMAP_WEB ?? 'http://127.0.0.1:8010'
 const OUT = process.env.OUT_DIR ?? '../logs'
-const WAV = process.env.VOICE_WAV ?? '../stt/samples/medmap_tts_test.wav'
+const WAV = process.env.VOICE_WAV ?? '~/medmap/stt/samples/medmap_tts_test.wav'
 const RECORD_MS = Number(process.env.RECORD_MS ?? 8500)
 const RUNS = Number(process.env.RUNS ?? 13)            // WS: 첫 1회 warm-up 제외
 const HTTP_RUNS = Number(process.env.HTTP_RUNS ?? 4)

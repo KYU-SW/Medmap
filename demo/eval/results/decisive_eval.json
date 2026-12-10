@@ -1,0 +1,3538 @@
+{
+ "input": "공개 지식 묶음 10질환(demo/medmap_demo/knowledge/diseases), 환자 자료 없음, 무작위 없음",
+ "n_rows": 167,
+ "n_undecidable": 14,
+ "n_skipped": 30,
+ "single": {
+  "ask_all": {
+   "mean": 4.805,
+   "sum": 418,
+   "n": 87
+  },
+  "independent_union": {
+   "mean": 3.885,
+   "sum": 338,
+   "n": 87
+  },
+  "greedy": {
+   "mean": 4.034,
+   "sum": 351,
+   "n": 87
+  },
+  "static_min": {
+   "mean": 3.885,
+   "sum": 338,
+   "n": 87
+  },
+  "fixed_order_expected": {
+   "mean": 2.239,
+   "sum": 194.7972,
+   "n": 87
+  },
+  "adaptive_expected": {
+   "mean": 1.879,
+   "sum": 163.446,
+   "n": 87
+  },
+  "adaptive_vs_fixed_order": {
+   "mean_reduction": 0.1609,
+   "states_better": 34,
+   "states_equal": 53,
+   "states_worse": 0
+  },
+  "adaptive_vs_ask_all_mean_reduction": 0.609,
+  "static_eq_ask_all": 53,
+  "static_lt_independent": 0,
+  "guarantee_verified": "87/87",
+  "n_states": 87,
+  "ms_median": 9.93
+ },
+ "joint": {
+  "ask_all": {
+   "mean": 8.222,
+   "sum": 296,
+   "n": 36
+  },
+  "independent_union": {
+   "mean": 6.778,
+   "sum": 244,
+   "n": 36
+  },
+  "greedy": {
+   "mean": 6.944,
+   "sum": 250,
+   "n": 36
+  },
+  "static_min": {
+   "mean": 6.778,
+   "sum": 244,
+   "n": 36
+  },
+  "fixed_order_expected": {
+   "mean": 7.025,
+   "sum": 252.8908,
+   "n": 36
+  },
+  "adaptive_expected": {
+   "mean": 3.409,
+   "sum": 122.7193,
+   "n": 36
+  },
+  "adaptive_vs_fixed_order": {
+   "mean_reduction": 0.5147,
+   "states_better": 33,
+   "states_equal": 3,
+   "states_worse": 0
+  },
+  "adaptive_vs_ask_all_mean_reduction": 0.5854,
+  "static_eq_ask_all": 21,
+  "static_lt_independent": 0,
+  "guarantee_verified": "36/36",
+  "n_states": 36,
+  "ms_median": 2652.56
+ },
+ "elapsed_s": 145.76,
+ "rows": [
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 1.9375,
+   "adaptive_expected": 1.9375,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 9.93,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CC_DYSPNEA=T",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.14,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CC_DYSPNEA=F",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 4,
+   "greedy": 4,
+   "static_min": 4,
+   "fixed_order_expected": 1.875,
+   "adaptive_expected": 1.875,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.62,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CHRONIC_COUGH_OR_SPUTUM=T",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.22,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CHRONIC_COUGH_OR_SPUTUM=F",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 4,
+   "greedy": 4,
+   "static_min": 4,
+   "fixed_order_expected": 1.875,
+   "adaptive_expected": 1.875,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.64,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HX_RECURRENT_LRTI=T",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.16,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HX_RECURRENT_LRTI=F",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 4,
+   "greedy": 4,
+   "static_min": 4,
+   "fixed_order_expected": 1.875,
+   "adaptive_expected": 1.875,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.62,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HX_RISK_EXPOSURE=T",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.09,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HX_RISK_EXPOSURE=F",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 4,
+   "greedy": 4,
+   "static_min": 4,
+   "fixed_order_expected": 1.875,
+   "adaptive_expected": 1.875,
+   "first": "OBS:SPIRO_POSTBD_FEV1_FVC",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "OBS:SPIRO_POSTBD_FEV1_FVC"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2.69,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:SPIRO_POSTBD_FEV1_FVC=T",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 4,
+   "greedy": 4,
+   "static_min": 4,
+   "fixed_order_expected": 1.875,
+   "adaptive_expected": 1.875,
+   "first": "MM:CC_DYSPNEA",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1.31,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:SPIRO_POSTBD_FEV1_FVC=F",
+   "decidable": true,
+   "ask_all": 4,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.06,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 4.6875,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3856.11,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:CC_DYSPNEA=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 3.75,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1079.56,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:CC_DYSPNEA=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 4.625,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1074.79,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:CHRONIC_COUGH_OR_SPUTUM=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 3.75,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1061.0,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:CHRONIC_COUGH_OR_SPUTUM=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 4.625,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1092.43,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:HX_RECURRENT_LRTI=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 3.75,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1046.74,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:HX_RECURRENT_LRTI=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 4.625,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1088.04,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:HX_RISK_EXPOSURE=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 3.75,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1060.35,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "MM:HX_RISK_EXPOSURE=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 4.625,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:SPIRO_POSTBD_FEV1_FVC",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1074.41,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "OBS:SPIRO_POSTBD_FEV1_FVC=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 4.625,
+   "first": "MM:CC_DYSPNEA",
+   "static_items": [
+    "MM:CC_DYSPNEA",
+    "MM:CHRONIC_COUGH_OR_SPUTUM",
+    "MM:HX_RECURRENT_LRTI",
+    "MM:HX_RISK_EXPOSURE",
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1022.63,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD",
+   "mode": "joint",
+   "with": [
+    "MM:LUNG_CANCER",
+    "MM:PE"
+   ],
+   "state": "OBS:SPIRO_POSTBD_FEV1_FVC=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 4,
+   "greedy": 4,
+   "static_min": 4,
+   "fixed_order_expected": 7.75,
+   "adaptive_expected": 2.75,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:LUNG_PATHOLOGY",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 981.42,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:COUGH_SPUTUM_INCREASE=T",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:COUGH_SPUTUM_INCREASE=F",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:DYSPNEA_WORSENING=T",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:DYSPNEA_WORSENING=F",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HX_COPD_DIAGNOSED=T",
+   "decidable": true,
+   "ask_all": 3,
+   "independent_union": 3,
+   "greedy": 3,
+   "static_min": 3,
+   "fixed_order_expected": 2.75,
+   "adaptive_expected": 1.75,
+   "first": "OBS:SYMPTOM_WORSENING_DAYS",
+   "static_items": [
+    "MM:COUGH_SPUTUM_INCREASE",
+    "MM:DYSPNEA_WORSENING",
+    "OBS:SYMPTOM_WORSENING_DAYS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.74,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HX_COPD_DIAGNOSED=F",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:SYMPTOM_WORSENING_DAYS=T",
+   "decidable": false
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:SYMPTOM_WORSENING_DAYS=F",
+   "decidable": true,
+   "ask_all": 3,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "none",
+   "decidable": true,
+   "skipped": "항목 18개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "MM:COUGH_SPUTUM_INCREASE=T",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "MM:COUGH_SPUTUM_INCREASE=F",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "MM:DYSPNEA_WORSENING=T",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "MM:DYSPNEA_WORSENING=F",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "MM:HX_COPD_DIAGNOSED=T",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "MM:HX_COPD_DIAGNOSED=F",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "OBS:SYMPTOM_WORSENING_DAYS=T",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:COPD_EXACERBATION",
+   "mode": "joint",
+   "with": [
+    "MM:HEART_FAILURE",
+    "MM:PE",
+    "MM:PNEUMONIA"
+   ],
+   "state": "OBS:SYMPTOM_WORSENING_DAYS=F",
+   "decidable": true,
+   "skipped": "항목 17개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 4.8906,
+   "adaptive_expected": 3.9141,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 11000.44,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "BNP=TT",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 8,
+   "static_min": 7,
+   "fixed_order_expected": 4.625,
+   "adaptive_expected": 3.6094,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1419.6,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "BNP=FT",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.5312,
+   "adaptive_expected": 3.6562,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1390.39,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "BNP=FF",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.6719,
+   "adaptive_expected": 3.7031,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1417.09,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 8,
+   "static_min": 7,
+   "fixed_order_expected": 4.6042,
+   "adaptive_expected": 3.2188,
+   "first": "MM:HEART_FAILURE_SIGNS",
+   "static_items": [
+    "BNP",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2336.85,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 3.6771,
+   "adaptive_expected": 2.6094,
+   "first": "OBS:LVEF",
+   "static_items": [
+    "BNP",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2087.64,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HEART_FAILURE_SIGNS=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 8,
+   "static_min": 7,
+   "fixed_order_expected": 4.8542,
+   "adaptive_expected": 3.2188,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2327.73,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HEART_FAILURE_SIGNS=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 2.9271,
+   "adaptive_expected": 2.6094,
+   "first": "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2019.23,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HF_SETTING_ACUTE=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.7656,
+   "adaptive_expected": 3.7344,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2427.22,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HF_SETTING_ACUTE=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.5312,
+   "adaptive_expected": 3.6562,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2424.77,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HF_SETTING_NONACUTE=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 8,
+   "static_min": 7,
+   "fixed_order_expected": 4.4375,
+   "adaptive_expected": 3.4375,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2413.05,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HF_SETTING_NONACUTE=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.7812,
+   "adaptive_expected": 3.5938,
+   "first": "MM:OBJECTIVE_CONGESTION",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2397.05,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 7,
+   "static_min": 7,
+   "fixed_order_expected": 4.8542,
+   "adaptive_expected": 3.2188,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2538.9,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 2.9271,
+   "adaptive_expected": 2.6094,
+   "first": "MM:HEART_FAILURE_SIGNS",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2152.22,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:OBJECTIVE_CONGESTION=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 4,
+   "greedy": 8,
+   "static_min": 4,
+   "fixed_order_expected": 3.125,
+   "adaptive_expected": 2.625,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2148.53,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "MM:OBJECTIVE_CONGESTION=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 5.1562,
+   "adaptive_expected": 3.9688,
+   "first": "MM:HF_SETTING_NONACUTE",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "NTPROBNP",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2353.06,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "NTPROBNP=TT",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 8,
+   "static_min": 7,
+   "fixed_order_expected": 4.625,
+   "adaptive_expected": 3.6094,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1382.97,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "NTPROBNP=TF",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.5312,
+   "adaptive_expected": 3.6562,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1410.57,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "NTPROBNP=FF",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 4.6719,
+   "adaptive_expected": 3.7031,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "OBS:LVEF"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1398.11,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:LVEF=T",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 7,
+   "greedy": 7,
+   "static_min": 7,
+   "fixed_order_expected": 4.6042,
+   "adaptive_expected": 3.2188,
+   "first": "MM:HEART_FAILURE_SIGNS",
+   "static_items": [
+    "BNP",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2301.5,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:LVEF=F",
+   "decidable": true,
+   "ask_all": 8,
+   "independent_union": 8,
+   "greedy": 8,
+   "static_min": 8,
+   "fixed_order_expected": 3.6771,
+   "adaptive_expected": 2.6094,
+   "first": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "static_items": [
+    "BNP",
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+    "MM:OBJECTIVE_CONGESTION",
+    "NTPROBNP"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2003.79,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "none",
+   "decidable": true,
+   "skipped": "항목 16개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "BNP=TT",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "BNP=FT",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "BNP=FF",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HEART_FAILURE_SIGNS=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HEART_FAILURE_SIGNS=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HF_SETTING_ACUTE=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HF_SETTING_ACUTE=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HF_SETTING_NONACUTE=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HF_SETTING_NONACUTE=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:OBJECTIVE_CONGESTION=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "MM:OBJECTIVE_CONGESTION=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "NTPROBNP=TT",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "NTPROBNP=TF",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "NTPROBNP=FF",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "OBS:LVEF=T",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:HEART_FAILURE",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:PE"
+   ],
+   "state": "OBS:LVEF=F",
+   "decidable": true,
+   "skipped": "항목 15개 > 12"
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 3,
+   "independent_union": 3,
+   "greedy": 3,
+   "static_min": 3,
+   "fixed_order_expected": 1.375,
+   "adaptive_expected": 1.375,
+   "first": "FERRITIN",
+   "static_items": [
+    "CRP",
+    "FERRITIN",
+    "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1.18,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "CRP=T",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "FERRITIN",
+   "static_items": [
+    "FERRITIN"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.33,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "CRP=F",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.25,
+   "adaptive_expected": 1.25,
+   "first": "FERRITIN",
+   "static_items": [
+    "FERRITIN",
+    "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.33,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "FERRITIN=TT",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.12,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "FERRITIN=TF",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "FERRITIN=FT",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "CRP",
+   "static_items": [
+    "CRP",
+    "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.17,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "FERRITIN=FF",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED=T",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "FERRITIN",
+   "static_items": [
+    "FERRITIN"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.32,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY",
+   "mode": "single",
+   "with": [],
+   "state": "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED=F",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.25,
+   "adaptive_expected": 1.25,
+   "first": "FERRITIN",
+   "static_items": [
+    "CRP",
+    "FERRITIN"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.36,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY_ANEMIA",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": false
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY_ANEMIA",
+   "mode": "single",
+   "with": [],
+   "state": "hemoglobin_below_lab_ref=T",
+   "decidable": false
+  },
+  {
+   "disease": "MM:IRON_DEFICIENCY_ANEMIA",
+   "mode": "single",
+   "with": [],
+   "state": "hemoglobin_below_lab_ref=F",
+   "decidable": true,
+   "ask_all": 0,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:LUNG_CANCER",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 1,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:LUNG_PATHOLOGY",
+   "static_items": [
+    "OBS:LUNG_PATHOLOGY"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.09,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:LUNG_CANCER",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:LUNG_PATHOLOGY=T",
+   "decidable": true,
+   "ask_all": 0,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.02,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:LUNG_CANCER",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:LUNG_PATHOLOGY=F",
+   "decidable": true,
+   "ask_all": 0,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.01,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:LUNG_CANCER",
+   "mode": "joint",
+   "with": [
+    "MM:PNEUMONIA"
+   ],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 3,
+   "independent_union": 3,
+   "greedy": 3,
+   "static_min": 3,
+   "fixed_order_expected": 2.5,
+   "adaptive_expected": 2.5,
+   "first": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+   "static_items": [
+    "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+    "OBS:CHEST_IMAGING_PNEUMONIA",
+    "OBS:LUNG_PATHOLOGY"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1.15,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:LUNG_CANCER",
+   "mode": "joint",
+   "with": [
+    "MM:PNEUMONIA"
+   ],
+   "state": "OBS:LUNG_PATHOLOGY=T",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+   "static_items": [
+    "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+    "OBS:CHEST_IMAGING_PNEUMONIA"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.26,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:LUNG_CANCER",
+   "mode": "joint",
+   "with": [
+    "MM:PNEUMONIA"
+   ],
+   "state": "OBS:LUNG_PATHOLOGY=F",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+   "static_items": [
+    "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+    "OBS:CHEST_IMAGING_PNEUMONIA"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.3,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 7,
+   "independent_union": 7,
+   "greedy": 7,
+   "static_min": 7,
+   "fixed_order_expected": 1.9844,
+   "adaptive_expected": 1.9844,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 125.81,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CORONARY_THROMBUS_IDENTIFIED=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 32.17,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CORONARY_THROMBUS_IDENTIFIED=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 34.04,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 32.02,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 32.78,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:ISCHAEMIC_SYMPTOMS=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 32.63,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:ISCHAEMIC_SYMPTOMS=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 33.28,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:NEW_ISCHAEMIC_ECG_CHANGES=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 31.15,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:NEW_ISCHAEMIC_ECG_CHANGES=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 33.42,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:NEW_PATHOLOGICAL_Q_WAVES=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 31.51,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "MM:NEW_PATHOLOGICAL_Q_WAVES=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 34.15,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "ctn_above_99th=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_rise_fall",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 37.12,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "ctn_above_99th=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.05,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "ctn_rise_fall=T",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 1.9688,
+   "adaptive_expected": 1.9688,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 36.32,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "single",
+   "with": [],
+   "state": "ctn_rise_fall=F",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.05,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 10,
+   "independent_union": 10,
+   "greedy": 10,
+   "static_min": 10,
+   "fixed_order_expected": 9.75,
+   "adaptive_expected": 3.7344,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 10958.68,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:CORONARY_THROMBUS_IDENTIFIED=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.25,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3014.51,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:CORONARY_THROMBUS_IDENTIFIED=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3081.59,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.25,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3086.15,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2996.86,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:ISCHAEMIC_SYMPTOMS=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.25,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3018.76,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:ISCHAEMIC_SYMPTOMS=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2995.73,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:NEW_ISCHAEMIC_ECG_CHANGES=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.25,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2968.91,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:NEW_ISCHAEMIC_ECG_CHANGES=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3130.71,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:NEW_PATHOLOGICAL_Q_WAVES=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.25,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2994.41,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "MM:NEW_PATHOLOGICAL_Q_WAVES=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3021.13,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "ctn_above_99th=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3177.79,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "ctn_above_99th=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 3,
+   "greedy": 4,
+   "static_min": 3,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 1.75,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2273.41,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "ctn_rise_fall=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 3.7188,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 3250.89,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:MYOCARDIAL_INFARCTION",
+   "mode": "joint",
+   "with": [
+    "MM:PE"
+   ],
+   "state": "ctn_rise_fall=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 3,
+   "greedy": 4,
+   "static_min": 3,
+   "fixed_order_expected": 8.75,
+   "adaptive_expected": 1.75,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2337.94,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 3,
+   "independent_union": 3,
+   "greedy": 3,
+   "static_min": 3,
+   "fixed_order_expected": 2.75,
+   "adaptive_expected": 1.75,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.72,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:CTPA_RESULT=T",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "OBS:PE_CLINICAL_PROBABILITY",
+   "static_items": [
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.17,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:CTPA_RESULT=F",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 2.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.16,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:PE_CLINICAL_PROBABILITY=T",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "OBS:CTPA_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.18,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:PE_CLINICAL_PROBABILITY=F",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 2.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "OBS:VQ_SCAN_RESULT"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.16,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:VQ_SCAN_RESULT=T",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:VQ_SCAN_RESULT=F",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "OBS:CTPA_RESULT",
+   "static_items": [
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.2,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 10,
+   "independent_union": 10,
+   "greedy": 10,
+   "static_min": 10,
+   "fixed_order_expected": 4.9844,
+   "adaptive_expected": 3.7344,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 9844.37,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "OBS:CTPA_RESULT=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 3.9844,
+   "adaptive_expected": 3.4844,
+   "first": "OBS:PE_CLINICAL_PROBABILITY",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2682.58,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "OBS:CTPA_RESULT=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 8,
+   "greedy": 9,
+   "static_min": 8,
+   "fixed_order_expected": 3.9844,
+   "adaptive_expected": 2.9844,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2635.1,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "OBS:PE_CLINICAL_PROBABILITY=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 3.9844,
+   "adaptive_expected": 3.4844,
+   "first": "OBS:CTPA_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2652.3,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "OBS:PE_CLINICAL_PROBABILITY=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 8,
+   "greedy": 9,
+   "static_min": 8,
+   "fixed_order_expected": 3.9844,
+   "adaptive_expected": 2.9844,
+   "first": "OBS:VQ_SCAN_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:VQ_SCAN_RESULT",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2652.82,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "OBS:VQ_SCAN_RESULT=T",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 7,
+   "greedy": 9,
+   "static_min": 7,
+   "fixed_order_expected": 3.9844,
+   "adaptive_expected": 1.9844,
+   "first": "ctn_above_99th",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 1966.42,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PE",
+   "mode": "joint",
+   "with": [
+    "MM:MYOCARDIAL_INFARCTION"
+   ],
+   "state": "OBS:VQ_SCAN_RESULT=F",
+   "decidable": true,
+   "ask_all": 9,
+   "independent_union": 9,
+   "greedy": 9,
+   "static_min": 9,
+   "fixed_order_expected": 3.9844,
+   "adaptive_expected": 3.4844,
+   "first": "OBS:CTPA_RESULT",
+   "static_items": [
+    "MM:CORONARY_THROMBUS_IDENTIFIED",
+    "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+    "MM:ISCHAEMIC_SYMPTOMS",
+    "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+    "MM:NEW_PATHOLOGICAL_Q_WAVES",
+    "OBS:CTPA_RESULT",
+    "OBS:PE_CLINICAL_PROBABILITY",
+    "ctn_above_99th",
+    "ctn_rise_fall"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 2698.5,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 2,
+   "independent_union": 2,
+   "greedy": 2,
+   "static_min": 2,
+   "fixed_order_expected": 1.5,
+   "adaptive_expected": 1.5,
+   "first": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+   "static_items": [
+    "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+    "OBS:CHEST_IMAGING_PNEUMONIA"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.2,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "single",
+   "with": [],
+   "state": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED=T",
+   "decidable": true,
+   "ask_all": 1,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "OBS:CHEST_IMAGING_PNEUMONIA",
+   "static_items": [
+    "OBS:CHEST_IMAGING_PNEUMONIA"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.07,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "single",
+   "with": [],
+   "state": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED=F",
+   "decidable": true,
+   "ask_all": 1,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:CHEST_IMAGING_PNEUMONIA=T",
+   "decidable": true,
+   "ask_all": 1,
+   "independent_union": 1,
+   "greedy": 1,
+   "static_min": 1,
+   "fixed_order_expected": 1.0,
+   "adaptive_expected": 1.0,
+   "first": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+   "static_items": [
+    "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 0.07,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "single",
+   "with": [],
+   "state": "OBS:CHEST_IMAGING_PNEUMONIA=F",
+   "decidable": true,
+   "ask_all": 1,
+   "independent_union": 0,
+   "greedy": 0,
+   "static_min": 0,
+   "fixed_order_expected": 0.0,
+   "adaptive_expected": 0.0,
+   "first": null,
+   "static_items": [],
+   "n_minimal_sets": 1,
+   "ms": 0.03,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:LUNG_CANCER"
+   ],
+   "state": "none",
+   "decidable": false
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:LUNG_CANCER"
+   ],
+   "state": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED=T",
+   "decidable": false
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:LUNG_CANCER"
+   ],
+   "state": "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED=F",
+   "decidable": false
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:LUNG_CANCER"
+   ],
+   "state": "OBS:CHEST_IMAGING_PNEUMONIA=T",
+   "decidable": false
+  },
+  {
+   "disease": "MM:PNEUMONIA",
+   "mode": "joint",
+   "with": [
+    "MM:COPD_EXACERBATION",
+    "MM:LUNG_CANCER"
+   ],
+   "state": "OBS:CHEST_IMAGING_PNEUMONIA=F",
+   "decidable": false
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "none",
+   "decidable": true,
+   "ask_all": 6,
+   "independent_union": 6,
+   "greedy": 6,
+   "static_min": 6,
+   "fixed_order_expected": 3.625,
+   "adaptive_expected": 3.3125,
+   "first": "GLUCOSE",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 47.38,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "GLUCOSE=T",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 3.5,
+   "adaptive_expected": 2.125,
+   "first": "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+   "static_items": [
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 7.54,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "GLUCOSE=F",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 3,
+   "greedy": 5,
+   "static_min": 3,
+   "fixed_order_expected": 2.5,
+   "adaptive_expected": 2.5,
+   "first": "GLUCOSE_2H_OGTT",
+   "static_items": [
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 11.57,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "GLUCOSE_2H_OGTT=T",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 1.9375,
+   "adaptive_expected": 1.9375,
+   "first": "GLUCOSE_FASTING",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_FASTING",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 7.9,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "GLUCOSE_2H_OGTT=F",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 3.3125,
+   "adaptive_expected": 2.6875,
+   "first": "GLUCOSE",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_FASTING",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 11.88,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "GLUCOSE_FASTING=T",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 1.9375,
+   "adaptive_expected": 1.9375,
+   "first": "GLUCOSE_2H_OGTT",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 8.42,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "GLUCOSE_FASTING=F",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 3.3125,
+   "adaptive_expected": 2.6875,
+   "first": "GLUCOSE",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 12.73,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "HBA1C=T",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 1.9375,
+   "adaptive_expected": 1.9375,
+   "first": "GLUCOSE_2H_OGTT",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 7.99,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "HBA1C=F",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 3.3125,
+   "adaptive_expected": 2.6875,
+   "first": "GLUCOSE",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 13.05,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS=T",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 4,
+   "greedy": 5,
+   "static_min": 4,
+   "fixed_order_expected": 3.25,
+   "adaptive_expected": 2.25,
+   "first": "GLUCOSE",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 10.13,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS=F",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 3.5,
+   "adaptive_expected": 3.25,
+   "first": "GLUCOSE_2H_OGTT",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C",
+    "MM:HYPERGLYCEMIC_CRISIS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 12.53,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HYPERGLYCEMIC_CRISIS=T",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 4,
+   "greedy": 5,
+   "static_min": 4,
+   "fixed_order_expected": 3.25,
+   "adaptive_expected": 2.25,
+   "first": "GLUCOSE",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 10.61,
+   "guarantee_verified": true
+  },
+  {
+   "disease": "MM:T2D",
+   "mode": "single",
+   "with": [],
+   "state": "MM:HYPERGLYCEMIC_CRISIS=F",
+   "decidable": true,
+   "ask_all": 5,
+   "independent_union": 5,
+   "greedy": 5,
+   "static_min": 5,
+   "fixed_order_expected": 3.5,
+   "adaptive_expected": 3.25,
+   "first": "GLUCOSE_2H_OGTT",
+   "static_items": [
+    "GLUCOSE",
+    "GLUCOSE_2H_OGTT",
+    "GLUCOSE_FASTING",
+    "HBA1C",
+    "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS"
+   ],
+   "n_minimal_sets": 1,
+   "ms": 12.74,
+   "guarantee_verified": true
+  }
+ ]
+}

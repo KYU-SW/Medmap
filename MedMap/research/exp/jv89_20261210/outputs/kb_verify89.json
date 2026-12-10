@@ -1,0 +1,168 @@
+{
+ "n_packs": 10,
+ "stats": {
+  "paths_criteria": 16,
+  "paths_refuting": 7,
+  "pairs_criteria_refuting": 15,
+  "paths_severity": 8
+ },
+ "issues": [
+  {
+   "check": "V2",
+   "disease": "MM:COPD",
+   "criteria": "C1",
+   "refuting": "R1",
+   "criteria_label": "임상 맥락 + 기관지확장제 후 FEV1/FVC < 0.7",
+   "refuting_label": "기관지확장제 전 FEV1/FVC ≥ 0.7 — 지침상 COPD 배제에 쓸 수 있음(의사 확인)",
+   "witness_true": [
+    "MM:CC_DYSPNEA",
+    "spiro_postbd_fev1_fvc_lt_0_7",
+    "spiro_prebd_fev1_fvc_ge_0_7"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:HEART_FAILURE",
+   "criteria": "C1",
+   "refuting": "R1",
+   "criteria_label": "증상·징후 + 심장 구조·기능 이상 + 객관적 울혈",
+   "refuting_label": "(비급성) 나트륨이뇨펩타이드 정상 + 비만 아님 — 심부전 가능성 낮음(다른 진단 고려)",
+   "witness_true": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_NONACUTE",
+    "MM:OBJECTIVE_CONGESTION",
+    "bnp_lt_35"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:HEART_FAILURE",
+   "criteria": "C1",
+   "refuting": "R2",
+   "criteria_label": "증상·징후 + 심장 구조·기능 이상 + 객관적 울혈",
+   "refuting_label": "(급성) 나트륨이뇨펩타이드 정상 + 낮게 나올 수 있는 조건(말기 비대상성·비만·급성 폐부종·우심부전) 없음 — 급성 심부전 배제",
+   "witness_true": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "MM:OBJECTIVE_CONGESTION",
+    "bnp_lt_100"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:HEART_FAILURE",
+   "criteria": "C2",
+   "refuting": "R1",
+   "criteria_label": "(비급성) 증상·징후 + 심장 구조·기능 이상 + 나트륨이뇨펩타이드 상승(BNP ≥35 또는 NT-proBNP ≥125 pg/mL)",
+   "refuting_label": "(비급성) 나트륨이뇨펩타이드 정상 + 비만 아님 — 심부전 가능성 낮음(다른 진단 고려)",
+   "witness_true": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_NONACUTE",
+    "bnp_ge_35",
+    "ntprobnp_lt_125"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:HEART_FAILURE",
+   "criteria": "C3",
+   "refuting": "R2",
+   "criteria_label": "(급성) 증상·징후 + 심장 구조·기능 이상 + 나트륨이뇨펩타이드 상승(BNP ≥100 또는 NT-proBNP ≥300 pg/mL)",
+   "refuting_label": "(급성) 나트륨이뇨펩타이드 정상 + 낮게 나올 수 있는 조건(말기 비대상성·비만·급성 폐부종·우심부전) 없음 — 급성 심부전 배제",
+   "witness_true": [
+    "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+    "MM:HEART_FAILURE_SIGNS",
+    "MM:HF_SETTING_ACUTE",
+    "bnp_ge_100",
+    "ntprobnp_lt_300"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:PE",
+   "criteria": "C1",
+   "refuting": "R3",
+   "criteria_label": "CTPA 분절 이상 근위부 결손 + 임상 확률 중간·높음(진단 수용, ESC I B)",
+   "refuting_label": "관류 스캔 정상(진단 기각 권고, ESC I A)",
+   "witness_true": [
+    "ctpa_segmental_or_proximal_defect",
+    "pe_prob_intermediate_or_high",
+    "perfusion_scan_normal"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:PE",
+   "criteria": "C1",
+   "refuting": "R4",
+   "criteria_label": "CTPA 분절 이상 근위부 결손 + 임상 확률 중간·높음(진단 수용, ESC I B)",
+   "refuting_label": "D-dimer 음성 + 임상 확률 낮음·중간(배제 고려, ESC IIa B)",
+   "witness_true": [
+    "ctpa_segmental_or_proximal_defect",
+    "ddimer_negative_reported",
+    "pe_prob_intermediate_or_high",
+    "pe_prob_not_high"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:PE",
+   "criteria": "C2",
+   "refuting": "R1",
+   "criteria_label": "V/Q 스캔 고확률(진단 수용 고려, ESC IIa B)",
+   "refuting_label": "CTPA 정상 + 임상 확률 낮음·중간(진단 기각 권고, ESC I A)",
+   "witness_true": [
+    "ctpa_normal",
+    "pe_prob_not_high",
+    "vq_high_probability"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:PE",
+   "criteria": "C2",
+   "refuting": "R2",
+   "criteria_label": "V/Q 스캔 고확률(진단 수용 고려, ESC IIa B)",
+   "refuting_label": "CTPA 정상 + 임상 확률 높음(기각 고려 IIa B — 추가 영상 고려 가능)",
+   "witness_true": [
+    "ctpa_normal",
+    "pe_prob_high",
+    "vq_high_probability"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  },
+  {
+   "check": "V2",
+   "disease": "MM:PE",
+   "criteria": "C2",
+   "refuting": "R4",
+   "criteria_label": "V/Q 스캔 고확률(진단 수용 고려, ESC IIa B)",
+   "refuting_label": "D-dimer 음성 + 임상 확률 낮음·중간(배제 고려, ESC IIa B)",
+   "witness_true": [
+    "ddimer_negative_reported",
+    "pe_prob_not_high",
+    "vq_high_probability"
+   ],
+   "msg": "진단 기준과 기각 조합이 동시에 참이 되는 상태가 있음"
+  }
+ ],
+ "summary": {
+  "V1": 0,
+  "V2": 10,
+  "V3": 0,
+  "V3U": 0,
+  "V4": 0,
+  "V5": 0
+ }
+}

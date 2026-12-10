@@ -1,0 +1,13 @@
+# 의사 입력 이름 → 개념(BASE-08 까지 cases_b05.LOOKUP 코드 상수 → BASE-09 지식 파일로 이동). 소문자·앞뒤 공백 제거 후 정확 일치만(부분 일치·추정 금지).
+# 기존 LOOKUP 10개는 그대로 포함(회귀 보존). 질병 지식 묶음의 labels 도 등록기가 자동으로 더한다(중복 이름이 다른 개념이면 등록 거부).
+names:
+  "급성 신손상": MM:AKI
+  "급성 신손상 1단계": MM:AKI
+  "급성 신손상 2단계": MM:AKI
+  "급성 신손상 3단계": MM:AKI
+  "만성 신장병": MM:CKD
+  "만성 신장병 g3a": MM:CKD
+  "만성 신장병 g3b": MM:CKD
+  "만성 신장병 g4": MM:CKD
+  "copd 악화": MM:COPD_EXACERBATION
+  "횡문근융해증": MM:RHABDOMYOLYSIS

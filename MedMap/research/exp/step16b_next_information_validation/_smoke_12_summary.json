@@ -1,0 +1,261 @@
+{
+ "split": {
+  "source_rows": 1025602,
+  "train_rows": 820939,
+  "holdout_rows": 204663,
+  "holdout_fraction": 0.19955401803038605,
+  "split_key_stream_sha256": "da3bd6db20881682af84108968c2c2910e3f5b35650c42a16f6f7ed94d12d4b3"
+ },
+ "initial_accuracy": {
+  "k3_s42": 0.41100000000000003
+ },
+ "initial_accuracy_pooled": 0.41100000000000003,
+ "cohort_wrong_views": 117,
+ "cohort_correct_views": 83,
+ "metrics": [
+  {
+   "endpoint": "1Q",
+   "selector": "BINARY_ONLY_IG",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.2136752137,
+   "correct_to_wrong": 0.0481927711,
+   "acc_after": 0.52,
+   "acc_before": 0.415,
+   "net_acc_change": 0.105,
+   "rank_mean": 3.16,
+   "rank_median": 1.0,
+   "top3": 0.785,
+   "abstain": 0.0,
+   "mean_questions": 1.0
+  },
+  {
+   "endpoint": "1Q",
+   "selector": "BINARY_ONLY_RANDOM",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.0393162393,
+   "correct_to_wrong": 0.0493975904,
+   "acc_after": 0.4175,
+   "acc_before": 0.415,
+   "net_acc_change": 0.0025,
+   "rank_mean": 4.3085,
+   "rank_median": 2.0,
+   "top3": 0.659,
+   "abstain": 0.0,
+   "mean_questions": 1.0
+  },
+  {
+   "endpoint": "1Q",
+   "selector": "INTERNAL_IG",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.5213675214,
+   "correct_to_wrong": 0.0240963855,
+   "acc_after": 0.71,
+   "acc_before": 0.415,
+   "net_acc_change": 0.295,
+   "rank_mean": 1.78,
+   "rank_median": 1.0,
+   "top3": 0.91,
+   "abstain": 0.0,
+   "mean_questions": 1.0
+  },
+  {
+   "endpoint": "1Q",
+   "selector": "PROFILE_FACT_ONLY",
+   "n_wrong": 4,
+   "n_correct": 5,
+   "recovery": 0.25,
+   "correct_to_wrong": 0.2,
+   "acc_after": 0.5555555556,
+   "acc_before": 0.5555555556,
+   "net_acc_change": 0.0,
+   "rank_mean": 2.0,
+   "rank_median": 1.0,
+   "top3": 0.7777777778,
+   "abstain": 0.0,
+   "mean_questions": 1.0
+  },
+  {
+   "endpoint": "1Q",
+   "selector": "RANDOM",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.0452991453,
+   "correct_to_wrong": 0.0578313253,
+   "acc_after": 0.4175,
+   "acc_before": 0.415,
+   "net_acc_change": 0.0025,
+   "rank_mean": 4.2737,
+   "rank_median": 1.99,
+   "top3": 0.6637,
+   "abstain": 0.0,
+   "mean_questions": 1.0
+  },
+  {
+   "endpoint": "3Q",
+   "selector": "BINARY_ONLY_IG",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.5982905983,
+   "correct_to_wrong": 0.0481927711,
+   "acc_after": 0.745,
+   "acc_before": 0.415,
+   "net_acc_change": 0.33,
+   "rank_mean": 2.055,
+   "rank_median": 1.0,
+   "top3": 0.87,
+   "abstain": 0.0,
+   "mean_questions": 3.0
+  },
+  {
+   "endpoint": "3Q",
+   "selector": "BINARY_ONLY_RANDOM",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.1290598291,
+   "correct_to_wrong": 0.078313253,
+   "acc_after": 0.458,
+   "acc_before": 0.415,
+   "net_acc_change": 0.043,
+   "rank_mean": 4.0805,
+   "rank_median": 2.0,
+   "top3": 0.6855,
+   "abstain": 0.0,
+   "mean_questions": 3.0
+  },
+  {
+   "endpoint": "3Q",
+   "selector": "INTERNAL_IG",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.9401709402,
+   "correct_to_wrong": 0.0481927711,
+   "acc_after": 0.945,
+   "acc_before": 0.415,
+   "net_acc_change": 0.53,
+   "rank_mean": 1.12,
+   "rank_median": 1.0,
+   "top3": 0.98,
+   "abstain": 0.0,
+   "mean_questions": 3.0
+  },
+  {
+   "endpoint": "3Q",
+   "selector": "PROFILE_FACT_ONLY",
+   "n_wrong": 4,
+   "n_correct": 5,
+   "recovery": 0.5,
+   "correct_to_wrong": 0.0,
+   "acc_after": 0.7777777778,
+   "acc_before": 0.5555555556,
+   "net_acc_change": 0.2222222222,
+   "rank_mean": 1.3333333333,
+   "rank_median": 1.0,
+   "top3": 1.0,
+   "abstain": 0.5555555556,
+   "mean_questions": 2.4444444444
+  },
+  {
+   "endpoint": "3Q",
+   "selector": "RANDOM",
+   "n_wrong": 117,
+   "n_correct": 83,
+   "recovery": 0.1418803419,
+   "correct_to_wrong": 0.0862650602,
+   "acc_after": 0.4622,
+   "acc_before": 0.415,
+   "net_acc_change": 0.0472,
+   "rank_mean": 3.9725,
+   "rank_median": 2.02,
+   "top3": 0.6916,
+   "abstain": 0.0,
+   "mean_questions": 3.0
+  }
+ ],
+ "bootstrap": [
+  {
+   "comparison": "INTERNAL_IG-RANDOM",
+   "point": 0.47606837606837615,
+   "ci_lo": 0.38079914529914527,
+   "ci_hi": 0.5588034188034188,
+   "n_views": 117,
+   "n_patients": 117,
+   "endpoint": "1Q"
+  },
+  {
+   "comparison": "INTERNAL_IG-RANDOM",
+   "point": 0.7982905982905981,
+   "ci_lo": 0.7463076923076921,
+   "ci_hi": 0.8453162393162391,
+   "n_views": 117,
+   "n_patients": 117,
+   "endpoint": "3Q"
+  },
+  {
+   "comparison": "BINARY_ONLY_IG-BINARY_ONLY_RANDOM",
+   "point": 0.17435897435897435,
+   "ci_lo": 0.10254273504273503,
+   "ci_hi": 0.24532051282051276,
+   "n_views": 117,
+   "n_patients": 117,
+   "endpoint": "1Q"
+  },
+  {
+   "comparison": "BINARY_ONLY_IG-BINARY_ONLY_RANDOM",
+   "point": 0.46923076923076923,
+   "ci_lo": 0.38544871794871793,
+   "ci_hi": 0.5529914529914529,
+   "n_views": 117,
+   "n_patients": 117,
+   "endpoint": "3Q"
+  },
+  {
+   "comparison": "PROFILE_FACT_ONLY-RANDOM",
+   "point": 0.22,
+   "ci_lo": -0.06,
+   "ci_hi": 0.72,
+   "n_views": 4,
+   "n_patients": 4,
+   "endpoint": "1Q"
+  },
+  {
+   "comparison": "PROFILE_FACT_ONLY-INTERNAL_IG",
+   "point": 0.0,
+   "ci_lo": 0.0,
+   "ci_hi": 0.0,
+   "n_views": 4,
+   "n_patients": 4,
+   "endpoint": "1Q"
+  }
+ ],
+ "mean_safe_full_pool": 206.62,
+ "mean_safe_binary_pool": 204.05,
+ "audit": {
+  "prereg_sha_verified": {
+   "00_STEP16B_PREREGISTRATION.md": "b9a28c58a730f72730598bb1fa5d2f953938a1c6a4e4f3b1404294d9214a5ab3",
+   "00_STEP16B_RULES.json": "f49dded9d307fa7a5af4689b902274cc2891c1ea47796013d92c913114dee3c5",
+   "frozen_at": "2026-09-23"
+  },
+  "original_validation_reads": 0,
+  "test_reads": 0,
+  "read_log_unique": [
+   "~/medmap/data/ddxplus/en/release_evidences.json",
+   "~/medmap/data/ddxplus/en/release_train_patients"
+  ],
+  "unsafe_state_encounters": {},
+  "unsafe_question_access": 0,
+  "repeated_question": 0,
+  "q1_pool_identity_violations": 0,
+  "reveal_calls": 37222,
+  "hidden_read_before_selection": 0,
+  "hidden_read_rule": "reconstruct() called only after chosen[] fixed; counters persisted here",
+  "excluded_questions": [
+   "E_134",
+   "E_152"
+  ],
+  "sim_cohort": 200,
+  "finished": "2026-09-23T10:44:52"
+ }
+}

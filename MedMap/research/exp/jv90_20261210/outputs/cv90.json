@@ -1,0 +1,54 @@
+{
+ "protocol": "docs/PREREG_CV90.md",
+ "dev_n": 4321,
+ "n_need": 396,
+ "medmap_alert_rate": 0.325,
+ "success": {
+  "A0": 239,
+  "A1": 238,
+  "A2": 236
+ },
+ "per_fold": {
+  "A0": [
+   51,
+   44,
+   50,
+   45,
+   49
+  ],
+  "A1": [
+   51,
+   44,
+   50,
+   45,
+   48
+  ],
+  "A2": [
+   51,
+   44,
+   49,
+   45,
+   47
+  ]
+ },
+ "A1_minus_A0_95ci": [
+  -0.008,
+  0.0
+ ],
+ "A2_minus_A0_95ci": [
+  -0.02,
+  0.003
+ ],
+ "folds_improved": {
+  "A1": 0,
+  "A2": 0
+ },
+ "folds_worse": {
+  "A1": 1,
+  "A2": 2
+ },
+ "reason_coverage_of_model_alerts": {
+  "alerts": 1405,
+  "with_reason": 1263
+ }
+}

@@ -1,0 +1,37 @@
+# BASE-12D 출처 등록(새 계층 전용). 원문 사본 위치(local_text)는 이 폴더 기준 상대 경로 — 인용(quote)은 suspicion_b12d.validate 가 원문에서 그대로 찾는다(공백 정규화만).
+# 반출: 전부 반출 금지(제출 ZIP 에 원문 포함하지 않음 — 출처 서지·DOI 만).
+sources:
+  - id: B12D-UDMI4
+    title: "Fourth universal definition of myocardial infarction (2018). Eur Heart J 2019;40:237-269"
+    doi: "10.1093/eurheartj/ehy462"
+    local_text: "../base10b_general/sources_local/UDMI4_2018.txt"
+    kind: GUIDELINE
+    license: "저작권 자료(학회 게시 사본) — 반출 금지(BASE-09 에서 확보, 이 폴더로 복사하지 않음)"
+  - id: B12D-PRIMCARE18-PNA
+    title: "Guidelines for the Evaluation and Treatment of Pneumonia. Prim Care 2018 (Primary Care: Clinics in Office Practice)"
+    doi: "10.1016/j.pop.2018.04.001"
+    pmcid: PMC7112285
+    local_text: "sources_local/PMC7112285.txt"
+    kind: REVIEW_CLINICS        # 교과서형 임상 리뷰(Clinics 시리즈) — 학회 지침 아님(ATS/IDSA 2019 는 초기 임상 진단 기준을 다루지 않는다고 명시 — BASE-09 pneumonia.yaml)
+    license: "Elsevier COVID-19 자료실 무료 공개본(오픈 라이선스 아님) — 반출 금지"
+    retrieved: "2026-12-03 Europe PMC REST fullTextXML"
+  - id: B12D-KSHF19-AHF
+    title: "KSHF Guidelines for the Management of Acute Heart Failure: Part I. Definition, Epidemiology and Diagnosis of Acute Heart Failure. Korean Circ J 2019"
+    doi: "10.4070/kcj.2018.0373"
+    pmcid: PMC6331322
+    local_text: "sources_local/PMC6331322.txt"
+    kind: GUIDELINE
+    license: "CC BY-NC — 반출하지 않음(서지만)"
+    retrieved: "2026-12-03 Europe PMC REST fullTextXML"
+  - id: B12D-EHA24-IDA
+    title: "Recommendations for diagnosis, treatment, and prevention of iron deficiency and iron deficiency anemia. HemaSphere 2024"
+    doi: "10.1002/hem3.108"
+    pmcid: PMC11247274
+    local_text: "sources_local/PMC11247274.txt"
+    kind: GUIDELINE_RECOMMENDATION
+    license: "CC BY-NC-ND 4.0 — 반출하지 않음(서지만)"
+    retrieved: "2026-12-03 Europe PMC REST fullTextXML"
+  - id: B12D-POLICY
+    title: "BASE-12D 운영 정의(원문 인용 없음 — 규칙의 근거로 쓰지 않음, 대응표 설명용)"
+    local_text: null
+    kind: POLICY

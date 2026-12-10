@@ -1,0 +1,18 @@
+{
+ "note": "개발 자료 5분할 환자 단위 교차 로그 우도 최대 k (k_select_dev.py). 평가 자료 결과로 재조정 금지.",
+ "lab": {
+  "MCMED_ED_A2H": 20,
+  "MCMED_ED_A4H": 20,
+  "MCMED_ED_DISPO": 20,
+  "MIMIC4_INPT_EDOUT": 50,
+  "MIMIC4_INPT_T06": 50,
+  "MIMIC4_INPT_T24": 50,
+  "MIMIC4_INPT_T48": 50
+ },
+ "cc": {
+  "MCMED_ED": 50,
+  "MIMIC4_ED": 100
+ },
+ "lab_common_k": 50,
+ "cc_common_k": 50
+}

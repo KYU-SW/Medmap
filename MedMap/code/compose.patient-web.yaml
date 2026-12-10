@@ -1,0 +1,21 @@
+# 선택: 시연·개발용 환자 앱(친구 앱) 웹 화면. 실제 휴대폰 앱은 친구 저장소의 Capacitor 빌드를 쓴다.
+# 사용: FRIEND_APP_DIR=<친구 앱 apps/web 폴더> docker compose -f compose.yaml -f compose.patient-web.yaml up -d --build
+# 환자 앱의 '병원 서버 주소'는 앱 연결 화면에서 바꿀 수 있다(기본 http://127.0.0.1:8768).
+services:
+  patient-web:
+    build:
+      context: ${FRIEND_APP_DIR:?친구 앱 apps/web 폴더 경로를 FRIEND_APP_DIR 로 지정}
+      dockerfile_inline: |
+        FROM node:24-bookworm-slim AS build
+        WORKDIR /w
+        RUN corepack enable && corepack prepare pnpm@11.19.0 --activate
+        COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+        RUN pnpm install --frozen-lockfile
+        COPY . .
+        RUN pnpm exec vite build
+        FROM nginx:1.27-alpine
+        COPY --from=build /w/dist /usr/share/nginx/html
+    image: medmap-patient-web:v9
+    restart: unless-stopped
+    ports:
+      - "${MEDMAP_BIND:-127.0.0.1}:${PATIENT_WEB_PORT:-8080}:80"

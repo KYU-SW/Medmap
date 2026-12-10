@@ -1,0 +1,96 @@
+[
+ {
+  "schema": "team-intake-record-v1",
+  "patient_key": "synP1",
+  "encounter_key": "enc:synP1",
+  "record_id": "team:r1",
+  "recorded_at": "2150-03-01T08:05:00+00:00",
+  "extraction": {
+   "symptoms": [
+    {
+     "name": "호흡곤란",
+     "status": "present",
+     "body_site": null,
+     "onset": "어제부터",
+     "onset_date": "2150-02-28",
+     "severity": "심함",
+     "frequency": null,
+     "trend": "worsening",
+     "source_text": "어제부터 숨이 많이 차요"
+    },
+    {
+     "name": "기침",
+     "status": "absent",
+     "body_site": null,
+     "onset": null,
+     "onset_date": null,
+     "severity": null,
+     "frequency": null,
+     "trend": null,
+     "source_text": "기침은 없어요"
+    },
+    {
+     "name": "흉통",
+     "status": "uncertain",
+     "body_site": "가슴",
+     "onset": null,
+     "onset_date": null,
+     "severity": null,
+     "frequency": null,
+     "trend": null,
+     "source_text": "가슴이 아픈 것 같기도 하고"
+    },
+    {
+     "name": "가슴 답답함",
+     "status": "present",
+     "body_site": "가슴",
+     "onset": null,
+     "onset_date": null,
+     "severity": null,
+     "frequency": null,
+     "trend": null,
+     "source_text": "가슴이 답답해요"
+    },
+    {
+     "name": "야간 호흡곤란",
+     "status": "present",
+     "body_site": null,
+     "onset": null,
+     "onset_date": null,
+     "severity": null,
+     "frequency": null,
+     "trend": null,
+     "source_text": "밤에 숨이 차서 깨요"
+    }
+   ],
+   "medications": [
+    "메트포르민"
+   ],
+   "allergies": [
+    "페니실린"
+   ],
+   "medical_history": [
+    "당뇨병",
+    "신장병"
+   ],
+   "others_symptoms": [
+    {
+     "person": "어머니",
+     "symptom": "기침",
+     "source_text": "어머니도 기침해요"
+    }
+   ],
+   "profile": {
+    "age": 72,
+    "sex": "female",
+    "pregnancy": null,
+    "smoking": "former",
+    "drinking": "no"
+   },
+   "unrecognized_fragments": [
+    "요즘 다리가 무거워요"
+   ],
+   "needs_user_confirmation": true
+  }
+ }
+]

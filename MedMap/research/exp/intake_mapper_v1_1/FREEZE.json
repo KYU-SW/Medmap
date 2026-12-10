@@ -1,0 +1,22 @@
+{
+ "schema": "medmap.intake_mapper_freeze/1",
+ "frozen_at": "2026-09-23T17:19:50+09:00",
+ "version": "v1.1",
+ "fixes": {
+  "A_preverbal_negation": "mention 바로 앞 '안 '을 부정 단서로(PRE_NEG)",
+  "B_mot": "긴 부정 'V-지 못하다'만 부정, 짧은 '못 V'는 부정 아님",
+  "C_anin": "아닌/아닙/아니고/아니라를 mention scope 부정으로, '~만 ~게 아니라'는 버림",
+  "D_persistence": "빠지/풀리/가시/없어지/멎 지속 동사 추가 → POSITIVE",
+  "E_tense": "현재 상태만. 과거 시점 표지 또는 과거형+현재 대비어 문장의 비-과거력 evidence는 반환 안 함(UNASKED). 과거력 질문 evidence(history_ok)는 질문 시간 범위를 따름",
+  "F_E112": "맥락 없는 '숨소리가 거칠어요' alias 제거"
+ },
+ "sha256": {
+  "medmap/intake/aliases_ko.json": "55b56861e8681233a41abdd5bc0a0b78365f7ea1bb799483587a52844c50d5bd",
+  "medmap/intake/mapper.py": "48d8029c5520c65ca2846dc88d916594ed7a2db9e0d970e5aa2916b91d6f75ee",
+  "medmap/intake/__init__.py": "f050ac7e0348f737a2a564f5cc97a8f5235e65fb9ccfeb78ee273518ce902802",
+  "tests/test_intake_mapper.py": "cf0bfebb6c68a3bee6f0f5f6a390d1ed49cae761a3085cf5452b249a0e4da6b2",
+  "scripts/eval_intake_mapper.py": "48e5697d0b86a26a66277d826e17017ea53fb3cf47c1136e9d34ff95b1f65288"
+ },
+ "rule": "이 SHA 이후 blind v2 결과를 보기 전까지 매퍼 수정 금지. v2는 1회만 평가.",
+ "dev_regression_on_v1_fixture": "exp/intake_mapper_v1_1/dev_v1_fixture_regression.json (이미 본 데이터 — 판정용 아님)"
+}

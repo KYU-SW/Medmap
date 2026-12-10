@@ -1,0 +1,56 @@
+{
+ "modules": {
+  "aref.py": "SAME",
+  "artifacts.py": "SAME",
+  "checks.py": "SAME",
+  "confirm.py": "SAME",
+  "core.py": "SAME",
+  "data.py": "SAME",
+  "likelihood.py": "SAME",
+  "lockhash.py": "SAME",
+  "metrics.py": "SAME",
+  "par_bench.py": "SAME",
+  "par_mutation.py": "CHANGED",
+  "par_summary.py": "SAME",
+  "parallel.py": "SAME",
+  "report_run.py": "SAME",
+  "report_smoke.py": "SAME",
+  "repro.py": "SAME",
+  "run_exp01.py": "CHANGED",
+  "searchers.py": "SAME",
+  "severity_eval.py": "SAME",
+  "split_rules.py": "SAME",
+  "synth.py": "SAME"
+ },
+ "changed_defs": {
+  "par_mutation.py": [
+   "=EQUIVALENT_NOTE",
+   "=FINAL_MUTANTS"
+  ],
+  "run_exp01.py": [
+   "=FINAL_PRE_METRIC_FILES",
+   "final_gate",
+   "main"
+  ]
+ },
+ "added_defs": {
+  "par_mutation.py": [],
+  "run_exp01.py": [
+   "=FINAL_LOCK_FILE",
+   "=FINAL_STATUS_FILE",
+   "_is_env_error",
+   "_main",
+   "_proc_start",
+   "final_lock_acquire",
+   "final_lock_release",
+   "final_retry_check",
+   "final_status_append",
+   "final_status_read",
+   "make_final_lock"
+  ]
+ },
+ "removed_defs": {
+  "par_mutation.py": [],
+  "run_exp01.py": []
+ }
+}

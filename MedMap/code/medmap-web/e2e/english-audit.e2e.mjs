@@ -6,7 +6,7 @@ import { createRequire } from 'node:module'
 import { writeFileSync } from 'node:fs'
 
 const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright')
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright')
 const BASE = process.env.MEDMAP_WEB ?? 'http://127.0.0.1:5173'
 const OUT = process.env.OUT_DIR ?? '../logs'
 const WALKS = Number(process.env.WALKS ?? 12)

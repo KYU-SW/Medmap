@@ -1,0 +1,137 @@
+{
+ "MM:COPD": {
+  "n_leaves": 5,
+  "n_states": 32,
+  "MET": {
+   "1": 15
+  },
+  "NOT_MET": {
+   "1": 16,
+   "2": 1
+  },
+  "independent_checks": 42,
+  "independent_failures": 0
+ },
+ "MM:COPD_EXACERBATION": {
+  "n_leaves": 5,
+  "n_states": 32,
+  "MET": {
+   "1": 9
+  },
+  "NOT_MET": {
+   "1": 15,
+   "2": 7,
+   "3": 1
+  },
+  "independent_checks": 62,
+  "independent_failures": 0
+ },
+ "MM:HEART_FAILURE": {
+  "n_leaves": 11,
+  "n_states": 1152,
+  "MET": {
+   "2": 26,
+   "1": 487
+  },
+  "NOT_MET": {
+   "1": 477,
+   "2": 147,
+   "3": 15
+  },
+  "independent_checks": 3009,
+  "independent_failures": 0
+ },
+ "MM:IRON_DEFICIENCY": {
+  "n_leaves": 4,
+  "n_states": 16,
+  "MET": {
+   "1": 7
+  },
+  "NOT_MET": {
+   "1": 8,
+   "2": 1
+  },
+  "independent_checks": 23,
+  "independent_failures": 0
+ },
+ "MM:IRON_DEFICIENCY_ANEMIA": {
+  "n_leaves": 2,
+  "n_states": 4,
+  "MET": {
+   "1": 1
+  },
+  "NOT_MET": {
+   "1": 2,
+   "2": 1
+  },
+  "independent_checks": 5,
+  "independent_failures": 0
+ },
+ "MM:LUNG_CANCER": {
+  "n_leaves": 1,
+  "n_states": 2,
+  "MET": {
+   "1": 1
+  },
+  "NOT_MET": {
+   "1": 1
+  },
+  "independent_checks": 2,
+  "independent_failures": 0
+ },
+ "MM:MYOCARDIAL_INFARCTION": {
+  "n_leaves": 7,
+  "n_states": 128,
+  "MET": {
+   "1": 31
+  },
+  "NOT_MET": {
+   "1": 63,
+   "2": 33,
+   "3": 1
+  },
+  "independent_checks": 180,
+  "independent_failures": 0
+ },
+ "MM:PE": {
+  "n_leaves": 3,
+  "n_states": 8,
+  "MET": {
+   "2": 1,
+   "1": 4
+  },
+  "NOT_MET": {
+   "1": 3
+  },
+  "independent_checks": 12,
+  "independent_failures": 0
+ },
+ "MM:PNEUMONIA": {
+  "n_leaves": 2,
+  "n_states": 4,
+  "MET": {
+   "1": 1
+  },
+  "NOT_MET": {
+   "1": 2,
+   "2": 1
+  },
+  "independent_checks": 5,
+  "independent_failures": 0
+ },
+ "MM:T2D": {
+  "n_leaves": 6,
+  "n_states": 64,
+  "MET": {
+   "3": 3,
+   "2": 14,
+   "1": 27
+  },
+  "NOT_MET": {
+   "1": 19,
+   "2": 1
+  },
+  "independent_checks": 165,
+  "independent_failures": 0
+ }
+}

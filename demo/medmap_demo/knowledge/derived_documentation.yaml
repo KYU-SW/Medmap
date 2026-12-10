@@ -1,0 +1,80 @@
+# 의사 기록 증상·징후 파생 규칙(88회차 일반화 — 질환별 목록을 코드에서 이 파일로 옮김).
+# 의미: 지식 묶음의 기준 조건 '<질환> 증상·징후(의사 기록)'(derive)을, 의사가 말한 개별 소견(from 중 '있음')에서 만든다.
+#   requires_judgment: 같은 발화에서 그 질환을 판단(배제 아님)했을 때만 만든다(지침에 증상 목록이 없어 '의사가 그 질환의 근거로 말함'이 조건).
+#   from 값: 지침 표의 항목 이름(있으면 derived.items 로 기록), 없으면 null.
+#   exclude: 비슷해 보이지만 그 표의 항목이 아닌 소견(파생 근거로 쓰지 않음을 명시).
+# 하나 없다고 '없음'을 만들지 않는다(ABSENT 파생 금지 — 개별 소견 부재가 전체 부재를 뜻하지 않음).
+# 질환을 추가할 때는 이 파일에 규칙을 더하면 된다(speech/parse87.py 는 규칙을 순서대로 적용하는 반복문만 가진다).
+rules:
+  - id: HF_TABLE6
+    derive: MM:HF_SYMPTOMS_SIGNS_DOCUMENTED
+    name: heart failure symptoms/signs
+    from:
+      MM:CC_DYSPNEA: Breathlessness
+      FIND:ORTHOPNEA: Orthopnoea
+      FIND:PND: Paroxysmal nocturnal dyspnoea
+      FIND:FATIGUE: Fatigue, tiredness
+      FIND:LEG_SWELLING: Ankle swelling / Peripheral oedema
+      FIND:JVD: Elevated jugular venous pressure
+      FIND:S3: Third heart sound (gallop rhythm)
+      FIND:CRACKLES: Pulmonary crepitations
+      FIND:PALPITATION: Palpitation
+      FIND:WHEEZE: Wheezing
+      MM:CC_SYNCOPE: Syncope
+      FIND:TACHYCARDIA: Tachycardia
+    exclude: [FIND:UNILATERAL_LEG_SWELLING]   # 한쪽 다리 부종 = Table 6 항목 아님(심부전 부종은 양측 — 한쪽이면 DVT·폐색전증 쪽 단서)
+    source: {id: ESC-HF-2021, location: "Table 6 Symptoms and signs typical of heart failure", file: "medmap_ext_data/guidelines/esc_hf_2021_dl/ESC-HF-2021.txt"}
+  - id: PNA_DOCTOR_CITED
+    derive: MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED
+    name: pneumonia symptoms/signs (doctor cited)
+    requires_judgment: MM:PNEUMONIA
+    from:
+      MM:CC_COUGH: null
+      MM:WORSENING_COUGH: null
+      MM:COUGH_SPUTUM_INCREASE: null
+      FIND:FEVER: null
+      MM:CC_DYSPNEA: null
+      MM:DYSPNEA_WORSENING: null
+    source: {id: B09-CAP19, location: Introduction, quote: "signs and symptoms of pneumonia with radiographic confirmation"}
+    why: "지침(ATS/IDSA 2019)은 초기 임상 진단 기준(증상 목록)을 다루지 않음 — 'does not address either the initial clinical diagnostic criteria' → 의사가 폐렴 판단의 근거로 말한 소견만 인정"
+  - id: PE_WELLS_TWO_LEVEL
+    kind: score
+    derive: OBS:PE_CLINICAL_PROBABILITY
+    name: PE clinical probability (two-level Wells, derived)
+    requires_judgment: MM:PE
+    include_ruled_out: true          # 배제 판단에도 계산(높은 확률에서 D-dimer 음성 배제 경고에 필요)
+    # 항목 값: 해석된 관측이 '있음'이면 참, '없음'이면 거짓, 말하지 않았으면 모름(0점~최대 점수 사이). 점수 범위가 한쪽 구간에 다 들어갈 때만 만든다.
+    # DVT 징후는 원 정의가 '부종 + 심부정맥 압통'이라 한쪽 다리 부종만으로 점수를 주지 않는다(의사가 DVT 징후라고 말할 때만).
+    components:
+      - {id: dvt_signs, points: 3.0, any_present: [FIND:DVT_SIGNS]}
+      - {id: pe_most_likely, points: 3.0, any_present: [FIND:PE_MOST_LIKELY]}
+      - {id: heart_rate_over_100, points: 1.5, vital: HR, op: ">", value: 100}
+      - {id: immobilisation_or_surgery, points: 1.5, any_present: [FIND:RECENT_SURGERY_OR_IMMOBILISATION]}
+      - {id: previous_dvt_or_pe, points: 1.5, any_present: [MM:HX_VTE]}
+      - {id: haemoptysis, points: 1.0, any_present: [MM:CC_HEMOPTYSIS]}
+      - {id: active_malignancy, points: 1.0, any_present: [FIND:ACTIVE_MALIGNANCY]}
+    bands:
+      - {above: 4, value: LIKELY}       # 점수 하한 > 4
+      - {at_most: 4, value: UNLIKELY}   # 점수 상한 ≤ 4(모르는 항목을 모두 참으로 쳐도 4 이하)
+    source: {id: WELLS-2LEVEL, url: "https://aaamedicines.org.uk/guidelines/cardiovascular-system/diagnosis-and-treatment-of-venous-thromboembolism/", note: "two-level Wells; 같은 점수표 jv/pe_probability86.py"}
+  - id: COPD_EXAC_ROME_MODERATE
+    kind: score
+    derive: rome_moderate_criteria_met
+    name: COPD exacerbation moderate-or-severe (Rome proposal, derived)
+    requires_judgment: MM:COPD_EXACERBATION
+    # 89회차: 지식 검증기(V4)가 찾은 '발동하지 않는 안전 규칙'(copd_exacerbation.yaml severity S1) 연결.
+    # 원문: GOLD 2026 Pocket Guide Figure 4.2(인쇄 p.43 = pdf p.46) — 다섯 항목 중 3개 이상이면 중등도(severe 는 같은 항목 + 동맥혈 가스, 미구현).
+    # 항목 값: 말한 값이 기준을 넘으면 참, 넘지 않으면 거짓, 말하지 않았으면 모름. 3개 이상 참이 확정일 때만 '있음', 참이 될 수 있는 항목이 2개 이하로 확정일 때만 '없음'(경증).
+    # 산소포화도: 원문은 '안정 시 SaO2 < 92% 그리고/또는 평소 대비 3% 초과 감소' — 92% 이상이어도 감소폭을 모르면 모름(false_is_unknown).
+    #   발화의 산소포화도(SPO2, 맥박산소측정)도 같은 항목으로 읽음(원문 Figure 4.1 '중증도 평가: pulse oximetry').
+    # 호흡곤란 VAS 는 발화 해석기가 읽지 않음 → 항상 모름(값을 만들지 않음).
+    components:
+      - {id: dyspnea_vas_ge_5, points: 1.0, vital: DYSPNEA_VAS, op: ">=", value: 5}
+      - {id: rr_ge_24, points: 1.0, vital: RR, op: ">=", value: 24}
+      - {id: hr_ge_95, points: 1.0, vital: HR, op: ">=", value: 95}
+      - {id: sao2_lt_92, points: 1.0, vital: [SAO2, SPO2], op: "<", value: 92, false_is_unknown: true}
+      - {id: crp_ge_10, points: 1.0, lab: CRP, unit: mg/L, op: ">=", value: 10}
+    bands:
+      - {above: 2, value: MODERATE_OR_SEVERE}                 # 점수 하한 ≥ 3
+      - {at_most: 2, value: MILD, polarity: ABSENT}            # 점수 상한 ≤ 2(모르는 항목을 모두 참으로 쳐도 2 이하)
+    source: {id: B09-GOLD26, location: "Figure 4.2 Classification of the Severity of COPD Exacerbations (인쇄 p.43, pdf p.46)", quote: "Moderate (meets at least three of five*)", adapted_from: "Celli et al. (2021) Am J Respir Crit Care Med 204(11):1251-8 (Rome Proposal)"}

@@ -1,0 +1,1020 @@
+{
+ "engine": "PE_SHADOW_RESEARCH",
+ "engine_active": false,
+ "policies": {
+  "haemo": [
+   "A_LEGACY_BLOCK_ONLY_IF_UNSTABLE",
+   "B_REQUIRE_DOCUMENTED_STABILITY",
+   "C_PATH_SPECIFIC"
+  ],
+  "pretest": [
+   "SHADOW_OUTCOME_INVARIANT",
+   "LEGACY_ANY_CONFLICT_HOLD",
+   "LATEST_BEFORE_TEST"
+  ],
+  "default": {
+   "haemo": "C_PATH_SPECIFIC",
+   "pretest": "SHADOW_OUTCOME_INVARIANT"
+  }
+ },
+ "relations": [
+  {
+   "relation_id": "SH-CTPA-POS",
+   "finding": "CTPA_REPORTS_PE",
+   "relation_type": "SUPPORTS_HYPOTHESIS",
+   "shadow_status": "RESEARCH_DIRECTIONAL",
+   "legacy_counterpart": "PE-CTPA-POSITIVE",
+   "engine_active": false,
+   "applicability": "혈역학 불안정 없는 PE 의심 환자",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-CTPA-POS",
+    "exclusion_gates": [
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "haemo_state",
+         "allowed": [
+          "UNSTABLE"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "혈역학 불안정 → Figure 4 경로(Figure 5 관계 비적용)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_T4"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "CONFIRMED_PE",
+          "UNDER_TREATMENT",
+          "POST_TREATMENT_FOLLOWUP"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "의심 평가 알고리즘 범위 밖(치료·추적·확진 후). 과거 확진의 반증으로 쓰지 않음",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "RECURRENCE_EVALUATION"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "재발 평가 원문 없음(PE5-06)",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "level",
+         "allowed": [
+          "SUBSEGMENTAL"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "단독 아분절 위양성 가능(핵심 메시지 4)",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW:ESC19_KM"
+     }
+    ],
+    "required": {
+     "op": "AND",
+     "items": [
+      {
+       "op": "ATOM",
+       "key": "clinical_phase",
+       "allowed": [
+        "SUSPECTED_ACUTE_PE_EVALUATION"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "level",
+       "allowed": [
+        "SEGMENTAL_OR_PROXIMAL"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "pretest",
+       "allowed": [
+        "INTERMEDIATE",
+        "HIGH"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "haemo_state",
+       "allowed": [
+        "STABLE"
+       ]
+      }
+     ]
+    },
+    "alternatives": null,
+    "directional_outcome": "SUPPORT",
+    "fallbacks": [
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "SUSPECTED_ACUTE_PE_EVALUATION"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "pretest",
+         "allowed": [
+          "LOW"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "낮은 확률 양성 CTPA: Table 6 행 미확인 — 방향 보류"
+     }
+    ],
+    "unconditional": null
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§7.1.2.1",
+     "summary": "ESC19_7.1.2.1",
+     "quote": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA]",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "§12 key messages 4, 10",
+     "summary": "ESC19_KM",
+     "quote": "If the CTPA report suggests single subsegmental PE, consider the possibility of a false-positive finding. ... Follow-up imaging is not routinely recommended in an asymptomatic patient",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "Table 4",
+     "summary": "ESC19_T4",
+     "quote": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; incre",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-CTPA-NEG",
+   "finding": "CTPA_NORMAL",
+   "relation_type": "WEAKENS_HYPOTHESIS",
+   "shadow_status": "RESEARCH_DIRECTIONAL",
+   "legacy_counterpart": "PE-CTPA-NEGATIVE",
+   "engine_active": false,
+   "applicability": "혈역학 불안정 없는 PE 의심 환자, 낮음·중간 확률",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-CTPA-NEG",
+    "exclusion_gates": [
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "haemo_state",
+         "allowed": [
+          "UNSTABLE"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "혈역학 불안정 → Figure 4 경로(Figure 5 관계 비적용)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_T4"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "CONFIRMED_PE",
+          "UNDER_TREATMENT",
+          "POST_TREATMENT_FOLLOWUP"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "의심 평가 알고리즘 범위 밖(치료·추적·확진 후). 과거 확진의 반증으로 쓰지 않음",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "RECURRENCE_EVALUATION"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "재발 평가 원문 없음(PE5-06)",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pretest",
+         "allowed": [
+          "HIGH"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "높은 확률 음성 CTPA: 추가 영상 고려(Fig 5 각주 e, §4.5)",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW:ESC19_F5e"
+     }
+    ],
+    "required": {
+     "op": "AND",
+     "items": [
+      {
+       "op": "ATOM",
+       "key": "clinical_phase",
+       "allowed": [
+        "SUSPECTED_ACUTE_PE_EVALUATION"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "pretest",
+       "allowed": [
+        "LOW",
+        "INTERMEDIATE"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "haemo_state",
+       "allowed": [
+        "STABLE"
+       ]
+      }
+     ]
+    },
+    "alternatives": null,
+    "directional_outcome": "WEAKEN",
+    "fallbacks": [],
+    "unconditional": null
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§4.5",
+     "summary": "ESC19_4.5",
+     "quote": "it remains controversial whether patients with a negative CTPA and a high clinical probability should be further investigated ... clinicians should consider further testing in case of discordance between clinical judgement and the CTPA result.",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "Figure 5 footnote e",
+     "summary": "ESC19_F5e",
+     "quote": "In case of a negative CTPA in patients with high clinical probability, investigation by further imaging tests may be considered before withholding PE-specific treatment.",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "Table 4",
+     "summary": "ESC19_T4",
+     "quote": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; incre",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-DD-NORMAL",
+   "finding": "DDIMER_NORMAL",
+   "relation_type": "WEAKENS_HYPOTHESIS",
+   "shadow_status": "RESEARCH_DIRECTIONAL",
+   "legacy_counterpart": "PE-DDIMER-NORMAL",
+   "engine_active": false,
+   "applicability": "확률 평가 후, 검사법·절단값·확률 조합별 경로",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-DD-NORMAL",
+    "exclusion_gates": [
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "haemo_state",
+         "allowed": [
+          "UNSTABLE"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "혈역학 불안정 → Figure 4 경로(Figure 5 관계 비적용)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_T4"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "CONFIRMED_PE",
+          "UNDER_TREATMENT",
+          "POST_TREATMENT_FOLLOWUP"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "의심 평가 알고리즘 범위 밖(치료·추적·확진 후). 과거 확진의 반증으로 쓰지 않음",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "RECURRENCE_EVALUATION"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "재발 평가 원문 없음(PE5-06)",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pretest",
+         "allowed": [
+          "HIGH"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "높은 확률에서는 측정하지 않음(§7.1.2.1)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_7.1.2.1"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "ddimer_assay",
+         "allowed": [
+          "POINT_OF_CARE",
+          "MODERATE_SENSITIVITY"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "pretest",
+         "allowed": [
+          "INTERMEDIATE"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "중등도 민감·현장 검사는 낮은 확률(또는 PE-unlikely)에서만(각주 b)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_F5b"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "inpatient",
+         "allowed": [
+          true
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "입원 환자 D-dimer 'limited use'(각주 b) — 제외/주의 미결(CRQ-02)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_F5b"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pregnant",
+         "allowed": [
+          true
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "임신: D-dimer 상승·별도 경로(§9.2.1)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_9.2"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "anticoagulated",
+         "allowed": [
+          true
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "항응고 중 D-dimer 원문 NOT_FOUND",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_NF"
+     }
+    ],
+    "required": {
+     "op": "AND",
+     "items": [
+      {
+       "op": "ATOM",
+       "key": "clinical_phase",
+       "allowed": [
+        "SUSPECTED_ACUTE_PE_EVALUATION"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "haemo_state",
+       "allowed": [
+        "STABLE"
+       ]
+      }
+     ]
+    },
+    "alternatives": {
+     "op": "OR",
+     "items": [
+      {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pretest",
+         "allowed": [
+          "LOW",
+          "INTERMEDIATE"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "ddimer_assay",
+         "allowed": [
+          "HIGH_SENSITIVITY"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "ddimer_cutoff",
+         "allowed": [
+          "FIXED",
+          "AGE_ADJUSTED",
+          "STATED_REFERENCE"
+         ]
+        }
+       ]
+      },
+      {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pretest",
+         "allowed": [
+          "LOW"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "ddimer_assay",
+         "allowed": [
+          "MODERATE_SENSITIVITY",
+          "POINT_OF_CARE"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "ddimer_cutoff",
+         "allowed": [
+          "FIXED",
+          "AGE_ADJUSTED",
+          "STATED_REFERENCE"
+         ]
+        }
+       ]
+      },
+      {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pretest_two_level",
+         "allowed": [
+          "UNLIKELY"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "ddimer_assay",
+         "allowed": [
+          "MODERATE_SENSITIVITY"
+         ]
+        },
+        {
+         "op": "ATOM",
+         "key": "ddimer_cutoff",
+         "allowed": [
+          "FIXED",
+          "AGE_ADJUSTED",
+          "STATED_REFERENCE"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "directional_outcome": "WEAKEN",
+    "fallbacks": [],
+    "unconditional": null
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§7.1.2.1",
+     "summary": "ESC19_7.1.2.1",
+     "quote": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA]",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "Figure 5 footnote b",
+     "summary": "ESC19_F5b",
+     "quote": "D-dimer measurement should be restricted to patients with low clinical probability or a PE-unlikely classification [moderately sensitive assays] ... plasma D-dimer measurement is of limited use in suspected PE occurring in hospitalized patients",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "§9.2.1–9.2.2",
+     "summary": "ESC19_9.2",
+     "quote": "D-dimer levels continuously increase during pregnancy ... above the threshold for VTE 'rule-out' in almost one-quarter of pregnant women in the third trimester ... A normal perfusion scan and a negative CTPA appear equally safe for ruling out PE in pregnancy",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "Table 6, recommendation tables, §7.1.2 age-adjusted cut-off, anticoagulated patients, reassessment of clinical probability over time",
+     "summary": "ESC19_NF",
+     "quote": "NOT_FOUND in received text (Table 6 행·권고표는 이미지 또는 미수신)",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-DD-ELEVATED",
+   "finding": "DDIMER_ELEVATED",
+   "relation_type": "EVALUATES_HYPOTHESIS",
+   "shadow_status": "NOT_DIRECTIONAL",
+   "legacy_counterpart": "PE-DDIMER-ELEVATED",
+   "engine_active": false,
+   "applicability": "D-dimer 상승은 확인에 쓰지 않음",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-DD-ELEVATED",
+    "exclusion_gates": [],
+    "required": null,
+    "alternatives": null,
+    "directional_outcome": null,
+    "fallbacks": [],
+    "unconditional": {
+     "outcome": "NO_DIRECTION:NOT_DIRECTIONAL",
+     "note": "D-dimer 상승은 확인에 쓰지 않음"
+    }
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§7.1.2.1",
+     "summary": "ESC19_7.1.2.1",
+     "quote": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA]",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-PERF-NORMAL",
+   "finding": "PERFUSION_SCAN_NORMAL",
+   "relation_type": "EVALUATES_HYPOTHESIS",
+   "shadow_status": "INTERPRETATION_PENDING",
+   "legacy_counterpart": "PE-PERFUSION-NORMAL",
+   "engine_active": false,
+   "applicability": "'항응고 보류 안전'(관리 결과) → 배제 방향 변환 미확정",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-PERF-NORMAL",
+    "exclusion_gates": [],
+    "required": null,
+    "alternatives": null,
+    "directional_outcome": null,
+    "fallbacks": [],
+    "unconditional": {
+     "outcome": "NO_DIRECTION:INTERPRETATION_PENDING",
+     "note": "'항응고 보류 안전'(관리 결과) → 배제 방향 변환 미확정"
+    }
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§4.6",
+     "summary": "ESC19_4.6",
+     "quote": "it is safe to withhold anticoagulant therapy in patients with a normal perfusion scan ... high-probability scan (considered diagnostic of PE in most patients) ... [non-diagnostic results] indicate the necessity for further diagnostic testing",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-PROX-DVT",
+   "finding": "PROXIMAL_DVT_ON_ULTRASOUND",
+   "relation_type": "EVALUATES_HYPOTHESIS",
+   "shadow_status": "VTE_TREATMENT_SUFFICIENT_NON_DIRECTIONAL",
+   "legacy_counterpart": "PE-PROXIMAL-DVT",
+   "engine_active": false,
+   "applicability": "치료 결정 문구 — PE 진단 방향 아님",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-PROX-DVT",
+    "exclusion_gates": [],
+    "required": null,
+    "alternatives": null,
+    "directional_outcome": null,
+    "fallbacks": [],
+    "unconditional": {
+     "outcome": "NO_DIRECTION:VTE_TREATMENT_SUFFICIENT_NON_DIRECTIONAL",
+     "note": "치료 결정 문구 — PE 진단 방향 아님"
+    }
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§4.10",
+     "summary": "ESC19_4.10",
+     "quote": "CUS shows a DVT in 30–50% of patients with PE ... finding a proximal DVT in patients suspected of having PE is considered sufficient to warrant anticoagulant treatment without further testing",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-FILLING-DEFECT",
+   "finding": "CTPA_FILLING_DEFECT_ONLY",
+   "relation_type": "EVALUATES_HYPOTHESIS",
+   "shadow_status": "SOURCE_INCOMPLETE",
+   "legacy_counterpart": "PE-FILLING-DEFECT",
+   "engine_active": false,
+   "applicability": "CTPA 충만 결손 정의 원문 미확인",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-FILLING-DEFECT",
+    "exclusion_gates": [],
+    "required": null,
+    "alternatives": null,
+    "directional_outcome": null,
+    "fallbacks": [],
+    "unconditional": {
+     "outcome": "NO_DIRECTION:SOURCE_INCOMPLETE",
+     "note": "CTPA 충만 결손 정의 원문 미확인"
+    }
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "Table 6, recommendation tables, §7.1.2 age-adjusted cut-off, anticoagulated patients, reassessment of clinical probability over time",
+     "summary": "ESC19_NF",
+     "quote": "NOT_FOUND in received text (Table 6 행·권고표는 이미지 또는 미수신)",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-HISTORY-VTE",
+   "finding": "HISTORY_PE_OR_VTE",
+   "relation_type": "EVALUATES_HYPOTHESIS",
+   "shadow_status": "NOT_DIRECTIONAL",
+   "legacy_counterpart": "PE-HISTORY-VTE",
+   "engine_active": false,
+   "applicability": "확률 점수 항목",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-HISTORY-VTE",
+    "exclusion_gates": [],
+    "required": null,
+    "alternatives": null,
+    "directional_outcome": null,
+    "fallbacks": [],
+    "unconditional": {
+     "outcome": "NO_DIRECTION:NOT_DIRECTIONAL",
+     "note": "확률 점수 항목"
+    }
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "§4.2",
+     "summary": "ESC19_4.2",
+     "quote": "This pre-test assessment can be done either by implicit (empirical) clinical judgement or by using prediction rules. ... as clinical judgement lacks standardization, several explicit clinical prediction rules have been developed. ... When the two-level classification is used ...",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  },
+  {
+   "relation_id": "SH-DD-YEARS",
+   "finding": "DDIMER_YEARS_EVALUATION",
+   "relation_type": "WEAKENS_HYPOTHESIS",
+   "shadow_status": "RESEARCH_DIRECTIONAL",
+   "legacy_counterpart": null,
+   "engine_active": false,
+   "applicability": "YEARS 항목 수 + D-dimer(µg/L) 기준 — 3단계 확률 불필요",
+   "verification_status": "RESEARCH_ONLY_NOT_CLINICALLY_VALIDATED",
+   "conditions": {
+    "relation_id": "SH-DD-YEARS",
+    "exclusion_gates": [
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "haemo_state",
+         "allowed": [
+          "UNSTABLE"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "혈역학 불안정 → Figure 4 경로(Figure 5 관계 비적용)",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_T4"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "CONFIRMED_PE",
+          "UNDER_TREATMENT",
+          "POST_TREATMENT_FOLLOWUP"
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "의심 평가 알고리즘 범위 밖(치료·추적·확진 후). 과거 확진의 반증으로 쓰지 않음",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "clinical_phase",
+         "allowed": [
+          "RECURRENCE_EVALUATION"
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "재발 평가 원문 없음(PE5-06)",
+      "unknown_policy": "HOLD",
+      "origin": "SHADOW(v4 정책 승계)"
+     },
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "pregnant",
+         "allowed": [
+          true
+         ]
+        }
+       ]
+      },
+      "outcome": "UNCERTAIN",
+      "note": "임신 적응 YEARS 는 별도(§9.2.1) — 일반 YEARS 적용 보류",
+      "unknown_policy": "BLOCK_ONLY_IF_TRUE",
+      "origin": "SHADOW:ESC19_9.2"
+     }
+    ],
+    "required": {
+     "op": "AND",
+     "items": [
+      {
+       "op": "ATOM",
+       "key": "clinical_phase",
+       "allowed": [
+        "SUSPECTED_ACUTE_PE_EVALUATION"
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "years_rule_out",
+       "allowed": [
+        true
+       ]
+      },
+      {
+       "op": "ATOM",
+       "key": "haemo_state",
+       "allowed": [
+        "STABLE"
+       ]
+      }
+     ]
+    },
+    "alternatives": null,
+    "directional_outcome": "WEAKEN",
+    "fallbacks": [
+     {
+      "cond": {
+       "op": "AND",
+       "items": [
+        {
+         "op": "ATOM",
+         "key": "years_rule_out",
+         "allowed": [
+          false
+         ]
+        }
+       ]
+      },
+      "outcome": "NOT_APPLICABLE",
+      "note": "YEARS 배제 기준 미충족 — 방향 없음(다음 검사 경로)"
+     }
+    ],
+    "unconditional": null
+   },
+   "sources": [
+    {
+     "name": "ESC2019_PE",
+     "location": "Figure 5 footnote c (YEARS)",
+     "summary": "ESC19_F5c",
+     "quote": "PE is excluded in patients without clinical items and D-dimer levels <1000 µg/L, or in patients with one or more clinical items and D-dimer levels <500 µg/L.",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "name": "ESC2019_PE",
+     "location": "§9.2.1–9.2.2",
+     "summary": "ESC19_9.2",
+     "quote": "D-dimer levels continuously increase during pregnancy ... above the threshold for VTE 'rule-out' in almost one-quarter of pregnant women in the third trimester ... A normal perfusion scan and a negative CTPA appear equally safe for ruling out PE in pregnancy",
+     "url": "",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "labels": [
+    "RESEARCH_ONLY",
+    "NOT_CLINICALLY_VALIDATED",
+    "ENGINE_ACTIVE_FALSE"
+   ]
+  }
+ ]
+}

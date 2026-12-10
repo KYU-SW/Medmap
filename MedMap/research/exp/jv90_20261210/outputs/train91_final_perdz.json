@@ -1,0 +1,44 @@
+{
+ "model": "N3_gb_new",
+ "budget": "per_dz",
+ "eval_n": 2092,
+ "n_not": 444,
+ "alerts": 677,
+ "medmap_detect": 239,
+ "model_detect": 270,
+ "model_unnecessary": 407,
+ "medmap_unnecessary": 438,
+ "auroc": 0.803,
+ "model_minus_medmap_95ci": [
+  0.018,
+  0.121
+ ],
+ "per_disease": {
+  "MM:PNEUMONIA": {
+   "n_not": 282,
+   "medmap": 194,
+   "model": 207
+  },
+  "MM:HEART_FAILURE": {
+   "n_not": 36,
+   "medmap": 1,
+   "model": 5
+  },
+  "MM:MYOCARDIAL_INFARCTION": {
+   "n_not": 68,
+   "medmap": 25,
+   "model": 37
+  },
+  "MM:COPD_EXACERBATION": {
+   "n_not": 52,
+   "medmap": 16,
+   "model": 19
+  },
+  "MM:PE": {
+   "n_not": 6,
+   "medmap": 3,
+   "model": 2
+  }
+ },
+ "alerts_with_medmap_reason": "633/677"
+}

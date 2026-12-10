@@ -1,0 +1,46 @@
+{
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "EXP-DO-04-R1",
+ "approved_by": "",
+ "user_statement": "",
+ "user_confirmed_at": "",
+ "allowed_datasets": [
+  "MIMIC-IV 3.1 hosp",
+  "MIMIC-IV-ED 2.2",
+  "MIMIC-IV-Ext-PE 1.0.0 DEV",
+  "MIMIC-IV-Note 2.2 radiology (charttime·storetime only — 01A cohort·T1)"
+ ],
+ "allowed_cohort": "01A_03A-R1_COPD_DEV",
+ "allowed_timepoints": [
+  "T0",
+  "T1"
+ ],
+ "allowed_outputs": [
+  "SEALED_LOCAL_ONLY",
+  "AGGREGATE_LABELS_AFTER_SMALL_CELL_CHECK"
+ ],
+ "not_allowed": [
+  "Ext-PE TEST",
+  "MC-MED VALIDATION",
+  "MC-MED TEST",
+  "SEALED_HOLDOUT",
+  "NEW_COHORT",
+  "LABEL_BASED_THRESHOLD_TUNING",
+  "LABEL_BASED_RULE_CHANGE",
+  "DIAGNOSTIC_ACCURACY_EVALUATION",
+  "NEW_DOWNLOAD",
+  "EXTERNAL_AI_TRANSFER",
+  "PATIENT_LEVEL_DISCLOSURE"
+ ],
+ "data_use_conditions": {
+  "confirmed_by_user": null,
+  "doc_sha256": "a6b4e4bb2bf0d963a4cf8d047a0cb0d992372d85750282d911057ffc9a6b2767"
+ },
+ "institution_irb": {
+  "status": "UNCONFIRMED",
+  "evidence_ref": ""
+ },
+ "frozen_sha256": "3484c5b5d65e4fda4be9ec969294ea0e5b991c984dfbdf7bb1c81ed4efb041dd",
+ "prereg_sha256": "35638998fbb028aef049df8c2649bca26354948ceef4eabe2794b77c3ec44c37",
+ "_user_statement_to_type": "나는 EXP-DO-04-R1 v5 실데이터 실행을 위 범위로 직접 승인한다"
+}

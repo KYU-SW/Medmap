@@ -1,0 +1,43 @@
+# BASE-04 검사 해석 연결 규칙(질병 지식 모듈 형식 v2 — BASE-03 kmod_v2 로더로 검증·적재). 기존 모듈에 규칙만 추가(원 규칙 유지).
+# 판단 종류 구분: 진단 기준(DIAGNOSTIC_CRITERION) / 확인 검사 권고(TESTING) / 해석 제한(INTERPRETATION_LIMIT) / 합병증 평가(COMPLICATION_EVALUATION — 치료 자동 결정 아님)
+format_version: disease-module-v2
+modules: []
+extends:
+  - target_module: aki_b03
+    version_suffix: "+b04"
+    parameters:
+      retro_window_d: {value: 7, source: KDIGO-AKI-2012, location: "Rec 2.1.1 '7 days' 창을 소급 기준값에도 같은 길이로 적용(B04 구현 선택 — 지침 Case F 는 day 1 대 day 7)"}
+    knowledge:
+      - {id: AKI-K20, kind: TEST_INTERPRETATION, relation: RETROSPECTIVE_INFERENCE, content: "지표 이후 7일 안 회복 최저값 대비 지표 값 ≥1.5배 → 이전 AKI 일화 추론(소급). 회복값이 판단 시점에 가용해진 뒤에만",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.28(pdf 31)", quote: "In Case F, baseline SCr can be inferred to be below the day 1 value because of the subsequent clinical course"},
+         execution: {status: EXECUTABLE, rules: [A05, A06], note: "BASE-03 AKI-K10(등록만)을 실행으로 — 현재 시점 '기준 충족(state:MM:AKI_CRITERIA_MET)'과 분리한 소급 상태. 병기에는 쓰지 않음"}}
+    rules:
+      - {id: A05, kind: STRICT, premises: [aki_scr_ge_1_5x_retrospective_baseline], conclusion: "state:MM:AKI_CRITERIA_MET_RETROSPECTIVE", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.28(pdf 31) Case F"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSIS_SUPPORT, note: "소급 판단"}}
+      - {id: A06, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET_RETROSPECTIVE"], conclusion: "sup:MM:AKI", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.28(pdf 31) 'we can infer the patient has had an episode of AKI'"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSIS_SUPPORT}}
+  - target_module: ckd04a
+    version_suffix: "+b04"
+    knowledge:
+      - {id: CKD-K20, kind: FOLLOWUP_TEST, relation: TESTING, content: "딥스틱(reagent strip) 양성 알부민뇨·단백뇨는 정량(ACR·PCR)으로 확인",
+         source: {id: KDIGO-CKD-2024, location: "PP 1.3.1.2 pdf 39", quote: "Conﬁrm reagent strip positive albuminuria and/or proteinuria by quantitative laboratory"},
+         execution: {status: EXECUTABLE, rules: [L01], note: "딥스틱 양성 경계(Trace 포함 여부)는 지침 미정 — 1+ 이상 양성, Trace 는 UNCERTAIN(B04-OPDEF). 딥스틱은 A 범주 판정에 쓰지 않음"}}
+      - {id: CKD-K21, kind: TEST_INTERPRETATION, relation: INTERPRETATION_LIMIT, content: "혈뇨는 소변 알부민·단백을 높일 수 있음 — ACR 해석 제한, 확인 검사",
+         source: {id: KDIGO-CKD-2024, location: "Table 16 pdf 39", quote: "Increases albumin and protein in the urine"},
+         execution: {status: EXECUTABLE, rules: [L02], note: "같은 날(±24시간) 요 딥스틱 혈액 양성 → ACR 해석 제한 표시 + 확인 검사 고려(PP 1.3.1.3)"}}
+      - {id: CKD-K22, kind: SAFETY, relation: COMPLICATION_EVALUATION, content: "CKD 성인에서 혈청 중탄산 <18 mmol/l 등 산증 예방 위한 약물·식이 치료 고려",
+         source: {id: KDIGO-CKD-2024, location: "PP 3.10.1 pdf 45", quote: "bicarbonate <18 mmol/l in adults"},
+         execution: {status: EXECUTABLE, rules: [L03], note: "'고려' 권고(do:CONSIDER)만 — 투약 자동 결정 없음. 화학 검사 중탄산만(혈액가스 계산 total CO2 는 방법이 달라 제외)"}}
+      - {id: CKD-K23, kind: TEST_INTERPRETATION, relation: INTERPRETATION_LIMIT, content: "칼륨 측정 변동·혈장 대 혈청 차이·약물 영향 인지",
+         source: {id: KDIGO-CKD-2024, location: "PP 3.11.1.1 pdf 45", quote: "Be aware of the variability of potassium laboratory measurements"},
+         execution: {status: EXECUTABLE, rules: [], note: "검체 종류 보존·다른 검체 직접 비교 금지(해석 계층). 칼륨 임계 치료 규칙 없음"}}
+      - {id: CKD-K24, kind: DIAGNOSTIC_CRITERION, relation: DIAGNOSTIC_CRITERION, content: "지속 혈뇨(요 침사 이상)는 손상 표지(Table 1) — 원인 불특정",
+         source: {id: KDIGO-CKD-2024, location: "Table 1 pdf 22", quote: "Persistent hematuria"},
+         execution: {status: REGISTERED_ONLY, reason: "혈뇨는 비신장 원인(요로·월경 등)이 흔함 — 신장 기원 판정 입력(이형 적혈구·원주) 없음. 반복 양성은 보고 층 '추가 확인'만"}}
+    rules:
+      - {id: L01, kind: DEFEASIBLE, premises: [urine_protein_dipstick_positive], conclusion: "do:ORDER_TEST:quantify_acr_or_pcr", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-CKD-2024, location: "PP 1.3.1.2 pdf 39"}, k: {disease_id: MM:CKD, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: L02, kind: DEFEASIBLE, premises: [acr_interpretation_limited_hematuria], conclusion: "do:CONSIDER:repeat_acr_without_hematuria", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-CKD-2024, location: "Table 16 pdf 39; PP 1.3.1.3"}, k: {disease_id: MM:CKD, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: L03, kind: DEFEASIBLE, premises: ["state:MM:CKD_PRESENT", hco3_lt_18_mmol_l], conditions: [age_ge_18], conclusion: "do:CONSIDER:metabolic_acidosis_treatment_evaluation", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-CKD-2024, location: "PP 3.10.1 pdf 45"}, k: {disease_id: MM:CKD, clinical_purpose: TREATMENT_CONSIDERATION}}

@@ -1,0 +1,35 @@
+# 85회차 질환 쌍 구별 지식(지시 6·7절). 출처 원문(또는 출처 그림을 직접 읽은 내용)이 있는 것만. 확률·우도비 숫자를 만들지 않는다.
+# 두 종류를 구분한다:
+#   discriminators     — 방향이 출처로 확인된 구별(이 결과면 target 쪽, comparator 쪽이 아님 또는 배제). classify_pair 에서 VERIFIED_FAVORS_* → STRONG.
+#   differential_tools — 출처 지침이 '혼동 질환을 확인하는 수단'으로 명시한 검사·평가(결과 방향은 출처에 없음).
+#                        구별 강도는 올리지 않고, 비교 질환 판단을 해결하는 경우(resolves_alt)에만 '지침 명시 감별 확인 수단'으로 표시.
+# 필드: target · comparator · key(확인 정보 키) · match_keys · answers · direction · applicability · source{id, location, quote 또는 figure_read} · limits
+# 문헌 공출현·관계 미확인은 여기에 넣지 않는다. 출처가 없으면 항목을 만들지 않는다(임의 생성 금지).
+discriminators: []
+# 현재 확보 출처(로컬 원문 9종 + ESC HF 2021)에서 '이 결과면 A 이고 B 가 아님'을 명시한 질환 쌍 문장을 찾지 못함(검색 기록: docs/KNOWLEDGE85.md).
+# 배제(rule-out) 방향은 각 질환 지식 묶음의 기각 조합(refuting)으로 표현되며 classify_pair 에서 EXCLUDES_* 로 계산된다(예: 심부전 나트륨이뇨펩타이드 정상 — ESC HF 2021).
+differential_tools:
+  - target: MM:COPD_EXACERBATION
+    comparator: MM:HEART_FAILURE
+    keys: ["LAB:BNP", "LAB:NTPROBNP", "CODE:OBS:LVEF", "CODE:MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED", "CODE:MM:OBJECTIVE_CONGESTION"]
+    tools_ko: "흉부 X선·흉부 CT · NT-proBNP·BNP · 심장 초음파"
+    source: {id: B09-GOLD26, location: "Figure 4.3 Conditions that may mimic or worsen exacerbation-like symptoms (pocket guide p.44)", figure_read: "Heart failure — Chest X-ray or chest CT scan; NT pro-brain natriuretic peptide (NT proBNP) and BNP; Cardiac ultrasound"}
+    limits: "도구 목록 — 결과 방향(어느 질환 쪽인지)은 출처에 없음. 나트륨이뇨펩타이드는 COPD 에서도 상승 가능(ESC HF 2021 Table 7)."
+  - target: MM:COPD_EXACERBATION
+    comparator: MM:MYOCARDIAL_INFARCTION
+    keys: ["CODE:MM:NEW_ISCHAEMIC_ECG_CHANGES", "CODE:MM:NEW_PATHOLOGICAL_Q_WAVES", "LAB:TROPONIN_I_HS|TROPONIN_T_HS", "LAB:TROPONIN_I_HS", "LAB:TROPONIN_T_HS", "CODE:OBS:CTN_RISE_FALL"]
+    tools_ko: "심전도 · 트로포닌"
+    source: {id: B09-GOLD26, location: "Figure 4.3", figure_read: "Myocardial infarction and/or cardiac arrhythmias (atrial flutter/fibrillation) — Electrocardiography; Troponin"}
+    limits: "트로포닌 상승은 PE·심부전·CKD 에서도 가능(UDMI4·ESC PE 2019) — 결과 방향 미정"
+  - target: MM:COPD_EXACERBATION
+    comparator: MM:PE
+    keys: ["CODE:OBS:PE_CLINICAL_PROBABILITY", "CODE:OBS:DDIMER_INTERPRETATION", "CODE:OBS:CTPA_RESULT"]
+    tools_ko: "임상 확률 평가(객혈·심부정맥혈전·암·수술·골절 병력) · D-dimer · CT 폐동맥 조영술"
+    source: {id: B09-GOLD26, location: "Figure 4.3", figure_read: "Pulmonary embolism — Clinical probability assessment (hemoptysis, deep vein thrombosis, history of cancer, surgery, bone fracture); D-dimer; CT angiography for pulmonary embolism"}
+    limits: "D-dimer 양성은 감염·암 등에서도 상승(ESC PE 2019 §4.4) — 양성만으로 PE 쪽 아님"
+  - target: MM:COPD_EXACERBATION
+    comparator: MM:PNEUMONIA
+    keys: ["CODE:OBS:CHEST_IMAGING_PNEUMONIA"]
+    tools_ko: "미생물 검사 · 흉부 X선·CT · 폐 초음파"
+    source: {id: B09-GOLD26, location: "Figure 4.3", figure_read: "Pneumonia — Viral and bacterial microbiological assessment; Chest X-ray or chest CT scan; Lung ultrasound"}
+    limits: "폐렴과 COPD 악화는 공존 가능(지식 묶음 coexistence)"

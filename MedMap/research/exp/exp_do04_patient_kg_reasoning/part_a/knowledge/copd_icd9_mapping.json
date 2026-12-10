@@ -1,0 +1,3880 @@
+{
+ "schema": "part_a/copd_icd9_mapping/1.0",
+ "generated_at": "2026-11-25T10:39:43+0900",
+ "tool": "part_a/tools/build_copd_icd9_mapping.py",
+ "tool_sha256": "4dbd3e7e8a79f05f353934cd6d15973a8b251284604985f1de086723aeede950",
+ "rtf_helper_sha256": "48893b6d78c30d19e45f9efb30cdd16fd2555e7e4380567bf4c08023071ffbd4",
+ "inputs": {
+  "UMLS_MRCONSO": {
+   "path": "~/medmap/data/umls/2026AA/META/MRCONSO.RRF",
+   "sha256": "1bb9833e19a8d0f2c19bd7d63eca23480a4315c206f58d1ac0c71ba3f45de8b3",
+   "bytes": 2340511941
+  },
+  "SNOMED_CONCEPT": {
+   "path": "~/medmap/data/snomed/SnomedCT_InternationalRF2_PRODUCTION_20260901T120000Z/Snapshot/Terminology/sct2_Concept_Snapshot_INT_20260901.txt",
+   "sha256": "15742378c71f98eef0ad8f710a30e9f6ccb416f10afafebe345364011fcab496",
+   "bytes": 32243557
+  },
+  "SNOMED_RELATIONSHIP": {
+   "path": "~/medmap/data/snomed/SnomedCT_InternationalRF2_PRODUCTION_20260901T120000Z/Snapshot/Terminology/sct2_Relationship_Snapshot_INT_20260901.txt",
+   "sha256": "4300f954ed9b069beda699fb6b92da54c8bd3623d9adbe4b5936245216ab5758",
+   "bytes": 400381711
+  },
+  "HPO_OBO": {
+   "path": "~/medmap/data/hpo/hp.obo",
+   "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+   "bytes": 10863613
+  },
+  "R1_TERMINOLOGY_IDS": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do03a_r1/knowledge/copd_terminology_ids.json",
+   "sha256": "35356b97af6c2176547d768efbc91bce4be3322de3e6c752c2f58249299016c5",
+   "bytes": 12088
+  },
+  "CMS_GEM_2018": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/cms_gem_2018/2018-ICD-10-CM-General-Equivalence-Mappings.zip",
+   "sha256": "1c5e5f14026ace48437a0d1c485d282fb5d171c357c6ab4f7798fc0a1e3624a2",
+   "bytes": 1114989
+  },
+  "CMS_ICD9CM_V32": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/cms_icd9cm_v32_descriptions/ICD-9-CM-v32-master-descriptions.zip",
+   "sha256": "45a7d05ddcadf124af88375b64cdf068bb1e3f999ce7fdacb91f65f4e6d55f08",
+   "bytes": 1079497
+  },
+  "NCHS_ICD9CM_FY2012_TABULAR": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/nchs_icd9cm_fy2012_tabular/Dtab12.zip",
+   "sha256": "e163792f5b20b9df056635b572ec700b50e0084377d94d001f44833dea00e32a",
+   "bytes": 767778
+  },
+  "NCHS_ICD9CM_FY2012_INDEX": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/nchs_icd9cm_fy2012_index/Dindex12.zip",
+   "sha256": "70fae2776290f9e2c322f01f194f51a78825036c7bbbac4e5f4220b81fc1e461",
+   "bytes": 1154805
+  },
+  "NCHS_ICD10CM_FY2026": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/nchs_icd10cm_fy2026_tabular/icd10cm-table_and_index-2026.zip",
+   "sha256": "de80c60de23fef47105caffa7e7b3f72d813373c791794748e291b812eebd925",
+   "bytes": 18744973
+  },
+  "MONDO_OBO": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/mondo_obo/mondo.obo",
+   "sha256": "b5a3d848578694601dffb1c2866798d4f6f4b4a12c315030c4d4c62ffe4e7e22",
+   "bytes": 53442278
+  },
+  "DOID_OBO": {
+   "path": "~/medmap-worktrees/main-ai/exp/exp_do04_patient_kg_reasoning/part_a/downloads/doid_obo/doid.obo",
+   "sha256": "b208a1bc910ba681f32c1c602e2a2d8c7ae6029d2f311fc9669f3fae30f09bc6",
+   "bytes": 7313592
+  }
+ },
+ "license_note": "UMLS·SNOMED 용어 문자열 미기록(ID 만). ICD-9-CM·ICD-10-CM 제목·포함어는 미국 정부 공개 저작물. MONDO(CC BY 4.0)·DOID(CC0) 는 ID 만.",
+ "copd_target": {
+  "concept": "MM:COPD",
+  "snomed": "SNOMED_REDACTED",
+  "snomed_cuis": [
+   "CUI_REDACTED",
+   "CUI_REDACTED",
+   "CUI_REDACTED"
+  ],
+  "mondo": "MONDO:0005002",
+  "doid": "DOID:3083",
+  "mondo_icd9_xrefs": [
+   "ICD9:490-496 {source=\"EFO:0000341\"}",
+   "ICD9:496 {source=\"EFO:0000341\", source=\"MONDO:relatedTo\", source=\"MONDO:i2s\"}"
+  ],
+  "doid_icd9_xrefs": []
+ },
+ "chapter_row": {
+  "system": "ICD9CM",
+  "code": "490-496",
+  "official_title": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE AND ALLIED CONDITIONS (490-496)",
+  "relation_to_copd": "BROADER_THAN_COPD",
+  "needs_extra_condition": true,
+  "decision_reason": "장 제목. 천식(493)·기관지확장증(494)·외인성 알레르기 폐포염(495) 포함 — 장 소속만으로 COPD 라 하지 않음",
+  "evidence": [
+   {
+    "source": "NCHS ICD-9-CM Tabular List",
+    "version": "FY2012",
+    "id": "490-496",
+    "how_checked": "장 제목 원문"
+   },
+   {
+    "source": "MONDO",
+    "version": "releases/2026-11-03",
+    "id": "MONDO:0005002 xref ICD9:490-496",
+    "how_checked": "xref 원문(source=EFO) — 범위 xref"
+   }
+  ],
+  "map_variant_membership": {
+   "MAP-0": {
+    "projected": false
+   },
+   "MAP-1": {
+    "projected": false
+   },
+   "MAP-2": {
+    "projected": false
+   }
+  }
+ },
+ "phenotype_rows": [
+  {
+   "system": "HPO",
+   "code": "HP:0006510",
+   "exists_in_local_hpo": true,
+   "umls_cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": true,
+   "relation_to_copd": "RELATED_ONLY",
+   "record_kind": "COPD_RELATED_PHENOTYPE",
+   "needs_extra_condition": true,
+   "decision_reason": "표현형 체계 — CUI 가 같아도 질병 보유 기록으로 쓰지 않는다(02A RELATED 유지, RELATED→EXACT 금지)",
+   "map_variant_membership": {
+    "MAP-0": {
+     "projected": false
+    },
+    "MAP-1": {
+     "projected": false
+    },
+    "MAP-2": {
+     "projected": false
+    }
+   }
+  }
+ ],
+ "relation_vocabulary": [
+  "EXACT",
+  "SUBTYPE_OF_COPD",
+  "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+  "BROADER_THAN_COPD",
+  "RELATED_ONLY",
+  "UNVERIFIED"
+ ],
+ "map1_projecting_relations": [
+  "EXACT",
+  "SUBTYPE_OF_COPD",
+  "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+ ],
+ "map1_rule": "relation ∈ {EXACT, SUBTYPE_OF_COPD, CODE_INCLUDES_COPD_AS_INDEX_TERM} 이고 needs_extra_condition=False 일 때만 MM:COPD 로 투영",
+ "rows": [
+  {
+   "system": "ICD9CM",
+   "code": "491",
+   "code_nodot": "491",
+   "official_title": "Chronic bronchitis",
+   "official_title_source": "NCHS ICD-9-CM FY2012 Tabular 머리 줄",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": true,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R6: 공식 자료(ICD-10-CM J44 Excludes2·GEM·ICD-9-CM Excludes)가 COPD 와 구분",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "해당 없음(COPD 아님을 공식 자료가 직접 구분)",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44",
+     "quote": "chronic bronchitis NOS (J42)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0003781 xref ICD9:491",
+     "xref_sources": [
+      "DOID:6132"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0005607 xref ICD9:491",
+     "xref_sources": [
+      "EFO:0006505"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:6132 xref ICD9CM:491",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/HT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Chronic bronchitis",
+    "inclusion_and_notes": [
+     "Excludes:\tchronic obstructive asthma (493.2)"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.0",
+   "code_nodot": "4910",
+   "official_title": "Simple chronic bronchitis",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R6: 공식 자료(ICD-10-CM J44 Excludes2·GEM·ICD-9-CM Excludes)가 COPD 와 구분",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "해당 없음(COPD 아님을 공식 자료가 직접 구분)",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44",
+     "quote": "chronic simple and mucopurulent bronchitis (J41.-)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "491.0",
+     "quote": "J410",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J410[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Simple chronic bronchitis",
+    "inclusion_and_notes": [
+     "Catarrhal bronchitis, chronic",
+     "Smokers' cough"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J410",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J410"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.1",
+   "code_nodot": "4911",
+   "official_title": "Mucopurulent chronic bronchitis",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R6: 공식 자료(ICD-10-CM J44 Excludes2·GEM·ICD-9-CM Excludes)가 COPD 와 구분",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "해당 없음(COPD 아님을 공식 자료가 직접 구분)",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44",
+     "quote": "chronic simple and mucopurulent bronchitis (J41.-)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "491.1",
+     "quote": "J411",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J411[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Mucopurulent chronic bronchitis",
+    "inclusion_and_notes": [
+     "Bronchitis (chronic) (recurrent):",
+     "fetid",
+     "mucopurulent",
+     "purulent"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J411",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J411"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.2",
+   "code_nodot": "4912",
+   "official_title": "Obstructive chronic bronchitis",
+   "official_title_source": "NCHS ICD-9-CM FY2012 Tabular 머리 줄",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": true,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "OBSTRUCTIVE_CHRONIC_BRONCHITIS(머리 코드)",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "bronchitis (491.20-491.22)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/HT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Obstructive chronic bronchitis",
+    "inclusion_and_notes": [
+     "Bronchitis:",
+     "emphysematous",
+     "obstructive (chronic) (diffuse)",
+     "Bronchitis with:",
+     "chronic airway obstruction",
+     "emphysema",
+     "Excludes:\tasthmatic bronchitis (acute) (NOS) 493.9",
+     "chronic obstructive asthma 493.2"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.20",
+   "code_nodot": "49120",
+   "official_title": "Obstructive chronic bronchitis without exacerbation",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "OBSTRUCTIVE_CHRONIC_BRONCHITIS",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "bronchitis (491.20-491.22)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "with emphysema (491.20-491.22)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "bronchitis (chronic) 491.20",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J449[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Without exacerbation",
+    "inclusion_and_notes": [
+     "Emphysema with chronic bronchitis"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J449",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J449"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.21",
+   "code_nodot": "49121",
+   "official_title": "Obstructive chronic bronchitis with (acute) exacerbation",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R2a: ICD-9-CM 공식 포함어·색인이 COPD 자체(유형 미지정 또는 악화·비대상성 상태, 다른 질병 수식 없음)를 이 코드로 보냄",
+   "copd_type": "OBSTRUCTIVE_CHRONIC_BRONCHITIS_WITH_EXACERBATION(공식 포함어: COPD 급성 악화·비대상성 COPD)",
+   "needs_extra_condition": false,
+   "extra_condition": null,
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": true,
+    "exacerbation_temporal_rule": "판단 시점 이전 기록이면 PAST_EXACERBATION_RECORD(과거 악화 기록). 현재 악화 가설(CURRENT_EXACERBATION_HYPOTHESIS)로 쓰지 않는다"
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "491.21",
+     "quote": "Acute exacerbation of chronic obstructive pulmonary disease [COPD]",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "491.21",
+     "quote": "Decompensated chronic obstructive pulmonary disease [COPD]",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "decompensated (491.21)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "exacerbation NEC 491.21",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "decompensated 491.21",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J441[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "With (acute) exacerbation",
+    "inclusion_and_notes": [
+     "Acute exacerbation of chronic obstructive pulmonary disease [COPD]",
+     "Decompensated chronic obstructive pulmonary disease [COPD]",
+     "Decompensated chronic obstructive pulmonary disease [COPD] with exacerbation",
+     "Excludes:\tchronic obstructive asthma with acute exacerbation 493.22"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J441",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J441"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": true,
+     "target": "MM:COPD",
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.22",
+   "code_nodot": "49122",
+   "official_title": "Obstructive chronic bronchitis with acute bronchitis",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "OBSTRUCTIVE_CHRONIC_BRONCHITIS_WITH_ACUTE_BRONCHITIS",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "bronchitis (491.20-491.22)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "acute bronchitis 491.22",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J440[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": []
+   },
+   "official_text": {
+    "header": "With acute bronchitis",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J440",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J440"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.8",
+   "code_nodot": "4918",
+   "official_title": "Other chronic bronchitis",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R6: 공식 자료(ICD-10-CM J44 Excludes2·GEM·ICD-9-CM Excludes)가 COPD 와 구분",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "해당 없음(COPD 아님을 공식 자료가 직접 구분)",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44",
+     "quote": "chronic tracheobronchitis (J42)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "491.8",
+     "quote": "J418",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J418[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0005607 xref ICD9:491.8",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0011490 xref ICD9:491.8",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0015265 xref ICD9:491.8",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Other chronic bronchitis",
+    "inclusion_and_notes": [
+     "Chronic:",
+     "tracheitis",
+     "tracheobronchitis"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J418",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J418"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "491.9",
+   "code_nodot": "4919",
+   "official_title": "Unspecified chronic bronchitis",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R6: 공식 자료(ICD-10-CM J44 Excludes2·GEM·ICD-9-CM Excludes)가 COPD 와 구분",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "해당 없음(COPD 아님을 공식 자료가 직접 구분)",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44",
+     "quote": "chronic bronchitis NOS (J42)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "491.9",
+     "quote": "J42",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J42[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0005607 xref ICD9:491.9",
+     "xref_sources": [
+      "MONDO:equivalentTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Unspecified chronic bronchitis",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J42",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J42"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "492",
+   "code_nodot": "492",
+   "official_title": "Emphysema",
+   "official_title_source": "NCHS ICD-9-CM FY2012 Tabular 머리 줄",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": true,
+   "relation_to_copd": "SUBTYPE_OF_COPD",
+   "decision_reason": "R3: 코드 HT CUI → SNOMED IS_A 경로로 COPD 하위. 단 ICD-9-CM 은 'COPD specified as X' 목적지로만 둠",
+   "copd_type": "EMPHYSEMA(머리 코드)",
+   "needs_extra_condition": true,
+   "extra_condition": "머리 코드(하위 코드마다 의미가 다름) — 이 코드 자체로 투영하지 않음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "emphysema (492.0-492.8)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(OWN_PT_HT) → SNOMED 87433001 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0004849 xref ICD9:492",
+     "xref_sources": [
+      "EFO:0000464"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/HT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Emphysema",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "SUBTYPE_OF_COPD"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "492.0",
+   "code_nodot": "4920",
+   "official_title": "Emphysematous bleb",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "EMPHYSEMATOUS_BLEB",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "emphysema (492.0-492.8)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "16003001>195957006>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(ENTRY_TERM) → SNOMED 16003001 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "23958009>16003001>195957006>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(ENTRY_TERM) → SNOMED 23958009 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J439[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "16003001",
+       "195957006",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "23958009",
+       "16003001",
+       "195957006",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Emphysematous bleb",
+    "inclusion_and_notes": [
+     "Giant bullous emphysema",
+     "Ruptured emphysematous bleb",
+     "Tension pneumatocele",
+     "Vanishing lung"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J439",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J439"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "492.8",
+   "code_nodot": "4928",
+   "official_title": "Other emphysema",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "OTHER_EMPHYSEMA",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "emphysema (492.0-492.8)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "emphysema NEC 492.8",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "68328006>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(ENTRY_TERM) → SNOMED 68328006 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "16846004>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(ENTRY_TERM) → SNOMED 16846004 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "4981000>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(ENTRY_TERM) → SNOMED 4981000 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J439[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0004849 xref ICD9:492.8",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s",
+      "DOID:9675"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:9675 xref ICD9CM:492.8",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "68328006",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "16846004",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "4981000",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Other emphysema",
+    "inclusion_and_notes": [
+     "Emphysema (lung or pulmonary):",
+     "NOS",
+     "centriacinar",
+     "centrilobular",
+     "obstructive",
+     "panacinar",
+     "panlobular",
+     "unilateral",
+     "vesicular",
+     "MacLeod's syndrome",
+     "Swyer-James syndrome",
+     "Unilateral hyperlucent lung",
+     "Excludes:\temphysema:",
+     "with chronic bronchitis (491.20-491.22)",
+     "compensatory (518.2)",
+     "due to fumes and vapors (506.4)",
+     "interstitial (518.1)",
+     "newborn (770.2)",
+     "mediastinal (518.1)",
+     "surgical (subcutaneous) (998.81)",
+     "traumatic (958.7)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J439",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J430",
+    "J431",
+    "J432",
+    "J438",
+    "J439"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "493.2",
+   "code_nodot": "4932",
+   "official_title": "Chronic obstructive asthma",
+   "official_title_source": "NCHS ICD-9-CM FY2012 Tabular 머리 줄",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": true,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "CHRONIC_OBSTRUCTIVE_ASTHMA(머리 코드)",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "asthma (493.2)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "493.2",
+     "quote": "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "asthma (chronic) (obstructive) 493.2",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/HT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Chronic obstructive asthma",
+    "inclusion_and_notes": [
+     "[0-2]",
+     "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "Chronic asthmatic bronchitis",
+     "Excludes:\tacute bronchitis (466.0)",
+     "chronic obstructive bronchitis (491.20-491.22)"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "493.20",
+   "code_nodot": "49320",
+   "official_title": "Chronic obstructive asthma, unspecified",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "CHRONIC_OBSTRUCTIVE_ASTHMA",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "asthma (493.2)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "493.2",
+     "quote": "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "asthma (chronic) (obstructive) 493.2",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J449[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": []
+   },
+   "official_text": {
+    "header": "Chronic obstructive asthma",
+    "inclusion_and_notes": [
+     "[0-2]",
+     "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "Chronic asthmatic bronchitis",
+     "Excludes:\tacute bronchitis (466.0)",
+     "chronic obstructive bronchitis (491.20-491.22)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J449",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J449"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "493.21",
+   "code_nodot": "49321",
+   "official_title": "Chronic obstructive asthma with status asthmaticus",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "CHRONIC_OBSTRUCTIVE_ASTHMA_WITH_STATUS_ASTHMATICUS",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "asthma (493.2)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "493.2",
+     "quote": "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "asthma (chronic) (obstructive) 493.2",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J440[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": []
+   },
+   "official_text": {
+    "header": "Chronic obstructive asthma",
+    "inclusion_and_notes": [
+     "[0-2]",
+     "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "Chronic asthmatic bronchitis",
+     "Excludes:\tacute bronchitis (466.0)",
+     "chronic obstructive bronchitis (491.20-491.22)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J440",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J440"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "493.22",
+   "code_nodot": "49322",
+   "official_title": "Chronic obstructive asthma with (acute) exacerbation",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "CHRONIC_OBSTRUCTIVE_ASTHMA_WITH_EXACERBATION",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": true,
+    "exacerbation_temporal_rule": "판단 시점 이전 기록이면 PAST_EXACERBATION_RECORD(과거 악화 기록). 현재 악화 가설(CURRENT_EXACERBATION_HYPOTHESIS)로 쓰지 않는다"
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "asthma (493.2)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "493.2",
+     "quote": "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "asthma (chronic) (obstructive) 493.2",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J441[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": []
+   },
+   "official_text": {
+    "header": "Chronic obstructive asthma",
+    "inclusion_and_notes": [
+     "[0-2]",
+     "Asthma with chronic obstructive pulmonary disease [COPD]",
+     "Chronic asthmatic bronchitis",
+     "Excludes:\tacute bronchitis (466.0)",
+     "chronic obstructive bronchitis (491.20-491.22)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J441",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J441"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "494",
+   "code_nodot": "494",
+   "official_title": "Bronchiectasis",
+   "official_title_source": "NCHS ICD-9-CM FY2012 Tabular 머리 줄",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": true,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "BRONCHIECTASIS(머리 코드)",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "bronchiectasis (494.0-494.1)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0004822 xref ICD9:494",
+     "xref_sources": [
+      "MONDO:equivalentTo",
+      "MONDO:i2s",
+      "DOID:9563"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:9563 xref ICD9CM:494",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/HT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Bronchiectasis",
+    "inclusion_and_notes": [
+     "Bronchiectasis (fusiform) (postinfectious) (recurrent)",
+     "Bronchiolectasis",
+     "Excludes:\tcongenital (748.61)",
+     "tuberculous bronchiectasis (current disease) (011.5)"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "494.0",
+   "code_nodot": "4940",
+   "official_title": "Bronchiectasis without acute exacerbation",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "BRONCHIECTASIS",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "bronchiectasis (494.0-494.1)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "bronchiectasis 494.0",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J479[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": []
+   },
+   "official_text": {
+    "header": "Bronchiectasis without acute exacerbation",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J479",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J479"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "494.1",
+   "code_nodot": "4941",
+   "official_title": "Bronchiectasis with acute exacerbation",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R4: ICD-9-CM 496 Excludes·Index 의 'COPD specified (as)(with) X' 목적지. 코드만으로 COPD 동반과 X 단독을 구분할 수 없음",
+   "copd_type": "BRONCHIECTASIS_WITH_EXACERBATION",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록(동반 질병 X 와 함께) 또는 전문가 판정 — 이 코드는 X 단독(COPD 언급 없음)도 포함",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": true,
+    "exacerbation_temporal_rule": "판단 시점 이전 기록이면 PAST_EXACERBATION_RECORD(과거 악화 기록). 현재 악화 가설(CURRENT_EXACERBATION_HYPOTHESIS)로 쓰지 않는다"
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "bronchiectasis (494.0-494.1)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "with acute exacerbation 494.1",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J471[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Bronchiectasis with acute exacerbation",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J471",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J470",
+    "J471"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "496",
+   "code_nodot": "496",
+   "official_title": "Chronic airway obstruction, not elsewhere classified",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "CODE_INCLUDES_COPD_AS_INDEX_TERM",
+   "decision_reason": "R2a: ICD-9-CM 공식 포함어·색인이 COPD 자체(유형 미지정 또는 악화·비대상성 상태, 다른 질병 수식 없음)를 이 코드로 보냄",
+   "copd_type": "COPD_UNSPECIFIED",
+   "needs_extra_condition": false,
+   "extra_condition": null,
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "496",
+     "quote": "obstructive pulmonary disease [COPD] NOS",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "NCHS ICD-9-CM Index to Diseases",
+     "version": "FY2012(Dindex12) — 'Disease, diseased' 주 항목 lung 하위 COPD 블록",
+     "id": "COPD",
+     "quote": "obstructive (chronic) (COPD) 496",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "UMLS Metathesaurus (MTHICD9 entry term)",
+     "version": "MTHICD9_2014",
+     "id": "CUI_REDACTED",
+     "how_checked": "MRCONSO: 이 코드의 entry term CUI = SNOMED 13645005 의 CUI(ID 비교, 문자열 미기록)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J449[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0005002 xref ICD9:496",
+     "xref_sources": [
+      "EFO:0000341",
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [
+     "CUI_REDACTED"
+    ],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Chronic airway obstruction, not elsewhere classified",
+    "inclusion_and_notes": [
+     "Chronic:",
+     "nonspecific lung disease",
+     "obstructive lung disease",
+     "obstructive pulmonary disease [COPD] NOS",
+     "Note:\tThis code is not to be used with any code from categories 491-493",
+     "Excludes:\tchronic obstructive lung disease [COPD] specified (as) (with):",
+     "allergic alveolitis (495.0-495.9)",
+     "asthma (493.2)",
+     "bronchiectasis (494.0-494.1)",
+     "bronchitis (491.20-491.22)",
+     "with emphysema (491.20-491.22)",
+     "decompensated (491.21)",
+     "emphysema (492.0-492.8)",
+     "PNEUMOCONIOSES AND OTHER LUNG DISEASES DUE TO EXTERNAL AGENTS (500-508)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J449",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J449"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": true,
+     "target": "MM:COPD",
+     "relation": "CODE_INCLUDES_COPD_AS_INDEX_TERM"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "518.1",
+   "code_nodot": "5181",
+   "official_title": "Interstitial emphysema",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R5: SNOMED IS_A 상 COPD 하위이나 ICD-9-CM 은 이 코드를 COPD 장(490-496) 밖에 두고 COPD 목적지로 쓰지 않음(출처 불일치 → 투영 안 함)",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "출처 불일치 — 전문가 확인",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "492.8",
+     "quote": "interstitial (518.1)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "77690003>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(OWN_PT_HT) → SNOMED 77690003 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J982[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0000923 xref ICD9:518.1",
+     "xref_sources": [
+      "DOID:10030"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:10030 xref ICD9CM:518.1",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "77690003",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Interstitial emphysema",
+    "inclusion_and_notes": [
+     "Mediastinal emphysema",
+     "Excludes:\tsurgical (subcutaneous) emphysema (998.81)",
+     "that in fetus or newborn (770.2)",
+     "traumatic emphysema (958.7)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J982",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J982"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "518.2",
+   "code_nodot": "5182",
+   "official_title": "Compensatory emphysema",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "RELATED_ONLY",
+   "decision_reason": "R5: SNOMED IS_A 상 COPD 하위이나 ICD-9-CM 은 이 코드를 COPD 장(490-496) 밖에 두고 COPD 목적지로 쓰지 않음(출처 불일치 → 투영 안 함)",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "출처 불일치 — 전문가 확인",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-9-CM Tabular List",
+     "version": "FY2012(최종 정기 개정, Dtab12)",
+     "id": "492.8",
+     "quote": "compensatory (518.2)",
+     "how_checked": "공개 원문에서 공백 무시 문자열 일치 확인(빌드 스크립트 자동 검증)"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "33325001>87433001>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(OWN_PT_HT) → SNOMED 33325001 → 활성 IS_A(116680003) 경로(ID)"
+    },
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J983[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0000924 xref ICD9:518.2",
+     "xref_sources": [
+      "MONDO:equivalentTo",
+      "MONDO:i2s",
+      "DOID:10031"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:10031 xref ICD9CM:518.2",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "33325001",
+       "87433001",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Compensatory emphysema",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J983",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J983"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "RELATED_ONLY"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "518.81",
+   "code_nodot": "51881",
+   "official_title": "Acute respiratory failure",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "UNVERIFIED",
+   "decision_reason": "R7: COPD 와의 관계를 보여 주는 공식·로컬 근거를 찾지 못함(대조군)",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 관계 근거 없음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J9600[10000],J9690[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0001208 xref ICD9:518.81",
+     "xref_sources": [
+      "MONDO:equivalentTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:11162 xref ICD9CM:518.81",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Acute respiratory failure",
+    "inclusion_and_notes": [
+     "Respiratory failure NOS",
+     "Excludes:\tacute and chronic respiratory failure (518.84)",
+     "acute respiratory distress (518.82)",
+     "acute respiratory failure following trauma and surgery (518.51)",
+     "chronic respiratory failure (518.83)",
+     "respiratory arrest (799.1)",
+     "respiratory failure, newborn (770.84)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J9600",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    },
+    {
+     "icd10cm": "J9690",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J9600",
+    "J9601",
+    "J9602",
+    "J9690",
+    "J9691",
+    "J9692"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "UNVERIFIED"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "518.83",
+   "code_nodot": "51883",
+   "official_title": "Chronic respiratory failure",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "UNVERIFIED",
+   "decision_reason": "R7: COPD 와의 관계를 보여 주는 공식·로컬 근거를 찾지 못함(대조군)",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 관계 근거 없음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J9610[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0021113 xref ICD9:518.83",
+     "xref_sources": [
+      "MONDO:equivalentTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Chronic respiratory failure",
+    "inclusion_and_notes": []
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J9610",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J9610",
+    "J9611",
+    "J9612"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "UNVERIFIED"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "518.84",
+   "code_nodot": "51884",
+   "official_title": "Acute and chronic respiratory failure",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "UNVERIFIED",
+   "decision_reason": "R7: COPD 와의 관계를 보여 주는 공식·로컬 근거를 찾지 못함(대조군)",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 관계 근거 없음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J9620[10000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Acute and chronic respiratory failure",
+    "inclusion_and_notes": [
+     "Acute on chronic respiratory failure",
+     "Excludes:\tacute and chronic respiratory failure following trauma or surgery (518.53)"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J9620",
+     "flags_raw": "10000",
+     "approximate": true,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J9620",
+    "J9621",
+    "J9622"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "UNVERIFIED"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD9CM",
+   "code": "518.89",
+   "code_nodot": "51889",
+   "official_title": "Other diseases of lung, not elsewhere classified",
+   "official_title_source": "CMS ICD-9-CM v32 long description",
+   "code_system_version": "ICD-9-CM (CMS v32 = FY2015 코드 집합; Tabular FY2012)",
+   "is_header_code": false,
+   "relation_to_copd": "UNVERIFIED",
+   "decision_reason": "R7: COPD 와의 관계를 보여 주는 공식·로컬 근거를 찾지 못함(대조군)",
+   "copd_type": null,
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 관계 근거 없음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "CMS GEM ICD-9-CM→ICD-10-CM",
+     "version": "2018",
+     "id": "J984[00000]",
+     "how_checked": "2018_I9gem.txt 원문 행(플래그 그대로). 여러 단계 연결이므로 투영 근거로 쓰지 않음"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0002037 xref ICD9:518.89",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0005275 xref ICD9:518.89",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0006277 xref ICD9:518.89",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0006933 xref ICD9:518.89",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    },
+    {
+     "source": "MONDO",
+     "version": "releases/2026-11-03",
+     "id": "MONDO:0020554 xref ICD9:518.89",
+     "xref_sources": [
+      "MONDO:relatedTo",
+      "MONDO:i2s"
+     ],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD9CM/AB",
+     "ICD9CM/PT",
+     "MTHICD9/ET"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     },
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "header": "Other diseases of lung, not elsewhere classified",
+    "inclusion_and_notes": [
+     "Broncholithiasis",
+     "Calcification of lung",
+     "Lung disease NOS",
+     "Pulmolithiasis"
+    ]
+   },
+   "gem_forward": [
+    {
+     "icd10cm": "J984",
+     "flags_raw": "00000",
+     "approximate": false,
+     "no_map": false,
+     "combination": false,
+     "scenario": 0,
+     "choice_list": 0
+    }
+   ],
+   "gem_backward_targets": [
+    "J984"
+   ],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": false,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "UNVERIFIED"
+    },
+    "MAP-2": {
+     "projected": false,
+     "target": null,
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44",
+   "code_nodot": "J44",
+   "official_title": "Other chronic obstructive pulmonary disease",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": true,
+   "relation_to_copd": "SUBTYPE_OF_COPD",
+   "decision_reason": "R2b: ICD-10-CM 2026 공식 제목이 COPD 를 직접 명시(기타·명시된 COPD) — 공식 분류상 COPD 의 한 형태",
+   "copd_type": "OTHER_COPD(범주)",
+   "needs_extra_condition": true,
+   "extra_condition": "머리 코드(하위 코드마다 의미가 다름) — 이 코드 자체로 투영하지 않음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44",
+     "quote": "Other chronic obstructive pulmonary disease",
+     "how_checked": "공식 XML 의 desc 원문"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/ET",
+     "ICD10CM/HT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "title": "Other chronic obstructive pulmonary disease",
+    "inclusionTerm": [],
+    "includes": [
+     "asthma with chronic obstructive pulmonary disease",
+     "chronic asthmatic (obstructive) bronchitis",
+     "chronic bronchitis with airway obstruction",
+     "chronic bronchitis with emphysema",
+     "chronic emphysematous bronchitis",
+     "chronic obstructive asthma",
+     "chronic obstructive bronchitis",
+     "chronic obstructive tracheobronchitis"
+    ],
+    "excludes1": [],
+    "excludes2": [
+     "bronchiectasis (J47.-)",
+     "chronic bronchitis NOS (J42)",
+     "chronic simple and mucopurulent bronchitis (J41.-)",
+     "chronic tracheitis (J42)",
+     "chronic tracheobronchitis (J42)",
+     "emphysema without chronic bronchitis (J43.-)"
+    ],
+    "codeAlso": [
+     "type of asthma, if applicable (J45.-)"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "SUBTYPE_OF_COPD"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44.0",
+   "code_nodot": "J440",
+   "official_title": "Chronic obstructive pulmonary disease with (acute) lower respiratory infection",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": false,
+   "relation_to_copd": "SUBTYPE_OF_COPD",
+   "decision_reason": "R3: 코드 PT CUI → 활성 SNOMED 개념이 13645005 로 가는 활성 IS_A 경로 보유",
+   "copd_type": "COPD_WITH_ACUTE_LOWER_RESPIRATORY_INFECTION",
+   "needs_extra_condition": false,
+   "extra_condition": null,
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44.0",
+     "quote": "Chronic obstructive pulmonary disease with (acute) lower respiratory infection",
+     "how_checked": "공식 XML 의 desc 원문"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "196001008>195951007>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(OWN_PT_HT) → SNOMED 196001008 → 활성 IS_A(116680003) 경로(ID)"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "196001008",
+       "195951007",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "title": "Chronic obstructive pulmonary disease with (acute) lower respiratory infection",
+    "inclusionTerm": [],
+    "includes": [],
+    "excludes1": [],
+    "excludes2": [],
+    "codeAlso": [
+     "to identify the infection"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": true,
+     "target": "MM:COPD",
+     "relation": "SUBTYPE_OF_COPD"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44.1",
+   "code_nodot": "J441",
+   "official_title": "Chronic obstructive pulmonary disease with (acute) exacerbation",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": false,
+   "relation_to_copd": "SUBTYPE_OF_COPD",
+   "decision_reason": "R3: 코드 PT CUI → 활성 SNOMED 개념이 13645005 로 가는 활성 IS_A 경로 보유",
+   "copd_type": "COPD_WITH_EXACERBATION",
+   "needs_extra_condition": false,
+   "extra_condition": null,
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": true,
+    "exacerbation_temporal_rule": "판단 시점 이전 기록이면 PAST_EXACERBATION_RECORD(과거 악화 기록). 현재 악화 가설(CURRENT_EXACERBATION_HYPOTHESIS)로 쓰지 않는다"
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44.1",
+     "quote": "Chronic obstructive pulmonary disease with (acute) exacerbation",
+     "how_checked": "공식 XML 의 desc 원문"
+    },
+    {
+     "source": "SNOMED CT International",
+     "version": "RF2 20260901 Snapshot",
+     "id": "195951007>13645005",
+     "how_checked": "UMLS CUI CUI_REDACTED(OWN_PT_HT) → SNOMED 195951007 → 활성 IS_A(116680003) 경로(ID)"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/ET",
+     "ICD10CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "195951007",
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "title": "Chronic obstructive pulmonary disease with (acute) exacerbation",
+    "inclusionTerm": [
+     "Decompensated COPD",
+     "Decompensated COPD with (acute) exacerbation"
+    ],
+    "includes": [],
+    "excludes1": [],
+    "excludes2": [
+     "chronic obstructive pulmonary disease [COPD] with acute bronchitis (J44.0)",
+     "lung diseases due to external agents (J60-J70)"
+    ],
+    "codeAlso": []
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": true,
+     "target": "MM:COPD",
+     "relation": "SUBTYPE_OF_COPD"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44.8",
+   "code_nodot": "J448",
+   "official_title": "Other specified chronic obstructive pulmonary disease",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": true,
+   "relation_to_copd": "SUBTYPE_OF_COPD",
+   "decision_reason": "R2b: ICD-10-CM 2026 공식 제목이 COPD 를 직접 명시(기타·명시된 COPD) — 공식 분류상 COPD 의 한 형태",
+   "copd_type": "OTHER_SPECIFIED_COPD(머리 코드)",
+   "needs_extra_condition": true,
+   "extra_condition": "머리 코드(하위 코드마다 의미가 다름) — 이 코드 자체로 투영하지 않음",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44.8",
+     "quote": "Other specified chronic obstructive pulmonary disease",
+     "how_checked": "공식 XML 의 desc 원문"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/HT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": []
+   },
+   "official_text": {
+    "title": "Other specified chronic obstructive pulmonary disease",
+    "inclusionTerm": [],
+    "includes": [],
+    "excludes1": [],
+    "excludes2": [],
+    "codeAlso": []
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "SUBTYPE_OF_COPD"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44.81",
+   "code_nodot": "J4481",
+   "official_title": "Bronchiolitis obliterans and bronchiolitis obliterans syndrome",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": false,
+   "relation_to_copd": "UNVERIFIED",
+   "decision_reason": "R7: 공식 제목이 COPD 를 명시하지 않고(J44.8 하위 분류일 뿐) SNOMED 연결 개념이 13645005 하위가 아님",
+   "copd_type": "BRONCHIOLITIS_OBLITERANS",
+   "needs_extra_condition": true,
+   "extra_condition": "COPD 명시 기록 또는 전문가 확인",
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44.81",
+     "quote": "Bronchiolitis obliterans and bronchiolitis obliterans syndrome",
+     "how_checked": "공식 XML 의 desc 원문"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:2799 xref ICD10CM:J44.81",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=False"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/ET",
+     "ICD10CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "title": "Bronchiolitis obliterans and bronchiolitis obliterans syndrome",
+    "inclusionTerm": [
+     "Obliterative bronchiolitis"
+    ],
+    "includes": [],
+    "excludes1": [],
+    "excludes2": [],
+    "codeAlso": [
+     ", if applicable, associated conditions, such as:",
+     "chronic graft-versus-host disease (D89.811)",
+     "chronic lung allograft dysfunction (J4A.-)",
+     "chronic respiratory conditions due to chemicals, gases, fumes and vapors (J68.4)"
+    ]
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": false,
+     "target": null,
+     "relation": "UNVERIFIED"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44.89",
+   "code_nodot": "J4489",
+   "official_title": "Other specified chronic obstructive pulmonary disease",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": false,
+   "relation_to_copd": "SUBTYPE_OF_COPD",
+   "decision_reason": "R2b: ICD-10-CM 2026 공식 제목이 COPD 를 직접 명시(기타·명시된 COPD) — 공식 분류상 COPD 의 한 형태",
+   "copd_type": "OTHER_SPECIFIED_COPD",
+   "needs_extra_condition": false,
+   "extra_condition": null,
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44.89",
+     "quote": "Other specified chronic obstructive pulmonary disease",
+     "how_checked": "공식 XML 의 desc 원문"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/ET",
+     "ICD10CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "own_cui_is_copd_cui": false,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "ENTRY_TERM",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": null,
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "title": "Other specified chronic obstructive pulmonary disease",
+    "inclusionTerm": [
+     "Chronic asthmatic (obstructive) bronchitis",
+     "Chronic emphysematous bronchitis"
+    ],
+    "includes": [],
+    "excludes1": [],
+    "excludes2": [],
+    "codeAlso": []
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": true,
+     "target": "MM:COPD",
+     "relation": "SUBTYPE_OF_COPD"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  },
+  {
+   "system": "ICD10CM",
+   "code": "J44.9",
+   "code_nodot": "J449",
+   "official_title": "Chronic obstructive pulmonary disease, unspecified",
+   "official_title_source": "NCHS ICD-10-CM FY2026 Tabular",
+   "code_system_version": "ICD-10-CM FY2026",
+   "is_header_code": false,
+   "relation_to_copd": "EXACT",
+   "decision_reason": "R1: 코드 PT CUI = SNOMED 13645005 CUI(UMLS 동일 개념)",
+   "copd_type": "COPD_UNSPECIFIED",
+   "needs_extra_condition": false,
+   "extra_condition": null,
+   "record_semantics": {
+    "code_record_kind": "DIAGNOSIS_CODE_RECORD(청구·진단 코드 기록 — 임상 확진·의사 의심과 다름)",
+    "exacerbation_in_code": false,
+    "exacerbation_temporal_rule": null
+   },
+   "evidence": [
+    {
+     "source": "NCHS ICD-10-CM Tabular",
+     "version": "FY2026",
+     "id": "J44.9",
+     "quote": "Chronic obstructive pulmonary disease, unspecified",
+     "how_checked": "공식 XML 의 desc 원문"
+    },
+    {
+     "source": "UMLS Metathesaurus",
+     "version": "2026AA",
+     "id": "CUI_REDACTED",
+     "how_checked": "MRCONSO: 코드 PT CUI = SNOMED 13645005 의 CUI(ID 비교)"
+    },
+    {
+     "source": "Disease Ontology",
+     "version": "releases/2026-10-29/doid.obo",
+     "id": "DOID:3083 xref ICD10CM:J44.9",
+     "xref_sources": [],
+     "how_checked": "OBO xref 원문 + is_a 상위 추적: COPD 하위=True"
+    }
+   ],
+   "umls_facts": {
+    "sab_tty": [
+     "ICD10CM/AB",
+     "ICD10CM/ET",
+     "ICD10CM/PT"
+    ],
+    "own_cuis": [
+     "CUI_REDACTED"
+    ],
+    "entry_term_cuis": [],
+    "own_cui_is_copd_cui": true,
+    "entry_term_cui_is_copd_cui": [],
+    "snomed_links": [
+     {
+      "role": "OWN_PT_HT",
+      "cui": "CUI_REDACTED",
+      "snomed": "SNOMED_REDACTED",
+      "snomed_active": true,
+      "path_to_copd": [
+       "13645005"
+      ],
+      "snomed_is_ancestor_of_copd": false
+     }
+    ]
+   },
+   "official_text": {
+    "title": "Chronic obstructive pulmonary disease, unspecified",
+    "inclusionTerm": [
+     "Chronic obstructive airway disease NOS",
+     "Chronic obstructive lung disease NOS"
+    ],
+    "includes": [],
+    "excludes1": [],
+    "excludes2": [
+     "lung diseases due to external agents (J60-J70)"
+    ],
+    "codeAlso": []
+   },
+   "gem_forward": [],
+   "gem_backward_targets": [],
+   "map_variant_membership": {
+    "MAP-0": {
+     "in_r1_table": true,
+     "note": "copd_map.project() 가 R1 StandardMappingTable(LOCAL_TERM_CONFIRMED)로 계산(이 값은 참고용 스냅숏 아님)"
+    },
+    "MAP-1": {
+     "projected": true,
+     "target": "MM:COPD",
+     "relation": "EXACT"
+    },
+    "MAP-2": {
+     "projected": true,
+     "target": "MM:COPD",
+     "sensitivity_only": true,
+     "basis": "01A 연구자 정의 목록(ICD-10 J44*, ICD-9 4912*·496) — 공식 매핑 아님"
+    }
+   }
+  }
+ ],
+ "elapsed_s": 12.2
+}

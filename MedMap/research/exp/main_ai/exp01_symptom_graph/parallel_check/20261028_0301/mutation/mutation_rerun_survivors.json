@@ -1,0 +1,45 @@
+{
+ "mutants": [
+  {
+   "mutant": "M11_row_get_default",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_record_table_view (tests.test_parallel.TestRecordTableAndConfig.test_record_table_view)"
+   ],
+   "sec": 18.0,
+   "note": null
+  },
+  {
+   "mutant": "M12_record_order_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_within_case_order_rejected (tests.test_parallel.TestMergeGuards.test_within_case_order_rejected)"
+   ],
+   "sec": 18.0,
+   "note": null
+  },
+  {
+   "mutant": "M13_count_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_compensating_counts_rejected (tests.test_parallel.TestMergeGuards.test_compensating_counts_rejected)"
+   ],
+   "sec": 18.0,
+   "note": null
+  },
+  {
+   "mutant": "M20_aref_reset_shared",
+   "file": "parallel.py",
+   "status": "SURVIVED",
+   "failing_tests": [],
+   "sec": 17.8,
+   "note": "작업자 내 누적 최대가 구간 최대보다 크거나 같을 뿐 전체 최대는 같음 — 동치 변이 가능(전체 최대 불변)"
+  }
+ ],
+ "killed": 3,
+ "total": 4,
+ "clean_suite_rc": 0
+}

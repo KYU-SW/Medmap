@@ -1,0 +1,31 @@
+{
+ "ran_at": "2026-11-28T16:14:18.070545+00:00",
+ "tests": {
+  "exp_do08_diag_perf/test_08.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 18 tests in 35.500s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do08_diag_perf/test_08_loader.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 3 tests in 0.860s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_governance_v5.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 21 tests in 0.626s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "passed": true,
+ "frozen_sha256": "e66fb5e8405b1137a1eafbb9faa332c8e2a4970bc48db6023601e62e73dad828"
+}

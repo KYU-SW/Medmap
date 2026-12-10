@@ -1,0 +1,17 @@
+{
+  "00_freeze_integrity.json": "536525d9d236b2e2531026140921ee223e29b630fed3d4d33e6235f1633409f7",
+  "01_ddxplus_evidence_atomic_map.csv": "e677d06f4836d09d370d89944d6c33b0443440a70ddcd5304f67a2d44dfdc23d",
+  "02_regression_tests.json": "abb7fe121379308ded2688a3f78ca9d0a5adc32f50453b0a73d4f1964c388e78",
+  "03_pair_feature_manual_audit.csv": "9266c263239df2b81e399373e8b0346ac6e7ba9a9b0f7e16524c19b46284f8ba",
+  "04_validation_error_pair_audit_fixed.csv": "6fe52e23c92967bc68c86920006c4a762ba2766b111df29b4969f3b14eb522d6",
+  "05_evaluation_critical_review_queue_fixed.csv": "25c954394b56e2923f3acd9a69e91094874eea1538895367c4f759d83b86faf9",
+  "06_disease_coverage_fixed.csv": "334ac598a2deff489293739a5e995b9e0297dffc3c7f86d32eeb23d2dd169ebf",
+  "07_before_after_coverage_fixed.csv": "d0166ba9fd4befab76ed71aa7402efdd1c3e1bac66e45fe759c2588c36dd2b43",
+  "08_pair_observability_fixed.csv": "e5b560067d27113629847c94a33d02e34b820a45d4ad390799cd5b085af1c1d9",
+  "09_followup_question_opportunities_fixed.csv": "4dfe85c026554a48e1ae6a60b747223ac8f2cba517f8c56c906ce30408574e1c",
+  "10_previous_vs_fixed.csv": "41ed8eabd22e401ffe8c7fc6d59530cc1f97b065006cb4fb6a5eb7a813781918",
+  "11_summary.json": "9c3eb530f3afb6f300dc95e4eaa7d6d9aee750d2ca80403e56c89dcd953a9cf8",
+  "PROVENANCE.md": "546cf651c7f62e5e9e4303849355eefb46e4c5b29163aa32505db9890542f886",
+  "STEP15V2_EVALUATION_FIX_REPORT.md": "a41181881cedeabf4e2b05012a356f443142180d77553c2b6ad08256cdcf6057",
+  "step15v2_evaluate_fixed.py": "b34b45de2d9dd29fac689a92ab373f4c01aa9afdfd8e9cf9236e67495fe44790"
+}

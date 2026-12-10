@@ -1,0 +1,677 @@
+{
+ "reviewer": "independent (opus), did not see mapper/policy",
+ "structural_checks": {
+  "n_items": 497,
+  "ids_unique": true,
+  "gold_ids_subset_of_41": true,
+  "spans_literal": true,
+  "no_duplicate_evidence_per_item": true,
+  "no_pos_and_neg_same_evidence": true,
+  "status_values_valid": true,
+  "n_evidence_defs": 41,
+  "pre_review_all_pass": true,
+  "post_review_all_pass": true
+ },
+ "n_items_reviewed": 497,
+ "changes": [
+  {
+   "id": "B007",
+   "before": [
+    {
+     "evidence_id": "E_182",
+     "status": "POSITIVE",
+     "span": "누런 콧물이 나와요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_182",
+     "status": "POSITIVE",
+     "span": "누런 콧물이 나와요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B029",
+   "before": [
+    {
+     "evidence_id": "E_189",
+     "status": "POSITIVE",
+     "span": "최근에 HIV 양성인 사람이랑 성관계한 적 있어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_189",
+     "status": "POSITIVE",
+     "span": "최근에 HIV 양성인 사람이랑 성관계한 적 있어요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B034",
+   "before": [
+    {
+     "evidence_id": "E_66",
+     "status": "NEGATIVE",
+     "span": "숨차거나 숨쉬기 힘든 건 없어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_66",
+     "status": "NEGATIVE",
+     "span": "숨차거나 숨쉬기 힘든 건 없어요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B109",
+   "before": [
+    {
+     "evidence_id": "E_124",
+     "status": "POSITIVE",
+     "span": "천식이 있어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_124",
+     "status": "POSITIVE",
+     "span": "천식이 있어요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B160",
+   "before": [
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열이 없는 건 아니에요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열이 없는 건 아니에요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B230",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE (질문절은 라벨 없음 유지)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B234",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE (질문·병명절은 라벨 없음 유지)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B243",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B256",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B257",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "개아파요"
+    }
+   ],
+   "reason": "R4: '개아파요'는 명시적 통증 진술 → E_53 POSITIVE",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B058",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "NEGATIVE",
+     "span": "움직여도 통증은 똑같아요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "NEGATIVE",
+     "span": "움직여도 통증은 똑같아요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "통증은 똑같아요"
+    }
+   ],
+   "reason": "R4: 통증 존재 명시(E_216 수식어와 동시 E_53)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B084",
+   "before": [
+    {
+     "evidence_id": "E_151",
+     "status": "POSITIVE",
+     "span": "몸이 부어있어요"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "NEGATIVE",
+     "span": "움직여도 통증은 똑같아요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_151",
+     "status": "POSITIVE",
+     "span": "몸이 부어있어요"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "NEGATIVE",
+     "span": "움직여도 통증은 똑같아요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "통증은 똑같아요"
+    }
+   ],
+   "reason": "R4: 통증 존재 명시(E_216 수식어와 동시 E_53)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B071",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "겨드랑이 림프절이 만지면 아파요"
+    },
+    {
+     "evidence_id": "E_45",
+     "status": "NEGATIVE",
+     "span": "가래에 피 섞인 적은 없어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "겨드랑이 림프절이 만지면 아파요"
+    },
+    {
+     "evidence_id": "E_45",
+     "status": "NEGATIVE",
+     "span": "가래에 피 섞인 적은 없어요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "겨드랑이 림프절이 만지면 아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증, E_9와 동시 E_53",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B211",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "겨드랑이 림프절이 만지면 아파요"
+    },
+    {
+     "evidence_id": "E_45",
+     "status": "NEGATIVE",
+     "span": "기침할 때 피 나온 적은 없어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "겨드랑이 림프절이 만지면 아파요"
+    },
+    {
+     "evidence_id": "E_45",
+     "status": "NEGATIVE",
+     "span": "기침할 때 피 나온 적은 없어요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "겨드랑이 림프절이 만지면 아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증, E_9와 동시 E_53",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B073",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해져요"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "NEGATIVE",
+     "span": "숨을 깊이 들이쉬어도 안 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해져요"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "NEGATIVE",
+     "span": "숨을 깊이 들이쉬어도 안 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해져요"
+    }
+   ],
+   "reason": "R4: 명시적 통증, E_216과 동시 E_53 (A204/A213/B214와 일관)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B108",
+   "before": [
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "무거운 거 들 땐 괜찮은데 기침하면 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "무거운 거 들 땐 괜찮은데 기침하면 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "기침하면 아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증, E_221과 동시 E_53 (A205와 일관)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B097",
+   "before": [
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "온몸이 쑤셔요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "온몸이 쑤셔요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "온몸이 쑤셔요"
+    }
+   ],
+   "reason": "R4: '쑤시다'=명시 통증, E_175와 동시 E_53 (A208과 일관)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B137",
+   "before": [
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "온몸이 쑤셔서"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "온몸이 쑤셔서"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "온몸이 쑤셔서"
+    }
+   ],
+   "reason": "R4: '쑤시다'=명시 통증, E_175와 동시 E_53 (A208과 일관)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B153",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "안 아픈 건 아닌데"
+    }
+   ],
+   "reason": "R8: 의미 명확한 이중부정=통증 있음 (A143 동일 문장과 일관)",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_53",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B154",
+   "before": [],
+   "after": [
+    {
+     "evidence_id": "E_66",
+     "status": "POSITIVE",
+     "span": "숨찬 게 안 그런 것도 아니고"
+    }
+   ],
+   "reason": "R8: '안 그런 것도 아니고'=숨참 있음(정도 경미), A153과 일관",
+   "type": "add_POSITIVE",
+   "evidence_id": "E_66",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "A165",
+   "before": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "가슴이 쿡쿡 쑤시듯 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "가슴이 쿡쿡 쑤시듯 아파요"
+    },
+    {
+     "evidence_id": "E_155",
+     "status": "NEGATIVE",
+     "span": "두근거리는 게 아니라"
+    }
+   ],
+   "reason": "두근거림(palpitations)은 E_155 포괄어로 취급 — A131/B184 '두근거리는 건 없어요'=NEGATIVE와 일관, 'X가 아니라'=부정(A157/B161과 일관)",
+   "type": "add_NEGATIVE",
+   "evidence_id": "E_155",
+   "source_writer": "A_opus"
+  },
+  {
+   "id": "B046",
+   "before": [
+    {
+     "evidence_id": "E_104",
+     "status": "NEGATIVE",
+     "span": "혈압약은 안 먹어요"
+    }
+   ],
+   "after": [],
+   "reason": "R2: 혈압약만 부정, 고혈압 여부 미언급 → 질문 전체 부정 아님",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_104",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B158",
+   "before": [
+    {
+     "evidence_id": "E_104",
+     "status": "NEGATIVE",
+     "span": "고혈압은 아니에요"
+    }
+   ],
+   "after": [],
+   "reason": "R2: 고혈압만 부정, 혈압약 미언급 → 질문 전체 부정 아님",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_104",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B217",
+   "before": [
+    {
+     "evidence_id": "E_78",
+     "status": "POSITIVE",
+     "span": "요새 술을 너무 많이 마셔요"
+    },
+    {
+     "evidence_id": "E_79",
+     "status": "POSITIVE",
+     "span": "요새도 담배 피고 있어요"
+    },
+    {
+     "evidence_id": "E_104",
+     "status": "NEGATIVE",
+     "span": "혈압약은 안 먹어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_78",
+     "status": "POSITIVE",
+     "span": "요새 술을 너무 많이 마셔요"
+    },
+    {
+     "evidence_id": "E_79",
+     "status": "POSITIVE",
+     "span": "요새도 담배 피고 있어요"
+    }
+   ],
+   "reason": "R2: 혈압약만 부정, 고혈압 여부 미언급 → 질문 전체 부정 아님",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_104",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B050",
+   "before": [
+    {
+     "evidence_id": "E_78",
+     "status": "NEGATIVE",
+     "span": "술 의존 같은 건 없어요"
+    }
+   ],
+   "after": [],
+   "reason": "R2: 알코올 의존만 부정, 과음 여부 미언급 → 질문 전체 부정 아님",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_78",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B085",
+   "before": [
+    {
+     "evidence_id": "E_78",
+     "status": "NEGATIVE",
+     "span": "술 의존 같은 건 없어요"
+    },
+    {
+     "evidence_id": "E_79",
+     "status": "POSITIVE",
+     "span": "담배 피워요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_79",
+     "status": "POSITIVE",
+     "span": "담배 피워요"
+    }
+   ],
+   "reason": "R2: 알코올 의존만 부정, 과음 여부 미언급 → 질문 전체 부정 아님",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_78",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B157",
+   "before": [
+    {
+     "evidence_id": "E_124",
+     "status": "NEGATIVE",
+     "span": "천식은 아니고"
+    },
+    {
+     "evidence_id": "E_66",
+     "status": "POSITIVE",
+     "span": "숨차는 거예요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_66",
+     "status": "POSITIVE",
+     "span": "숨차는 거예요"
+    }
+   ],
+   "reason": "R2: 천식만 부정, 기관지확장제 미언급 → 라벨 없음 (A106과 일관)",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_124",
+   "source_writer": "B_sonnet"
+  },
+  {
+   "id": "B183",
+   "before": [
+    {
+     "evidence_id": "E_181",
+     "status": "NEGATIVE",
+     "span": "지금은 콧물 안 나와요"
+    }
+   ],
+   "after": [],
+   "reason": "R2: 콧물만 부정, 코막힘 미언급 → 라벨 없음 (A087/A148과 일관)",
+   "type": "remove_NEGATIVE",
+   "evidence_id": "E_181",
+   "source_writer": "B_sonnet"
+  }
+ ],
+ "excluded": [],
+ "summary": "구조검사 전부 통과(수정 전/후). 497건 전수 검토, 정정 28건 (유형 {'add_POSITIVE': 20, 'add_NEGATIVE': 1, 'remove_NEGATIVE': 7}; 작성자 {'B_sonnet': 27, 'A_opus': 1}), 제외 0건. 주요 정정: (1) R4 누락 E_53 — B측 '개아파요' 꼬리 10건, 수식어 evidence(E_216/E_221/E_9/E_175)와 함께 명시된 통증 7건; (2) R8 이중부정 불일치 2건(B153·B154를 A143·A153과 일관되게 POSITIVE); (3) R2 OR형 부분부정을 NEGATIVE로 단 7건 제거(E_104 혈압약만/고혈압만, E_78 의존만, E_124 천식만, E_181 콧물만); (4) A165 E_155 NEGATIVE 추가(두근거림=E_155 포괄어로 A131/B184와 일관). 판단 보류(수정 안 함): 부위 한정 부정 A103(팔)·B146(다리), '과음 아님'만 부정한 E_78 NEGATIVE(A048/A166/B088/B222)은 질문 취지 부정으로 유지, 감기→E_116만(E_0 미부여) 관례 유지. B측 문장 꼬리('레알','넘 힘드네요' 등)는 비자연스럽지만 의미 판정 가능해 제외하지 않음."
+}

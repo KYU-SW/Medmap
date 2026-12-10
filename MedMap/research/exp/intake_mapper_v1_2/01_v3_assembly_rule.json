@@ -1,0 +1,13 @@
+{
+ "schema": "medmap.intake_v3_assembly_rule/1",
+ "recorded_before_v3_is_read": true,
+ "writers": {"A": "opus, 중장년 존댓말·긴 서술", "B": "sonnet, 젊은 층 채팅체"},
+ "writer_isolation": "tests/, exp/, scripts/, medmap/intake/ 열람 금지. 입력은 41 evidence 정의 + v2 gold 규칙(R1~R10)만. v1/v2 실패 문장은 제공하지 않고 유형(or_and, idiom, mot, an, ani, tense, persistence 등)만 카테고리로 전달",
+ "filter": "각 문장에 대해 difflib ratio 최대값을 (v1 전체 + v2 raw 전체 + 이미 채택된 v3) 에 대해 계산, >= 0.80 이면 제외. 처리 순서 A 먼저, 그 다음 B. 매퍼 출력과 무관한 기계적 규칙.",
+ "min_items": 400,
+ "if_below_min": "필터 후 400 미만이면 세 번째 작성자(haiku 또는 다른 persona)로 보충 후 같은 필터",
+ "gold_review": "매퍼 비열람 독립 reviewer(opus)가 전 문항 검수 → 수정 이력 기록 → SHA 동결 → 1회 평가",
+ "gate": {"overall_precision_min": 0.95, "negative_precision_min": 0.95},
+ "reference": {"positive_precision_min": 0.95, "recall_min": 0.70},
+ "decision": "precision 두 기준 PASS → MAPPER_V1_PRODUCT_CANDIDATE, 아니면 RULE_MAPPER_LIMIT_REACHED (v3 재튜닝·v4 없음)"
+}

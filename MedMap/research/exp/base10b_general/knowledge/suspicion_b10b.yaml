@@ -1,0 +1,205 @@
+# BASE-10B 의심 질환 검토 지식(12질환) — 확정 진단 기준(질병 지식 묶음 criteria)과 별도로 '추가 검토를 뒷받침하는 근거'를 등록한다.
+# 새 추론 엔진 없음: literal 상태 = 기존 엔진 사실(review_b09.lit_status) + 기존 신장 경로 출력(aki_state)·원본 검사에서 만든 파생 literal(DERIVED:*, suspicion_b10b.py 에 정의 — 계산 규칙 고정).
+# 규칙 의미(suspicion_b10b.py):
+#   supporting[].all_of 의 각 항목 = literal 또는 literal 목록(목록 = 하나라도 있으면 충족). 모든 항목 PRESENT → 규칙 충족
+#   상태: SUPPORTED(규칙 하나 이상 충족) > INFO_NEEDED(충족 안 됐지만 어떤 규칙의 항목 일부 PRESENT·나머지 미확인 — 구별에 필요한 정보 부족)
+#         > WEAK(관련 literal 이 관측됐으나 규칙 충족·부분 충족 없음, 또는 반대 근거만) > NOT_ASSESSABLE(관련 정보가 전혀 없음)
+#   확률·가중치 없음. 의사의 잠정 진단(hyp:*)은 literal 로 쓰지 않는다(registry 검사).
+#   evidence_grade: SOURCED(지침 문장 인용, 자동 대조) / OPERATIONAL(운영 정의 — 지침보다 엄격하게 묶은 조합이거나 원문 미확보)
+#   actions[].kind: RECORD_REVIEW 기존 의료기록 확인 · ASK 추가 질문 · TEST 필요한 검사 검토 · AWAIT_RESULT 결과 대기(자동 — 대기 중 검사) · REPEAT_TEST 반복 검사 · SAFETY_REVIEW 별도 안전성 검토
+#   actions[].resolves: 이 행동으로 확인되는 literal — 이미 PRESENT/ABSENT 로 확보됐으면 다시 요청하지 않는다
+#   actions[].requires_present / requires_unknown / requires_not_present: 행동 조건(가용 여부 표지처럼 '확보됨'이 PRESENT 로 표시되는 literal 은 requires_not_present 로)
+version: "0.1.0"
+pending_tests:            # 결과 대기(AWAIT_RESULT) 자동 판단에 쓰는 질환별 관련 검사(LOINC — service_b09.LAB_CODES 와 같은 코드)
+  MM:AKI: ["SCR"]
+  MM:CKD: ["SCR"]
+  MM:T2D: ["HBA1C", "GLU", "FPG", "OGTT2H"]
+  MM:MYOCARDIAL_INFARCTION: ["TNT", "TNI"]
+  MM:HEART_FAILURE: ["NTPROBNP", "BNP"]
+  MM:IRON_DEFICIENCY: ["FERRITIN", "CRP"]
+  MM:IRON_DEFICIENCY_ANEMIA: ["FERRITIN", "HB"]
+  MM:PNEUMONIA: []
+  MM:PE: []
+  MM:COPD: []
+  MM:COPD_EXACERBATION: []
+  MM:LUNG_CANCER: []
+diseases:
+  MM:AKI:
+    label_ko: "급성 신손상"
+    supporting:
+      - {id: Q1, all_of: ["DERIVED:AKI_CURRENT_OR_RECENT"], label_ko: "현재 또는 7일 안 SCr 기준 AKI 사건(기존 신장 경로 aki_state)", evidence_grade: SOURCED,
+         source: {id: B10B-KDIGO-AKI12, location: "Rec 2.1.1", quote: "which is known or presumed to have occurred within the prior 7 days"}}
+      - {id: Q2, all_of: ["DERIVED:SCR_ABOVE_LAB_REF", "DERIVED:SCR_BASELINE_UNAVAILABLE"], label_ko: "SCr 참고범위 초과 + 비교할 기저 SCr 없음(기저치 확인 필요)", evidence_grade: SOURCED,
+         source: {id: B10B-KDIGO-AKI12, location: "Ch 2.1 baseline", quote: "When the baseline SCr is unknown, an estimated SCr can be used provided there is no evidence of CKD"}}
+    against:
+      - {id: N1, all_of: ["DERIVED:AKI_PAST_EPISODE_NOT_CURRENT"], label_ko: "과거 AKI 사건 — 현재·7일 안 기준 미충족(회복 또는 과거 이력)", evidence_grade: SOURCED,
+         source: {id: B10B-KDIGO-AKI12, location: "Rec 2.1.1", quote: "which is known or presumed to have occurred within the prior 7 days"}}
+    actions:
+      - {kind: RECORD_REVIEW, item_ko: "이전 SCr(기저치) 기록 확인", when: [SUPPORTED, INFO_NEEDED], resolves: [], requires_present: ["DERIVED:SCR_BASELINE_UNAVAILABLE"],
+         source: {id: B10B-KDIGO-AKI12, location: "Ch 2.1 baseline", quote: "When the baseline SCr is unknown, an estimated SCr can be used provided there is no evidence of CKD"}}
+      - {kind: REPEAT_TEST, item_ko: "SCr 반복 측정(48시간·7일 기준 판정)", when: [SUPPORTED], resolves: ["aki_scr_rise_ge_0_3_48h", "aki_scr_ge_1_5x_baseline_7d"],
+         source: {id: B10B-KDIGO-AKI12, location: "Rec 2.1.1", quote: "which is known or presumed to have occurred within the prior 7 days"}}
+      - {kind: TEST, item_ko: "시간당 소변량 기록 확인(소변량 기준)", when: [SUPPORTED], resolves: ["aki_uo_lt_0_5_6h"],
+         source: {id: B10B-KDIGO-AKI12, location: "Ch 2.1", quote: "it is currently not known how urine volume criteria should be applied"}}
+      - {kind: SAFETY_REVIEW, item_ko: "신독성 약물·조영제 노출 검토(신장 안전성 규칙)", when: [SUPPORTED],
+         source: {id: B10B-KDIGO-AKI12, location: "Ch 2.3 evaluation", quote: "Drug history should include over- the-counter formulations and herbal remedies or recreational drugs."}}
+  MM:CKD:
+    label_ko: "만성 신장병"
+    supporting:
+      - {id: Q1, all_of: [["egfr_latest_lt_60", "kidney_marker_abnormal_chronicity_unproven"]], label_ko: "eGFR < 60 또는 신장 손상 표지 이상(만성 여부 미확인)", evidence_grade: SOURCED,
+         source: {id: B10A-KDIGO-CKD24, location: "Practice Point 1.1.1.2", quote: "Following incidental detection of elevated urinary albumin-to-creatinine ratio (ACR), hematuria, or low estimated GFR (eGFR), repeat tests to confirm presence of CKD."}}
+    against: []
+    actions:
+      - {kind: RECORD_REVIEW, item_ko: "3개월 이전 eGFR·ACR 기록 확인(만성 여부)", when: [SUPPORTED], resolves: ["egfr_persistent_lt_60_ge_3mo"],
+         source: {id: B10A-KDIGO-CKD24, location: "Figure 2(평가 흐름)", quote: "after 3 months or earlier if evidence of chronicity"}}
+      - {kind: REPEAT_TEST, item_ko: "eGFR·ACR 재검(3개월 뒤, AKI/AKD 배제 후)", when: [SUPPORTED], resolves: ["egfr_persistent_lt_60_ge_3mo"],
+         source: {id: B10A-KDIGO-CKD24, location: "Practice Point 1.1.1.2", quote: "Following incidental detection of elevated urinary albumin-to-creatinine ratio (ACR), hematuria, or low estimated GFR (eGFR), repeat tests to confirm presence of CKD."}}
+      - {kind: TEST, item_ko: "소변 알부민/크레아티닌 비(ACR)", when: [SUPPORTED], resolves: [], requires_not_present: ["uacr_result_available"],
+         source: {id: B10A-KDIGO-CKD24, location: "Figure 2(평가 흐름)", quote: "Test for GFR or ACR if not performed and exclude AKI/AKD"}}
+  MM:T2D:
+    label_ko: "제2형 당뇨병"
+    supporting:
+      - {id: Q1, all_of: [["hba1c_ge_6_5", "fpg_ge_126", "ogtt2h_ge_200"]], label_ko: "당뇨병 기준 이상 결과 1개(확인 검사 필요)", evidence_grade: SOURCED,
+         source: {id: B09-ADA26, location: "Diagnosis — confirming", quote: "In the absence of classic symptoms of hyperglycemia, repeat testing is required to confirm the diagnosis regardless of the test used"}}
+      - {id: Q2, all_of: ["random_pg_ge_200", "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS"], label_ko: "무작위 혈당 ≥ 200 + 고혈당 전형 증상", evidence_grade: SOURCED,
+         source: {id: B09-ADA26, location: "Table 2.1", quote: "In an individual with classic symptoms of hyperglycemia or hyperglycemic crisis, a random plasma glucose ≥200 mg/dL (≥11.1 mmol/L)."}}
+    against: []
+    actions:
+      - {kind: REPEAT_TEST, item_ko: "확인 검사(A1C·공복 혈당 — 다른 검사 또는 같은 검사 다른 시점)", when: [SUPPORTED, INFO_NEEDED], resolves: ["dm_two_abnormal_results"],
+         source: {id: B09-ADA26, location: "Diagnosis — confirming", quote: "In the absence of classic symptoms of hyperglycemia, repeat testing is required to confirm the diagnosis regardless of the test used"}}
+      - {kind: ASK, item_ko: "고혈당 전형 증상(다뇨·다음·체중 감소) 확인", when: [INFO_NEEDED], resolves: ["MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS"],
+         source: {id: B09-ADA26, location: "Table 2.1", quote: "In an individual with classic symptoms of hyperglycemia or hyperglycemic crisis, a random plasma glucose ≥200 mg/dL (≥11.1 mmol/L)."}}
+      - {kind: RECORD_REVIEW, item_ko: "기존 당뇨병 진단·투약 기록 확인(치료 중이면 검사값이 기준 아래일 수 있음)", when: [SUPPORTED, INFO_NEEDED], resolves: [],
+         source: {id: B09-POLICY, location: "운영 정의 — 치료 중 만성질환은 현재 검사로 기준 충족이 안 될 수 있음", quote: ""}}
+  MM:MYOCARDIAL_INFARCTION:
+    label_ko: "급성 심근경색"
+    supporting:
+      - {id: Q1, all_of: ["ctn_above_99th"], label_ko: "cTn 99백분위 상한 초과(심근 손상 — MI 는 추가 기준 필요)", evidence_grade: SOURCED,
+         source: {id: B09-UDMI4, location: "Myocardial injury", quote: "Myocardial injury is defined as being present when blood levels of cTn are increased above the 99th percentile upper reference limit (URL)."}}
+      - {id: Q2, all_of: ["MM:CC_CHEST_PAIN", "ctn_above_99th"], label_ko: "흉통 + cTn 상한 초과", evidence_grade: SOURCED,
+         source: {id: B09-UDMI4, location: "Myocardial injury", quote: "To establish a diagnosis of MI, criteria in addition to abnormal biomarkers are required."}}
+    against: []
+    actions:
+      - {kind: REPEAT_TEST, item_ko: "연속 cTn 측정(상승·하강)", when: [SUPPORTED], resolves: ["ctn_rise_fall"],
+         source: {id: B09-UDMI4, location: "Myocardial injury", quote: "The myocardial injury is considered acute if there is a rise and/or fall of cTn values."}}
+      - {kind: TEST, item_ko: "cTn 측정(흉통 — 아직 결과 없음)", when: [INFO_NEEDED], resolves: ["ctn_above_99th"],
+         source: {id: B09-UDMI4, location: "Myocardial injury", quote: "To establish a diagnosis of MI, criteria in addition to abnormal biomarkers are required."}}
+      - {kind: TEST, item_ko: "12유도 ECG(새 허혈성 변화)", when: [SUPPORTED, INFO_NEEDED], resolves: ["MM:NEW_ISCHAEMIC_ECG_CHANGES"],
+         source: {id: B09-UDMI4, location: "Myocardial injury", quote: "To establish a diagnosis of MI, criteria in addition to abnormal biomarkers are required."}}
+      - {kind: ASK, item_ko: "허혈 증상 확인", when: [SUPPORTED], resolves: ["MM:ISCHAEMIC_SYMPTOMS"],
+         source: {id: B09-UDMI4, location: "Myocardial injury", quote: "To establish a diagnosis of MI, criteria in addition to abnormal biomarkers are required."}}
+  MM:HEART_FAILURE:
+    label_ko: "심부전"
+    supporting:
+      - {id: Q1, all_of: ["np_elevated"], label_ko: "나트륨이뇨펩타이드 상승(HF 또는 pre-HF 검토)", evidence_grade: SOURCED,
+         source: {id: B09-HFUD, location: "Universal definition stages", quote: "or elevated natriuretic peptide levels"}}
+      - {id: Q2, all_of: [["MM:CC_DYSPNEA", "MM:DYSPNEA_WORSENING", "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED", "MM:HEART_FAILURE_SIGNS"], ["np_elevated", "MM:OBJECTIVE_CONGESTION", "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED"]],
+         label_ko: "HF 증상·징후 + (NP 상승 또는 울혈·구조 이상)", evidence_grade: SOURCED,
+         source: {id: B09-HFUD, location: "1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}}
+    against: []
+    actions:
+      - {kind: TEST, item_ko: "심초음파(LVEF·구조 이상)", when: [SUPPORTED], resolves: ["lvef_lt_50", "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED"],
+         source: {id: B09-HFUD, location: "1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}}
+      - {kind: TEST, item_ko: "나트륨이뇨펩타이드(BNP·NT-proBNP)", when: [INFO_NEEDED], resolves: ["np_elevated"],
+         source: {id: B09-HFUD, location: "1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}}
+      - {kind: ASK, item_ko: "HF 증상·징후(호흡곤란·부종 등) 확인", when: [SUPPORTED], resolves: ["MM:HF_SYMPTOMS_SIGNS_DOCUMENTED"],
+         source: {id: B09-HFUD, location: "1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}}
+  MM:PNEUMONIA:
+    label_ko: "폐렴"
+    supporting:
+      - {id: Q1, all_of: ["MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED"], label_ko: "폐렴 증상·징후 기록(영상 확인 필요)", evidence_grade: SOURCED,
+         source: {id: B09-CAP19, location: "Introduction", quote: "clinical diagnosis of pneumonia (i.e., signs and symptoms of pneumonia with radiographic confirmation)"}}
+      - {id: Q2, all_of: ["MM:CC_COUGH", "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED"], label_ko: "기침 + 폐렴 증상·징후(기침 단독은 근거 아님)", evidence_grade: OPERATIONAL,
+         source: {id: B09-CAP19, location: "Introduction", quote: "given the known inaccuracy of clinical signs and symptoms alone for CAP diagnosis"}}
+    against: []
+    actions:
+      - {kind: TEST, item_ko: "흉부 영상(X선·CT) 침윤 확인", when: [SUPPORTED], resolves: ["radiographic_infiltrate"],
+         source: {id: B09-CAP19, location: "Introduction", quote: "clinical diagnosis of pneumonia (i.e., signs and symptoms of pneumonia with radiographic confirmation)"}}
+      - {kind: ASK, item_ko: "폐렴 증상·징후(발열·청진 소견 등) 기록 확인", when: [INFO_NEEDED], resolves: ["MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED"],
+         source: {id: B09-CAP19, location: "Introduction", quote: "given the known inaccuracy of clinical signs and symptoms alone for CAP diagnosis"}}
+  MM:PE:
+    label_ko: "폐색전증"
+    supporting:
+      - {id: Q1, all_of: [["MM:CC_DYSPNEA", "MM:CC_CHEST_PAIN", "MM:CC_HEMOPTYSIS", "MM:CC_SYNCOPE"], ["MM:HX_VTE", "MM:HX_LOWER_LIMB_FRACTURE"]],
+         label_ko: "PE 의심 증상 + 강한 VTE 위험인자(비특이 증상 단독은 근거 아님)", evidence_grade: SOURCED,
+         source: {id: B09-ESC19, location: "§4.1·Table 3", quote: "PE is suspected in a patient with dyspnoea, chest pain, pre- syncope or syncope, or haemoptysis"}}
+      - {id: Q2, all_of: ["pe_prob_intermediate_or_high"], label_ko: "임상 확률 중간·높음(의사·예측 규칙 입력)", evidence_grade: SOURCED,
+         source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended that the diagnostic strategy be based on clinical probability"}}
+      - {id: Q3, all_of: ["MM:HAEMODYNAMIC_INSTABILITY", ["MM:CC_DYSPNEA", "MM:CC_CHEST_PAIN", "MM:CC_HEMOPTYSIS", "MM:CC_SYNCOPE"]], label_ko: "혈역학 불안정 + PE 의심 증상(고위험 의심)", evidence_grade: SOURCED,
+         source: {id: B09-ESC19, location: "§4.11", quote: "In suspected high-risk PE, as indicated by the presence of haemodynamic instability"}}
+    against:
+      - {id: N1, all_of: ["PACK_REFUTED"], label_ko: "지침 진단 기각 조합 관측(CTPA 정상·관류 정상·D-dimer 음성+낮은 확률)", evidence_grade: SOURCED,
+         source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to reject the diagnosis of PE (without further testing) if the perfusion lung scan is normal"}}
+    actions:
+      - {kind: ASK, item_ko: "VTE 위험인자(이전 VTE·하지 골절·최근 수술·고정) 확인", when: [INFO_NEEDED], resolves: ["MM:HX_VTE", "MM:HX_LOWER_LIMB_FRACTURE"],
+         source: {id: B09-ESC19, location: "Table 3", quote: "Strong risk factors (OR > 10)"}}
+      - {kind: TEST, item_ko: "임상 확률 평가(Wells·Geneva 등 — 의사 판단)", when: [SUPPORTED, INFO_NEEDED], resolves: ["pe_prob_intermediate_or_high", "pe_prob_not_high"],
+         source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended that the diagnostic strategy be based on clinical probability"}}
+      - {kind: TEST, item_ko: "CTPA(임상 확률 중간·높음) 또는 D-dimer(낮음·중간)", when: [SUPPORTED], resolves: ["ctpa_segmental_or_proximal_defect", "ctpa_normal", "ddimer_negative_reported"],
+         source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to accept the diagnosis of PE (without further testing) if CTPA shows a segmental or more proximal ﬁlling defect"}}
+      - {kind: SAFETY_REVIEW, item_ko: "혈역학 불안정 — 응급 영상·침상 심초음파 경로", when: [SUPPORTED], requires_present: ["MM:HAEMODYNAMIC_INSTABILITY"],
+         source: {id: B09-ESC19, location: "§4.11", quote: "In suspected high-risk PE, as indicated by the presence of haemodynamic instability"}}
+  MM:COPD:
+    label_ko: "COPD"
+    supporting:
+      - {id: Q1, all_of: [["MM:CC_DYSPNEA", "MM:CHRONIC_COUGH_OR_SPUTUM", "MM:HX_RECURRENT_LRTI"], "MM:HX_RISK_EXPOSURE"], label_ko: "호흡기 증상·반복 감염 + 위험 노출(지침보다 엄격 — 단일 비특이 증상 단독 제외)",
+         evidence_grade: OPERATIONAL,
+         source: {id: B09-GOLD26, location: "Key points — Diagnosis", quote: "A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+      - {id: Q2, all_of: ["MM:CHRONIC_COUGH_OR_SPUTUM", "MM:HX_RECURRENT_LRTI"], label_ko: "만성 기침·객담 + 반복 하기도 감염", evidence_grade: OPERATIONAL,
+         source: {id: B09-GOLD26, location: "Key points — Diagnosis", quote: "A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+    against:
+      - {id: N1, all_of: ["PACK_REFUTED"], label_ko: "지침 기각 조합 관측", evidence_grade: SOURCED,
+         source: {id: B09-GOLD26, location: "Key points — Diagnosis", quote: "A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+    actions:
+      - {kind: TEST, item_ko: "기관지확장제 후 폐활량 검사(FEV1/FVC)", when: [SUPPORTED], resolves: ["spiro_postbd_fev1_fvc_lt_0_7"],
+         source: {id: B09-GOLD26, location: "Key points — Diagnosis", quote: "A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+      - {kind: ASK, item_ko: "흡연·직업 노출 등 위험 노출 확인", when: [INFO_NEEDED], resolves: ["MM:HX_RISK_EXPOSURE"],
+         source: {id: B09-GOLD26, location: "Key points — Diagnosis", quote: "A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+  MM:COPD_EXACERBATION:
+    label_ko: "COPD 급성 악화"
+    supporting:
+      - {id: Q1, all_of: ["MM:HX_COPD_DIAGNOSED", "ecopd_symptom_increase"], label_ko: "COPD 진단 이력 + 호흡곤란·기침·객담 증가", evidence_grade: SOURCED,
+         source: {id: B09-GOLD26, location: "pdf p.44 KEY POINTS", quote: "An exacerbation of COPD is an acute event with symptoms worsening over a few days (up to 14 days) and characterized by increased dyspnea and/or cough and sputum"}}
+    against: []
+    actions:
+      - {kind: ASK, item_ko: "증상 악화 기간(일) 확인", when: [SUPPORTED], resolves: ["ecopd_onset_le_14d"],
+         source: {id: B09-GOLD26, location: "pdf p.44 KEY POINTS", quote: "An exacerbation of COPD is an acute event with symptoms worsening over a few days (up to 14 days) and characterized by increased dyspnea and/or cough and sputum"}}
+      - {kind: RECORD_REVIEW, item_ko: "COPD 진단 기록(폐활량 검사) 확인", when: [INFO_NEEDED], resolves: ["MM:HX_COPD_DIAGNOSED"],
+         source: {id: B09-GOLD26, location: "pdf p.44 KEY POINTS", quote: "An exacerbation of COPD is an acute event with symptoms worsening over a few days (up to 14 days) and characterized by increased dyspnea and/or cough and sputum"}}
+  MM:LUNG_CANCER:
+    label_ko: "폐암"
+    supporting:
+      - {id: Q1, all_of: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"], label_ko: "영상 폐 종괴·결절", evidence_grade: SOURCED,
+         source: {id: B09-NCIPDQ, location: "Clinical presentation", quote: "may present with symptoms or be found incidentally on chest imaging"}}
+      - {id: Q2, all_of: [["MM:CC_HEMOPTYSIS", "MM:WORSENING_COUGH", "MM:WEIGHT_LOSS"], "MM:HX_RISK_EXPOSURE"], label_ko: "폐암 흔한 증상 + 위험 노출(운영 조합)", evidence_grade: OPERATIONAL,
+         source: {id: B09-NCIPDQ, location: "Clinical presentation", quote: "The most common symptoms at presentation include: Worsening cough. Chest pain. Hemoptysis. Malaise. Weight loss. Dyspnea. Hoarseness."}}
+    against: []
+    actions:
+      - {kind: TEST, item_ko: "흉부 CT(조영)", when: [SUPPORTED, INFO_NEEDED], resolves: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"], requires_unknown: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"],
+         source: {id: B09-NCIPDQ, location: "Clinical presentation", quote: "may present with symptoms or be found incidentally on chest imaging"}}
+      - {kind: TEST, item_ko: "조직검사(병리 확인)", when: [SUPPORTED], resolves: ["pathology_lung_cancer"], requires_present: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"],
+         source: {id: B09-NCIPDQ, location: "Clinical presentation", quote: "may present with symptoms or be found incidentally on chest imaging"}}
+      - {kind: ASK, item_ko: "흡연 등 위험 노출 확인", when: [INFO_NEEDED], resolves: ["MM:HX_RISK_EXPOSURE"],
+         source: {id: B09-NCIPDQ, location: "Clinical presentation", quote: "The most common symptoms at presentation include: Worsening cough. Chest pain. Hemoptysis. Malaise. Weight loss. Dyspnea. Hoarseness."}}
+  MM:IRON_DEFICIENCY:
+    label_ko: "철결핍"
+    supporting:
+      - {id: Q1, all_of: ["ferritin_lt_70"], label_ko: "페리틴 < 70 μg/L(염증 상태·참고범위 확인 필요)", evidence_grade: SOURCED,
+         source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores"}}
+      - {id: Q2, all_of: ["hemoglobin_below_lab_ref"], label_ko: "빈혈(헤모글로빈 참고범위 미만) — 철 상태 미확인", evidence_grade: OPERATIONAL,
+         source: {id: B09-POLICY, location: "운영 정의 — 빈혈의 원인 감별로 철 상태 확인(원문 미확보, L2)", quote: ""}}
+    against: []
+    actions:
+      - {kind: TEST, item_ko: "페리틴", when: [SUPPORTED, INFO_NEEDED], resolves: ["ferritin_lt_70", "ferritin_below_lab_ref"],
+         source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores"}}
+      - {kind: TEST, item_ko: "염증 상태(CRP 등) — 페리틴 해석 기준 선택", when: [SUPPORTED], resolves: ["inflammation_present"],
+         source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores"}}
+  MM:IRON_DEFICIENCY_ANEMIA:
+    label_ko: "철결핍성 빈혈"
+    supporting:
+      - {id: Q1, all_of: ["hemoglobin_below_lab_ref", "ferritin_lt_70"], label_ko: "빈혈 + 페리틴 < 70 μg/L", evidence_grade: OPERATIONAL,
+         source: {id: B09-POLICY, location: "운영 정의 — 철결핍성 빈혈(원문 미확보)", quote: ""}}
+    against: []
+    actions:
+      - {kind: TEST, item_ko: "페리틴·염증 상태", when: [SUPPORTED, INFO_NEEDED], resolves: ["ferritin_lt_70", "inflammation_present"],
+         source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores"}}

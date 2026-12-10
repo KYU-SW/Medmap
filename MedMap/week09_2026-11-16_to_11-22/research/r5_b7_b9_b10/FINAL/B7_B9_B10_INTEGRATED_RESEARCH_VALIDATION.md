@@ -33,7 +33,7 @@ B(통합 시스템·평가 연구) 경로는 조건부로 남는다. 조건은 4
 
 ## 2. 원래 복합질환 연구 문제
 
-[원문] 기획 문서 `C:\Users\<user>\Downloads\MedMap_8CEAB59CECB0B5ECBCA0ED84B3EBB09DEDB0_B5ED84B3ED8D_2026-11-17.md` 36~75행. 파일명 한글이 깨져 있으나 내용은 '연구 방향 공동 검토 문서'다.
+[원문] 기획 문서 `<다운로드 폴더>\MedMap_8CEAB59CECB0B5ECBCA0ED84B3EBB09DEDB0_B5ED84B3ED8D_2026-11-17.md` 36~75행. 파일명 한글이 깨져 있으나 내용은 '연구 방향 공동 검토 문서'다.
 
 > "복합질환 환자의 개인별 지침 적용 조건과 환자 선호가 모두 불완전할 때, 기존 방법보다 부적절한 확정 판단을 줄이면서 의료진이 우선 확인할 정보를 정확하고 효율적으로 제시할 수 있는가?"
 
@@ -334,7 +334,7 @@ E 경고: "부적절한 확정 감소"만으로는 무의미하다. 선호·근�
 
 ## 43. 실험 코드·정답·결과 파일
 
-루트 `/home/<user>/medmap-integrated-b7-b9-b10-validation/`
+루트 `~/medmap-integrated-b7-b9-b10-validation/`
 - `A-clinical/`: `A_INTEGRATED_CLINICAL_CASES.md`, `sources.csv`
 - `B-prior-art/`: `B_STRONG_INTEGRATED_PRIOR_ART.md`, `sources.csv`(35)
 - `C-formalization/`: `C_INTEGRATED_PROBLEM_FORMALIZATION.md`, `integrated_spec_v1.json`, `integrated_model.py`, `run_main.py`, `run_validate.py`, `hand_cases.py`, `m_stability_check.py`, `results/`(7 CSV), `logs/`

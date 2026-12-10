@@ -1,0 +1,23 @@
+{
+ "ran_at": "2026-11-28T14:27:13.057521+00:00",
+ "tests": {
+  "exp_do07_timing_cohort/test_07.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 12 tests in 2.026s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_governance_v5.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 21 tests in 0.555s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "passed": true,
+ "frozen_sha256": "4cdbd859241007036c1e9f3bbe9d19fe29281861a8b753410ce8a71f59c0ec43"
+}

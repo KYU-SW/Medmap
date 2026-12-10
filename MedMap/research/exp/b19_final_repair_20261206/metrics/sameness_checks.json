@@ -1,0 +1,172 @@
+{
+ "A": [
+  "A1_base",
+  "BASE"
+ ],
+ "B": [
+  "A2_base",
+  "BASE"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {
+  "hyps": 74,
+  "cand": 1
+ },
+ "identical_all": false,
+ "example_case": {
+  "hyps": "PMC11528230",
+  "cand": "PMC11735534"
+ }
+}
+{
+ "A": [
+  "A1_base",
+  "BASE"
+ ],
+ "B": [
+  "T1_trace",
+  "BASE"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {
+  "hyps": 75,
+  "cand": 1,
+  "ranked": 1,
+  "review": 1,
+  "comp_rank": 1
+ },
+ "identical_all": false,
+ "example_case": {
+  "hyps": "PMC11528230",
+  "cand": "PMC11735534",
+  "ranked": "PMC11735534",
+  "review": "PMC11735534",
+  "comp_rank": "PMC11735534"
+ }
+}
+{
+ "A": [
+  "T1_trace",
+  "BASE"
+ ],
+ "B": [
+  "T1_trace",
+  "BASE_T"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {},
+ "identical_all": true,
+ "example_case": {}
+}
+{
+ "A": [
+  "D1_det",
+  "BASE"
+ ],
+ "B": [
+  "D2_det",
+  "BASE"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {
+  "cand": 1,
+  "ranked": 1,
+  "review": 1,
+  "hyps": 1,
+  "comp_rank": 1
+ },
+ "identical_all": false,
+ "example_case": {
+  "cand": "PMC11735534",
+  "ranked": "PMC11735534",
+  "review": "PMC11735534",
+  "hyps": "PMC11735534",
+  "comp_rank": "PMC11735534"
+ }
+}
+{
+ "A": [
+  "E0_det",
+  "BASE_T"
+ ],
+ "B": [
+  "E0b_det",
+  "BASE"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {},
+ "identical_all": true,
+ "example_case": {}
+}
+{
+ "A": [
+  "A1_base",
+  "BASE"
+ ],
+ "B": [
+  "E0_det",
+  "BASE_T"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {
+  "hyps": 72,
+  "ranked": 3,
+  "cand": 1,
+  "comp_rank": 1
+ },
+ "identical_all": false,
+ "example_case": {
+  "hyps": "PMC11528230",
+  "ranked": "PMC11718398",
+  "cand": "PMC11735534",
+  "comp_rank": "sample_3287"
+ }
+}
+{
+ "A": [
+  "L1_finish",
+  "BASE_T"
+ ],
+ "B": [
+  "D1_det",
+  "BASE_T"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {
+  "cand": 1
+ },
+ "identical_all": false,
+ "example_case": {
+  "cand": "PMC11735534"
+ }
+}
+{
+ "A": [
+  "E1_combo",
+  "BASE_T"
+ ],
+ "B": [
+  "E3_cfgA_pair",
+  "BASE"
+ ],
+ "n_cases_compared": 535,
+ "n_cases_A": 535,
+ "n_cases_B": 535,
+ "cases_differing_by_field": {},
+ "identical_all": true,
+ "example_case": {}
+}

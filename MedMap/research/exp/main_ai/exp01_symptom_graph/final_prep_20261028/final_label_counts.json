@@ -1,0 +1,29 @@
+{
+ "use": "manifest test_population (f) — FINAL 중증 17질환 라벨 개수만(지표 아님)",
+ "n_final": 102203,
+ "split_expected": {},
+ "severe_n_by_disease": {
+  "Acute dystonic reactions": 2512,
+  "Acute pulmonary edema": 1850,
+  "Anaphylaxis": 2818,
+  "Boerhaave": 1471,
+  "Croup": 292,
+  "Ebola": 67,
+  "Epiglottitis": 1769,
+  "Guillain-Barré syndrome": 2303,
+  "Larygospasm": 1048,
+  "Myocarditis": 1098,
+  "PSVT": 1828,
+  "Possible NSTEMI / STEMI": 2154,
+  "Pulmonary embolism": 2666,
+  "Scombroid food poisoning": 1771,
+  "Spontaneous pneumothorax": 1037,
+  "Stable angina": 1664,
+  "Unstable angina": 2072
+ },
+ "severe_total": 28420,
+ "severe_diseases_n_ge_100": 16,
+ "severe_diseases_n_lt_100": [
+  "Ebola"
+ ]
+}

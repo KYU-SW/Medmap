@@ -1,0 +1,86 @@
+# BASE-11 복합질환 지식(공통 알고리즘 combo_b11.py 가 읽음 — 질환 이름은 코드에 없다). 기존 질환별 '설명 범위'·'악화 표지'·'예상 경과와 모순되는 소견'과 질환 간 관계.
+# 설명 범위(explains): 기존 질환의 현재 상태로 '설명할 수 있는' 소견 — 설명 가능성일 뿐 원인 확정이 아님.
+# 악화 표지(exacerbation): 기존 질환 악화(H1)를 지지하는 소견, explains_if_exacerbated 는 악화 시 추가로 설명 가능한 소견.
+# 경과 모순(course_contradicts): 기존 질환만의 예상 경과로 설명하기 어려운 소견(출처 있는 것만).
+# 관계(relations): 기존 질환 → 새 질환. kind = COEXIST(공존·모방 가능 — 출처 명시) / RISK_FOR(위험·감수성 요인). 질병 지식 묶음의 coexistence·differential(coexistence: true) 항목은 자동으로 더한다.
+# evidence_grade: SOURCED(원문 인용 대조) / OPERATIONAL(운영 정의 — 원문 미확보)
+version: "0.1.0"
+information_state_literals:   # 소견이 아니라 '정보 상태'를 뜻하는 literal — 설명 관계(공유·구별) 분석에서 제외(예: 비교할 기저 SCr 없음)
+  - DERIVED:SCR_BASELINE_UNAVAILABLE
+derived_lab_literals:          # 복합질환 계층 파생 검사 literal(일반 규칙형 — 질환 이름 없음). latest_ratio_to_prior_min: 최신 결과 ÷ (prior_window_days 범위 이전 결과의 최솟값) ≥ ratio
+  - {id: DERIVED:SCR_GE_1_5X_PRIOR_BASELINE, test: SCR, rule: latest_ratio_to_prior_min, ratio: 1.5, prior_window_days: [7, 365], label_ko: "최신 SCr ≥ 1.5 × 이전(7일~1년) 기저 SCr",
+     evidence_grade: SOURCED, source: {id: B10B-KDIGO-AKI12, location: "Rec 2.1.1", quote: "which is known or presumed to have occurred within the prior 7 days"}}
+literal_tests:      # 시간 변화(새 검사 이상) 판단용 literal → 검사(service LAB_CODES 짧은 이름). 질병별 코드 아님 — 검사 해석 literal 의 출처 검사
+  DERIVED:SCR_ABOVE_LAB_REF: [SCR]
+  DERIVED:AKI_CURRENT_OR_RECENT: [SCR]
+  aki_scr_rise_ge_0_3_48h: [SCR]
+  aki_scr_ge_1_5x_baseline_7d: [SCR]
+  egfr_latest_lt_60: [SCR]
+  hemoglobin_below_lab_ref: [HB]
+  ferritin_lt_70: [FERRITIN]
+  ferritin_below_lab_ref: [FERRITIN]
+  np_elevated: [NTPROBNP, BNP]
+  ctn_above_99th: [TNI, TNT]
+  DERIVED:SCR_GE_1_5X_PRIOR_BASELINE: [SCR]
+  hba1c_ge_6_5: [HBA1C]
+  random_pg_ge_200: [GLU]
+  crp_gt_5: [CRP]
+profiles:
+  MM:COPD:
+    recognized_by: ["MM:HX_COPD_DIAGNOSED"]
+    exacerbation_concept: MM:COPD_EXACERBATION
+    explains:
+      - {literals: ["MM:CC_DYSPNEA", "MM:CHRONIC_COUGH_OR_SPUTUM", "MM:HX_RECURRENT_LRTI", "MM:CC_COUGH"], evidence_grade: SOURCED,
+         source: {id: B09-GOLD26, location: "Key points — Diagnosis", quote: "A diagnosis of COPD should be considered in any patient who has dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+    exacerbation:
+      - {literals: ["MM:DYSPNEA_WORSENING", "MM:COUGH_SPUTUM_INCREASE"], evidence_grade: SOURCED,
+         source: {id: B09-GOLD26, location: "pdf p.44 KEY POINTS", quote: "An exacerbation of COPD is an acute event with symptoms worsening over a few days (up to 14 days) and characterized by increased dyspnea and/or cough and sputum"}}
+    course_contradicts: []
+    relations:
+      - {with: MM:PE, kind: COEXIST, evidence_grade: SOURCED, note_ko: "기존 폐질환에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음",
+         source: {id: B09-ESC19, location: "§4.1", quote: "In patients with pre- existing heart failure or pulmonary disease, worsening dyspnoea may be the only symptom indicative of PE"}}
+  MM:HEART_FAILURE:
+    recognized_by: []
+    exacerbation_concept: null
+    explains:
+      - {literals: ["MM:CC_DYSPNEA", "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED", "MM:HEART_FAILURE_SIGNS", "np_elevated", "MM:OBJECTIVE_CONGESTION"], evidence_grade: SOURCED,
+         source: {id: B09-HFUD, location: "1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}}
+    exacerbation:
+      - {literals: ["MM:DYSPNEA_WORSENING"], evidence_grade: OPERATIONAL, source: {id: B09-POLICY, location: "운영 정의 — 심부전 악화(호흡곤란 악화). 악화 정의 원문 미확보", quote: ""}}
+    course_contradicts: []
+    relations:
+      - {with: MM:PE, kind: COEXIST, evidence_grade: SOURCED, note_ko: "기존 심부전에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음",
+         source: {id: B09-ESC19, location: "§4.1", quote: "In patients with pre- existing heart failure or pulmonary disease, worsening dyspnoea may be the only symptom indicative of PE"}}
+      - {with: MM:PNEUMONIA, kind: COEXIST, evidence_grade: OPERATIONAL, note_ko: "호흡기 증상 공유·상호 배타 아님(공존 출처 미확보)", source: {id: B09-POLICY, location: "논리적 비배타", quote: ""}}
+  MM:CKD:
+    recognized_by: []
+    exacerbation_concept: null
+    explains:
+      - {literals: ["egfr_latest_lt_60", "kidney_marker_abnormal_chronicity_unproven", "DERIVED:SCR_ABOVE_LAB_REF"], evidence_grade: SOURCED,
+         source: {id: B10A-KDIGO-CKD24, location: "Practice Point 1.1.1.2", quote: "Following incidental detection of elevated urinary albumin-to-creatinine ratio (ACR), hematuria, or low estimated GFR (eGFR), repeat tests to confirm presence of CKD."}}
+      - {literals: ["hemoglobin_below_lab_ref"], evidence_grade: SOURCED,
+         source: {id: B10A-KDIGO-CKD24, location: "Chapter 4(G4–G5 합병증)", quote: "complications of CKD including anemia"}}
+    exacerbation: []
+    course_contradicts:
+      - {literals: ["DERIVED:AKI_CURRENT_OR_RECENT", "aki_scr_rise_ge_0_3_48h", "aki_scr_ge_1_5x_baseline_7d", "DERIVED:SCR_GE_1_5X_PRIOR_BASELINE"], implicates: [MM:AKI],
+         evidence_grade: SOURCED, label_ko: "기저 SCr 대비 급성 상승 — 만성 경과만으로 설명 어려움",
+         source: {id: B10B-KDIGO-AKI12, location: "Ch 2.1 baseline", quote: "Fortunately, when there is a history of CKD, a baseline SCr is usually available."}}
+    relations:
+      - {with: MM:AKI, kind: RISK_FOR, evidence_grade: SOURCED, note_ko: "CKD 는 AKI 감수성 요인(KDIGO Table 6)",
+         source: {id: B10B-KDIGO-AKI12, location: "Table 6", quote: "Causes of AKI: exposures and susceptibilities for non-specific AKI"}}
+      - {with: MM:IRON_DEFICIENCY_ANEMIA, kind: COEXIST, evidence_grade: SOURCED, note_ko: "CKD 빈혈과 철결핍성 빈혈 공존 가능",
+         source: {id: B10A-KDIGO-CKD24, location: "Chapter 4(G4–G5 합병증)", quote: "complications of CKD including anemia"}}
+      - {with: MM:IRON_DEFICIENCY, kind: COEXIST, evidence_grade: SOURCED, note_ko: "CKD 빈혈과 철결핍 공존 가능",
+         source: {id: B10A-KDIGO-CKD24, location: "Chapter 4(G4–G5 합병증)", quote: "complications of CKD including anemia"}}
+  MM:T2D:
+    recognized_by: []
+    exacerbation_concept: null
+    explains:
+      - {literals: ["hba1c_ge_6_5", "random_pg_ge_200", "fpg_ge_126", "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS"], evidence_grade: SOURCED,
+         source: {id: B09-ADA26, location: "Table 2.1", quote: "In an individual with classic symptoms of hyperglycemia or hyperglycemic crisis, a random plasma glucose ≥200 mg/dL (≥11.1 mmol/L)."}}
+    exacerbation: []
+    course_contradicts: []
+    relations:
+      - {with: MM:MYOCARDIAL_INFARCTION, kind: RISK_FOR, evidence_grade: OPERATIONAL, note_ko: "당뇨병은 심혈관 질환 위험 요인(원문 인용 미확보 — 운영 정의)", source: {id: B09-POLICY, location: "운영 정의", quote: ""}}
+      - {with: MM:AKI, kind: RISK_FOR, evidence_grade: SOURCED, note_ko: "당뇨병은 AKI 감수성 요인(KDIGO Table 6)",
+         source: {id: B10B-KDIGO-AKI12, location: "Table 6", quote: "Causes of AKI: exposures and susceptibilities for non-specific AKI"}}

@@ -1,0 +1,1829 @@
+{
+ "schema": "v5_2b_p0_relation_review/1",
+ "date": "2026-11-08",
+ "engine_activation": "NONE(신규 활성 0)",
+ "clinical_performance": "NOT_EVALUATED",
+ "clinician_review": "CLINICIAN_REVIEW_PENDING(전 항목, 전문의 답변 없음)",
+ "review_state_definitions": [
+  "LITERATURE_SUPPORTED_FOR_RESEARCH",
+  "CLINICAL_INTERPRETATION_PENDING",
+  "SOURCE_INCOMPLETE",
+  "SEMANTIC_CONFLICT",
+  "NOT_DIRECTIONAL_EVIDENCE",
+  "DO_NOT_IMPLEMENT"
+ ],
+ "quotes": {
+  "ESC19_T4": {
+   "source_document": "ESC2019_PE",
+   "section": "Table 4",
+   "excerpt": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; increased serum lactate); (3) Persistent hypotension — systolic BP <90 mmHg or systolic BP drop ≥40 mmHg, lasting longer than 15 min and not caused by new-onset arrhythmia",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_4.2": {
+   "source_document": "ESC2019_PE",
+   "section": "§4.2",
+   "excerpt": "This pre-test assessment can be done either by implicit (empirical) clinical judgement or by using prediction rules. ... as clinical judgement lacks standardization, several explicit clinical prediction rules have been developed. ... When the two-level classification is used ...",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_4.5": {
+   "source_document": "ESC2019_PE",
+   "section": "§4.5",
+   "excerpt": "it remains controversial whether patients with a negative CTPA and a high clinical probability should be further investigated ... clinicians should consider further testing in case of discordance between clinical judgement and the CTPA result.",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_F5e": {
+   "source_document": "ESC2019_PE",
+   "section": "Figure 5 footnote e",
+   "excerpt": "In case of a negative CTPA in patients with high clinical probability, investigation by further imaging tests may be considered before withholding PE-specific treatment.",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_F5b": {
+   "source_document": "ESC2019_PE",
+   "section": "Figure 5 footnote b",
+   "excerpt": "D-dimer measurement should be restricted to patients with low clinical probability or a PE-unlikely classification [moderately sensitive assays] ... plasma D-dimer measurement is of limited use in suspected PE occurring in hospitalized patients",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_F5c": {
+   "source_document": "ESC2019_PE",
+   "section": "Figure 5 footnote c (YEARS)",
+   "excerpt": "PE is excluded in patients without clinical items and D-dimer levels <1000 µg/L, or in patients with one or more clinical items and D-dimer levels <500 µg/L.",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_4.6": {
+   "source_document": "ESC2019_PE",
+   "section": "§4.6",
+   "excerpt": "it is safe to withhold anticoagulant therapy in patients with a normal perfusion scan ... high-probability scan (considered diagnostic of PE in most patients) ... [non-diagnostic results] indicate the necessity for further diagnostic testing",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_4.10": {
+   "source_document": "ESC2019_PE",
+   "section": "§4.10",
+   "excerpt": "CUS shows a DVT in 30–50% of patients with PE ... finding a proximal DVT in patients suspected of having PE is considered sufficient to warrant anticoagulant treatment without further testing",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_7.1.1": {
+   "source_document": "ESC2019_PE",
+   "section": "§7.1.1",
+   "excerpt": "The most useful initial test in this situation is bedside TTE ... echocardiographic evidence of RV dysfunction is sufficient to prompt immediate reperfusion without further testing ... final confirmation of the diagnosis by CT angiography should be sought ... bedside CUS can detect proximal DVT",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_7.1.2.1": {
+   "source_document": "ESC2019_PE",
+   "section": "§7.1.2.1",
+   "excerpt": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA] the first-line test in patients with a high clinical probability of PE",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_9.2": {
+   "source_document": "ESC2019_PE",
+   "section": "§9.2.1–9.2.2",
+   "excerpt": "D-dimer levels continuously increase during pregnancy ... above the threshold for VTE 'rule-out' in almost one-quarter of pregnant women in the third trimester ... A normal perfusion scan and a negative CTPA appear equally safe for ruling out PE in pregnancy",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_KM": {
+   "source_document": "ESC2019_PE",
+   "section": "§12 key messages 4, 10",
+   "excerpt": "If the CTPA report suggests single subsegmental PE, consider the possibility of a false-positive finding. ... Follow-up imaging is not routinely recommended in an asymptomatic patient",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC19_NF": {
+   "source_document": "ESC2019_PE",
+   "section": "Table 6, recommendation tables, §7.1.2 age-adjusted cut-off, anticoagulated patients, reassessment of clinical probability over time",
+   "excerpt": "NOT_FOUND in received text (Table 6 행·권고표는 이미지 또는 미수신)",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC25_T4": {
+   "source_document": "ESC2025_MYOPERI",
+   "section": "Table 4 (pericarditis column)",
+   "excerpt": "Definite: Clinical presentation with >1 additional criterion. Possible: Clinical presentation with 1 additional criterion. Unlikely/rejected: Only clinical presentation without additional criteria. Additional criteria — Clinical: pericardial rubs; ECG: PR depression, widespread ST-segment elevation; Biomarkers: C-reactive protein elevation; Imaging: New or worsening pericardial effusion; Pericardial oedema and/or LGE (CMR findings). Footnotes: (b) ... rarely asymptomatic cases may be detected; (c) If ECG changes always consider/exclude myocarditis.",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC25_4.4": {
+   "source_document": "ESC2025_MYOPERI",
+   "section": "§4.4.1–4.4.3, §4.5",
+   "excerpt": "Acute pericarditis is an inflammatory pericardial syndrome with or without PEff with an onset of ≤4 weeks. The clinical diagnosis is usually characterized by pleuritic and/or positional chest pain (>80% of cases). [rubs up to one-third; effusion up to 60%, usually mild; ECG changes, especially PR depression as an early sign, up to 60%; troponin may be elevated in 20%–30%] ... In unclear cases or in difficult-to-treat patients, CMR may be performed",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC25_5": {
+   "source_document": "ESC2025_MYOPERI",
+   "section": "§5.2.1, §5.5.2, Table 3 fn a·b",
+   "excerpt": "C-reactive protein is often increased in patients with pericarditis (up to 80%). Acute pericarditis patients may have a normal-appearing TTE (40%–50% of cases in first episodes), [but] the presence of new or worsening PEff is a diagnostic criterion. Myopericarditis: definite criteria for pericarditis and elevated biomarkers of myocardial injury without newly developed regional or global impairment of LV function; perimyocarditis: with newly developed impairment.",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "ESC25_NF": {
+   "source_document": "ESC2025_MYOPERI",
+   "section": "imaging criteria counting; first-level test list; recommendation tables",
+   "excerpt": "NOT_FOUND (계수 규칙 문구 없음, 권고표 이미지)",
+   "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+  },
+  "UDMI_B3": {
+   "source_document": "UDMI5_2026",
+   "section": "§7.2.1 Box 3",
+   "excerpt": "The diagnosis is likely in patients with acute myocardial injury ... when one or more clinical or electrocardiographic features are present: Symptoms consistent with acute myocardial ischaemia; New or presumed new ischaemic changes on the electrocardiogram; Development of pathological Q waves. The diagnosis is confirmed with one or more additional features on imaging ...",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_7.2.1": {
+   "source_document": "UDMI5_2026",
+   "section": "§7.2.1",
+   "excerpt": "Primary myocardial infarction is considered in a patient with spontaneous onset of symptoms or signs of acute myocardial ischaemia and acute myocardial injury where no alternative acute condition or cardiac procedure has triggered the presentation.",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_B4": {
+   "source_document": "UDMI5_2026",
+   "section": "§7.2.2 Box 4 + text",
+   "excerpt": "The diagnosis is considered in patients with acute myocardial injury ... who present with an alternative acute condition resulting in myocardial oxygen supply–demand mismatch, when one or more clinical or electrocardiographic features are present ... likely with ... Known coronary artery disease; A strong clinical suspicion ... confirmed if [obstructive CAD without acute coronary pathology, or new RWMA/absence of viable myocardium]. ... the diagnosis of myocardial infarction in this setting cannot be reliably established using symptoms or signs of myocardial ischaemia and cardiac troponin levels alone",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_12": {
+   "source_document": "UDMI5_2026",
+   "section": "§12",
+   "excerpt": "The sensitivity of chest pain for a diagnosis of myocardial infarction is high ... but chest pain is not specific ... Use of the terms 'typical' and 'atypical' are discouraged ... Chest discomfort is considered acute when there is an abrupt onset or change in intensity, duration, or overall pattern. ... Patients presenting with secondary myocardial infarction are less likely to present with chest pain",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_14.1.3": {
+   "source_document": "UDMI5_2026",
+   "section": "§14.1.3",
+   "excerpt": "When using a high-sensitivity assay, very low cardiac troponin values below the limit of detection, limit of quantification, or a defined risk stratification threshold can be used to safely exclude myocardial infarction with a single measurement in many patients. In contrast, serial testing is required if higher thresholds are used ... sensitivity of the 99th percentile URL at presentation is around 90% overall and as low as 70% among patients presenting within 3 h of symptom onset",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_14.1.4": {
+   "source_document": "UDMI5_2026",
+   "section": "§14.1.4",
+   "excerpt": "No single absolute or relative value can be applied to define a significant rise or fall in cardiac troponin ... clinical judgment must be used ... absolute delta values are assay-specific, and a cut-off value cannot be transferred from one assay to another",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_14.1.5": {
+   "source_document": "UDMI5_2026",
+   "section": "§14.1.5",
+   "excerpt": "these thresholds are used for risk stratification, rather than to define myocardial injury and confirm a final diagnosis of myocardial infarction, which is based on demonstrating a rise and/or fall in cardiac troponin where at least one value is above the 99th percentile URL and sex-specific thresholds apply",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_B6": {
+   "source_document": "UDMI5_2026",
+   "section": "§14.1.5 Box 6",
+   "excerpt": "In patients who present early after the onset of symptoms, increases ... may not be detected even with high-sensitivity assays, and serial cardiac troponin testing is necessary. In patients with recurrent or persistent symptoms of myocardial ischaemia, serial cardiac troponin testing is needed prior to excluding myocardial infarction.",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_10": {
+   "source_document": "UDMI5_2026",
+   "section": "§10",
+   "excerpt": "a diagnosis of unstable angina should be considered if myocardial infarction is excluded through serial cardiac troponin measurements. The diagnosis is more likely when symptoms are associated with signs of myocardial ischaemia on the ECG, and the diagnosis is confirmed if atherothrombosis or an alternative acute coronary pathology is identified on coronary angiography",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  },
+  "UDMI_6.2": {
+   "source_document": "UDMI5_2026",
+   "section": "§6.2",
+   "excerpt": "Injury is more likely to be chronic and stable than progressive if the change is less than 20% between troponin measurements, but clinicians should be aware that this criterion is simply based on the analytical imprecision of cardiac troponin assays.",
+   "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+  }
+ },
+ "relations": [
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "clinical_phase = SUSPECTED_ACUTE_PE_EVALUATION(치료 중·치료 후 추적·확진 후는 적용 범위 밖)",
+    "판독상 분절 이상 수준 혈전",
+    "임상 확률 INTERMEDIATE 또는 HIGH(v4·Gallo/ESC 진단 절 인용 유지)",
+    "혈역학 불안정 아님(Table 4 세 항목 모두 없음) — 경로 적용 범위"
+   ],
+   "exclusion_conditions": [
+    "Table 4 혈역학 불안정 → Figure 4 경로(별도)",
+    "단독 아분절 소견 → 위양성 가능(핵심 메시지 4) UNCERTAIN"
+   ],
+   "alternative_conditions": [
+    "임상 확률 LOW 의 양성 CTPA: Table 6 행 미확인 → 판단 보류(v4 UNCERTAIN 과 일치)"
+   ],
+   "temporal_conditions": [],
+   "episode_constraints": [
+    "진단 에피소드 일치(현재 의심 평가 에피소드)",
+    "다른 에피소드·에피소드 불명 기록 사용 금지(v4·v5-2A 정책 유지)"
+   ],
+   "ambiguity": [
+    "혈역학 상태 미기록 시 처리 문구 없음(CRQ-01·17)",
+    "LOW 확률 양성 CTPA 처리(Table 6 이미지 미확인)"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": "PE-CTPA-POSITIVE",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-01",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "CTPA_REPORTS_PE(분절 이상)",
+   "relation_type": "DIAGNOSTIC_ACCEPTANCE",
+   "proposed_direction": "SUPPORT",
+   "v4_direction": "SUPPORT",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_7.1.2.1",
+     "source_document": "ESC2019_PE",
+     "source_section": "§7.1.2.1",
+     "source_excerpt": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA] the first-line test in patients with a high clinical probability of PE",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_KM",
+     "source_document": "ESC2019_PE",
+     "source_section": "§12 key messages 4, 10",
+     "source_excerpt": "If the CTPA report suggests single subsegmental PE, consider the possibility of a false-positive finding. ... Follow-up imaging is not routinely recommended in an asymptomatic patient",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_T4",
+     "source_document": "ESC2019_PE",
+     "source_section": "Table 4",
+     "source_excerpt": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; increased serum lactate); (3) Persistent hypotension — systolic BP <90 mmHg or systolic BP drop ≥40 mmHg, lasting longer than 15 min and not caused by new-onset arrhythmia",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "혈역학 불안정 없는 PE 의심 환자(Figure 5 경로)",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "양성 기준(분절 이상)과 높은 확률 1차 검사 문구는 확인. 적용 범위(안정 환자)의 미기록 처리와 LOW 확률 행이 미확인이라 연구용 규칙 확정 전 전문의 판단 필요",
+   "v4_gap": [
+    "혈역학 미기록이면 그대로 SUPPORT(BLOCK_ONLY_IF_TRUE) — 원문 적용 범위와 불일치 가능",
+    "검사 전 확률 LOW·INTERMEDIATE 충돌 시 보류(방향이 갈리므로 보류는 타당)"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "clinical_phase = SUSPECTED_ACUTE_PE_EVALUATION(치료 중·치료 후 추적·확진 후는 적용 범위 밖)",
+    "임상 확률 LOW 또는 INTERMEDIATE(v4 인용 'rejecting the diagnosis PE if CTPA is normal in patients with a low or intermediate clinical probability')",
+    "혈역학 불안정 아님 — 경로 적용 범위"
+   ],
+   "exclusion_conditions": [
+    "임상 확률 HIGH → 추가 영상 고려(Figure 5 각주 e) → 방향 보류",
+    "임상 판단과 CTPA 불일치 → 추가 검사 고려(§4.5)"
+   ],
+   "alternative_conditions": [],
+   "temporal_conditions": [
+    "임상 확률 평가가 CTPA 이전·이후 바뀐 경우 어느 평가를 쓰는지 원문 없음(재평가 문구 NOT_FOUND)"
+   ],
+   "episode_constraints": [
+    "진단 에피소드 일치(현재 의심 평가 에피소드)",
+    "다른 에피소드·에피소드 불명 기록 사용 금지(v4·v5-2A 정책 유지)"
+   ],
+   "ambiguity": [
+    "검사 전 확률 충돌의 의미: LOW↔INTERMEDIATE 는 같은 배제 경로 안, LOW·INTERMEDIATE↔HIGH 는 경로가 갈림",
+    "2단계 분류('PE unlikely/likely')와 3단계의 대응(원문은 두 체계를 병렬 사용, Figure 5 각주 b)"
+   ],
+   "conflicting_evidence": [
+    "§4.5 '음성 CTPA + 높은 확률 추가 조사 여부는 논쟁적'"
+   ],
+   "v4_relation_id": "PE-CTPA-NEGATIVE",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-02",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "CTPA_NORMAL",
+   "relation_type": "DIAGNOSTIC_EXCLUSION",
+   "proposed_direction": "WEAKEN",
+   "v4_direction": "WEAKEN",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_4.5",
+     "source_document": "ESC2019_PE",
+     "source_section": "§4.5",
+     "source_excerpt": "it remains controversial whether patients with a negative CTPA and a high clinical probability should be further investigated ... clinicians should consider further testing in case of discordance between clinical judgement and the CTPA result.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_F5e",
+     "source_document": "ESC2019_PE",
+     "source_section": "Figure 5 footnote e",
+     "source_excerpt": "In case of a negative CTPA in patients with high clinical probability, investigation by further imaging tests may be considered before withholding PE-specific treatment.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_4.2",
+     "source_document": "ESC2019_PE",
+     "source_section": "§4.2",
+     "source_excerpt": "This pre-test assessment can be done either by implicit (empirical) clinical judgement or by using prediction rules. ... as clinical judgement lacks standardization, several explicit clinical prediction rules have been developed. ... When the two-level classification is used ...",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_T4",
+     "source_document": "ESC2019_PE",
+     "source_section": "Table 4",
+     "source_excerpt": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; increased serum lactate); (3) Persistent hypotension — systolic BP <90 mmHg or systolic BP drop ≥40 mmHg, lasting longer than 15 min and not caused by new-onset arrhythmia",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "혈역학 불안정 없는 PE 의심 환자(Figure 5 경로)",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "배제 조건(낮음·중간)과 높은 확률 예외는 원문 확인. v4 의 충돌 처리가 경로 내 충돌까지 보류(과잉 보류)하는 문제와 시간에 따른 재평가 처리가 전문의 판단 필요",
+   "v4_gap": [
+    "LOW↔INTERMEDIATE 충돌도 DIRECTIONAL_PATH_CONFLICT 로 보류(실측 H) — 두 값 모두 원문 배제 경로 안이라 보류 근거 약함(과잉 보류)",
+    "시간이 다른 평가도 시각 무시하고 CONFLICT(실측 F) — 원문 근거 없음(정책 미정)",
+    "2단계 'PE unlikely' 미매핑 → UNKNOWN 보류(실측 T1)",
+    "혈역학 미기록이면 그대로 WEAKEN(실측 S1)"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "clinical_phase = SUSPECTED_ACUTE_PE_EVALUATION(치료 중·치료 후 추적·확진 후는 적용 범위 밖)",
+    "임상 확률 평가 후(§7.1.2.1 'following the assessment of clinical probability')",
+    "임상 확률 HIGH 아님(HIGH 에서는 측정하지 않음)",
+    "검사법 민감도와 확률의 조합: 고민감 → LOW·INTERMEDIATE, 중등도 민감 → LOW 또는 PE-unlikely(각주 b)",
+    "절단값(고정·연령 보정·YEARS 등) 명시"
+   ],
+   "exclusion_conditions": [
+    "입원 환자: 'limited use'(각주 b) — 제외인지 주의인지 원문 결정 불가(CRQ-02)",
+    "임신: D-dimer 상승·별도 경로(§9.2.1, PE5-04)",
+    "항응고 치료 중: 원문 문구 NOT_FOUND(현행 NA 는 해석)",
+    "혈역학 불안정"
+   ],
+   "alternative_conditions": [
+    "YEARS 경로: 원문은 YEARS 항목 수와 1000/500 µg/L 기준으로 배제(각주 c) — 3단계 확률 범주를 요구하지 않음"
+   ],
+   "temporal_conditions": [],
+   "episode_constraints": [
+    "진단 에피소드 일치(현재 의심 평가 에피소드)",
+    "다른 에피소드·에피소드 불명 기록 사용 금지(v4·v5-2A 정책 유지)"
+   ],
+   "ambiguity": [
+    "v4 는 YEARS 절단값도 3단계 확률(LOW/INTERMEDIATE)을 함께 요구 — 원문 YEARS 정의와 다름(보수적 과잉 조건)",
+    "YEARS 항목·절단값 조합 자체는 추출하지 않음"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": "PE-DDIMER-NORMAL",
+   "v5_0b_candidate_ids": [
+    "PE5-03",
+    "PE5-04"
+   ],
+   "candidate_id": "PE2B-03",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "DDIMER_NORMAL",
+   "relation_type": "DIAGNOSTIC_EXCLUSION",
+   "proposed_direction": "WEAKEN",
+   "v4_direction": "WEAKEN",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_7.1.2.1",
+     "source_document": "ESC2019_PE",
+     "source_section": "§7.1.2.1",
+     "source_excerpt": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA] the first-line test in patients with a high clinical probability of PE",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_F5b",
+     "source_document": "ESC2019_PE",
+     "source_section": "Figure 5 footnote b",
+     "source_excerpt": "D-dimer measurement should be restricted to patients with low clinical probability or a PE-unlikely classification [moderately sensitive assays] ... plasma D-dimer measurement is of limited use in suspected PE occurring in hospitalized patients",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_F5c",
+     "source_document": "ESC2019_PE",
+     "source_section": "Figure 5 footnote c (YEARS)",
+     "source_excerpt": "PE is excluded in patients without clinical items and D-dimer levels <1000 µg/L, or in patients with one or more clinical items and D-dimer levels <500 µg/L.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_9.2",
+     "source_document": "ESC2019_PE",
+     "source_section": "§9.2.1–9.2.2",
+     "source_excerpt": "D-dimer levels continuously increase during pregnancy ... above the threshold for VTE 'rule-out' in almost one-quarter of pregnant women in the third trimester ... A normal perfusion scan and a negative CTPA appear equally safe for ruling out PE in pregnancy",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_T4",
+     "source_document": "ESC2019_PE",
+     "source_section": "Table 4",
+     "source_excerpt": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; increased serum lactate); (3) Persistent hypotension — systolic BP <90 mmHg or systolic BP drop ≥40 mmHg, lasting longer than 15 min and not caused by new-onset arrhythmia",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "혈역학 불안정 없는 PE 의심 외래·응급 환자",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "고확률 측정 금지·검사법 제한·YEARS 정의는 원문 확인. 입원·임신·항응고 중 처리와 YEARS 의 범주 요구는 해석 필요",
+   "v4_gap": [
+    "LOW↔INTERMEDIATE 충돌 시 고민감 검사도 보류(실측 H, 과잉 보류)",
+    "입원·임신 조건 미반영",
+    "YEARS 를 범주 확률과 결합(원문과 다른 구조)"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [],
+   "v4_relation_id": "PE-DDIMER-ELEVATED",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-04",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "DDIMER_ELEVATED",
+   "relation_type": "NON_DIAGNOSTIC_FOR_CONFIRMATION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "NO_CLEAR_EFFECT(방향 없음)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_7.1.2.1",
+     "source_document": "ESC2019_PE",
+     "source_section": "§7.1.2.1",
+     "source_excerpt": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA] the first-line test in patients with a high clinical probability of PE",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "PE 의심",
+   "review_state": "NOT_DIRECTIONAL_EVIDENCE",
+   "review_reason": "v4 인용(§4.4 'not useful for confirmation')과 일치. 방향 없음 유지 — 다음 검사 단계 진입 정보",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "clinical_phase = SUSPECTED_ACUTE_PE_EVALUATION(치료 중·치료 후 추적·확진 후는 적용 범위 밖)",
+    "관류 스캔 '정상'(비진단적·저확률 판독과 구분)"
+   ],
+   "exclusion_conditions": [
+    "비진단적 결과 → 추가 검사 필요(§4.6) — 방향 없음",
+    "혈역학 불안정(Figure 5 범위 문제 동일)"
+   ],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "원문 문구는 '항응고 보류가 안전'(관리 결과) — 배제 방향으로 옮긴 것은 해석",
+    "임상 확률과의 조합(Table 6 행) 미확인"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": "PE-PERFUSION-NORMAL",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-05",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "PERFUSION_SCAN_NORMAL",
+   "relation_type": "DIAGNOSTIC_EXCLUSION",
+   "proposed_direction": "WEAKEN",
+   "v4_direction": "WEAKEN",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_4.6",
+     "source_document": "ESC2019_PE",
+     "source_section": "§4.6",
+     "source_excerpt": "it is safe to withhold anticoagulant therapy in patients with a normal perfusion scan ... high-probability scan (considered diagnostic of PE in most patients) ... [non-diagnostic results] indicate the necessity for further diagnostic testing",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_9.2",
+     "source_document": "ESC2019_PE",
+     "source_section": "§9.2.1–9.2.2",
+     "source_excerpt": "D-dimer levels continuously increase during pregnancy ... above the threshold for VTE 'rule-out' in almost one-quarter of pregnant women in the third trimester ... A normal perfusion scan and a negative CTPA appear equally safe for ruling out PE in pregnancy",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_NF",
+     "source_document": "ESC2019_PE",
+     "source_section": "Table 6, recommendation tables, §7.1.2 age-adjusted cut-off, anticoagulated patients, reassessment of clinical probability over time",
+     "source_excerpt": "NOT_FOUND in received text (Table 6 행·권고표는 이미지 또는 미수신)",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "PE 의심(V/Q 경로: §7.1.2.2 'elevated D-dimer and a contraindication to CTPA' 에서 유효한 선택지)",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "§4.6 본문 문구를 이번에 직접 확인(v5-0B 는 이전 인용 의존). 관리 결과 문구 → 진단 배제 변환과 확률 조합은 해석",
+   "v4_gap": [
+    "혈역학 게이트 없음(다른 Figure 5 관계와 달리)",
+    "임상 확률 조건 없음(원문 Table 6 미확인이라 판단 불가)"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "(v4) suspected = True 만"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "원문은 '추가 검사 없이 항응고 치료 근거로 충분' — PE 진단 확인 문구 아님. DVT 는 PE 환자의 30–50% 에서만 보임",
+    "근위부/원위부 구분 추출 필요"
+   ],
+   "conflicting_evidence": [
+    "v4 SUPPORT ↔ 원문 치료 결정 문구"
+   ],
+   "v4_relation_id": "PE-PROXIMAL-DVT",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-06",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "PROXIMAL_DVT_ON_ULTRASOUND",
+   "relation_type": "TREATMENT_DECISION(VTE)",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "SUPPORT",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_4.10",
+     "source_document": "ESC2019_PE",
+     "source_section": "§4.10",
+     "source_excerpt": "CUS shows a DVT in 30–50% of patients with PE ... finding a proximal DVT in patients suspected of having PE is considered sufficient to warrant anticoagulant treatment without further testing",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_7.1.1",
+     "source_document": "ESC2019_PE",
+     "source_section": "§7.1.1",
+     "source_excerpt": "The most useful initial test in this situation is bedside TTE ... echocardiographic evidence of RV dysfunction is sufficient to prompt immediate reperfusion without further testing ... final confirmation of the diagnosis by CT angiography should be sought ... bedside CUS can detect proximal DVT",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "PE 의심 환자의 압박 초음파",
+   "review_state": "SEMANTIC_CONFLICT",
+   "review_reason": "치료 결정(VTE 확인)을 PE 진단 SUPPORT 로 변환 — 원문 문구가 지지하지 않음. 'VTE 치료 근거 충족' 같은 비방향 상태로 분리 제안(CRQ-04)",
+   "v4_gap": [
+    "임상 단계·에피소드·혈역학 게이트 없음 — 치료 후 추적·과거 에피소드 DVT 기록에도 SUPPORT 가능",
+    "치료 근거를 진단 방향으로 사용"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [],
+   "v4_relation_id": "PE-FILLING-DEFECT",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-07",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "CTPA_FILLING_DEFECT_ONLY",
+   "relation_type": "UNCERTAIN_FINDING",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "UNCERTAIN",
+   "source_access_level": "SOURCE_INCOMPLETE",
+   "sources": [
+    {
+     "quote_id": "ESC19_7.1.2.1",
+     "source_document": "ESC2019_PE",
+     "source_section": "§7.1.2.1",
+     "source_excerpt": "measurement of plasma D-dimer is the logical first step following the assessment of clinical probability ... D-dimer should not be measured in patients with a high clinical probability of PE ... CTPA is considered to be diagnostic of PE when it shows a clot at least at the segmental level ... [CTPA] the first-line test in patients with a high clinical probability of PE",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "CTPA 판독이 PE 를 명시하지 않은 충만 결손",
+   "review_state": "SOURCE_INCOMPLETE",
+   "review_reason": "v4 인용은 고전적 혈관조영 문구. CTPA 충만 결손 정의·해석 문구는 이번에도 미확인. UNCERTAIN 유지(위험 낮음)",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [],
+   "v4_relation_id": "PE-HISTORY-VTE",
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-08",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "HISTORY_PE_OR_VTE",
+   "relation_type": "RISK_FACTOR_SCORE_ITEM",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "INSUFFICIENT_EVIDENCE(방향 없음)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_4.2",
+     "source_document": "ESC2019_PE",
+     "source_section": "§4.2",
+     "source_excerpt": "This pre-test assessment can be done either by implicit (empirical) clinical judgement or by using prediction rules. ... as clinical judgement lacks standardization, several explicit clinical prediction rules have been developed. ... When the two-level classification is used ...",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "임상 확률 점수 항목",
+   "review_state": "NOT_DIRECTIONAL_EVIDENCE",
+   "review_reason": "임상 확률 예측 규칙의 항목(위험 요인). 현재 PE 방향 근거 아님 — v4 와 일치",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "불안정 = 심정지(CPR 필요) OR 폐쇄성 쇼크(SBP<90 또는 승압제 AND 말단 장기 저관류) OR 지속 저혈압(SBP<90 또는 ≥40 mmHg 하강, >15분, 새 부정맥 아님)"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [
+    "v5-0B PE5-01 required_conditions 는 OR(SBP<90 또는 승압제, 말단 장기 저관류) — 이번 발췌상 폐쇄성 쇼크는 두 조건의 AND. 레지스트리 정의 정정 필요(원문 대조 재확인 권장)"
+   ],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "PE5-01"
+   ],
+   "candidate_id": "PE2B-09",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "HAEMODYNAMIC_INSTABILITY(Table 4)",
+   "relation_type": "PATH_APPLICABILITY_CONDITION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "게이트(BLOCK_ONLY_IF_TRUE)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_T4",
+     "source_document": "ESC2019_PE",
+     "source_section": "Table 4",
+     "source_excerpt": "Definition of haemodynamic instability: (1) Cardiac arrest — need for cardiopulmonary resuscitation; (2) Obstructive shock — systolic BP <90 mmHg or vasopressors required ... despite adequate filling status AND end-organ hypoperfusion (altered mental status; cold, clammy skin; oliguria/anuria; increased serum lactate); (3) Persistent hypotension — systolic BP <90 mmHg or systolic BP drop ≥40 mmHg, lasting longer than 15 min and not caused by new-onset arrhythmia",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_7.1.1",
+     "source_document": "ESC2019_PE",
+     "source_section": "§7.1.1",
+     "source_excerpt": "The most useful initial test in this situation is bedside TTE ... echocardiographic evidence of RV dysfunction is sufficient to prompt immediate reperfusion without further testing ... final confirmation of the diagnosis by CT angiography should be sought ... bedside CUS can detect proximal DVT",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "Figure 4(불안정)와 Figure 5(안정) 경로 구분",
+   "review_state": "SEMANTIC_CONFLICT",
+   "review_reason": "Table 4 세 항목 확인(v5-0B 미확인분 해소). 기존 후보 조건 구조(OR)와 원문(AND) 불일치. 미기록 처리 문구는 여전히 없음",
+   "v4_gap": [
+    "v4 는 '불안정' 문구 정규식만 사용 — Table 4 항목(혈압·승압제·저관류·심정지) 개별 추출 없음"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "clinical_phase = SUSPECTED_ACUTE_PE_EVALUATION(치료 중·치료 후 추적·확진 후는 적용 범위 밖)",
+    "판독 'high-probability'"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "원문 'diagnostic of PE in most patients' — '대부분'의 범위·임상 확률 조합(Table 6) 미확인"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [],
+   "candidate_id": "PE2B-10",
+   "disease_id": "DX:Pulmonary embolism",
+   "finding_id": "VQ_HIGH_PROBABILITY",
+   "relation_type": "DIAGNOSTIC_ACCEPTANCE",
+   "proposed_direction": "SUPPORT",
+   "v4_direction": "(관계 없음)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC19_4.6",
+     "source_document": "ESC2019_PE",
+     "source_section": "§4.6",
+     "source_excerpt": "it is safe to withhold anticoagulant therapy in patients with a normal perfusion scan ... high-probability scan (considered diagnostic of PE in most patients) ... [non-diagnostic results] indicate the necessity for further diagnostic testing",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC19_NF",
+     "source_document": "ESC2019_PE",
+     "source_section": "Table 6, recommendation tables, §7.1.2 age-adjusted cut-off, anticoagulated patients, reassessment of clinical probability over time",
+     "source_excerpt": "NOT_FOUND in received text (Table 6 행·권고표는 이미지 또는 미수신)",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "V/Q 경로(CTPA 금기 등)",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "문구는 확인했으나 '대부분' 한정과 확률 조합 미확인 — 신규 SUPPORT 등록 전 전문의 판단",
+   "v4_gap": [
+    "관계 자체 없음(판독 추출 없음)"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "연속 측정에서 상승·하강",
+    "≥1 값이 성별 99백분위 상한 초과",
+    "같은 검사법(델타는 검사법별, 다른 검사법 간 이전 불가)"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "유의한 상승·하강의 단일 기준 없음(§14.1.4) — 기록에 '상승·하강' 명시 또는 임상 판단 필요"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-01"
+   ],
+   "candidate_id": "MI2B-01",
+   "disease_id": "V5:STATE:ACUTE_MYOCARDIAL_INJURY",
+   "finding_id": "TROPONIN_SERIAL(rise/fall, ≥1 값 > 성별 99백분위)",
+   "relation_type": "CRITERION_COMPONENT(STATE_DEFINITION)",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(v5-1 연구용 분류)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_14.1.5",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.5",
+     "source_excerpt": "these thresholds are used for risk stratification, rather than to define myocardial injury and confirm a final diagnosis of myocardial infarction, which is based on demonstrating a rise and/or fall in cardiac troponin where at least one value is above the 99th percentile URL and sex-specific thresholds apply",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_14.1.4",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.4",
+     "source_excerpt": "No single absolute or relative value can be applied to define a significant rise or fall in cardiac troponin ... clinical judgment must be used ... absolute delta values are assay-specific, and a cut-off value cannot be transferred from one assay to another",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_6.2",
+     "source_document": "UDMI5_2026",
+     "source_section": "§6.2",
+     "source_excerpt": "Injury is more likely to be chronic and stable than progressive if the change is less than 20% between troponin measurements, but clinicians should be aware that this criterion is simply based on the analytical imprecision of cardiac troponin assays.",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "모든 MI 유형의 필수 구성요소",
+   "review_state": "LITERATURE_SUPPORTED_FOR_RESEARCH",
+   "review_reason": "정의는 원문 그대로이며 v5-1 이 이미 연구용 분류로 구현(방향 아님). MI 방향 근거로 쓰지 않는 조건으로만 연구용",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "MI2B-01 충족",
+    "OR(허혈 증상과 일치하는 증상, 새·추정 새 허혈성 ECG 변화, 병적 Q파 발생) ≥1"
+   ],
+   "exclusion_conditions": [
+    "다른 급성 질환(예: PE)이 유발 → 원발성 아님(속발성 경로 MI2B-04)",
+    "시술 30일 내(시술 관련 경로)"
+   ],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "'허혈과 일치하는 증상'의 조작적 정의 없음 — 흉통은 민감하나 비특이적, 전형/비전형 구분 비권장(§12). 기록 문장 '흉통'만으로 판정 불가",
+    "ECG '새로운' 여부는 이전 ECG 비교 필요",
+    "다른 급성 질환이 '유발했다'는 판단은 임상 판단"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-03"
+   ],
+   "candidate_id": "MI2B-02",
+   "disease_id": "V5:DX:MI(PRIMARY)",
+   "finding_id": "ACUTE_INJURY + ISCHAEMIC_FEATURE",
+   "relation_type": "DIAGNOSTIC_CRITERION(LIKELY)",
+   "proposed_direction": "SUPPORT(연구용 'likely' 등급으로만)",
+   "v4_direction": "(관계 없음)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_B3",
+     "source_document": "UDMI5_2026",
+     "source_section": "§7.2.1 Box 3",
+     "source_excerpt": "The diagnosis is likely in patients with acute myocardial injury ... when one or more clinical or electrocardiographic features are present: Symptoms consistent with acute myocardial ischaemia; New or presumed new ischaemic changes on the electrocardiogram; Development of pathological Q waves. The diagnosis is confirmed with one or more additional features on imaging ...",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_7.2.1",
+     "source_document": "UDMI5_2026",
+     "source_section": "§7.2.1",
+     "source_excerpt": "Primary myocardial infarction is considered in a patient with spontaneous onset of symptoms or signs of acute myocardial ischaemia and acute myocardial injury where no alternative acute condition or cardiac procedure has triggered the presentation.",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_12",
+     "source_document": "UDMI5_2026",
+     "source_section": "§12",
+     "source_excerpt": "The sensitivity of chest pain for a diagnosis of myocardial infarction is high ... but chest pain is not specific ... Use of the terms 'typical' and 'atypical' are discouraged ... Chest discomfort is considered acute when there is an abrupt onset or change in intensity, duration, or overall pattern. ... Patients presenting with secondary myocardial infarction are less likely to present with chest pain",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "자발 발생, 다른 급성 질환·시술 유발 없음",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "Box 3 원문 확인. 증상 특징을 기록에서 판정하는 범위(CRQ-06)와 '다른 급성 질환 유발' 판단이 해석 — ECG·Q파 경로만 연구용 구조화 가능, 증상 경로는 보류",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "급성 심근손상이 '충분한' 측정으로 없음 — (a) 고감도 단일 매우 낮은 값(검출 한계 등 이하) 또는 (b) 경로가 정한 시점의 연속 측정"
+   ],
+   "exclusion_conditions": [
+    "증상 발생 직후 조기 내원 단일 측정(Box 6)",
+    "재발·지속 허혈 증상(연속 측정 필요)",
+    "STEMI 초기 수시간(1/6 에서 99백분위 미만, §14.1.3)"
+   ],
+   "alternative_conditions": [],
+   "temporal_conditions": [
+    "측정 시각·증상 발생 시각·간격(1 또는 2시간 고정 간격은 가속 경로 기준)"
+   ],
+   "episode_constraints": [],
+   "ambiguity": [
+    "(a) 단일 배제는 '위험 분류 임계값'(§14.1.3 'defined risk stratification threshold') — §14.1.5 는 이 임계값이 최종 진단 정의가 아니라고 명시: 진단 배제 vs 위험 분류 긴장",
+    "검사법별 임계값 — 검사법 미기록 시 판단 불가",
+    "MI 배제 ≠ ACS 배제(불안정 협심증 §10)"
+   ],
+   "conflicting_evidence": [
+    "§14.1.3 'safely exclude MI with a single measurement' ↔ §14.1.5 'thresholds are used for risk stratification, rather than to ... confirm a final diagnosis'"
+   ],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-09",
+    "ACS5-10"
+   ],
+   "candidate_id": "MI2B-03",
+   "disease_id": "V5:DX:MI",
+   "finding_id": "NO_ACUTE_INJURY_ON_ADEQUATE_TESTING",
+   "relation_type": "DIAGNOSTIC_CRITERION_NOT_MET",
+   "proposed_direction": "WEAKEN(MI 한정, ACS 전체 아님)",
+   "v4_direction": "(관계 없음)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_14.1.3",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.3",
+     "source_excerpt": "When using a high-sensitivity assay, very low cardiac troponin values below the limit of detection, limit of quantification, or a defined risk stratification threshold can be used to safely exclude myocardial infarction with a single measurement in many patients. In contrast, serial testing is required if higher thresholds are used ... sensitivity of the 99th percentile URL at presentation is around 90% overall and as low as 70% among patients presenting within 3 h of symptom onset",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_B6",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.5 Box 6",
+     "source_excerpt": "In patients who present early after the onset of symptoms, increases ... may not be detected even with high-sensitivity assays, and serial cardiac troponin testing is necessary. In patients with recurrent or persistent symptoms of myocardial ischaemia, serial cardiac troponin testing is needed prior to excluding myocardial infarction.",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_14.1.5",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.5",
+     "source_excerpt": "these thresholds are used for risk stratification, rather than to define myocardial injury and confirm a final diagnosis of myocardial infarction, which is based on demonstrating a rise and/or fall in cardiac troponin where at least one value is above the 99th percentile URL and sex-specific thresholds apply",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_10",
+     "source_document": "UDMI5_2026",
+     "source_section": "§10",
+     "source_excerpt": "a diagnosis of unstable angina should be considered if myocardial infarction is excluded through serial cardiac troponin measurements. The diagnosis is more likely when symptoms are associated with signs of myocardial ischaemia on the ECG, and the diagnosis is confirmed if atherothrombosis or an alternative acute coronary pathology is identified on coronary angiography",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "MI 가능성 평가",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "MI 에 급성 손상 필수는 원문 직접. '충분한 측정'의 시점·검사법 조건(CRQ-07)과 단일 배제의 진단적 지위(CRQ-08)가 해석",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "급성 심근손상",
+    "다른 급성 질환에 의한 공급-수요 불균형",
+    "허혈 증상·ECG·Q파 특징 ≥1('considered')"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "'considered' 는 가설 제기 수준 — 확진은 영상(폐쇄성 CAD 또는 새 RWMA)",
+    "증상·트로포닌만으로 신뢰성 있게 확립 불가(§7.2.2)",
+    "속발성 MI 는 흉통이 덜 흔함(§12)"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-05"
+   ],
+   "candidate_id": "MI2B-04",
+   "disease_id": "V5:DX:MI(SECONDARY)",
+   "finding_id": "ACUTE_INJURY_IN_ALTERNATIVE_ACUTE_CONDITION",
+   "relation_type": "HYPOTHESIS_CONSIDERATION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(관계 없음)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_B4",
+     "source_document": "UDMI5_2026",
+     "source_section": "§7.2.2 Box 4 + text",
+     "source_excerpt": "The diagnosis is considered in patients with acute myocardial injury ... who present with an alternative acute condition resulting in myocardial oxygen supply–demand mismatch, when one or more clinical or electrocardiographic features are present ... likely with ... Known coronary artery disease; A strong clinical suspicion ... confirmed if [obstructive CAD without acute coronary pathology, or new RWMA/absence of viable myocardium]. ... the diagnosis of myocardial infarction in this setting cannot be reliably established using symptoms or signs of myocardial ischaemia and cardiac troponin levels alone",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_12",
+     "source_document": "UDMI5_2026",
+     "source_section": "§12",
+     "source_excerpt": "The sensitivity of chest pain for a diagnosis of myocardial infarction is high ... but chest pain is not specific ... Use of the terms 'typical' and 'atypical' are discouraged ... Chest discomfort is considered acute when there is an abrupt onset or change in intensity, duration, or overall pattern. ... Patients presenting with secondary myocardial infarction are less likely to present with chest pain",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "PE 등 공급-수요 불균형을 일으키는 다른 급성 질환",
+   "review_state": "NOT_DIRECTIONAL_EVIDENCE",
+   "review_reason": "PE 환자 트로포닌 상승 → 속발성 MI '고려'는 가설 제기 규칙이지 방향 근거가 아님(CRQ-09). 자동 가설 생성 금지 유지",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "연속 트로포닌으로 MI 배제(MI2B-03 의 조건 그대로 필요)",
+    "허혈 증상 분류"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "'considered'·'more likely with ECG'·'confirmed with angiography' 3단계 — 방향 강도 해석 필요",
+    "만성 상승 트로포닌과 늦은 내원 MI 구분 어려움"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-08"
+   ],
+   "candidate_id": "MI2B-05",
+   "disease_id": "V5:DX:UNSTABLE_ANGINA",
+   "finding_id": "ISCHAEMIC_SYMPTOMS + MI_EXCLUDED_SERIAL",
+   "relation_type": "HYPOTHESIS_CONSIDERATION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(관계 없음)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_10",
+     "source_document": "UDMI5_2026",
+     "source_section": "§10",
+     "source_excerpt": "a diagnosis of unstable angina should be considered if myocardial infarction is excluded through serial cardiac troponin measurements. The diagnosis is more likely when symptoms are associated with signs of myocardial ischaemia on the ECG, and the diagnosis is confirmed if atherothrombosis or an alternative acute coronary pathology is identified on coronary angiography",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "안정·최소 활동 시 새 허혈 증상(class 3·4) 또는 만성 관상동맥증후군의 급격한 악화",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "원문 확인. MI 배제 조건(CRQ-07)과 증상 분류에 의존 — 단독 구현 불가",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-02",
+    "ACS5-11"
+   ],
+   "candidate_id": "MI2B-06",
+   "disease_id": "V5:DX:MI",
+   "finding_id": "TROPONIN_ELEVATION_ALONE / 0h-1h RULE_IN",
+   "relation_type": "SAFETY_GUARD",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(가드)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_14.1.5",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.5",
+     "source_excerpt": "these thresholds are used for risk stratification, rather than to define myocardial injury and confirm a final diagnosis of myocardial infarction, which is based on demonstrating a rise and/or fall in cardiac troponin where at least one value is above the 99th percentile URL and sex-specific thresholds apply",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_B6",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.5 Box 6",
+     "source_excerpt": "In patients who present early after the onset of symptoms, increases ... may not be detected even with high-sensitivity assays, and serial cardiac troponin testing is necessary. In patients with recurrent or persistent symptoms of myocardial ischaemia, serial cardiac troponin testing is needed prior to excluding myocardial infarction.",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "모든 상황",
+   "review_state": "NOT_DIRECTIONAL_EVIDENCE",
+   "review_reason": "트로포닌 단독·rule-in 임계값은 MI SUPPORT 아님(가드 유지)",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [
+    "늦은 내원 MI 가 만성 손상처럼 보임(§14.1.4)"
+   ],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "ACS5-07"
+   ],
+   "candidate_id": "MI2B-07",
+   "disease_id": "V5:STATE:CHRONIC_MYOCARDIAL_INJURY",
+   "finding_id": "STABLE_ELEVATED_TROPONIN(<20% 변화)",
+   "relation_type": "STATE_DEFINITION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(v5-1 연구용 분류)",
+   "source_access_level": "SOURCE_TEXT_VERIFIED",
+   "sources": [
+    {
+     "quote_id": "UDMI_6.2",
+     "source_document": "UDMI5_2026",
+     "source_section": "§6.2",
+     "source_excerpt": "Injury is more likely to be chronic and stable than progressive if the change is less than 20% between troponin measurements, but clinicians should be aware that this criterion is simply based on the analytical imprecision of cardiac troponin assays.",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    },
+    {
+     "quote_id": "UDMI_14.1.4",
+     "source_document": "UDMI5_2026",
+     "source_section": "§14.1.4",
+     "source_excerpt": "No single absolute or relative value can be applied to define a significant rise or fall in cardiac troponin ... clinical judgment must be used ... absolute delta values are assay-specific, and a cut-off value cannot be transferred from one assay to another",
+     "access": "UDMI5 Global Heart 동시 게재본 로컬 전문(sha256 cf34fa00ac54…), 2026-11-08 재열람"
+    }
+   ],
+   "clinical_context": "안정 상태",
+   "review_state": "DO_NOT_IMPLEMENT",
+   "review_reason": "'<20%' 는 분석 부정확도 기반 — 급성 MI WEAKEN 으로 쓰면 늦은 내원 MI 를 놓침. 방향 관계로 구현 금지(상태 분류만 유지)",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "임상 양상(CRQ-10)",
+    "확정: 추가 기준 >1(=2개 이상) / 가능: 정확히 1개"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "영상 행 두 항목을 2개로 셀지 1개로 셀지 원문 정의 없음(CRQ-15)",
+    "가능 등급은 나머지 기준이 평가됐을 때만 확정 — 미기록은 0개로 세지 않음"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "PERI5-01",
+    "PERI5-02"
+   ],
+   "candidate_id": "PERI2B-01",
+   "disease_id": "DX:Pericarditis",
+   "finding_id": "CLINICAL_PRESENTATION + ≥1 ADDITIONAL CRITERIA",
+   "relation_type": "GUIDELINE_DIAGNOSTIC_CLASSIFICATION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(v5-1 연구용 분류)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC25_T4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "Table 4 (pericarditis column)",
+     "source_excerpt": "Definite: Clinical presentation with >1 additional criterion. Possible: Clinical presentation with 1 additional criterion. Unlikely/rejected: Only clinical presentation without additional criteria. Additional criteria — Clinical: pericardial rubs; ECG: PR depression, widespread ST-segment elevation; Biomarkers: C-reactive protein elevation; Imaging: New or worsening pericardial effusion; Pericardial oedema and/or LGE (CMR findings). Footnotes: (b) ... rarely asymptomatic cases may be detected; (c) If ECG changes always consider/exclude myocarditis.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_4.4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§4.4.1–4.4.3, §4.5",
+     "source_excerpt": "Acute pericarditis is an inflammatory pericardial syndrome with or without PEff with an onset of ≤4 weeks. The clinical diagnosis is usually characterized by pleuritic and/or positional chest pain (>80% of cases). [rubs up to one-third; effusion up to 60%, usually mild; ECG changes, especially PR depression as an early sign, up to 60%; troponin may be elevated in 20%–30%] ... In unclear cases or in difficult-to-treat patients, CMR may be performed",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_NF",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "imaging criteria counting; first-level test list; recommendation tables",
+     "source_excerpt": "NOT_FOUND (계수 규칙 문구 없음, 권고표 이미지)",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "심낭염 의심",
+   "review_state": "NOT_DIRECTIONAL_EVIDENCE",
+   "review_reason": "지침 진단 분류는 원문 확인(>1 = 2개 이상, v5-1 구현과 일치). Definite/Possible → SUPPORT 변환을 정당화할 문구 없음 → 분류 결과로만 유지",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [
+    "추가 기준 5개가 모두 '평가됐고 음성'(MedMap 해석)"
+   ],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "원문은 '추가 기준 없음'만 기술 — 어떤 검사가 시행돼야 하는지 없음. CMR 은 '불분명한 경우' 시행(§4.4.3) — 대부분 미시행",
+    "각 기준 민감도 낮음: 마찰음 ≤1/3, ECG ≤60%, 삼출 ≤60%, CRP ≤80%, 첫 발작 TTE 정상 40–50%"
+   ],
+   "conflicting_evidence": [
+    "'Unlikely/rejected' 등급 ↔ 기준 민감도가 낮다는 원문 수치"
+   ],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "PERI5-03"
+   ],
+   "candidate_id": "PERI2B-02",
+   "disease_id": "DX:Pericarditis",
+   "finding_id": "CLINICAL_PRESENTATION WITHOUT ADDITIONAL CRITERIA",
+   "relation_type": "GUIDELINE_DIAGNOSTIC_CLASSIFICATION",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(v5-1 연구용 분류)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC25_T4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "Table 4 (pericarditis column)",
+     "source_excerpt": "Definite: Clinical presentation with >1 additional criterion. Possible: Clinical presentation with 1 additional criterion. Unlikely/rejected: Only clinical presentation without additional criteria. Additional criteria — Clinical: pericardial rubs; ECG: PR depression, widespread ST-segment elevation; Biomarkers: C-reactive protein elevation; Imaging: New or worsening pericardial effusion; Pericardial oedema and/or LGE (CMR findings). Footnotes: (b) ... rarely asymptomatic cases may be detected; (c) If ECG changes always consider/exclude myocarditis.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_4.4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§4.4.1–4.4.3, §4.5",
+     "source_excerpt": "Acute pericarditis is an inflammatory pericardial syndrome with or without PEff with an onset of ≤4 weeks. The clinical diagnosis is usually characterized by pleuritic and/or positional chest pain (>80% of cases). [rubs up to one-third; effusion up to 60%, usually mild; ECG changes, especially PR depression as an early sign, up to 60%; troponin may be elevated in 20%–30%] ... In unclear cases or in difficult-to-treat patients, CMR may be performed",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_5",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§5.2.1, §5.5.2, Table 3 fn a·b",
+     "source_excerpt": "C-reactive protein is often increased in patients with pericarditis (up to 80%). Acute pericarditis patients may have a normal-appearing TTE (40%–50% of cases in first episodes), [but] the presence of new or worsening PEff is a diagnostic criterion. Myopericarditis: definite criteria for pericarditis and elevated biomarkers of myocardial injury without newly developed regional or global impairment of LV function; perimyocarditis: with newly developed impairment.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "심낭염 의심",
+   "review_state": "DO_NOT_IMPLEMENT",
+   "review_reason": "등급을 WEAKEN 으로 변환하면 낮은 민감도 기준의 미검출을 배제로 오해. CMR 미시행 시 등급 성립 여부도 미정(CRQ-11) → 방향 구현 금지",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "ECG 변화 시 심근염 항상 고려(각주 c)",
+    "삼출 '새로운·악화' 판정은 이전 영상 필요"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "PERI5-04",
+    "PERI5-05",
+    "PERI5-06",
+    "PERI5-07",
+    "PERI5-08"
+   ],
+   "candidate_id": "PERI2B-03",
+   "disease_id": "DX:Pericarditis",
+   "finding_id": "RUB / PR depression·widespread STE / CRP / new-worsening effusion / CMR oedema·LGE",
+   "relation_type": "CRITERION_COMPONENT",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(v5-1 기준 사실)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC25_T4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "Table 4 (pericarditis column)",
+     "source_excerpt": "Definite: Clinical presentation with >1 additional criterion. Possible: Clinical presentation with 1 additional criterion. Unlikely/rejected: Only clinical presentation without additional criteria. Additional criteria — Clinical: pericardial rubs; ECG: PR depression, widespread ST-segment elevation; Biomarkers: C-reactive protein elevation; Imaging: New or worsening pericardial effusion; Pericardial oedema and/or LGE (CMR findings). Footnotes: (b) ... rarely asymptomatic cases may be detected; (c) If ECG changes always consider/exclude myocarditis.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_4.4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§4.4.1–4.4.3, §4.5",
+     "source_excerpt": "Acute pericarditis is an inflammatory pericardial syndrome with or without PEff with an onset of ≤4 weeks. The clinical diagnosis is usually characterized by pleuritic and/or positional chest pain (>80% of cases). [rubs up to one-third; effusion up to 60%, usually mild; ECG changes, especially PR depression as an early sign, up to 60%; troponin may be elevated in 20%–30%] ... In unclear cases or in difficult-to-treat patients, CMR may be performed",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_5",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§5.2.1, §5.5.2, Table 3 fn a·b",
+     "source_excerpt": "C-reactive protein is often increased in patients with pericarditis (up to 80%). Acute pericarditis patients may have a normal-appearing TTE (40%–50% of cases in first episodes), [but] the presence of new or worsening PEff is a diagnostic criterion. Myopericarditis: definite criteria for pericarditis and elevated biomarkers of myocardial injury without newly developed regional or global impairment of LV function; perimyocarditis: with newly developed impairment.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "심낭염 분류의 구성요소",
+   "review_state": "LITERATURE_SUPPORTED_FOR_RESEARCH",
+   "review_reason": "각 기준은 원문 그대로 — 분류 계산의 구성요소로만 연구용(v5-1 구현). 단독 방향 금지",
+   "v4_gap": []
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [
+    "§4.4.1: '대개 흉막성 및/또는 체위성 흉통(>80%)' — 비특이 흉통 전체를 임상 양상으로 볼지 불명",
+    "각주 b: 드물게 무증상 사례",
+    "발병 ≤4주 조건은 v5-1 미반영"
+   ],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "PERI5-01"
+   ],
+   "candidate_id": "PERI2B-04",
+   "disease_id": "DX:Pericarditis",
+   "finding_id": "CLINICAL_PRESENTATION 정의",
+   "relation_type": "CRITERION_PREREQUISITE",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(v5-1: HPO 흉통·흉막성 흉통)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC25_4.4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§4.4.1–4.4.3, §4.5",
+     "source_excerpt": "Acute pericarditis is an inflammatory pericardial syndrome with or without PEff with an onset of ≤4 weeks. The clinical diagnosis is usually characterized by pleuritic and/or positional chest pain (>80% of cases). [rubs up to one-third; effusion up to 60%, usually mild; ECG changes, especially PR depression as an early sign, up to 60%; troponin may be elevated in 20%–30%] ... In unclear cases or in difficult-to-treat patients, CMR may be performed",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_T4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "Table 4 (pericarditis column)",
+     "source_excerpt": "Definite: Clinical presentation with >1 additional criterion. Possible: Clinical presentation with 1 additional criterion. Unlikely/rejected: Only clinical presentation without additional criteria. Additional criteria — Clinical: pericardial rubs; ECG: PR depression, widespread ST-segment elevation; Biomarkers: C-reactive protein elevation; Imaging: New or worsening pericardial effusion; Pericardial oedema and/or LGE (CMR findings). Footnotes: (b) ... rarely asymptomatic cases may be detected; (c) If ECG changes always consider/exclude myocarditis.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "급성 심낭염(발병 ≤4주)",
+   "review_state": "CLINICAL_INTERPRETATION_PENDING",
+   "review_reason": "CRQ-10 부분 해소: 심낭염 특이 서술 확인. 다만 v5-1 의 '흉통 일반 = 임상 양상'은 원문보다 넓음 — 흉막성·체위성 흉통으로 좁힐지 전문의 판단",
+   "v4_gap": [
+    "v5-1 흉통 일반 허용(원문보다 넓은 해석)",
+    "발병 시점(≤4주) 미반영"
+   ]
+  },
+  {
+   "implementation_status": "NOT_ACTIVE",
+   "clinician_review_requirement": "CLINICIAN_REVIEW_PENDING",
+   "clinical_performance": "CLINICAL_PERFORMANCE_NOT_EVALUATED",
+   "required_conditions": [],
+   "exclusion_conditions": [],
+   "alternative_conditions": [],
+   "temporal_conditions": [],
+   "episode_constraints": [],
+   "ambiguity": [],
+   "conflicting_evidence": [],
+   "v4_relation_id": null,
+   "v5_0b_candidate_ids": [
+    "PERI5-09",
+    "PERI5-10"
+   ],
+   "candidate_id": "PERI2B-05",
+   "disease_id": "DX:Pericarditis",
+   "finding_id": "NORMAL TTE / TROPONIN ELEVATION",
+   "relation_type": "SAFETY_GUARD",
+   "proposed_direction": "NOT_JUSTIFIED",
+   "v4_direction": "(가드)",
+   "source_access_level": "SOURCE_PARTIAL",
+   "sources": [
+    {
+     "quote_id": "ESC25_5",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§5.2.1, §5.5.2, Table 3 fn a·b",
+     "source_excerpt": "C-reactive protein is often increased in patients with pericarditis (up to 80%). Acute pericarditis patients may have a normal-appearing TTE (40%–50% of cases in first episodes), [but] the presence of new or worsening PEff is a diagnostic criterion. Myopericarditis: definite criteria for pericarditis and elevated biomarkers of myocardial injury without newly developed regional or global impairment of LV function; perimyocarditis: with newly developed impairment.",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    },
+    {
+     "quote_id": "ESC25_4.4",
+     "source_document": "ESC2025_MYOPERI",
+     "source_section": "§4.4.1–4.4.3, §4.5",
+     "source_excerpt": "Acute pericarditis is an inflammatory pericardial syndrome with or without PEff with an onset of ≤4 weeks. The clinical diagnosis is usually characterized by pleuritic and/or positional chest pain (>80% of cases). [rubs up to one-third; effusion up to 60%, usually mild; ECG changes, especially PR depression as an early sign, up to 60%; troponin may be elevated in 20%–30%] ... In unclear cases or in difficult-to-treat patients, CMR may be performed",
+     "access": "WEBFETCH_SUMMARIZER_EXCERPT_2026-11-08(요약 모델 경유 — 원문 대조 재확인 권장)"
+    }
+   ],
+   "clinical_context": "심낭염 의심",
+   "review_state": "NOT_DIRECTIONAL_EVIDENCE",
+   "review_reason": "정상 TTE(첫 발작 40–50%)는 WEAKEN 금지, 트로포닌 상승은 심근 침범 하위형(myopericarditis/perimyocarditis) 구분 — 방향 아님",
+   "v4_gap": []
+  }
+ ],
+ "counterexamples": [
+  {
+   "counterexample_id": "CE-01",
+   "candidate": "PE2B-02",
+   "situation": "임상 확률 미기록 + CTPA 음성",
+   "expected": "HOLD",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": "D_NOT_RECORDED",
+   "v4_current_behavior(실측)": {
+    "CTPA_NEGATIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_UNKNOWN"
+     ]
+    ],
+    "CTPA_POSITIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_UNKNOWN"
+     ]
+    ],
+    "DDIMER_NORMAL": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_UNKNOWN"
+     ]
+    ]
+   }
+  },
+  {
+   "counterexample_id": "CE-02",
+   "candidate": "PE2B-02",
+   "situation": "LOW·INTERMEDIATE 충돌(도구 다름) + CTPA 음성",
+   "expected": "WEAKEN 후보 — 보류 불필요(현 v4 과잉 보류)",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": "H_DIFFERENT_TOOLS",
+   "v4_current_behavior(실측)": {
+    "CTPA_NEGATIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ],
+    "CTPA_POSITIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ],
+    "DDIMER_NORMAL": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ]
+   }
+  },
+  {
+   "counterexample_id": "CE-03",
+   "candidate": "PE2B-02",
+   "situation": "LOW·HIGH 동시 충돌 + CTPA 음성",
+   "expected": "HOLD",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": "E_LOW_HIGH_SAME_TIME",
+   "v4_current_behavior(실측)": {
+    "CTPA_NEGATIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ],
+    "CTPA_POSITIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ],
+    "DDIMER_NORMAL": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ]
+   }
+  },
+  {
+   "counterexample_id": "CE-04",
+   "candidate": "PE2B-02",
+   "situation": "LOW 평가 후 HIGH 재평가, 이후 CTPA 음성",
+   "expected": "UNKNOWN(재평가 정책)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": "F_CHANGED_OVER_TIME",
+   "v4_current_behavior(실측)": {
+    "CTPA_NEGATIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ],
+    "CTPA_POSITIVE": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ],
+    "DDIMER_NORMAL": [
+     [
+      "INSUFFICIENT_EVIDENCE",
+      "DIRECTIONAL_PATH_CONFLICT"
+     ]
+    ]
+   }
+  },
+  {
+   "counterexample_id": "CE-05",
+   "candidate": "PE2B-01/02/03",
+   "situation": "혈역학 미기록 + LOW",
+   "expected": "UNKNOWN(정책 A/B/C)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": "S1_STABILITY_NOT_RECORDED_LOW",
+   "v4_current_behavior(실측)": {
+    "CTPA_NEGATIVE": [
+     [
+      "WEAKEN",
+      "DIRECTIONAL_PATH_TRUE"
+     ]
+    ],
+    "CTPA_POSITIVE": [
+     [
+      "UNCERTAIN",
+      "FALLBACK_TRUE"
+     ]
+    ],
+    "DDIMER_NORMAL": [
+     [
+      "WEAKEN",
+      "DIRECTIONAL_PATH_TRUE"
+     ]
+    ]
+   }
+  },
+  {
+   "counterexample_id": "CE-06",
+   "candidate": "PE2B-03",
+   "situation": "HIGH 확률 + D-dimer 정상",
+   "expected": "NOT_APPLICABLE",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": "C_HIGH",
+   "v4_current_behavior(실측)": {
+    "CTPA_NEGATIVE": [
+     [
+      "UNCERTAIN",
+      "EXCLUSION_GATE_TRUE"
+     ]
+    ],
+    "CTPA_POSITIVE": [
+     [
+      "SUPPORT",
+      "DIRECTIONAL_PATH_TRUE"
+     ]
+    ],
+    "DDIMER_NORMAL": [
+     [
+      "NOT_APPLICABLE",
+      "EXCLUSION_GATE_TRUE"
+     ]
+    ]
+   }
+  },
+  {
+   "counterexample_id": "CE-07",
+   "candidate": "PE2B-03",
+   "situation": "YEARS 항목 0 + D-dimer 800 µg/L, 3단계 확률 미기록",
+   "expected": "WEAKEN 후보(YEARS 정의상) — v4 는 확률 범주 요구로 보류",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-08",
+   "candidate": "PE2B-03",
+   "situation": "입원 환자 D-dimer 정상",
+   "expected": "UNKNOWN(제외/주의)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-09",
+   "candidate": "PE2B-03",
+   "situation": "임신 3분기 D-dimer 정상",
+   "expected": "UNKNOWN(별도 경로)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-10",
+   "candidate": "PE2B-06",
+   "situation": "치료 후 추적 중 근위부 DVT 초음파 기록",
+   "expected": "SUPPORT 금지(현 v4 는 suspected 만 보고 SUPPORT 가능)",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-11",
+   "candidate": "PE2B-06",
+   "situation": "PE 의심 + 근위부 DVT",
+   "expected": "VTE 치료 근거 충족(비방향) — PE SUPPORT 아님",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-12",
+   "candidate": "PE2B-05",
+   "situation": "관류 스캔 비진단적",
+   "expected": "방향 없음(추가 검사)",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-13",
+   "candidate": "PE2B-01",
+   "situation": "단독 아분절 PE 판독",
+   "expected": "UNCERTAIN(위양성 가능)",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-14",
+   "candidate": "MI2B-02",
+   "situation": "트로포닌 상승·하강 + '흉통'만 기록(성격 미기술)",
+   "expected": "MI likely 판정 보류",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-15",
+   "candidate": "MI2B-02/04",
+   "situation": "PE 확진 환자 트로포닌 상승 + 허혈 소견 없음",
+   "expected": "원발성·속발성 MI 모두 미판정, 가설 자동 생성 금지",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-16",
+   "candidate": "MI2B-03",
+   "situation": "증상 1시간 후 단일 hs-cTn 정상(검출 한계 이상)",
+   "expected": "MI WEAKEN 금지(연속 측정 필요)",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-17",
+   "candidate": "MI2B-03",
+   "situation": "검사법 미기록 두 측정 모두 정상",
+   "expected": "UNKNOWN(검사법별 임계값)",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-18",
+   "candidate": "MI2B-03",
+   "situation": "MI 배제 → ACS 전체 약화로 확장",
+   "expected": "금지(불안정 협심증 가능)",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-19",
+   "candidate": "MI2B-07",
+   "situation": "5일 전 증상, 트로포닌 높으나 변화 <20%",
+   "expected": "급성 MI WEAKEN 금지",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-20",
+   "candidate": "MI2B-06",
+   "situation": "0h/1h rule-in 임계값 초과",
+   "expected": "MI SUPPORT 금지(위험 분류)",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-21",
+   "candidate": "PERI2B-02",
+   "situation": "흉막성 흉통 + 마찰음·ECG·CRP·삼출 음성, CMR 미시행",
+   "expected": "UNKNOWN(등급 성립 여부) — WEAKEN 금지",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-22",
+   "candidate": "PERI2B-01",
+   "situation": "흉통 + 새 삼출 + CMR LGE(영상 2항목)",
+   "expected": "UNKNOWN(Definite vs Possible, CRQ-15)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-23",
+   "candidate": "PERI2B-01",
+   "situation": "Definite 등급 → 심낭염 SUPPORT 변환",
+   "expected": "금지",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-24",
+   "candidate": "PERI2B-04",
+   "situation": "비특이 흉통(흉막성·체위성 아님) + CRP 상승 1개",
+   "expected": "UNKNOWN(임상 양상 성립 여부, CRQ-10)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-25",
+   "candidate": "PERI2B-05",
+   "situation": "첫 발작 TTE 정상",
+   "expected": "WEAKEN 금지",
+   "expectation_basis": "SOURCE_SUPPORTED_EXPECTATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-26",
+   "candidate": "공통",
+   "situation": "ACS SUPPORT 후보 → 심낭염·PE WEAKEN 변환",
+   "expected": "금지(동시 존재 가능, CRQ-14)",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-27",
+   "candidate": "공통",
+   "situation": "광범위 ST 상승 → ACS 약화 근거로 사용",
+   "expected": "금지(UDMI §13 'often', CRQ-13)",
+   "expectation_basis": "CLINICIAN_REVIEW_REQUIRED",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  },
+  {
+   "counterexample_id": "CE-28",
+   "candidate": "PE2B-09",
+   "situation": "SBP 85 mmHg, 저관류 소견 없음, 15분 미만",
+   "expected": "UNKNOWN(Table 4 어느 항목도 확정 안 됨)",
+   "expectation_basis": "RESEARCHER_INTERPRETATION",
+   "measured_v4_scenario": null,
+   "v4_current_behavior(실측)": "NOT_MEASURED"
+  }
+ ],
+ "shared_findings": {
+  "categories": {
+   "A": "해당 질환 진단 기준의 일부",
+   "B": "특정 조건에서 방향 판단 가능(연구용 후보, 미활성)",
+   "C": "비특이적 관련 소견",
+   "D": "중증도·예후",
+   "E": "진단 근거로 확인 안 됨/UNKNOWN"
+  },
+  "rows": [
+   {
+    "finding": "chest pain",
+    "PE": "C(점수 항목 외 진단 근거 아님 — UNKNOWN)",
+    "ACS_MI": "A(Box 3 '허혈과 일치하는 증상'일 때만; 흉통 자체는 비특이 §12)",
+    "Pericarditis": "A(임상 양상 — 흉막성·체위성, CRQ-10)"
+   },
+   {
+    "finding": "dyspnoea",
+    "PE": "E(이번 확인 범위 밖)",
+    "ACS_MI": "C(§12 동반 증상, 속발성 MI 에서 흔함)",
+    "Pericarditis": "E"
+   },
+   {
+    "finding": "troponin elevation",
+    "PE": "D(예후 — v5-0B PE5-08, 방향 아님)",
+    "ACS_MI": "A(급성 손상 구성요소 — 단독 SUPPORT 금지)",
+    "Pericarditis": "C(심근 동반 침범 하위형 — 기준 아님)"
+   },
+   {
+    "finding": "troponin rise/fall",
+    "PE": "E",
+    "ACS_MI": "A(급성 손상 정의)",
+    "Pericarditis": "E"
+   },
+   {
+    "finding": "ST elevation",
+    "PE": "E",
+    "ACS_MI": "A(STEMI 작업 진단 ECG 기준, UDMI §13 — 최종 MI 아님)",
+    "Pericarditis": "A(광범위 ST 상승 = 추가 기준, 각주 c 심근염 고려)"
+   },
+   {
+    "finding": "PR depression",
+    "PE": "E",
+    "ACS_MI": "E",
+    "Pericarditis": "A(추가 기준)"
+   },
+   {
+    "finding": "pericardial effusion",
+    "PE": "E",
+    "ACS_MI": "E",
+    "Pericarditis": "A(새로운·악화된 삼출만 추가 기준)"
+   },
+   {
+    "finding": "CTPA report",
+    "PE": "B(분절 이상 양성 SUPPORT·음성 WEAKEN, 조건부 — PE2B-01·02)",
+    "ACS_MI": "E",
+    "Pericarditis": "E"
+   },
+   {
+    "finding": "D-dimer",
+    "PE": "B(정상 WEAKEN 조건부 PE2B-03 / 상승 방향 없음 PE2B-04)",
+    "ACS_MI": "E",
+    "Pericarditis": "E"
+   },
+   {
+    "finding": "inflammation (CRP)",
+    "PE": "E",
+    "ACS_MI": "E",
+    "Pericarditis": "A(CRP 상승 = 추가 기준)"
+   }
+  ]
+ },
+ "summary": {
+  "relations": 22,
+  "by_review_state": {
+   "CLINICAL_INTERPRETATION_PENDING": 9,
+   "NOT_DIRECTIONAL_EVIDENCE": 6,
+   "SEMANTIC_CONFLICT": 2,
+   "SOURCE_INCOMPLETE": 1,
+   "LITERATURE_SUPPORTED_FOR_RESEARCH": 2,
+   "DO_NOT_IMPLEMENT": 2
+  },
+  "by_source_access": {
+   "SOURCE_PARTIAL": 14,
+   "SOURCE_INCOMPLETE": 1,
+   "SOURCE_TEXT_VERIFIED": 7
+  },
+  "pe_v4_relations": 8,
+  "matrix_rows": 33,
+  "matrix_differs_from_v4": 5,
+  "counterexamples": 28,
+  "counterexample_basis": {
+   "SOURCE_SUPPORTED_EXPECTATION": 10,
+   "RESEARCHER_INTERPRETATION": 8,
+   "CLINICIAN_REVIEW_REQUIRED": 10
+  }
+ },
+ "validation": {
+  "errors": [],
+  "status": "PASS",
+  "v5_0b_registry_sha_checked": true,
+  "v5_0b_engine_active": 0,
+  "v5_0b_candidates": 37
+ }
+}

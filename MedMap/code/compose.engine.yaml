@@ -1,0 +1,10 @@
+# 선택: 연구 엔진(BASE-11) 연결. 연구 실험 폴더를 '읽기 전용'으로만 붙인다(연구 코드·GPU 환경은 바꾸지 않음).
+# 사용: MEDMAP_ENGINE_EXP_DIR=<연구 exp 폴더> MEDMAP_RESEARCH_CDSS=1 docker compose -f compose.yaml -f compose.engine.yaml up -d
+# 외부 로컬 엔진(다른 PC 등)을 붙일 때는 이 파일 대신 MEDMAP_TRACK_A_CDSS 를 그 엔진의 경로로 바꾼다.
+services:
+  server:
+    volumes:
+      - type: bind
+        source: ${MEDMAP_ENGINE_EXP_DIR:?연구 exp 폴더 경로를 MEDMAP_ENGINE_EXP_DIR 로 지정}
+        target: /engine-exp
+        read_only: true

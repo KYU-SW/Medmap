@@ -1,0 +1,37 @@
+{
+ "protocol": "docs/PREREG_HYBRID90.md#H2",
+ "n_need": 187,
+ "budget_K": 677,
+ "medmap_list_len_when_alert": {
+  "mean": 1.44,
+  "dist": {
+   "0": 181,
+   "1": 136,
+   "2": 255,
+   "3": 92,
+   "4": 11,
+   "5": 2
+  }
+ },
+ "m_main": 1,
+ "medmap": {
+  "success": 72,
+  "rate": 0.385
+ },
+ "baseline_m1": {
+  "success": 119,
+  "rate": 0.636,
+  "diff_medmap_minus_baseline_95ci": [
+   -0.333,
+   -0.166
+  ]
+ },
+ "baseline_m4": {
+  "success": 136,
+  "rate": 0.727,
+  "diff_medmap_minus_baseline_95ci": [
+   -0.424,
+   -0.258
+  ]
+ }
+}

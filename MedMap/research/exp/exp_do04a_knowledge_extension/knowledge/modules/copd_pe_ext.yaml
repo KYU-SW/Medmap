@@ -1,0 +1,108 @@
+# EXP-DO-04A COPD·PE 확장 지식. 03A 원 모듈(copd·pe, 01B 46관계)은 수정하지 않고, 로더가 같은 module_id 의 '확장 규칙'으로 합쳐
+# 'copd@0.1.0+04A' / 'pe@0.1.0+04A' 를 만든다(질병 CDSS 단위 유지 — 같은 질병 지식을 다른 모듈로 쪼개 인위적인 교차 의존을 만들지 않는다).
+# review_status: ACTIVE_RESEARCH / REFERENCE_ONLY / UNVALIDATED / CONFLICT_REVIEW / PROHIBITED / DEPRECATED (전문가 검증 아님)
+# k: 사양 §6 필드. relation_type: TYPE_A 공통 증상·검사 / B 위험요인·통계 연관 / C 다른 질병 존재에 따른 판단 조건 / D 다른 질병으로 활성화되는 추가 검사·감별
+#    / E 실제 권고 상충 / F 참고용
+extensions:
+  copd:
+    version_suffix: "+04A"
+    rules:
+      - id: CX01
+        kind: DEFEASIBLE
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "do:CONSIDER:pe_evaluation"
+        review_status: ACTIVE_RESEARCH
+        source: {id: GOLD26, location: "p.42 Figure 4.1 step 1; p.44 Figure 4.3 Pulmonary embolism", quote_or_paraphrase: "step 1: '...signs of pneumonia, cardiovascular conditions, and pulmonary embolism' / Fig 4.3 PE tools: clinical probability assessment, D-dimer, CT angiography"}
+        k: {disease_id: MM:COPD, clinical_purpose: ADDITIONAL_TEST_CONSIDERATION, interacting_disease: MM:PE, relation_type: TYPE_D, evidence_level: INTERNATIONAL_STRATEGY_REPORT, recommendation_strength: null, temporal_conditions: "ECOPD 가설 시점(as_of)", required_evidence: ["ECOPD 상태(H1 실험 부여 또는 H2 의사 기록)"], note: "PE 평가 고려일 뿐 PE 지지 근거 아님. ECOPD 가 H1(실험 부여)이면 결과에 EXPERIMENTAL 표시"}
+      - id: CX02
+        kind: DEFEASIBLE
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "do:CONSIDER:pneumonia_evaluation"
+        review_status: ACTIVE_RESEARCH
+        source: {id: GOLD26, location: "p.42 Figure 4.1 step 1; p.44 Figure 4.3 Pneumonia", quote_or_paraphrase: "signs of pneumonia / Fig 4.3 Pneumonia tools"}
+        k: {disease_id: MM:COPD, clinical_purpose: ADDITIONAL_TEST_CONSIDERATION, interacting_disease: MM:PNEUMONIA, relation_type: TYPE_D, evidence_level: INTERNATIONAL_STRATEGY_REPORT}
+      - id: CX03
+        kind: DEFEASIBLE
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "do:CONSIDER:heart_failure_evaluation"
+        review_status: ACTIVE_RESEARCH
+        source: {id: GOLD26, location: "p.41 KEY POINTS bullet 2; p.44 Figure 4.3 Heart failure", quote_or_paraphrase: "conditions that can mimic or worsen ... acute heart failure / tools: chest X-ray or CT, NT proBNP and BNP, cardiac ultrasound"}
+        k: {disease_id: MM:COPD, clinical_purpose: ADDITIONAL_TEST_CONSIDERATION, interacting_disease: MM:HEART_FAILURE, relation_type: TYPE_D, evidence_level: INTERNATIONAL_STRATEGY_REPORT, note: "BNP·NT-proBNP 의 출처 있는 용도 = 이 감별 평가 도구(PE 진단 근거 아님)"}
+      - id: CX04
+        kind: DEFEASIBLE
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "do:CONSIDER:mi_arrhythmia_evaluation"
+        review_status: ACTIVE_RESEARCH
+        source: {id: GOLD26, location: "p.44 Figure 4.3 Myocardial infarction and/or cardiac arrhythmias", quote_or_paraphrase: "tools: electrocardiography, troponin"}
+        k: {disease_id: MM:COPD, clinical_purpose: ADDITIONAL_TEST_CONSIDERATION, interacting_disease: MM:MI_OR_ARRHYTHMIA, relation_type: TYPE_D, evidence_level: INTERNATIONAL_STRATEGY_REPORT}
+      - id: CX05
+        kind: DEFEASIBLE
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "do:CONSIDER:pneumothorax_evaluation"
+        review_status: ACTIVE_RESEARCH
+        source: {id: GOLD26, location: "p.41 KEY POINTS bullet 2; p.44 Figure 4.3 Pneumothorax(less frequent)", quote_or_paraphrase: "pneumothorax / tools: chest X-ray or CT, thoracic ultrasound"}
+        k: {disease_id: MM:COPD, clinical_purpose: ADDITIONAL_TEST_CONSIDERATION, interacting_disease: MM:PNEUMOTHORAX, relation_type: TYPE_D, evidence_level: INTERNATIONAL_STRATEGY_REPORT}
+      - id: CX06
+        kind: DEFEASIBLE
+        premises: ["rome_moderate_criteria_met"]
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "sev:ECOPD_MODERATE_OR_SEVERE"
+        alert: false
+        review_status: ACTIVE_RESEARCH
+        source: {id: GOLD26, location: "p.43 Figure 4.2", quote_or_paraphrase: "Moderate (meets at least three of five): VAS≥5, RR≥24, HR≥95, resting SaO2<92% and/or change>3%, CRP≥10 mg/L; severe = moderate + ABG"}
+        k: {disease_id: MM:COPD, clinical_purpose: TEST_RESULT_INTERPRETATION, relation_type: TYPE_F, evidence_level: INTERNATIONAL_STRATEGY_REPORT, note: "중증도 분류 — 'COPD 로 설명 불가' 기준이 아니며 PE 판단에 쓰지 않는다(01B 결론 유지). 중등도/중증 구분은 ABG 필요 → 합쳐 표기"}
+      - id: CX07
+        kind: STRICT
+        premises: ["state:MM:COPD_PRESENT"]
+        conclusion: "state:SCT_17097001"
+        alert: false
+        review_status: ACTIVE_RESEARCH
+        source: {id: UMLS26, location: "SNOMED CT INT 20260901 IS_A 13645005 → 17097001(Chronic disease of respiratory system)", quote_or_paraphrase: "용어 계층(개념 일반화)만 — 임상 판단 규칙 아님"}
+        k: {disease_id: MM:COPD, clinical_purpose: GENERAL_EXPLANATION, relation_type: TYPE_F, note: "다른 모듈이 '기존 폐질환' 조건을 COPD 내부 정의(ICD 매핑 변형 등)를 몰라도 쓸 수 있게 하는 상위 개념 출력"}
+      - id: CX08
+        kind: DEFEASIBLE
+        conditions: ["state:MM:COPD_EXACERBATION"]
+        conclusion: "risk:MM:PE"
+        alert: false
+        review_status: REFERENCE_ONLY
+        source: {id: ESC19, location: "Table 3 moderate risk factors(호흡부전·울혈성 심부전) — 01B KNOWLEDGE_AUDIT 항목 5", quote_or_paraphrase: "[의역] 호흡부전은 PE 중등도 위험요인 — COPD 악화 자체가 해당할 수 있어 구별에 쓰기 어렵다"}
+        k: {disease_id: MM:COPD, clinical_purpose: RISK_FACTOR, interacting_disease: MM:PE, relation_type: TYPE_B, note: "통계적 연관 — 환자별 인과 주장 금지, 자동 판단 미사용"}
+  pe:
+    version_suffix: "+04A"
+    rules:
+      - id: PX01
+        kind: DEFEASIBLE
+        premises: ["MM:DYSPNEA_WORSENING"]
+        conditions: ["state:SCT_17097001"]
+        conclusion: "do:CONSIDER:pe_evaluation"
+        review_status: ACTIVE_RESEARCH
+        source: {id: ESC19, location: "§4.1 clinical presentation(01B KNOWLEDGE_AUDIT 항목 4, [원문-발췌])", quote_or_paraphrase: "In patients with pre-existing heart failure or pulmonary disease, worsening dyspnoea may be the only symptom indicative of PE"}
+        k: {disease_id: MM:PE, clinical_purpose: ADDITIONAL_TEST_CONSIDERATION, interacting_disease: MM:COPD, relation_type: TYPE_C, evidence_level: GUIDELINE, required_evidence: ["호흡곤란 '악화' 기록(만성 호흡곤란과 구분)", "기존 만성 호흡기 질환(다른 모듈 결론)"], note: "PE 평가 고려 — PE 지지(cue)로 쓰지 않음. 원문은 '증상일 수 있다' 이므로 행동은 CONSIDER 로 한정"}
+      - id: PX02
+        kind: DEFEASIBLE
+        premises: ["LAB:BNP_ABOVE_LAB_REFERENCE"]
+        conclusion: "cue:MM:PE"
+        review_status: PROHIBITED
+        source: {id: POLICY, location: "사양 §8·§10", quote_or_paraphrase: "검사 결과 존재·상승만으로 PE 지지 금지. GOLD26 Fig 4.3 은 BNP 를 심부전 감별 도구로 둔다"}
+        k: {disease_id: MM:PE, clinical_purpose: TEST_RESULT_INTERPRETATION, relation_type: TYPE_F}
+      - id: PX03
+        kind: DEFEASIBLE
+        premises: ["LAB:NTPROBNP_ABOVE_LAB_REFERENCE"]
+        conclusion: "cue:MM:PE"
+        review_status: PROHIBITED
+        source: {id: POLICY, location: "사양 §8·§10", quote_or_paraphrase: "NT-proBNP 상승을 PE 지지로 쓰지 않음(BNP 와 별개 검사)"}
+        k: {disease_id: MM:PE, clinical_purpose: TEST_RESULT_INTERPRETATION, relation_type: TYPE_F}
+      - id: PX04
+        kind: DEFEASIBLE
+        premises: ["LAB:TROPONIN_ABOVE_ASSAY_REFERENCE"]
+        conclusion: "cue:MM:PE"
+        review_status: PROHIBITED
+        source: {id: POLICY, location: "사양 §8", quote_or_paraphrase: "위험도 평가용 검사를 진단 확률 근거로 쓰지 않음. GOLD26 Fig 4.3 은 트로포닌을 심근경색·부정맥 감별 도구로 둔다"}
+        k: {disease_id: MM:PE, clinical_purpose: TEST_RESULT_INTERPRETATION, relation_type: TYPE_F}
+      - id: PX05
+        kind: DEFEASIBLE
+        premises: ["dx:MM:PE", "LAB:TROPONIN_ABOVE_ASSAY_REFERENCE"]
+        conclusion: "do:CONSIDER:pe_severity_risk_assessment"
+        review_status: UNVALIDATED
+        source: {id: ESC19, location: "§6 severity and risk of early death(이번 재확인 안 함)", quote_or_paraphrase: "[기억] 확진 PE 의 조기 사망 위험 평가에 심근 손상 표지자 사용"}
+        k: {disease_id: MM:PE, clinical_purpose: MONITORING, relation_type: TYPE_F, note: "원문 위치 미확인 → 실행 안 함"}

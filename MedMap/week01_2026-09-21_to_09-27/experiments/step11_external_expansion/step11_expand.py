@@ -1,5 +1,6 @@
 """STEP 11: 외부 질환-소견 지식원 확장(UMLS MRREL / DisMech / MEDLINE / Wikidata) → coverage 증분만 계산. 성능 실험 없음.
 모든 source의 점수는 의미가 달라 합산하지 않으며 source별 행을 유지한다."""
+from pathlib import Path
 import json, re, glob, os, sys, collections, hashlib, zipfile, time
 import numpy as np, pandas as pd, yaml
 O = "exp/step11_external_expansion"; S8 = "exp/step8_mapping"; S9 = "exp/step9_external_knowledge"; S10 = "exp/step10_hsdn"
@@ -32,7 +33,7 @@ EK = {e: ev_keys(e) for e in elig.index}
 dis_rel = {d: [e for e in list(v["symptoms"]) + list(v["antecedents"]) if e in elig.index] for d, v in cond.items()}
 prov = {}
 # =================== 1. UMLS MRREL ===================
-umls_zip = [p for pat in ["/mnt/c/Users/*/Desktop/*.zip", "/mnt/c/Users/*/Downloads/*.zip", "/mnt/c/Users/*/Desktop/*/*.zip"] for p in glob.glob(pat) if re.search(r"umls.*2026AA.*(full|meta|metathesaurus)", os.path.basename(p), re.I) and os.path.getsize(p) > 1e9]
+umls_zip = [p for pat in [str(Path(os.environ.get("MEDMAP_UMLS_DIR") or Path.home()) / g) for g in ("Desktop/*.zip", "Downloads/*.zip", "Desktop/*/*.zip")] for p in glob.glob(pat) if re.search(r"umls.*2026AA.*(full|meta|metathesaurus)", os.path.basename(p), re.I) and os.path.getsize(p) > 1e9]
 umls_edges = pd.DataFrame(); rela_freq = {}
 if umls_zip:
     zp = umls_zip[0]; log("UMLS zip", zp, round(os.path.getsize(zp) / 1e9, 2), "GB")

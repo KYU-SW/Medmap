@@ -1,0 +1,10 @@
+# 추가 실험 E: 02B ckd_iron_deficiency 모듈 참조(CKD). 진단 관계 없음 → 기록이 있으면 DIAGNOSIS_RECORD 만, 없으면 판정 지식 없음.
+module_id: ckd
+disease_concept: MM:CKD
+version: "0.1.0"
+description: "만성 콩팥병(구조 검증용)"
+knowledge_basis: "02B modules/ckd_iron_deficiency.yaml"
+relation_ids: []
+from_02b_modules: [ckd_iron_deficiency]
+exclusion_rules: []
+state_activation: {}

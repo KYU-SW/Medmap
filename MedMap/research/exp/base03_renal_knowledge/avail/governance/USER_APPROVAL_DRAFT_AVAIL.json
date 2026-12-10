@@ -1,0 +1,47 @@
+{
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "BASE-03-AVAIL",
+ "approved_by": "",
+ "user_statement": "",
+ "user_confirmed_at": "",
+ "_user_statement_to_type": "나는 BASE-03-AVAIL 실데이터 가용성 집계를 위 범위로 직접 승인한다",
+ "purpose": "Ext-PE DEV 환자의 신기능 자료(크레아티닌 반복·기저치·eGFR 보고·UACR·요검사·전해질·투석 진단 코드) 가용성 집계와 AKI·CKD 기준 적용 가능 환자 수. 진단 성능 평가 아님. TEST 미사용.",
+ "allowed_datasets": [
+  "MIMIC-IV-Ext-PE 1.0.0 DEV (subject_id 열만 — DEV 판정)",
+  "MIMIC-IV-ED 2.2 edstays (subject_id·intime)",
+  "MIMIC-IV 3.1 hosp labevents (신기능 itemid 만)",
+  "MIMIC-IV 3.1 hosp admissions·diagnoses_icd (투석 진단 코드)"
+ ],
+ "allowed_cohort": "EXTPE_DEV_SUBJECTS_FIRST_ED_VISIT_LABEL_FREE",
+ "allowed_timepoints": [
+  "FIRST_ED_ARRIVAL",
+  "INDEX_SCR_24H"
+ ],
+ "allowed_outputs": [
+  "SEALED_LOCAL_ONLY",
+  "AGGREGATE_COUNTS_AFTER_SMALL_CELL_AND_COMPLEMENTARY_CHECK"
+ ],
+ "not_allowed": [
+  "Ext-PE TEST",
+  "TEST_AGGREGATION",
+  "PE_LABEL_ACCESS",
+  "DIAGNOSTIC_ACCURACY_EVALUATION",
+  "LABEL_BASED_RULE_CHANGE",
+  "NEW_DOWNLOAD",
+  "MEDICATION_TABLES",
+  "NOTE_TEXT",
+  "EXTERNAL_AI_TRANSFER",
+  "PATIENT_LEVEL_DISCLOSURE",
+  "SEALED_HOLDOUT"
+ ],
+ "data_use_conditions": {
+  "confirmed_by_user": null,
+  "doc_sha256": "a6b4e4bb2bf0d963a4cf8d047a0cb0d992372d85750282d911057ffc9a6b2767"
+ },
+ "institution_irb": {
+  "status": "UNCONFIRMED",
+  "evidence_ref": ""
+ },
+ "frozen_sha256": "d5674aacbe4390e980119af68fe30f178407f20e701d8c079db00f241bd14b34",
+ "prereg_sha256": "4b3a5181d2cc80b67b5f30b9d240ae1e54fad3964718b88f22ca8d1afdd50dda"
+}

@@ -6,9 +6,9 @@ set -uo pipefail
 if [ $# -ne 0 ]; then echo "B0A_FINAL verdict=INVALID reason=args_not_allowed counted=no"; exit 7; fi
 PINNED_SHA=91593a07a5de7a26a7809534d1f19aea9abf713d971b1466b783dc57bbb0cf41
 SCHEMA_SHA=ae5c20ee9ae394658983b9a1f39a8173c8a5bff3696ff28435e7f24b407f052c
-ED_ZIP=/mnt/c/Users/<user>/Downloads/mimic-iv-ed-2.2.zip
+ED_ZIP=${MEDMAP_RAW_DIR:?MIMIC 원자료 폴더(자격 인증 필요)를 MEDMAP_RAW_DIR 로 지정하세요}/mimic-iv-ed-2.2.zip
 ED_SHA=d17bbf2efe6a4a7e0f29c73b0743e6d2b7fb840e9b1a14f9064f23c70d868fc9
-ECG_ZIP=/mnt/c/Users/<user>/Downloads/mimic-iv-ecg-ext-icd-diagnostic-labels-for-mimic-iv-ecg-1.0.1.zip
+ECG_ZIP=${MEDMAP_RAW_DIR:?MIMIC 원자료 폴더(자격 인증 필요)를 MEDMAP_RAW_DIR 로 지정하세요}/mimic-iv-ecg-ext-icd-diagnostic-labels-for-mimic-iv-ecg-1.0.1.zip
 ECG_SHA=4b99cac62b675fcf35e6822910014431c511aebba903b5ebc3f3739856ff553c
 B="$(cd "$(dirname "$0")" && pwd)"
 R="$HOME/<restricted>/nbi_b0a"

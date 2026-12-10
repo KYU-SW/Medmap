@@ -1,0 +1,82 @@
+{
+  "binary_evidence_count": 208,
+  "categorical_or_value_evidence_count": 15,
+  "condition_count": 49,
+  "duplicate_evidence_ids": false,
+  "evidence_count": 223,
+  "pilot_disease_names": [
+    {
+      "ddxplus_original_name": "Acute rhinosinusitis",
+      "exists": true,
+      "normalized_name": "acute rhinosinusitis",
+      "profile_disease_name": "Acute rhinosinusitis",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Chronic rhinosinusitis",
+      "exists": true,
+      "normalized_name": "chronic rhinosinusitis",
+      "profile_disease_name": "Chronic rhinosinusitis",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Acute laryngitis",
+      "exists": true,
+      "normalized_name": "acute laryngitis",
+      "profile_disease_name": "Acute laryngitis",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Viral pharyngitis",
+      "exists": true,
+      "normalized_name": "viral pharyngitis",
+      "profile_disease_name": "Viral pharyngitis",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Stable angina",
+      "exists": true,
+      "normalized_name": "stable angina",
+      "profile_disease_name": "Stable angina",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Unstable angina",
+      "exists": true,
+      "normalized_name": "unstable angina",
+      "profile_disease_name": "Unstable angina",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "HIV (initial infection)",
+      "exists": true,
+      "normalized_name": "hiv initial infection",
+      "profile_disease_name": "Acute / initial HIV infection",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Scombroid food poisoning",
+      "exists": true,
+      "normalized_name": "scombroid food poisoning",
+      "profile_disease_name": "Scombroid poisoning",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "Acute COPD exacerbation / infection",
+      "exists": true,
+      "normalized_name": "acute copd exacerbation infection",
+      "profile_disease_name": "Acute COPD exacerbation",
+      "review_needed": false
+    },
+    {
+      "ddxplus_original_name": "PSVT",
+      "exists": true,
+      "normalized_name": "psvt",
+      "profile_disease_name": "Paroxysmal supraventricular tachycardia (PSVT)",
+      "review_needed": false
+    }
+  ],
+  "test_path_identified_but_not_opened": "data/ddxplus/en/release_test_patients",
+  "train_path": "data/ddxplus/en/release_train_patients",
+  "validate_path": "data/ddxplus/en/release_validate_patients"
+}

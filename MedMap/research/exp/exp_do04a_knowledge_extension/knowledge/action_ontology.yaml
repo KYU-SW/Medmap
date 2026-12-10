@@ -1,0 +1,37 @@
+# 검사·치료 행동 온톨로지(EXP-DO-04A). 행동 literal 형식: 'do:<TYPE>:<target>' (부정 '-do:<TYPE>:<target>' = 그 행동을 하지 말 것).
+# 행동 정의상 관계만 둔다(의학 지식 아님 — 출처 POLICY). 전역 양립 불가는 두지 않는다: 같은 약이라도 INITIATE·CONTINUE·DISCONTINUE 는
+# 서로 다른 환자 상태(현재 복용 여부)에서 각각 타당하다. 그래서 상태 선행조건(REQUIRES)으로만 나누고, 같은 시점 양립 불가(MUTEX)는 현재 복용 중인 약의
+# CONTINUE 와 DISCONTINUE / TEMPORARILY_HOLD 사이에만 둔다.
+# 세 층 구분: (1) INFO 'info:relevant:<target>' — 이 환자에게 관련 있는 치료라는 정보(권고 아님, 경고·권고 목록에 안 나옴)
+#             (2) 'do:<TYPE>:<target>' — 현재 환자에게 그 행동을 고려하라는 권고
+#             (3) '-do:<TYPE>:<target>' 또는 REVIEW — 금지·검토 필요 판단
+types:
+  CONSIDER:          {class: GENERAL, note: "평가·검토를 고려(검사·감별 평가). 처방 아님"}
+  ORDER_TEST:        {class: TEST, parent: CONSIDER}
+  PERFORM_TEST:      {class: TEST, parent: ORDER_TEST}
+  INTERPRET_TEST:    {class: TEST}
+  INITIATE:          {class: DRUG, precondition: "-on_{target}", note: "신규 시작 — 현재 미복용일 때만"}
+  CONTINUE:          {class: DRUG, precondition: "on_{target}"}
+  INCREASE_DOSE:     {class: DRUG, precondition: "on_{target}", parent: CONTINUE}
+  DECREASE_DOSE:     {class: DRUG, precondition: "on_{target}", parent: CONTINUE}
+  TEMPORARILY_HOLD:  {class: DRUG, precondition: "on_{target}"}
+  RESTART:           {class: DRUG, precondition: "held_{target}"}
+  DISCONTINUE:       {class: DRUG, precondition: "on_{target}"}
+  AVOID:             {class: DRUG, note: "부정 literal 로 표현: -do:INITIATE:x 등. 별도 행동 literal 로 쓰지 않음"}
+  MONITOR:           {class: GENERAL}
+  REVIEW:            {class: GENERAL, note: "의료진 검토(예: 이익·위험 평가)"}
+mutex_when_on:        # 현재 복용 중(on_x)일 때 같은 시점 양립 불가
+  - [CONTINUE, DISCONTINUE]
+  - [CONTINUE, TEMPORARILY_HOLD]
+  - [INCREASE_DOSE, DECREASE_DOSE]
+  - [INCREASE_DOSE, DISCONTINUE]
+targets:              # RxNorm 성분 코드(로컬 UMLS 2026AA SAB=RXNORM TTY=IN 존재 확인)
+  metformin: {rxnorm: "6809"}
+  sglt2i: {rxnorm_members: ["1545653", "1488564", "1373458"], note: "계열(empagliflozin·dapagliflozin·canagliflozin). 계열→약제 권고 승계는 출처 없으면 하지 않음"}
+  finerenone: {rxnorm: "2562811"}
+  eplerenone: {rxnorm: "298869"}
+  pe_evaluation: {class: TEST_BUNDLE, note: "GOLD26 Fig 4.3 PE 평가 도구: 임상 확률 평가·D-dimer·CTPA"}
+  pneumonia_evaluation: {class: TEST_BUNDLE, note: "GOLD26 Fig 4.3: 미생물 평가·흉부 X선/CT·폐 초음파"}
+  heart_failure_evaluation: {class: TEST_BUNDLE, note: "GOLD26 Fig 4.3: 흉부 X선/CT·NT-proBNP·BNP·심장초음파"}
+  mi_arrhythmia_evaluation: {class: TEST_BUNDLE, note: "GOLD26 Fig 4.3: 심전도·트로포닌"}
+  pneumothorax_evaluation: {class: TEST_BUNDLE, note: "GOLD26 Fig 4.3: 흉부 X선/CT·흉부 초음파"}

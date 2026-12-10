@@ -1,0 +1,49 @@
+disease: MM:COPD_EXACERBATION
+module_id: b09_ecopd
+version: "0.1.0"
+label_ko: "COPD 급성 악화"
+labels: ["copd 급성 악화", "copd 악화", "만성 폐쇄성 폐질환 급성 악화"]
+priority: P0
+organ_system: 호흡기
+target_level: L3
+activity_type: ACUTE
+definition:
+  text_ko: "수일(최대 14일)에 걸쳐 증상이 악화되는 급성 사건 — 호흡곤란 및/또는 기침·객담 증가"
+  source: {id: B09-GOLD26, location: "pdf p.44 KEY POINTS", quote: "An exacerbation of COPD is an acute event with symptoms worsening over a few days (up to 14 days) and characterized by increased dyspnea and/or cough and sputum"}
+applicability:
+  - "COPD 보유가 전제 — COPD 기준 충족(이 엔진) 또는 판단 시점 이전 COPD 진단 기록"
+findings:
+  ecopd_symptom_increase: {kind: ANY, of: ["MM:DYSPNEA_WORSENING", "MM:COUGH_SPUTUM_INCREASE"], label_ko: "호흡곤란 또는 기침·객담 증가",
+    source: {id: B09-GOLD26, location: "pdf p.44", quote: "characterized by increased dyspnea and/or cough and sputum"}}
+  ecopd_onset_le_14d: {kind: OBS_THRESHOLD, code: "OBS:SYMPTOM_WORSENING_DAYS", op: "<=", value: 14, label_ko: "악화 기간 ≤ 14일",
+    source: {id: B09-GOLD26, location: "pdf p.44", quote: "symptoms worsening over a few days (up to 14 days)"}}
+observations:
+  "MM:DYSPNEA_WORSENING": "호흡곤란 악화(평소보다 증가)"
+  "MM:COUGH_SPUTUM_INCREASE": "기침·객담 증가"
+  "OBS:SYMPTOM_WORSENING_DAYS": "증상 악화 기간(일)"
+  "MM:HX_COPD_DIAGNOSED": "판단 시점 이전 COPD 진단 기록"
+criteria:
+  - {id: C1, label_ko: "COPD 기준 충족 + 증상 증가 + 14일 이내 악화", all_of: ["state:MM:COPD_CRITERIA_MET", ecopd_symptom_increase, ecopd_onset_le_14d],
+     source: {id: B09-GOLD26, location: "pdf p.44", quote: "An exacerbation of COPD is an acute event"}}
+  - {id: C2, label_ko: "기존 COPD 진단 기록 + 증상 증가 + 14일 이내 악화", all_of: ["MM:HX_COPD_DIAGNOSED", ecopd_symptom_increase, ecopd_onset_le_14d],
+     source: {id: B09-GOLD26, location: "pdf p.44", quote: "An exacerbation of COPD is an acute event"}}
+refuting: []
+compatible:
+  - {literal: "MM:CC_DYSPNEA", label_ko: "호흡곤란", source: {id: B09-GOLD26, location: "pdf p.44", quote: "characterized by increased dyspnea and/or cough and sputum"}}
+severity:
+  - {id: S1, label_ko: "중등도 이상(Rome 5항목 중 3개 이상 — 04A literal)", all_of: [rome_moderate_criteria_met],
+     source: {id: GOLD26, location: "p.43 Figure 4.2(04A 원문 확인 — ORIGINAL_PRIOR)", quote: ""}}
+differential:
+  - {candidate: MM:PNEUMONIA, when: ALWAYS, why_ko: "악화 유사·악화 요인 질환(지침 명시)", coexistence: true, source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+  - {candidate: MM:PE, when: ALWAYS, why_ko: "악화 유사·악화 요인 질환(지침 명시)", coexistence: true, source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+  - {candidate: MM:HEART_FAILURE, when: ALWAYS, why_ko: "급성 심부전 — 악화 유사·악화 요인(지침 명시)", coexistence: true, source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+  - {candidate: MM:PNEUMOTHORAX, when: ALWAYS, why_ko: "기흉 — 악화 유사 질환(지침 명시, 이 엔진 미지원)", coexistence: true, source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+coexistence:
+  - {with: MM:PE, note_ko: "악화와 폐색전증은 공존·모방 가능(상호 배타 아님)", source: {id: B09-GOLD26, location: "pdf p.44", quote: "other conditions can mimic or worsen exacerbation-like symptoms"}}
+info_items:
+  - {id: I1, item_ko: "COPD 보유 확인(기관지확장제 후 폐활량 검사 또는 이전 진단 기록)", purpose: CRITERIA, resolves: ["state:MM:COPD_CRITERIA_MET", "MM:HX_COPD_DIAGNOSED"], source: {id: B09-GOLD26, location: "pdf p.11", quote: "spirometry with post-bronchodilator FEV1/FVC < 0.7 is mandatory to establish the diagnosis of COPD"}}
+  - {id: I2, item_ko: "증상 악화 기간(일) 확인", purpose: CRITERIA, resolves: [ecopd_onset_le_14d], source: {id: B09-GOLD26, location: "pdf p.44", quote: "symptoms worsening over a few days (up to 14 days)"}}
+  - {id: I3, item_ko: "중증도 항목(호흡곤란 VAS·호흡수·심박수·SaO2·CRP)", purpose: SEVERITY, resolves: [rome_moderate_criteria_met], source: {id: GOLD26, location: "p.43 Figure 4.2(04A)", quote: ""}}
+safety: []
+not_implemented:
+  - "중증(severe — 동맥혈 가스 기준) 분류: 04A 와 같이 미구현"

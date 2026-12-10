@@ -1,0 +1,71 @@
+{
+ "checks": {
+  "1_ddxplus_access_in_scripts": {
+   "pass": true,
+   "detail": "grep of s15v2 scripts (excl. this checker) for DDXPlus/step8/13/14 file-path references; only v1 files 00/01/02/08 are read by this checker"
+  },
+  "2_facts_without_source": {
+   "pass": true,
+   "detail": "0 facts without source"
+  },
+  "3_long_copyright_quotes": {
+   "pass": true,
+   "detail": "max quote words = 15"
+  },
+  "4_invented_probabilities": {
+   "pass": true,
+   "detail": "frequency stored as source literal (frequency_raw)"
+  },
+  "5_column_alignment": {
+   "pass": true,
+   "detail": "family/duration/trigger/location/onset misplacement counts=(0, 0, 0, 0, 0)"
+  },
+  "6_duplicate_facts": {
+   "pass": true,
+   "detail": "key (disease,base_concept,relation,source_id)"
+  },
+  "7_all_10_diseases": {
+   "pass": true,
+   "detail": {
+    "Acute rhinosinusitis": 45,
+    "Stable angina": 45,
+    "Scombroid poisoning": 44,
+    "Acute laryngitis": 36,
+    "Chronic rhinosinusitis": 34,
+    "Unstable angina": 33,
+    "Acute HIV infection": 33,
+    "PSVT": 33,
+    "Viral pharyngitis": 32,
+    "Acute COPD exacerbation": 32
+   }
+  },
+  "8_post_freeze_modification": {
+   "pass": true,
+   "detail": "re-hashed 00-08 after freeze: modified=none; v1 frozen files unchanged=True"
+  },
+  "9_source_tier_classification": {
+   "pass": true,
+   "detail": "tier1=gov/society/international guideline; tier2=peer-reviewed journal/PMC OA; tier3=MedlinePlus/textbook chapter"
+  },
+  "10_ambiguous_mapped_as_EXACT": {
+   "pass": true,
+   "detail": "EXACT facts whose string had >1 raw CUIs are review_needed=True with disambiguation reason recorded"
+  },
+  "quotes_verbatim_in_source": {
+   "pass": true,
+   "detail": "367/367 quotes found verbatim (normalised) in downloaded source text"
+  }
+ },
+ "n_fail": 0,
+ "verdict": "STEP15_V2_PROFILE_PARTIAL_GO",
+ "partial_reasons": [
+  "no guideline/clinical-guidance-type source with clinical content for: ['PSVT', 'Stable angina', 'Unstable angina'] (society guidelines blocked -> MANUAL_SOURCE_REQUEST)",
+  "blind disclosure: project memory summaries were read at session start (see PROFILE_FREEZE_V2.json)",
+  "acute HIV symptom itemisation comes from CDC lineage only (HIV.gov re-cites CDC)"
+ ],
+ "diseases_without_guideline_source": [
+  "PSVT",
+  "Stable angina",
+  "Unstable angina"
+ ]
+}

@@ -7,11 +7,11 @@ set -uo pipefail
 if [ $# -ne 0 ]; then echo "B1_FINAL verdict=INVALID reason=args_not_allowed counted=no"; exit 7; fi
 PINNED_SHA=da0fc2726cb16b63604c3ca7ed76d96b724d1dc327e04d74508f4b7927e1c7da
 SCHEMA_SHA=a5c86039d83c4182f8dd63e67c3e0177f2d7aca581fb2f3f89e54b8b048b463f
-ED_ZIP=/mnt/c/Users/<user>/Downloads/mimic-iv-ed-2.2.zip
+ED_ZIP=${MEDMAP_RAW_DIR:?MIMIC 원자료 폴더(자격 인증 필요)를 MEDMAP_RAW_DIR 로 지정하세요}/mimic-iv-ed-2.2.zip
 ED_SHA=d17bbf2efe6a4a7e0f29c73b0743e6d2b7fb840e9b1a14f9064f23c70d868fc9
-ECG_ZIP=/mnt/c/Users/<user>/Downloads/mimic-iv-ecg-ext-icd-diagnostic-labels-for-mimic-iv-ecg-1.0.1.zip
+ECG_ZIP=${MEDMAP_RAW_DIR:?MIMIC 원자료 폴더(자격 인증 필요)를 MEDMAP_RAW_DIR 로 지정하세요}/mimic-iv-ecg-ext-icd-diagnostic-labels-for-mimic-iv-ecg-1.0.1.zip
 ECG_SHA=4b99cac62b675fcf35e6822910014431c511aebba903b5ebc3f3739856ff553c
-H=/mnt/c/Users/<user>/Downloads/mimic_raw/mimiciv_3.1/hosp
+H=${MEDMAP_RAW_DIR:?MIMIC 원자료 폴더(자격 인증 필요)를 MEDMAP_RAW_DIR 로 지정하세요}/mimic_raw/mimiciv_3.1/hosp
 LAB_SHA=2cd5e09b7e48c0189828854221f97e2e8568268eda82157c6933bf8e674d08d5
 DLAB_SHA=b7afdda77b637a7afe4f2ddfcce19e6c6becad41da397e95631cc1d416de548f
 PAT_SHA=4c7507de7ecad8c5ba7647ea4d26018e88ff6672c5fc22ab59c2a5697d687cdd

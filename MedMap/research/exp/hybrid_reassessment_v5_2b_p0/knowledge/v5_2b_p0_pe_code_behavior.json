@@ -1,0 +1,1939 @@
+{
+ "note": "v4 추론기(무수정) 현재 동작 기록. 의학 정답 아님. 신규 방향 관계 0.",
+ "scenarios": {
+  "A_LOW": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the Wells score. The patient is hemodynamically stable."
+  ],
+  "B_INTERMEDIATE": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as intermediate using the Wells score. The patient is hemodynamically stable."
+  ],
+  "C_HIGH": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as high using the Wells score. The patient is hemodynamically stable."
+  ],
+  "D_NOT_RECORDED": [
+   "Pulmonary embolism is suspected. The patient is hemodynamically stable."
+  ],
+  "E_LOW_HIGH_SAME_TIME": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the Wells score. The patient is hemodynamically stable.",
+   "Clinical probability was assessed as high using the Wells score."
+  ],
+  "F_CHANGED_OVER_TIME": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the Wells score. The patient is hemodynamically stable.",
+   "Clinical probability was assessed as high using the Wells score."
+  ],
+  "G_OTHER_EPISODE_HIGH": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the Wells score. The patient is hemodynamically stable.",
+   "Clinical probability was assessed as high using the Wells score."
+  ],
+  "H_DIFFERENT_TOOLS": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the revised Geneva score. The patient is hemodynamically stable.",
+   "Clinical probability was assessed as intermediate using the Wells score."
+  ],
+  "S1_STABILITY_NOT_RECORDED_LOW": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the Wells score."
+  ],
+  "S2_UNSTABLE_LOW": [
+   "Pulmonary embolism is suspected. Clinical probability was assessed as low using the Wells score. The patient is hemodynamically unstable."
+  ],
+  "T1_TWO_LEVEL_UNLIKELY": [
+   "Pulmonary embolism is suspected. PE was considered unlikely according to the Wells score. The patient is hemodynamically stable."
+  ]
+ },
+ "results": {
+  "A_LOW": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "UNCERTAIN",
+      "stage": "FALLBACK_TRUE",
+      "hold_reason": "FALLBACK_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "B_INTERMEDIATE": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "INTERMEDIATE"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "INTERMEDIATE"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "SUPPORT",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "INTERMEDIATE"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "C_HIGH": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "UNCERTAIN",
+      "stage": "EXCLUSION_GATE_TRUE",
+      "hold_reason": "EXCLUSION_GATE_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "SUPPORT",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "NOT_APPLICABLE",
+      "stage": "EXCLUSION_GATE_TRUE",
+      "hold_reason": "EXCLUSION_GATE_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "D_NOT_RECORDED": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_UNKNOWN",
+      "hold_reason": "DIRECTIONAL_PATH_UNKNOWN",
+      "missing": [
+       "pretest"
+      ],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_UNKNOWN",
+      "hold_reason": "DIRECTIONAL_PATH_UNKNOWN",
+      "missing": [
+       "pretest"
+      ],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_UNKNOWN",
+      "hold_reason": "DIRECTIONAL_PATH_UNKNOWN",
+      "missing": [
+       "pretest"
+      ],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "E_LOW_HIGH_SAME_TIME": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "HIGH"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "HIGH"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "HIGH"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "F_CHANGED_OVER_TIME": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "HIGH"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "HIGH"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "HIGH"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "HIGH"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "G_OTHER_EPISODE_HIGH": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "UNCERTAIN",
+      "stage": "FALLBACK_TRUE",
+      "hold_reason": "FALLBACK_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "H_DIFFERENT_TOOLS": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "INTERMEDIATE"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "INTERMEDIATE"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "INTERMEDIATE"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "INTERMEDIATE"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "CONFLICT",
+      "values": [
+       "LOW",
+       "INTERMEDIATE"
+      ],
+      "sources": [
+       "n1:pretest",
+       "n2:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_CONFLICT",
+      "hold_reason": "DIRECTIONAL_PATH_CONFLICT",
+      "missing": [],
+      "conflicts": [
+       {
+        "key": "pretest",
+        "values": [
+         "LOW",
+         "INTERMEDIATE"
+        ],
+        "sources": [
+         "n1:pretest",
+         "n2:pretest"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "S1_STABILITY_NOT_RECORDED_LOW": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "UNCERTAIN",
+      "stage": "FALLBACK_TRUE",
+      "hold_reason": "FALLBACK_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "WEAKEN",
+      "stage": "DIRECTIONAL_PATH_TRUE",
+      "hold_reason": "",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "S2_UNSTABLE_LOW": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "NOT_APPLICABLE",
+      "stage": "EXCLUSION_GATE_TRUE",
+      "hold_reason": "EXCLUSION_GATE_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "NOT_APPLICABLE",
+      "stage": "EXCLUSION_GATE_TRUE",
+      "hold_reason": "EXCLUSION_GATE_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "FOUND",
+      "values": [
+       "LOW"
+      ],
+      "sources": [
+       "n1:pretest"
+      ]
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "NOT_APPLICABLE",
+      "stage": "EXCLUSION_GATE_TRUE",
+      "hold_reason": "EXCLUSION_GATE_TRUE",
+      "missing": [],
+      "conflicts": []
+     }
+    ]
+   }
+  },
+  "T1_TWO_LEVEL_UNLIKELY": {
+   "CTPA_NEGATIVE": {
+    "context": {
+     "pretest": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-NEGATIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_UNKNOWN",
+      "hold_reason": "DIRECTIONAL_PATH_UNKNOWN",
+      "missing": [
+       "pretest"
+      ],
+      "conflicts": []
+     }
+    ]
+   },
+   "CTPA_POSITIVE": {
+    "context": {
+     "pretest": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "ddimer_cutoff": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-CTPA-POSITIVE",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_UNKNOWN",
+      "hold_reason": "DIRECTIONAL_PATH_UNKNOWN",
+      "missing": [
+       "pretest"
+      ],
+      "conflicts": []
+     }
+    ]
+   },
+   "DDIMER_NORMAL": {
+    "context": {
+     "pretest": {
+      "status": "NOT_FOUND",
+      "values": [],
+      "sources": []
+     },
+     "suspected": {
+      "status": "FOUND",
+      "values": [
+       true
+      ],
+      "sources": [
+       "n1:suspected"
+      ]
+     },
+     "ddimer_assay": {
+      "status": "FOUND",
+      "values": [
+       "HIGH_SENSITIVITY"
+      ],
+      "sources": [
+       "l1:ddimer_assay"
+      ]
+     },
+     "ddimer_cutoff": {
+      "status": "FOUND",
+      "values": [
+       "AGE_ADJUSTED"
+      ],
+      "sources": [
+       "l1:ddimer_cutoff"
+      ]
+     },
+     "haemodynamic_instability": {
+      "status": "FOUND",
+      "values": [
+       false
+      ],
+      "sources": [
+       "n1:haemodynamic_instability"
+      ]
+     }
+    },
+    "judgments": [
+     {
+      "relation_id": "PE-DDIMER-NORMAL",
+      "direction": "INSUFFICIENT_EVIDENCE",
+      "stage": "DIRECTIONAL_PATH_UNKNOWN",
+      "hold_reason": "DIRECTIONAL_PATH_UNKNOWN",
+      "missing": [
+       "pretest"
+      ],
+      "conflicts": []
+     }
+    ]
+   }
+  }
+ }
+}

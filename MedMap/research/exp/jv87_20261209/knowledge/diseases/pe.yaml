@@ -1,0 +1,92 @@
+disease: MM:PE
+module_id: b09_pe
+version: "0.1.0"
+label_ko: "급성 폐색전증"
+labels: ["폐색전증", "급성 폐색전증", "pe"]
+priority: P0
+organ_system: 호흡기·심혈관
+target_level: L3
+activity_type: ACUTE
+definition:
+  text_ko: "임상 확률에 근거한 진단 전략 — CTPA 분절 이상 근위부 충전 결손(중간·높은 임상 확률) 또는 V/Q 고확률이면 진단 수용, 정상 CTPA·정상 관류 스캔이면 진단 기각"
+  source: {id: B09-ESC19, location: "§4.11 Recommendations for diagnosis p.559", quote: "It is recommended that the diagnostic strategy be based on clinical probability"}
+applicability:
+  - "혈역학 불안정(고위험 의심)은 별도 경로 — 응급 CTPA·침상 심초음파(이 엔진은 고위험 표시만)"
+  - "임신·산후는 별도 권고(이 엔진 미적용)"
+  - "임상 확률은 의사 판단 또는 검증된 예측 규칙 결과를 입력으로 받는다(엔진이 점수를 계산하지 않음)"
+findings:
+  pe_prob_intermediate_or_high: {kind: OBS_CATEGORY, code: "OBS:PE_CLINICAL_PROBABILITY", match: [INTERMEDIATE, HIGH], known: [LOW, INTERMEDIATE, HIGH, UNLIKELY, LIKELY], uncertain: [LIKELY],
+    label_ko: "임상 확률 중간 또는 높음", source: {id: B09-ESC19, location: "§4.11", quote: "in a patient with intermediate or high clinical probability"}}
+  pe_prob_not_high: {kind: OBS_CATEGORY, code: "OBS:PE_CLINICAL_PROBABILITY", match: [LOW, INTERMEDIATE, UNLIKELY], known: [LOW, INTERMEDIATE, HIGH, UNLIKELY, LIKELY],
+    label_ko: "임상 확률 낮음·중간 또는 PE-unlikely", source: {id: B09-ESC19, location: "§4.11", quote: "if CTPA is normal in a patient with low or inter- mediate clinical probability, or who is PE-unlikely"}}
+  pe_prob_high: {kind: OBS_CATEGORY, code: "OBS:PE_CLINICAL_PROBABILITY", match: [HIGH, LIKELY], known: [LOW, INTERMEDIATE, HIGH, UNLIKELY, LIKELY],
+    label_ko: "임상 확률 높음 또는 PE-likely", source: {id: B09-ESC19, location: "§4.11", quote: "if CTPA is normal in a patient with high clini- cal probability or who is PE-likely"}}
+  ctpa_segmental_or_proximal_defect: {kind: OBS_CATEGORY, code: "OBS:CTPA_RESULT", match: [SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT], known: [SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT, NORMAL, ISOLATED_SUBSEGMENTAL_DEFECT, NON_DIAGNOSTIC],
+    uncertain: [ISOLATED_SUBSEGMENTAL_DEFECT, NON_DIAGNOSTIC], label_ko: "CTPA 분절 이상 근위부 충전 결손", source: {id: B09-ESC19, location: "§4.11", quote: "if CTPA shows a segmental or more proximal ﬁlling defect"}}
+  ctpa_normal: {kind: OBS_CATEGORY, code: "OBS:CTPA_RESULT", match: [NORMAL], known: [SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT, NORMAL, ISOLATED_SUBSEGMENTAL_DEFECT, NON_DIAGNOSTIC], uncertain: [NON_DIAGNOSTIC],
+    label_ko: "CTPA 정상", source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to reject the diagnosis of PE (without further testing) if CTPA is normal"}}
+  ctpa_isolated_subsegmental: {kind: OBS_CATEGORY, code: "OBS:CTPA_RESULT", match: [ISOLATED_SUBSEGMENTAL_DEFECT], known: [SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT, NORMAL, ISOLATED_SUBSEGMENTAL_DEFECT, NON_DIAGNOSTIC],
+    label_ko: "CTPA 단독 아분절 결손", source: {id: B09-ESC19, location: "§4.11", quote: "Further imaging tests to conﬁrm PE may be considered in cases of isolated subsegmental ﬁlling defects"}}
+  vq_high_probability: {kind: OBS_CATEGORY, code: "OBS:VQ_SCAN_RESULT", match: [HIGH_PROBABILITY], known: [HIGH_PROBABILITY, NORMAL_PERFUSION, NON_DIAGNOSTIC], uncertain: [NON_DIAGNOSTIC],
+    label_ko: "V/Q 스캔 고확률", source: {id: B09-ESC19, location: "§4.11", quote: "if the V/Q scan yields high probability for PE"}}
+  perfusion_scan_normal: {kind: OBS_CATEGORY, code: "OBS:VQ_SCAN_RESULT", match: [NORMAL_PERFUSION], known: [HIGH_PROBABILITY, NORMAL_PERFUSION, NON_DIAGNOSTIC], uncertain: [NON_DIAGNOSTIC],
+    label_ko: "관류 스캔 정상", source: {id: B09-ESC19, location: "§4.11", quote: "if the perfusion lung scan is normal"}}
+  ddimer_negative_reported: {kind: OBS_CATEGORY, code: "OBS:DDIMER_INTERPRETATION", match: [NEGATIVE], known: [NEGATIVE, POSITIVE],
+    label_ko: "D-dimer 음성(검사실·연령 보정 기준 판정 입력)", source: {id: B09-ESC19, location: "§4.11", quote: "a negative D-dimer test using an age-adjusted cut-off"}}
+observations:
+  "OBS:PE_CLINICAL_PROBABILITY": "PE 임상 확률(LOW/INTERMEDIATE/HIGH 또는 UNLIKELY/LIKELY — 의사 판단·검증 규칙 결과)"
+  "OBS:CTPA_RESULT": "CTPA 결과(SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT/NORMAL/ISOLATED_SUBSEGMENTAL_DEFECT/NON_DIAGNOSTIC)"
+  "OBS:VQ_SCAN_RESULT": "V/Q 스캔 결과(HIGH_PROBABILITY/NORMAL_PERFUSION/NON_DIAGNOSTIC)"
+  "OBS:DDIMER_INTERPRETATION": "D-dimer 판정(NEGATIVE/POSITIVE — 검사실 기준)"
+  "MM:HAEMODYNAMIC_INSTABILITY": "혈역학 불안정"
+  "MM:CC_DYSPNEA": "호흡곤란"
+  "MM:CC_CHEST_PAIN": "흉통"
+  "MM:CC_HEMOPTYSIS": "객혈"
+  "MM:CC_SYNCOPE": "실신·전실신"
+  "MM:HX_VTE": "이전 정맥혈전색전증"
+  "MM:HX_LOWER_LIMB_FRACTURE": "하지 골절"
+criteria:
+  - {id: C1, label_ko: "CTPA 분절 이상 근위부 결손 + 임상 확률 중간·높음(진단 수용, ESC I B)", all_of: [ctpa_segmental_or_proximal_defect, pe_prob_intermediate_or_high],
+     source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to accept the diagnosis of PE (without further testing) if CTPA shows a segmental or more proximal ﬁlling defect in a patient with intermediate or high clinical probability"}}
+  - {id: C2, label_ko: "V/Q 스캔 고확률(진단 수용 고려, ESC IIa B)", all_of: [vq_high_probability],
+     source: {id: B09-ESC19, location: "§4.11", quote: "if the V/Q scan yields high probability for PE"}}
+refuting:
+  - {id: R1, label_ko: "CTPA 정상 + 임상 확률 낮음·중간(진단 기각 권고, ESC I A)", all_of: [ctpa_normal, pe_prob_not_high],
+     source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to reject the diagnosis of PE (without further testing) if CTPA is normal in a patient with low or inter- mediate clinical probability, or who is PE-unlikely"}}
+  - {id: R2, label_ko: "CTPA 정상 + 임상 확률 높음(기각 고려 IIa B — 추가 영상 고려 가능)", all_of: [ctpa_normal, pe_prob_high],
+     source: {id: B09-ESC19, location: "§4.11", quote: "It should be considered to reject the diagnosis of PE (without further testing) if CTPA is normal in a patient with high clini- cal probability or who is PE-likely"}}
+  - {id: R3, label_ko: "관류 스캔 정상(진단 기각 권고, ESC I A)", all_of: [perfusion_scan_normal],
+     source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to reject the diagnosis of PE (without further testing) if the perfusion lung scan is normal"}}
+  - {id: R4, label_ko: "D-dimer 음성 + 임상 확률 낮음·중간(배제 고려, ESC IIa B)", all_of: [ddimer_negative_reported, pe_prob_not_high],
+     source: {id: B09-ESC19, location: "§4.11", quote: "should be considered for excluding PE in patients with low or intermediate clinical probability, or those that are PE-unlikely"}}
+weakening: []
+compatible:
+  - {literal: "MM:CC_DYSPNEA", label_ko: "호흡곤란(비특이)", source: {id: B09-ESC19, location: "§4.1", quote: "PE is suspected in a patient with dyspnoea, chest pain, pre- syncope or syncope, or haemoptysis"}}
+  - {literal: "MM:CC_CHEST_PAIN", label_ko: "흉통(비특이)", source: {id: B09-ESC19, location: "§4.1", quote: "PE is suspected in a patient with dyspnoea, chest pain, pre- syncope or syncope, or haemoptysis"}}
+  - {literal: "MM:CC_HEMOPTYSIS", label_ko: "객혈(비특이)", source: {id: B09-ESC19, location: "§4.1", quote: "PE is suspected in a patient with dyspnoea, chest pain, pre- syncope or syncope, or haemoptysis"}}
+  - {literal: "MM:CC_SYNCOPE", label_ko: "실신·전실신(비특이)", source: {id: B09-ESC19, location: "§4.1", quote: "PE is suspected in a patient with dyspnoea, chest pain, pre- syncope or syncope, or haemoptysis"}}
+risk_factors:
+  - {literal: "MM:HX_VTE", label_ko: "이전 VTE(강한 위험인자)", source: {id: B09-ESC19, location: "Table 3", quote: "Strong risk factors (OR > 10)"}}
+  - {literal: "MM:HX_LOWER_LIMB_FRACTURE", label_ko: "하지 골절(강한 위험인자)", source: {id: B09-ESC19, location: "Table 3", quote: "Fracture of lower limb"}}
+severity:
+  - {id: S1, label_ko: "고위험 의심(혈역학 불안정) — 응급 영상 경로", all_of: ["MM:HAEMODYNAMIC_INSTABILITY"],
+     source: {id: B09-ESC19, location: "§4.11", quote: "In suspected high-risk PE, as indicated by the presence of haemodynamic instability"}}
+differential:
+  - {candidate: MM:MYOCARDIAL_INFARCTION, when_any: ["MM:CC_CHEST_PAIN"], why_ko: "중심성 PE 의 흉통은 협심증 양상 — 급성 관상동맥 증후군 감별 필요(지침 명시)", coexistence: false,
+     source: {id: B09-ESC19, location: "§4.1", quote: "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"}}
+  - {candidate: MM:AORTIC_DISSECTION, when_any: ["MM:CC_CHEST_PAIN"], why_ko: "대동맥 박리 감별(지침 명시, 이 엔진 미지원)", coexistence: false,
+     source: {id: B09-ESC19, location: "§4.1", quote: "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"}}
+coexistence:
+  - {with: MM:COPD_EXACERBATION, note_ko: "기존 폐질환 환자에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음 — 상호 배타 아님", source: {id: B09-ESC19, location: "§4.1", quote: "worsening dyspnoea may be the only symptom indicative of PE"}}
+info_items:
+  - {id: I1, item_ko: "임상 확률 평가(의사 판단 또는 검증된 예측 규칙)", purpose: CRITERIA, resolves: [pe_prob_intermediate_or_high, pe_prob_not_high], source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended that the diagnostic strategy be based on clinical probability"}}
+  - {id: I2, item_ko: "D-dimer(임상 확률 낮음·중간일 때)", purpose: CRITERIA, resolves: [ddimer_negative_reported], requires_true: [pe_prob_not_high], source: {id: B09-ESC19, location: "§4.11", quote: "Plasma D-dimer measurement, preferably using a highly sensitive assay, is recommended in outpatients"}}
+  - {id: I3, item_ko: "CTPA(분절 이상 결손 여부)", purpose: CRITERIA, resolves: [ctpa_segmental_or_proximal_defect, ctpa_normal], source: {id: B09-ESC19, location: "§4.11", quote: "It is recommended to accept the diagnosis of PE (without further testing) if CTPA shows a segmental or more proximal ﬁlling defect"}}
+  - {id: I4, item_ko: "단독 아분절 결손 — 추가 영상 고려", purpose: CRITERIA, resolves: [], requires_true: [ctpa_isolated_subsegmental], source: {id: B09-ESC19, location: "§4.11", quote: "Further imaging tests to conﬁrm PE may be considered in cases of isolated subsegmental ﬁlling defects"}}
+safety_scope: {status: APPLICABLE, reason_ko: "ESC III A — 높은 임상 확률에서 D-dimer 음성으로 배제 금지"}
+safety:
+  - {id: SF1, label_ko: "임상 확률 높음에서는 D-dimer 음성으로 배제하지 않음(ESC III A)", all_of: [pe_prob_high, ddimer_negative_reported],
+     source: {id: B09-ESC19, location: "§4.11", quote: "D-dimer measurement is not recommended in patients with high clinical probability, as a normal result does not safely exclude PE"}}
+not_implemented:
+  - "임상 예측 규칙(Wells·Geneva) 점수 계산 — 입력으로만 받음"
+  - "위험도 층화(sPESI·RV 기능·트로포닌) — 진단 이후 단계, 미구현"

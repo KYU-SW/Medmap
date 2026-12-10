@@ -1,0 +1,12 @@
+# 빌드는 integration/docker/.context(stage_context.sh 로 만든 최소 파일)에서만 한다. 루트에서 실수로 빌드해도 아래는 넣지 않는다.
+**/node_modules
+**/__pycache__
+**/*.sqlite3*
+**/.demo_visit_store
+**/logs
+**/demo_screens*
+**/panel_captures*
+exp
+data
+.git
+.env

@@ -1,0 +1,21 @@
+data/
+logs/
+*.parquet
+*.pkl
+exp/step13_aprime/01_common_input_cohort.csv
+exp/step13_aprime/02_aprime_internal_scores.csv
+exp/step13b_external_verifier/0[2356]_*.csv
+exp/step12_high_confidence_error/0[15]_*.csv
+exp/step11_external_expansion/01a_*.csv
+exp/step11_external_expansion*/12_*.csv
+exp/step11_external_expansion*/11_*.csv
+exp/step10_hsdn/06_review_queue.csv
+stt/samples/
+__pycache__/
+
+# 제품 코드의 정적 표현 데이터는 추적한다(연구 데이터 data/ 와 구분)
+!medmap/data/
+!medmap/data/**
+integration/docker/.context/
+integration/docker/context_manifest.sha256
+.env

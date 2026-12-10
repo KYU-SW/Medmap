@@ -1,0 +1,58 @@
+{
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "BASE-04-AVAIL",
+ "approved_by": "user",
+ "user_statement": "나는 BASE-04-AVAIL 실데이터 가용성 집계를 위 범위로 직접 승인한다",
+ "user_confirmed_at": "2026-11-30T01:00:38.932862+00:00",
+ "_user_statement_to_type": "나는 BASE-04-AVAIL 실데이터 가용성 집계를 위 범위로 직접 승인한다",
+ "purpose": "Ext-PE DEV 환자의 신기능 검사 자료 가용성 v2(A 기록~H 중증도 평가 가능, ED 24시간 판단 대 입원 전체 사후 평가 분리) + v1 지표 같은 행 재계산(전후 비교). 진단 성능 평가 아님. TEST 미사용.",
+ "allowed_datasets": [
+  "MIMIC-IV-Ext-PE 1.0.0 DEV (subject_id 열만 — DEV 판정)",
+  "MIMIC-IV-ED 2.2 edstays (subject_id·hadm_id·intime·outtime)",
+  "MIMIC-IV 3.1 hosp labevents (카탈로그 itemid 만: 값·단위·참고범위·채취·저장 시각)",
+  "MIMIC-IV 3.1 hosp d_labitems (fluid — 사전)",
+  "MIMIC-IV 3.1 hosp admissions·diagnoses_icd (입원 종료 시각·투석 진단 코드)",
+  "MIMIC-IV 3.1 hosp patients (나이·성별 — eGFR 계산 가능성)"
+ ],
+ "allowed_cohort": "EXTPE_DEV_SUBJECTS_FIRST_ED_VISIT_LABEL_FREE",
+ "allowed_timepoints": [
+  "ED_ARRIVAL_PLUS_24H",
+  "INDEX_ADMISSION_END_RETROSPECTIVE"
+ ],
+ "allowed_outputs": [
+  "SEALED_LOCAL_ONLY",
+  "AGGREGATE_COUNTS_AFTER_SMALL_CELL_AND_COMPLEMENTARY_CHECK"
+ ],
+ "not_allowed": [
+  "Ext-PE TEST",
+  "TEST_AGGREGATION",
+  "PE_LABEL_ACCESS",
+  "DIAGNOSTIC_ACCURACY_EVALUATION",
+  "LABEL_BASED_RULE_CHANGE",
+  "NEW_DOWNLOAD",
+  "MEDICATION_TABLES",
+  "NOTE_TEXT",
+  "ICU_MODULE",
+  "EXTERNAL_AI_TRANSFER",
+  "PATIENT_LEVEL_DISCLOSURE",
+  "SEALED_HOLDOUT"
+ ],
+ "differences_from_BASE-03-AVAIL": [
+  "labevents 읽는 열 추가: value·valueuom·ref_range_lower·ref_range_upper",
+  "itemid 추가: Cl 50902·BUN 52647·UPCR 51099·요 알부민 51069·요 RBC 51493·요 WBC 51516·혈액가스 pH 50820·pCO2 50818·total CO2 50804",
+  "patients(나이·성별) 추가",
+  "edstays hadm_id·outtime, admissions dischtime 추가(입원 전체 사후 평가 틀)",
+  "단위 문자열·정성 결과 용어 빈도(행 수, 가림 적용) 추가"
+ ],
+ "data_use_conditions": {
+  "confirmed_by_user": null,
+  "doc_sha256": "a6b4e4bb2bf0d963a4cf8d047a0cb0d992372d85750282d911057ffc9a6b2767"
+ },
+ "institution_irb": {
+  "status": "PROJECT_RECORD",
+  "project_record_sha256": "a0ffcbd5875db0c696827e9349358b361195a2f2d84a1ce9b6cd0bdff3b7266a",
+  "_note": "2026-11-30 승인 체계 정정: 기관·연구윤리·데이터 이용 조건은 프로젝트 기록(exp/project_governance/PROJECT_DATA_GOVERNANCE.json, 사용자 생성)으로 확인. sha 는 기록 생성 후 채움"
+ },
+ "frozen_sha256": "2d3a7df989743cd4aba1653112cdca1d10a6f6942405198d4b788c015dcec16c",
+ "prereg_sha256": "84006b2d29792ddb3500074762e330a00f20a1acf71679f07b084cff8d3ad9b0"
+}

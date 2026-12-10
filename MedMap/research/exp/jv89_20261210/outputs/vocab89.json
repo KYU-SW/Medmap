@@ -1,0 +1,3832 @@
+{
+ "schema": "medmap.symptom_vocab/89",
+ "generated_by": "exp/jv89_20261210/tools/build_vocab89.py",
+ "note": "생성물 — 직접 편집 금지. engine = 판단 엔진 관찰 코드(없으면 엔진 미반영). implies 는 '있음'일 때만 적용.",
+ "sources": {
+  "concepts": "7bfdedec3b49e6df",
+  "conditions": "56edf4682d8e86a4",
+  "evidences": "281c78b044ae6051",
+  "hp_obo": "93dace952fcb3ec4",
+  "hpoa": "e89aa39c8f97bf5a",
+  "terminology_ko": "77b37e89e0ef9449",
+  "friend": "a7e5b6c7fa6eb316"
+ },
+ "concepts": {
+  "SX:DYSPNEA": {
+   "id": "SX:DYSPNEA",
+   "kind": "SYMPTOM",
+   "ko": "호흡곤란",
+   "en": "Dyspnea",
+   "engine": "MM:CC_DYSPNEA",
+   "interp": "MM:CC_DYSPNEA",
+   "hpo": "HP:0002094",
+   "hpo_name": "Dyspnea",
+   "ddx": [
+    "E_66"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSPNEA_WORSENING": {
+   "id": "SX:DYSPNEA_WORSENING",
+   "kind": "SYMPTOM",
+   "ko": "평소보다 숨이 더 참",
+   "en": "Worsening dyspnea",
+   "engine": "MM:DYSPNEA_WORSENING",
+   "interp": "MM:DYSPNEA_WORSENING",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [
+    "SX:DYSPNEA"
+   ],
+   "change": true
+  },
+  "SX:DYSPNEA_ON_EXERTION": {
+   "id": "SX:DYSPNEA_ON_EXERTION",
+   "kind": "SYMPTOM",
+   "ko": "조금만 움직여도 숨이 참",
+   "en": "Exertional dyspnea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002875",
+   "hpo_name": "Exertional dyspnea",
+   "ddx": [
+    "E_64"
+   ],
+   "implies": [
+    "SX:DYSPNEA"
+   ],
+   "change": false
+  },
+  "SX:PND": {
+   "id": "SX:PND",
+   "kind": "SYMPTOM",
+   "ko": "야간 호흡곤란",
+   "en": "Paroxysmal nocturnal dyspnea",
+   "engine": null,
+   "interp": "FIND:PND",
+   "hpo": "HP:0034807",
+   "hpo_name": "Paroxysmal nocturnal dyspnea",
+   "ddx": [
+    "E_67"
+   ],
+   "implies": [
+    "SX:DYSPNEA"
+   ],
+   "change": false
+  },
+  "SX:CHOKING": {
+   "id": "SX:CHOKING",
+   "kind": "SYMPTOM",
+   "ko": "숨이 막히는 느낌",
+   "en": "Choking episodes",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0030842",
+   "hpo_name": "Choking episodes",
+   "ddx": [
+    "E_75",
+    "E_128"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:CHEST_PAIN": {
+   "id": "SX:CHEST_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "흉통",
+   "en": "Chest pain",
+   "engine": "MM:CC_CHEST_PAIN",
+   "interp": "MM:CC_CHEST_PAIN",
+   "hpo": "HP:0100749",
+   "hpo_name": "Chest pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:CHEST_PAIN_AT_REST": {
+   "id": "SX:CHEST_PAIN_AT_REST",
+   "kind": "SYMPTOM",
+   "ko": "가만히 있어도 가슴 통증",
+   "en": "Chest pain at rest",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_14"
+   ],
+   "implies": [
+    "SX:CHEST_PAIN"
+   ],
+   "change": false
+  },
+  "SX:PLEURITIC_PAIN": {
+   "id": "SX:PLEURITIC_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "숨 들이쉴 때 심해지는 통증",
+   "en": "Pleuritic chest pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0033771",
+   "hpo_name": "Pleuritic chest pain",
+   "ddx": [
+    "E_220"
+   ],
+   "implies": [
+    "SX:CHEST_PAIN"
+   ],
+   "change": false
+  },
+  "SX:CHEST_TIGHTNESS": {
+   "id": "SX:CHEST_TIGHTNESS",
+   "kind": "SYMPTOM",
+   "ko": "가슴 답답함",
+   "en": "Chest tightness",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0031352",
+   "hpo_name": "Chest tightness",
+   "ddx": [],
+   "implies": [
+    "SX:CHEST_PAIN"
+   ],
+   "change": false
+  },
+  "SX:COUGH": {
+   "id": "SX:COUGH",
+   "kind": "SYMPTOM",
+   "ko": "기침",
+   "en": "Cough",
+   "engine": "MM:CC_COUGH",
+   "interp": "MM:CC_COUGH",
+   "hpo": "HP:0012735",
+   "hpo_name": "Cough",
+   "ddx": [
+    "E_201"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:COUGH_WORSENING": {
+   "id": "SX:COUGH_WORSENING",
+   "kind": "SYMPTOM",
+   "ko": "기침이 늘어남",
+   "en": "Worsening cough",
+   "engine": "MM:WORSENING_COUGH",
+   "interp": "MM:WORSENING_COUGH",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [
+    "SX:COUGH"
+   ],
+   "change": true
+  },
+  "SX:COUGH_FITS": {
+   "id": "SX:COUGH_FITS",
+   "kind": "SYMPTOM",
+   "ko": "심한 기침 발작",
+   "en": "Paroxysmal cough",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_203",
+    "E_202"
+   ],
+   "implies": [
+    "SX:COUGH"
+   ],
+   "change": false
+  },
+  "SX:POST_TUSSIVE_VOMITING": {
+   "id": "SX:POST_TUSSIVE_VOMITING",
+   "kind": "SYMPTOM",
+   "ko": "기침한 뒤 토함",
+   "en": "Post-tussive vomiting",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_166"
+   ],
+   "implies": [
+    "SX:COUGH",
+    "SX:VOMITING"
+   ],
+   "change": false
+  },
+  "SX:SPUTUM": {
+   "id": "SX:SPUTUM",
+   "kind": "SYMPTOM",
+   "ko": "가래",
+   "en": "Sputum production",
+   "engine": null,
+   "interp": "FIND:SPUTUM",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:SPUTUM_INCREASE": {
+   "id": "SX:SPUTUM_INCREASE",
+   "kind": "SYMPTOM",
+   "ko": "가래 증가",
+   "en": "Increased sputum production",
+   "engine": "MM:COUGH_SPUTUM_INCREASE",
+   "interp": "MM:COUGH_SPUTUM_INCREASE",
+   "hpo": "HP:0033709",
+   "hpo_name": "Increased sputum production",
+   "ddx": [
+    "E_77"
+   ],
+   "implies": [
+    "SX:SPUTUM"
+   ],
+   "change": true
+  },
+  "SX:HEMOPTYSIS": {
+   "id": "SX:HEMOPTYSIS",
+   "kind": "SYMPTOM",
+   "ko": "객혈",
+   "en": "Hemoptysis",
+   "engine": "MM:CC_HEMOPTYSIS",
+   "interp": "MM:CC_HEMOPTYSIS",
+   "hpo": "HP:0002105",
+   "hpo_name": "Hemoptysis",
+   "ddx": [
+    "E_45"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:WHEEZING": {
+   "id": "SX:WHEEZING",
+   "kind": "SYMPTOM",
+   "ko": "쌕쌕거림",
+   "en": "Wheezing",
+   "engine": null,
+   "interp": "FIND:WHEEZE",
+   "hpo": "HP:0030828",
+   "hpo_name": "Wheezing",
+   "ddx": [
+    "E_214",
+    "E_112"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:STRIDOR": {
+   "id": "SX:STRIDOR",
+   "kind": "SYMPTOM",
+   "ko": "숨 들이쉴 때 높은 소리",
+   "en": "Stridor",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0010307",
+   "hpo_name": "Stridor",
+   "ddx": [
+    "E_194"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:SYNCOPE": {
+   "id": "SX:SYNCOPE",
+   "kind": "SYMPTOM",
+   "ko": "실신",
+   "en": "Syncope",
+   "engine": "MM:CC_SYNCOPE",
+   "interp": "MM:CC_SYNCOPE",
+   "hpo": "HP:0001279",
+   "hpo_name": "Syncope",
+   "ddx": [
+    "E_159"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PRESYNCOPE": {
+   "id": "SX:PRESYNCOPE",
+   "kind": "SYMPTOM",
+   "ko": "쓰러질 것 같은 어지러움",
+   "en": "Presyncope",
+   "engine": "MM:CC_SYNCOPE",
+   "interp": "MM:CC_SYNCOPE",
+   "hpo": "HP:0031972",
+   "hpo_name": "Presyncope",
+   "ddx": [
+    "E_82"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DIZZINESS": {
+   "id": "SX:DIZZINESS",
+   "kind": "SYMPTOM",
+   "ko": "어지러움",
+   "en": "Dizziness",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_76"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PALPITATIONS": {
+   "id": "SX:PALPITATIONS",
+   "kind": "SYMPTOM",
+   "ko": "두근거림",
+   "en": "Palpitations",
+   "engine": null,
+   "interp": "FIND:PALPITATION",
+   "hpo": "HP:0001962",
+   "hpo_name": "Palpitations",
+   "ddx": [
+    "E_155"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:IRREGULAR_HEARTBEAT": {
+   "id": "SX:IRREGULAR_HEARTBEAT",
+   "kind": "SYMPTOM",
+   "ko": "심장이 불규칙하게 뜀",
+   "en": "Irregular heartbeat",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0011675",
+   "hpo_name": "Arrhythmia",
+   "ddx": [
+    "E_164"
+   ],
+   "implies": [
+    "SX:PALPITATIONS"
+   ],
+   "change": false
+  },
+  "SX:FEVER": {
+   "id": "SX:FEVER",
+   "kind": "SYMPTOM",
+   "ko": "발열",
+   "en": "Fever",
+   "engine": null,
+   "interp": "FIND:FEVER",
+   "hpo": "HP:0001945",
+   "hpo_name": "Fever",
+   "ddx": [
+    "E_91"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:CHILLS": {
+   "id": "SX:CHILLS",
+   "kind": "SYMPTOM",
+   "ko": "오한",
+   "en": "Chills",
+   "engine": null,
+   "interp": "FIND:CHILLS",
+   "hpo": "HP:0025143",
+   "hpo_name": "Chills",
+   "ddx": [
+    "E_94"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DIAPHORESIS": {
+   "id": "SX:DIAPHORESIS",
+   "kind": "SYMPTOM",
+   "ko": "식은땀·땀이 많이 남",
+   "en": "Diaphoresis",
+   "engine": null,
+   "interp": "FIND:DIAPHORESIS",
+   "hpo": "HP:0000975",
+   "hpo_name": "Hyperhidrosis",
+   "ddx": [
+    "E_50"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:FATIGUE": {
+   "id": "SX:FATIGUE",
+   "kind": "SYMPTOM",
+   "ko": "피로",
+   "en": "Fatigue",
+   "engine": null,
+   "interp": "FIND:FATIGUE",
+   "hpo": "HP:0012378",
+   "hpo_name": "Fatigue",
+   "ddx": [
+    "E_89",
+    "E_88",
+    "E_175"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:WEIGHT_LOSS": {
+   "id": "SX:WEIGHT_LOSS",
+   "kind": "SYMPTOM",
+   "ko": "체중 감소",
+   "en": "Weight loss",
+   "engine": "MM:WEIGHT_LOSS",
+   "interp": "MM:WEIGHT_LOSS",
+   "hpo": "HP:0001824",
+   "hpo_name": "Weight loss",
+   "ddx": [
+    "E_162"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:WEIGHT_GAIN": {
+   "id": "SX:WEIGHT_GAIN",
+   "kind": "SYMPTOM",
+   "ko": "체중 증가",
+   "en": "Weight gain",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_96"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:ANOREXIA": {
+   "id": "SX:ANOREXIA",
+   "kind": "SYMPTOM",
+   "ko": "식욕부진",
+   "en": "Anorexia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002039",
+   "hpo_name": "Anorexia",
+   "ddx": [
+    "E_32",
+    "E_161"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:EDEMA": {
+   "id": "SX:EDEMA",
+   "kind": "SYMPTOM",
+   "ko": "부종",
+   "en": "Edema",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000969",
+   "hpo_name": "Edema",
+   "ddx": [
+    "E_151"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:LEG_SWELLING": {
+   "id": "SX:LEG_SWELLING",
+   "kind": "SYMPTOM",
+   "ko": "다리 부종",
+   "en": "Edema of the lower limbs",
+   "engine": null,
+   "interp": "FIND:LEG_SWELLING",
+   "hpo": "HP:0010741",
+   "hpo_name": "Pedal edema",
+   "ddx": [],
+   "implies": [
+    "SX:EDEMA"
+   ],
+   "change": false
+  },
+  "SX:CALF_TIGHTNESS": {
+   "id": "SX:CALF_TIGHTNESS",
+   "kind": "SYMPTOM",
+   "ko": "종아리 당김",
+   "en": "Calf pain",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:PALLOR": {
+   "id": "SX:PALLOR",
+   "kind": "SYMPTOM",
+   "ko": "창백함",
+   "en": "Pallor",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000980",
+   "hpo_name": "Pallor",
+   "ddx": [
+    "E_154"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:CYANOSIS": {
+   "id": "SX:CYANOSIS",
+   "kind": "SYMPTOM",
+   "ko": "청색증",
+   "en": "Cyanosis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000961",
+   "hpo_name": "Cyanosis",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HEADACHE": {
+   "id": "SX:HEADACHE",
+   "kind": "SYMPTOM",
+   "ko": "두통",
+   "en": "Headache",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002315",
+   "hpo_name": "Headache",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:SORE_THROAT": {
+   "id": "SX:SORE_THROAT",
+   "kind": "SYMPTOM",
+   "ko": "인후통",
+   "en": "Sore throat",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0033050",
+   "hpo_name": "Pharyngalgia",
+   "ddx": [
+    "E_97"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:RHINORRHEA": {
+   "id": "SX:RHINORRHEA",
+   "kind": "SYMPTOM",
+   "ko": "콧물",
+   "en": "Rhinorrhea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0031417",
+   "hpo_name": "Rhinorrhea",
+   "ddx": [
+    "E_181"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PURULENT_RHINORRHEA": {
+   "id": "SX:PURULENT_RHINORRHEA",
+   "kind": "SYMPTOM",
+   "ko": "누런·초록 콧물",
+   "en": "Purulent rhinorrhea",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_182"
+   ],
+   "implies": [
+    "SX:RHINORRHEA"
+   ],
+   "change": false
+  },
+  "SX:NASAL_CONGESTION": {
+   "id": "SX:NASAL_CONGESTION",
+   "kind": "SYMPTOM",
+   "ko": "코막힘",
+   "en": "Nasal obstruction",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001742",
+   "hpo_name": "Nasal congestion",
+   "ddx": [
+    "E_181"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:SNEEZING": {
+   "id": "SX:SNEEZING",
+   "kind": "SYMPTOM",
+   "ko": "재채기",
+   "en": "Sneezing",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:ANOSMIA": {
+   "id": "SX:ANOSMIA",
+   "kind": "SYMPTOM",
+   "ko": "후각 상실",
+   "en": "Anosmia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000458",
+   "hpo_name": "Anosmia",
+   "ddx": [
+    "E_103"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:NOSE_THROAT_ITCH": {
+   "id": "SX:NOSE_THROAT_ITCH",
+   "kind": "SYMPTOM",
+   "ko": "코·목 가려움",
+   "en": "Itchy throat",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_169"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:HOARSENESS": {
+   "id": "SX:HOARSENESS",
+   "kind": "SYMPTOM",
+   "ko": "쉰 목소리",
+   "en": "Hoarse voice",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001609",
+   "hpo_name": "Hoarse voice",
+   "ddx": [
+    "E_212"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSPHAGIA": {
+   "id": "SX:DYSPHAGIA",
+   "kind": "SYMPTOM",
+   "ko": "삼킴 곤란",
+   "en": "Dysphagia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002015",
+   "hpo_name": "Dysphagia",
+   "ddx": [
+    "E_65"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:GLOBUS": {
+   "id": "SX:GLOBUS",
+   "kind": "SYMPTOM",
+   "ko": "목 이물감",
+   "en": "Globus sensation",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:SIALORRHEA": {
+   "id": "SX:SIALORRHEA",
+   "kind": "SYMPTOM",
+   "ko": "침 과다",
+   "en": "Sialorrhea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002307",
+   "hpo_name": "Drooling",
+   "ddx": [
+    "E_190"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:XEROSTOMIA": {
+   "id": "SX:XEROSTOMIA",
+   "kind": "SYMPTOM",
+   "ko": "입마름",
+   "en": "Xerostomia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000217",
+   "hpo_name": "Xerostomia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:ORAL_PAIN": {
+   "id": "SX:ORAL_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "입안 통증",
+   "en": "Oral ulcer",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000155",
+   "hpo_name": "Oral ulcer",
+   "ddx": [
+    "E_206"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:TRISMUS": {
+   "id": "SX:TRISMUS",
+   "kind": "SYMPTOM",
+   "ko": "입 벌리기 어려움",
+   "en": "Trismus",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000211",
+   "hpo_name": "Trismus",
+   "ddx": [
+    "E_205"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:JAW_PAIN": {
+   "id": "SX:JAW_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "턱 통증·힘 빠짐",
+   "en": "Jaw pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0040264",
+   "hpo_name": "Jaw pain",
+   "ddx": [
+    "E_38"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:TOOTHACHE": {
+   "id": "SX:TOOTHACHE",
+   "kind": "SYMPTOM",
+   "ko": "치통",
+   "en": "Toothache",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:GUM_BLEEDING": {
+   "id": "SX:GUM_BLEEDING",
+   "kind": "SYMPTOM",
+   "ko": "잇몸 출혈",
+   "en": "Gingival bleeding",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000225",
+   "hpo_name": "Gingival bleeding",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HALITOSIS": {
+   "id": "SX:HALITOSIS",
+   "kind": "SYMPTOM",
+   "ko": "입냄새",
+   "en": "Halitosis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0100812",
+   "hpo_name": "Halitosis",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSGEUSIA": {
+   "id": "SX:DYSGEUSIA",
+   "kind": "SYMPTOM",
+   "ko": "미각 이상",
+   "en": "Dysgeusia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0031249",
+   "hpo_name": "Parageusia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:ABDOMINAL_PAIN": {
+   "id": "SX:ABDOMINAL_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "복통",
+   "en": "Abdominal pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002027",
+   "hpo_name": "Abdominal pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:ABDOMINAL_DISTENSION": {
+   "id": "SX:ABDOMINAL_DISTENSION",
+   "kind": "SYMPTOM",
+   "ko": "복부 팽만",
+   "en": "Abdominal distention",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003270",
+   "hpo_name": "Abdominal distention",
+   "ddx": [
+    "E_30"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:NAUSEA": {
+   "id": "SX:NAUSEA",
+   "kind": "SYMPTOM",
+   "ko": "메스꺼움",
+   "en": "Nausea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002018",
+   "hpo_name": "Nausea",
+   "ddx": [
+    "E_148"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:VOMITING": {
+   "id": "SX:VOMITING",
+   "kind": "SYMPTOM",
+   "ko": "구토",
+   "en": "Vomiting",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002013",
+   "hpo_name": "Vomiting",
+   "ddx": [
+    "E_211"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:HEMATEMESIS": {
+   "id": "SX:HEMATEMESIS",
+   "kind": "SYMPTOM",
+   "ko": "토혈",
+   "en": "Hematemesis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002248",
+   "hpo_name": "Hematemesis",
+   "ddx": [
+    "E_210"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DIARRHEA": {
+   "id": "SX:DIARRHEA",
+   "kind": "SYMPTOM",
+   "ko": "설사",
+   "en": "Diarrhea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002014",
+   "hpo_name": "Diarrhea",
+   "ddx": [
+    "E_51"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:CONSTIPATION": {
+   "id": "SX:CONSTIPATION",
+   "kind": "SYMPTOM",
+   "ko": "변비",
+   "en": "Constipation",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002019",
+   "hpo_name": "Constipation",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HEMATOCHEZIA": {
+   "id": "SX:HEMATOCHEZIA",
+   "kind": "SYMPTOM",
+   "ko": "혈변",
+   "en": "Hematochezia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002573",
+   "hpo_name": "Hematochezia",
+   "ddx": [
+    "E_179"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:MELENA": {
+   "id": "SX:MELENA",
+   "kind": "SYMPTOM",
+   "ko": "검은 변",
+   "en": "Melena",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002249",
+   "hpo_name": "Melena",
+   "ddx": [
+    "E_140"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PALE_STOOL_DARK_URINE": {
+   "id": "SX:PALE_STOOL_DARK_URINE",
+   "kind": "SYMPTOM",
+   "ko": "흰 변·진한 소변",
+   "en": "Acholic stools",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0011985",
+   "hpo_name": "Acholic stools",
+   "ddx": [
+    "E_188"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSPEPSIA": {
+   "id": "SX:DYSPEPSIA",
+   "kind": "SYMPTOM",
+   "ko": "소화불량",
+   "en": "Dyspepsia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0410281",
+   "hpo_name": "Dyspepsia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HEARTBURN": {
+   "id": "SX:HEARTBURN",
+   "kind": "SYMPTOM",
+   "ko": "속쓰림",
+   "en": "Pyrosis",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_173"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:ANAL_PAIN": {
+   "id": "SX:ANAL_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "항문 통증",
+   "en": "Anal pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0500005",
+   "hpo_name": "Anal pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:JAUNDICE": {
+   "id": "SX:JAUNDICE",
+   "kind": "SYMPTOM",
+   "ko": "황달",
+   "en": "Jaundice",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000952",
+   "hpo_name": "Jaundice",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HICCUPS": {
+   "id": "SX:HICCUPS",
+   "kind": "SYMPTOM",
+   "ko": "딸꾹질",
+   "en": "Hiccups",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HEMATURIA": {
+   "id": "SX:HEMATURIA",
+   "kind": "SYMPTOM",
+   "ko": "혈뇨",
+   "en": "Hematuria",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000790",
+   "hpo_name": "Hematuria",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSURIA": {
+   "id": "SX:DYSURIA",
+   "kind": "SYMPTOM",
+   "ko": "배뇨통",
+   "en": "Dysuria",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0100518",
+   "hpo_name": "Dysuria",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:URINARY_FREQUENCY": {
+   "id": "SX:URINARY_FREQUENCY",
+   "kind": "SYMPTOM",
+   "ko": "빈뇨",
+   "en": "Urinary frequency",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:URINARY_HESITANCY": {
+   "id": "SX:URINARY_HESITANCY",
+   "kind": "SYMPTOM",
+   "ko": "배뇨 곤란",
+   "en": "Urinary hesitancy",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000019",
+   "hpo_name": "Urinary hesitancy",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:NOCTURIA": {
+   "id": "SX:NOCTURIA",
+   "kind": "SYMPTOM",
+   "ko": "야뇨",
+   "en": "Nocturia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000017",
+   "hpo_name": "Nocturia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:VAGINAL_DISCHARGE": {
+   "id": "SX:VAGINAL_DISCHARGE",
+   "kind": "SYMPTOM",
+   "ko": "질 분비물",
+   "en": "Vaginal discharge",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_163"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:VAGINAL_BLEEDING": {
+   "id": "SX:VAGINAL_BLEEDING",
+   "kind": "SYMPTOM",
+   "ko": "질 출혈",
+   "en": "Abnormal vaginal bleeding",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0034263",
+   "hpo_name": "Abnormal vaginal bleeding",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSMENORRHEA": {
+   "id": "SX:DYSMENORRHEA",
+   "kind": "SYMPTOM",
+   "ko": "생리통",
+   "en": "Dysmenorrhea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0100607",
+   "hpo_name": "Dysmenorrhea",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:MENSTRUAL_IRREGULARITY": {
+   "id": "SX:MENSTRUAL_IRREGULARITY",
+   "kind": "SYMPTOM",
+   "ko": "월경 이상",
+   "en": "Irregular menstruation",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000858",
+   "hpo_name": "Irregular menstruation",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:MENORRHAGIA": {
+   "id": "SX:MENORRHAGIA",
+   "kind": "SYMPTOM",
+   "ko": "월경량이 많거나 기간이 김",
+   "en": "Menorrhagia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000132",
+   "hpo_name": "Menorrhagia",
+   "ddx": [
+    "E_145"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:RASH": {
+   "id": "SX:RASH",
+   "kind": "SYMPTOM",
+   "ko": "발진",
+   "en": "Skin rash",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000988",
+   "hpo_name": "Skin rash",
+   "ddx": [
+    "E_129"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PRURITUS": {
+   "id": "SX:PRURITUS",
+   "kind": "SYMPTOM",
+   "ko": "가려움",
+   "en": "Pruritus",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000989",
+   "hpo_name": "Pruritus",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:BRUISING": {
+   "id": "SX:BRUISING",
+   "kind": "SYMPTOM",
+   "ko": "멍·이상 출혈",
+   "en": "Bruising susceptibility",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000978",
+   "hpo_name": "Bruising susceptibility",
+   "ddx": [
+    "E_178"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:FLUSHING": {
+   "id": "SX:FLUSHING",
+   "kind": "SYMPTOM",
+   "ko": "안면 홍조",
+   "en": "Facial flushing",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_92"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:ALOPECIA": {
+   "id": "SX:ALOPECIA",
+   "kind": "SYMPTOM",
+   "ko": "탈모",
+   "en": "Alopecia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001596",
+   "hpo_name": "Alopecia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:LYMPHADENOPATHY": {
+   "id": "SX:LYMPHADENOPATHY",
+   "kind": "SYMPTOM",
+   "ko": "림프절 부음",
+   "en": "Lymphadenopathy",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002716",
+   "hpo_name": "Lymphadenopathy",
+   "ddx": [
+    "E_9"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:MYALGIA": {
+   "id": "SX:MYALGIA",
+   "kind": "SYMPTOM",
+   "ko": "근육통",
+   "en": "Myalgia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003326",
+   "hpo_name": "Myalgia",
+   "ddx": [
+    "E_144"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:MUSCLE_SPASM": {
+   "id": "SX:MUSCLE_SPASM",
+   "kind": "SYMPTOM",
+   "ko": "근육 경련",
+   "en": "Muscle spasm",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003394",
+   "hpo_name": "Muscle spasm",
+   "ddx": [
+    "E_193"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:ARTHRALGIA": {
+   "id": "SX:ARTHRALGIA",
+   "kind": "SYMPTOM",
+   "ko": "관절 통증",
+   "en": "Arthralgia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002829",
+   "hpo_name": "Arthralgia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:BACK_PAIN": {
+   "id": "SX:BACK_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "요통",
+   "en": "Low back pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003419",
+   "hpo_name": "Low back pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:NECK_PAIN": {
+   "id": "SX:NECK_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "목 결림",
+   "en": "Neck pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0030833",
+   "hpo_name": "Neck pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:NUCHAL_RIGIDITY": {
+   "id": "SX:NUCHAL_RIGIDITY",
+   "kind": "SYMPTOM",
+   "ko": "목 경직",
+   "en": "Nuchal rigidity",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0031179",
+   "hpo_name": "Nuchal rigidity",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:TORTICOLLIS": {
+   "id": "SX:TORTICOLLIS",
+   "kind": "SYMPTOM",
+   "ko": "목 근육 경련으로 고개를 못 돌림",
+   "en": "Torticollis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000473",
+   "hpo_name": "Torticollis",
+   "ddx": [
+    "E_192"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:COLD_EXTREMITIES": {
+   "id": "SX:COLD_EXTREMITIES",
+   "kind": "SYMPTOM",
+   "ko": "손발 차가움",
+   "en": "Cold extremities",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:PARESTHESIA": {
+   "id": "SX:PARESTHESIA",
+   "kind": "SYMPTOM",
+   "ko": "저림",
+   "en": "Paresthesia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003401",
+   "hpo_name": "Paresthesia",
+   "ddx": [
+    "E_177",
+    "E_157",
+    "E_93"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PARALYSIS": {
+   "id": "SX:PARALYSIS",
+   "kind": "SYMPTOM",
+   "ko": "마비",
+   "en": "Paralysis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003470",
+   "hpo_name": "Paralysis",
+   "ddx": [
+    "E_176"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:LIMB_WEAKNESS": {
+   "id": "SX:LIMB_WEAKNESS",
+   "kind": "SYMPTOM",
+   "ko": "팔다리 힘 빠짐",
+   "en": "Limb muscle weakness",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003690",
+   "hpo_name": "Limb muscle weakness",
+   "ddx": [
+    "E_84"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:FATIGABLE_WEAKNESS": {
+   "id": "SX:FATIGABLE_WEAKNESS",
+   "kind": "SYMPTOM",
+   "ko": "피로·스트레스로 심해지는 근력 저하",
+   "en": "Fatigable weakness",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0003473",
+   "hpo_name": "Fatigable weakness",
+   "ddx": [
+    "E_90"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:FACIAL_WEAKNESS": {
+   "id": "SX:FACIAL_WEAKNESS",
+   "kind": "SYMPTOM",
+   "ko": "얼굴 근육 약화",
+   "en": "Facial palsy",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0010628",
+   "hpo_name": "Facial palsy",
+   "ddx": [
+    "E_83",
+    "E_156"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:PTOSIS": {
+   "id": "SX:PTOSIS",
+   "kind": "SYMPTOM",
+   "ko": "눈꺼풀 처짐",
+   "en": "Ptosis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000508",
+   "hpo_name": "Ptosis",
+   "ddx": [
+    "E_172"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:OPHTHALMOPLEGIA": {
+   "id": "SX:OPHTHALMOPLEGIA",
+   "kind": "SYMPTOM",
+   "ko": "안구 운동 이상",
+   "en": "Ophthalmoplegia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000602",
+   "hpo_name": "Ophthalmoplegia",
+   "ddx": [
+    "E_180"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DIPLOPIA": {
+   "id": "SX:DIPLOPIA",
+   "kind": "SYMPTOM",
+   "ko": "물체가 둘로 보임",
+   "en": "Diplopia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000651",
+   "hpo_name": "Diplopia",
+   "ddx": [
+    "E_52"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:TONGUE_PROTRUSION": {
+   "id": "SX:TONGUE_PROTRUSION",
+   "kind": "SYMPTOM",
+   "ko": "혀를 입 안에 두기 어려움",
+   "en": "Tongue protrusion",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0010808",
+   "hpo_name": "Protruding tongue",
+   "ddx": [
+    "E_168"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DYSARTHRIA": {
+   "id": "SX:DYSARTHRIA",
+   "kind": "SYMPTOM",
+   "ko": "말 어눌함",
+   "en": "Dysarthria",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001260",
+   "hpo_name": "Dysarthria",
+   "ddx": [
+    "E_63"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:SEIZURE": {
+   "id": "SX:SEIZURE",
+   "kind": "SYMPTOM",
+   "ko": "경련",
+   "en": "Seizure",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001250",
+   "hpo_name": "Seizure",
+   "ddx": [
+    "E_43"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:TREMOR": {
+   "id": "SX:TREMOR",
+   "kind": "SYMPTOM",
+   "ko": "떨림",
+   "en": "Tremor",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001337",
+   "hpo_name": "Tremor",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:CONFUSION": {
+   "id": "SX:CONFUSION",
+   "kind": "SYMPTOM",
+   "ko": "혼란",
+   "en": "Confusion",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0001289",
+   "hpo_name": "Confusion",
+   "ddx": [
+    "E_39"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:MEMORY_IMPAIRMENT": {
+   "id": "SX:MEMORY_IMPAIRMENT",
+   "kind": "SYMPTOM",
+   "ko": "기억력 저하",
+   "en": "Memory impairment",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0002354",
+   "hpo_name": "Memory impairment",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:INSOMNIA": {
+   "id": "SX:INSOMNIA",
+   "kind": "SYMPTOM",
+   "ko": "불면",
+   "en": "Insomnia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0100785",
+   "hpo_name": "Insomnia",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:SNORING": {
+   "id": "SX:SNORING",
+   "kind": "SYMPTOM",
+   "ko": "코골이",
+   "en": "Snoring",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0025267",
+   "hpo_name": "Snoring",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:SLEEP_APNEA": {
+   "id": "SX:SLEEP_APNEA",
+   "kind": "SYMPTOM",
+   "ko": "수면 무호흡",
+   "en": "Sleep apnea",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0010535",
+   "hpo_name": "Sleep apnea",
+   "ddx": [
+    "E_23"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DEPRESSED_MOOD": {
+   "id": "SX:DEPRESSED_MOOD",
+   "kind": "SYMPTOM",
+   "ko": "우울감",
+   "en": "Depressivity",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000716",
+   "hpo_name": "Depression",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:ANXIETY": {
+   "id": "SX:ANXIETY",
+   "kind": "SYMPTOM",
+   "ko": "불안감",
+   "en": "Anxiety",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000739",
+   "hpo_name": "Anxiety",
+   "ddx": [
+    "E_16"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:MOOD_CHANGES": {
+   "id": "SX:MOOD_CHANGES",
+   "kind": "SYMPTOM",
+   "ko": "기분 변화",
+   "en": "Emotional lability",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000712",
+   "hpo_name": "Emotional lability",
+   "ddx": [
+    "E_114"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:DEPERSONALIZATION": {
+   "id": "SX:DEPERSONALIZATION",
+   "kind": "SYMPTOM",
+   "ko": "이인감",
+   "en": "Depersonalization",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:5200217",
+   "hpo_name": "Depersonalization",
+   "ddx": [
+    "E_171"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:FEAR_OF_DYING": {
+   "id": "SX:FEAR_OF_DYING",
+   "kind": "SYMPTOM",
+   "ko": "죽을 것 같은 공포",
+   "en": "Fear of dying",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_111"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:EYE_PAIN": {
+   "id": "SX:EYE_PAIN",
+   "kind": "SYMPTOM",
+   "ko": "눈 통증",
+   "en": "Eye pain",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0200026",
+   "hpo_name": "Ocular pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:RED_EYE": {
+   "id": "SX:RED_EYE",
+   "kind": "SYMPTOM",
+   "ko": "눈 충혈",
+   "en": "Red eye",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0025337",
+   "hpo_name": "Red eye",
+   "ddx": [
+    "E_74"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:EYE_DISCHARGE": {
+   "id": "SX:EYE_DISCHARGE",
+   "kind": "SYMPTOM",
+   "ko": "눈 분비물",
+   "en": "Ocular discharge",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:EYE_ITCH": {
+   "id": "SX:EYE_ITCH",
+   "kind": "SYMPTOM",
+   "ko": "눈 가려움",
+   "en": "Ocular pruritus",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0033841",
+   "hpo_name": "Ocular pruritus",
+   "ddx": [
+    "E_170"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:EPIPHORA": {
+   "id": "SX:EPIPHORA",
+   "kind": "SYMPTOM",
+   "ko": "눈물이 많이 남",
+   "en": "Epiphora",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0009926",
+   "hpo_name": "Epiphora",
+   "ddx": [
+    "E_127"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "SX:VISION_ABNORMAL": {
+   "id": "SX:VISION_ABNORMAL",
+   "kind": "SYMPTOM",
+   "ko": "시야 이상",
+   "en": "Abnormality of vision",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000504",
+   "hpo_name": "Abnormality of vision",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:OTALGIA": {
+   "id": "SX:OTALGIA",
+   "kind": "SYMPTOM",
+   "ko": "귀 통증",
+   "en": "Otalgia",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0030766",
+   "hpo_name": "Ear pain",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:TINNITUS": {
+   "id": "SX:TINNITUS",
+   "kind": "SYMPTOM",
+   "ko": "이명",
+   "en": "Tinnitus",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000360",
+   "hpo_name": "Tinnitus",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:HEARING_LOSS": {
+   "id": "SX:HEARING_LOSS",
+   "kind": "SYMPTOM",
+   "ko": "청력 저하",
+   "en": "Hearing impairment",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000365",
+   "hpo_name": "Hearing impairment",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "SX:EPISTAXIS": {
+   "id": "SX:EPISTAXIS",
+   "kind": "SYMPTOM",
+   "ko": "코피",
+   "en": "Epistaxis",
+   "engine": null,
+   "interp": null,
+   "hpo": "HP:0000421",
+   "hpo_name": "Epistaxis",
+   "ddx": [],
+   "implies": [],
+   "change": false
+  },
+  "RF:SMOKING": {
+   "id": "RF:SMOKING",
+   "kind": "RISK_FACTOR",
+   "ko": "흡연",
+   "en": "Smoking",
+   "engine": "MM:HX_RISK_EXPOSURE",
+   "interp": "MM:HX_RISK_EXPOSURE",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_79",
+    "E_191"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:COPD": {
+   "id": "RF:COPD",
+   "kind": "RISK_FACTOR",
+   "ko": "COPD 진단 과거력",
+   "en": null,
+   "engine": "MM:HX_COPD_DIAGNOSED",
+   "interp": "MM:HX_COPD_DIAGNOSED",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_123",
+    "E_31"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:VTE_HISTORY": {
+   "id": "RF:VTE_HISTORY",
+   "kind": "RISK_FACTOR",
+   "ko": "이전 정맥혈전색전증(다리 혈전)",
+   "en": null,
+   "engine": "MM:HX_VTE",
+   "interp": "MM:HX_VTE",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_109"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:IMMUNOCOMPROMISED": {
+   "id": "RF:IMMUNOCOMPROMISED",
+   "kind": "RISK_FACTOR",
+   "ko": "면역 저하",
+   "en": null,
+   "engine": "MM:IMMUNOCOMPROMISED",
+   "interp": "MM:IMMUNOCOMPROMISED",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_227"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:RECENT_SURGERY": {
+   "id": "RF:RECENT_SURGERY",
+   "kind": "RISK_FACTOR",
+   "ko": "1개월 내 수술",
+   "en": null,
+   "engine": null,
+   "interp": "FIND:RECENT_SURGERY_OR_IMMOBILISATION",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_196"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:IMMOBILISATION": {
+   "id": "RF:IMMOBILISATION",
+   "kind": "RISK_FACTOR",
+   "ko": "3일 넘게 거동 못함(4주 내)",
+   "en": null,
+   "engine": null,
+   "interp": "FIND:RECENT_SURGERY_OR_IMMOBILISATION",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_110"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:ACTIVE_CANCER": {
+   "id": "RF:ACTIVE_CANCER",
+   "kind": "RISK_FACTOR",
+   "ko": "현재 앓고 있는 암",
+   "en": null,
+   "engine": null,
+   "interp": "FIND:ACTIVE_MALIGNANCY",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_34",
+    "E_37"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:OBESITY": {
+   "id": "RF:OBESITY",
+   "kind": "RISK_FACTOR",
+   "ko": "과체중·비만",
+   "en": null,
+   "engine": null,
+   "interp": "MM:OBESITY",
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_70"
+   ],
+   "implies": [],
+   "change": false
+  },
+  "RF:DDX_E_102": {
+   "id": "RF:DDX_E_102",
+   "kind": "RISK_FACTOR",
+   "ko": "고혈압 때문에 진료",
+   "en": "Are you consulting because you have high blood pressure?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_102"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_78": {
+   "id": "RF:DDX_E_78",
+   "kind": "RISK_FACTOR",
+   "ko": "과음·알코올 의존",
+   "en": "Do you drink alcohol excessively or do you have an addiction to alcohol?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_78"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_146": {
+   "id": "RF:DDX_E_146",
+   "kind": "RISK_FACTOR",
+   "ko": "먹는 항응고제(아픽사반 등) 복용",
+   "en": "Are you taking any new oral anticoagulants ((NOACs)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_146"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_105": {
+   "id": "RF:DDX_E_105",
+   "kind": "RISK_FACTOR",
+   "ko": "심근경색 과거력 또는 협심증",
+   "en": "Have you ever had a heart attack or do you have angina (chest pain)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_105"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_108": {
+   "id": "RF:DDX_E_108",
+   "kind": "RISK_FACTOR",
+   "ko": "혈액 순환 문제",
+   "en": "Do you have a problem with poor circulation?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_108"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_104": {
+   "id": "RF:DDX_E_104",
+   "kind": "RISK_FACTOR",
+   "ko": "고혈압 또는 혈압약 복용",
+   "en": "Do you have high blood pressure or do you take medications to treat high blood pressure?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_104"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_71": {
+   "id": "RF:DDX_E_71",
+   "kind": "RISK_FACTOR",
+   "ko": "고콜레스테롤 또는 치료약 복용",
+   "en": "Do you have high cholesterol or do you take medications to treat high cholesterol?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_71"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_41": {
+   "id": "RF:DDX_E_41",
+   "kind": "RISK_FACTOR",
+   "ko": "비슷한 증상자 접촉(2주 내)",
+   "en": "Have you been in contact with a person with similar symptoms in the past 2 weeks?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_41"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_100": {
+   "id": "RF:DDX_E_100",
+   "kind": "RISK_FACTOR",
+   "ko": "호르몬제 복용",
+   "en": "Do you currently take hormones?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_100"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_69": {
+   "id": "RF:DDX_E_69",
+   "kind": "RISK_FACTOR",
+   "ko": "당뇨병",
+   "en": "Do you have diabetes?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_69"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_167": {
+   "id": "RF:DDX_E_167",
+   "kind": "RISK_FACTOR",
+   "ko": "임신(가능성 포함)",
+   "en": "Do you think you are pregnant or are you currently pregnant?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_167"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_115": {
+   "id": "RF:DDX_E_115",
+   "kind": "RISK_FACTOR",
+   "ko": "여러 상대와 무방비 성관계(6개월 내)",
+   "en": "Have you had unprotected sex with more than one partner in the last 6 months?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_115"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_10": {
+   "id": "RF:DDX_E_10",
+   "kind": "RISK_FACTOR",
+   "ko": "소염진통제 복용",
+   "en": "Are you currently taking or have you recently taken anti-inflammatory drugs (NSAIDs)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_10"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_165": {
+   "id": "RF:DDX_E_165",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 기흉",
+   "en": "Have any of your family members ever had a pneumothorax?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_165"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_8": {
+   "id": "RF:DDX_E_8",
+   "kind": "RISK_FACTOR",
+   "ko": "투석 중",
+   "en": "Do you currently undergo dialysis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_8"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_25": {
+   "id": "RF:DDX_E_25",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 군발 두통",
+   "en": "Have any of your family members been diagnosed with cluster headaches?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_25"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_184": {
+   "id": "RF:DDX_E_184",
+   "kind": "RISK_FACTOR",
+   "ko": "혈관 확장제 복용",
+   "en": "Do you take medication that dilates your blood vessels?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_184"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_185": {
+   "id": "RF:DDX_E_185",
+   "kind": "RISK_FACTOR",
+   "ko": "머리 외상 과거력",
+   "en": "Have you ever had a head trauma?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_185"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_99": {
+   "id": "RF:DDX_E_99",
+   "kind": "RISK_FACTOR",
+   "ko": "편두통 병력(본인·가족)",
+   "en": "Have you ever had a migraine or is a member of your family known to have migraines?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_99"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_107": {
+   "id": "RF:DDX_E_107",
+   "kind": "RISK_FACTOR",
+   "ko": "뇌졸중 과거력",
+   "en": "Have you ever had a stroke?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_107"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_226": {
+   "id": "RF:DDX_E_226",
+   "kind": "RISK_FACTOR",
+   "ko": "알레르기 체질",
+   "en": "Are you more likely to develop common allergies than the general population?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_226"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_62": {
+   "id": "RF:DDX_E_62",
+   "kind": "RISK_FACTOR",
+   "ko": "각성제 규칙적 복용",
+   "en": "Do you regularly take stimulant drugs?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_62"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_49": {
+   "id": "RF:DDX_E_49",
+   "kind": "RISK_FACTOR",
+   "ko": "어린이집 출입·근무",
+   "en": "Do you attend or work in a daycare?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_49"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_95": {
+   "id": "RF:DDX_E_95",
+   "kind": "RISK_FACTOR",
+   "ko": "파킨슨병",
+   "en": "Do you have Parkinson’s disease?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_95"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_204": {
+   "id": "RF:DDX_E_204",
+   "kind": "RISK_FACTOR",
+   "ko": "4주 내 해외여행",
+   "en": "Have you traveled out of the country in the last 4 weeks?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_204"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_153": {
+   "id": "RF:DDX_E_153",
+   "kind": "RISK_FACTOR",
+   "ko": "골다공증 치료 중",
+   "en": "Are you being treated for osteoporosis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_153"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_124": {
+   "id": "RF:DDX_E_124",
+   "kind": "RISK_FACTOR",
+   "ko": "천식 또는 기관지확장제 사용 과거력",
+   "en": "Do you have asthma or have you ever had to use a bronchodilator in the past?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_124"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_98": {
+   "id": "RF:DDX_E_98",
+   "kind": "RISK_FACTOR",
+   "ko": "열공 탈장",
+   "en": "Do you have a hiatal hernia?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_98"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_116": {
+   "id": "RF:DDX_E_116",
+   "kind": "RISK_FACTOR",
+   "ko": "2주 내 감기",
+   "en": "Have you had a cold in the last 2 weeks?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_116"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_48": {
+   "id": "RF:DDX_E_48",
+   "kind": "RISK_FACTOR",
+   "ko": "4명 이상과 함께 거주",
+   "en": "Do you live with 4 or more people?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_48"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_2": {
+   "id": "RF:DDX_E_2",
+   "kind": "RISK_FACTOR",
+   "ko": "HIV 감염",
+   "en": "Are you infected with the human immunodeficiency virus (HIV)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_2"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_61": {
+   "id": "RF:DDX_E_61",
+   "kind": "RISK_FACTOR",
+   "ko": "정맥 주사 약물 사용",
+   "en": "Are you currently using intravenous drugs?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_61"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_47": {
+   "id": "RF:DDX_E_47",
+   "kind": "RISK_FACTOR",
+   "ko": "크론병·궤양성 대장염",
+   "en": "Do you suffer from Crohn’s disease or ulcerative colitis (UC)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_47"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_27": {
+   "id": "RF:DDX_E_27",
+   "kind": "RISK_FACTOR",
+   "ko": "성매개 감염 과거력",
+   "en": "Have you ever had a sexually transmitted infection?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_27"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_143": {
+   "id": "RF:DDX_E_143",
+   "kind": "RISK_FACTOR",
+   "ko": "주 4회 이상 규칙적 운동",
+   "en": "Do you exercise regularly, 4 times per week or more?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_143"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_208": {
+   "id": "RF:DDX_E_208",
+   "kind": "RISK_FACTOR",
+   "ko": "저체중(BMI 18.5 미만)",
+   "en": "Is your BMI less than 18.5, or are you underweight?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_208"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_126": {
+   "id": "RF:DDX_E_126",
+   "kind": "RISK_FACTOR",
+   "ko": "간경변",
+   "en": "Do you have liver cirrhosis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_126"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_189": {
+   "id": "RF:DDX_E_189",
+   "kind": "RISK_FACTOR",
+   "ko": "HIV 양성 상대와 성관계(12개월 내)",
+   "en": "Have you had sexual intercourse with an HIV-positive partner in the past 12 months?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_189"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_7": {
+   "id": "RF:DDX_E_7",
+   "kind": "RISK_FACTOR",
+   "ko": "부실한 식사",
+   "en": "Do you have a poor diet?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_7"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_24": {
+   "id": "RF:DDX_E_24",
+   "kind": "RISK_FACTOR",
+   "ko": "빈혈 진단 과거력",
+   "en": "Have you ever had a diagnosis of anemia?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_24"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_26": {
+   "id": "RF:DDX_E_26",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 빈혈",
+   "en": "Do you have any family members who have been diagnosed with anemia?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_26"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_113": {
+   "id": "RF:DDX_E_113",
+   "kind": "RISK_FACTOR",
+   "ko": "만성 신부전",
+   "en": "Do you have chronic kidney failure?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_113"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_160": {
+   "id": "RF:DDX_E_160",
+   "kind": "RISK_FACTOR",
+   "ko": "조산 또는 출생 시 합병증",
+   "en": "Were you born prematurely or did you suffer any complication at birth?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_160"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_28": {
+   "id": "RF:DDX_E_28",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 중증 근무력증",
+   "en": "Are there any members of your family who have been diagnosed myasthenia gravis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_28"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_20": {
+   "id": "RF:DDX_E_20",
+   "kind": "RISK_FACTOR",
+   "ko": "류마티스 관절염",
+   "en": "Do you have Rheumatoid Arthritis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_20"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_80": {
+   "id": "RF:DDX_E_80",
+   "kind": "RISK_FACTOR",
+   "ko": "우울증 진단 과거력",
+   "en": "Have you ever been diagnosed with depression?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_80"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_40": {
+   "id": "RF:DDX_E_40",
+   "kind": "RISK_FACTOR",
+   "ko": "백일해 환자 접촉",
+   "en": "Have you been in contact with someone who has had pertussis (whoooping cough)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_40"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_0": {
+   "id": "RF:DDX_E_0",
+   "kind": "RISK_FACTOR",
+   "ko": "최근 바이러스 감염",
+   "en": "Have you recently had a viral infection?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_0"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_1": {
+   "id": "RF:DDX_E_1",
+   "kind": "RISK_FACTOR",
+   "ko": "귀 감염 항생제 복용",
+   "en": "Are you currently being treated or have you recently been treated with an oral antibiotic for an ear infection?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_1"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_209": {
+   "id": "RF:DDX_E_209",
+   "kind": "RISK_FACTOR",
+   "ko": "예방접종 완료",
+   "en": "Are your vaccinations up to date?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_209"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_139": {
+   "id": "RF:DDX_E_139",
+   "kind": "RISK_FACTOR",
+   "ko": "심장 기형(선천성 등)",
+   "en": "Do you have a known heart defect?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_139"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_19": {
+   "id": "RF:DDX_E_19",
+   "kind": "RISK_FACTOR",
+   "ko": "갑상선 기능 항진증",
+   "en": "Have you been diagnosed with hyperthyroidism?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_19"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_22": {
+   "id": "RF:DDX_E_22",
+   "kind": "RISK_FACTOR",
+   "ko": "심장 판막 질환",
+   "en": "Do you have a known issue with one of your heart valves?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_22"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_60": {
+   "id": "RF:DDX_E_60",
+   "kind": "RISK_FACTOR",
+   "ko": "에너지 음료 규칙적 섭취",
+   "en": "Do you consume energy drinks regularly?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_60"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_35": {
+   "id": "RF:DDX_E_35",
+   "kind": "RISK_FACTOR",
+   "ko": "커피·차 규칙적 섭취",
+   "en": "Do you regularly drink coffee or tea?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_35"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_213": {
+   "id": "RF:DDX_E_213",
+   "kind": "RISK_FACTOR",
+   "ko": "최근 코막힘약·각성 성분 복용",
+   "en": "Have you recently taken decongestants or other substances that may have stimulant effects?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_213"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_12": {
+   "id": "RF:DDX_E_12",
+   "kind": "RISK_FACTOR",
+   "ko": "심한 음식 알레르기",
+   "en": "Do you have a known severe food allergy?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_12"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_44": {
+   "id": "RF:DDX_E_44",
+   "kind": "RISK_FACTOR",
+   "ko": "스테로이드제 복용",
+   "en": "Do you take corticosteroids?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_44"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_4": {
+   "id": "RF:DDX_E_4",
+   "kind": "RISK_FACTOR",
+   "ko": "크루프 병력(본인·가족)",
+   "en": "Have you or any member of your family ever had croup?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_4"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_81": {
+   "id": "RF:DDX_E_81",
+   "kind": "RISK_FACTOR",
+   "ko": "만성 불안",
+   "en": "Do you suffer from chronic anxiety?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_81"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_17": {
+   "id": "RF:DDX_E_17",
+   "kind": "RISK_FACTOR",
+   "ko": "아시아계 혈통",
+   "en": "Are you of Asian descent?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_17"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_18": {
+   "id": "RF:DDX_E_18",
+   "kind": "RISK_FACTOR",
+   "ko": "낭포성 섬유증",
+   "en": "Do you have cystic fibrosis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_18"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_118": {
+   "id": "RF:DDX_E_118",
+   "kind": "RISK_FACTOR",
+   "ko": "폐렴 과거력",
+   "en": "Have you ever had pneumonia?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_118"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_207": {
+   "id": "RF:DDX_E_207",
+   "kind": "RISK_FACTOR",
+   "ko": "대도시 거주",
+   "en": "Do you live in in a big city?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_207"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_86": {
+   "id": "RF:DDX_E_86",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 알레르기·꽃가루병·습진",
+   "en": "Do you have any close family members who suffer from allergies (any type), hay fever or eczema?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_86"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_87": {
+   "id": "RF:DDX_E_87",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 천식",
+   "en": "Do you have any family members who have asthma?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_87"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_141": {
+   "id": "RF:DDX_E_141",
+   "kind": "RISK_FACTOR",
+   "ko": "12세 전 초경",
+   "en": "Did you have your first menstrual period before the age of 12?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_141"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_11": {
+   "id": "RF:DDX_E_11",
+   "kind": "RISK_FACTOR",
+   "ko": "9개월 넘는 모유 수유",
+   "en": "Have you breastfed one of your children for more than 9 months?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_11"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_186": {
+   "id": "RF:DDX_E_186",
+   "kind": "RISK_FACTOR",
+   "ko": "폐쇄성 수면 무호흡 진단",
+   "en": "Have you ever been diagnosed with obstructive sleep apnea (OSA)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_186"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_106": {
+   "id": "RF:DDX_E_106",
+   "kind": "RISK_FACTOR",
+   "ko": "심부전",
+   "en": "Do you have heart failure?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_106"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_158": {
+   "id": "RF:DDX_E_158",
+   "kind": "RISK_FACTOR",
+   "ko": "내분비·호르몬 질환 진단",
+   "en": "Were you diagnosed with endocrine disease or a hormone dysfunction?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_158"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_187": {
+   "id": "RF:DDX_E_187",
+   "kind": "RISK_FACTOR",
+   "ko": "붉은살 생선·스위스 치즈 섭취",
+   "en": "Did you eat dark-fleshed fish (such as tuna) or Swiss cheese before the reaction occurred?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_187"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_6": {
+   "id": "RF:DDX_E_6",
+   "kind": "RISK_FACTOR",
+   "ko": "만성 췌장염",
+   "en": "Do you have chronic pancreatitis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_6"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_125": {
+   "id": "RF:DDX_E_125",
+   "kind": "RISK_FACTOR",
+   "ko": "위식도 역류 진단 과거력",
+   "en": "Have you ever been diagnosed with gastroesophageal reflux?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_125"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_21": {
+   "id": "RF:DDX_E_21",
+   "kind": "RISK_FACTOR",
+   "ko": "자연 기흉 과거력",
+   "en": "Have you ever had a spontaneous pneumothorax?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_21"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_222": {
+   "id": "RF:DDX_E_222",
+   "kind": "RISK_FACTOR",
+   "ko": "매일 간접흡연",
+   "en": "Are you exposed to secondhand cigarette smoke on a daily basis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_222"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_15": {
+   "id": "RF:DDX_E_15",
+   "kind": "RISK_FACTOR",
+   "ko": "최근 7일 내 항정신병약 복용",
+   "en": "Have you started or taken any antipsychotic medication within the last 7 days?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_15"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_147": {
+   "id": "RF:DDX_E_147",
+   "kind": "RISK_FACTOR",
+   "ko": "최근 병원 주사 치료(구역·흥분·중독 등)",
+   "en": "Have you been treated in hospital recently for nausea, agitation, intoxication or aggressive behavior and received medication via an intravenous or intramuscular route?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_147"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_137": {
+   "id": "RF:DDX_E_137",
+   "kind": "RISK_FACTOR",
+   "ko": "림프절 제거 수술 과거력",
+   "en": "Have you ever had surgery to remove lymph nodes?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_137"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_149": {
+   "id": "RF:DDX_E_149",
+   "kind": "RISK_FACTOR",
+   "ko": "칼슘 통로 차단제 복용",
+   "en": "Do you take a calcium channel blockers (medication)?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_149"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_197": {
+   "id": "RF:DDX_E_197",
+   "kind": "RISK_FACTOR",
+   "ko": "단백질이 빠지는 신장 질환",
+   "en": "Do you have a known kidney problem resulting in an inability to retain proteins?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_197"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_3": {
+   "id": "RF:DDX_E_3",
+   "kind": "RISK_FACTOR",
+   "ko": "심낭염 과거력",
+   "en": "Have you ever had a pericarditis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_3"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_29": {
+   "id": "RF:DDX_E_29",
+   "kind": "RISK_FACTOR",
+   "ko": "가까운 가족의 정신 질환",
+   "en": "Do any members of your immediate family have a psychiatric illness?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_29"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_225": {
+   "id": "RF:DDX_E_225",
+   "kind": "RISK_FACTOR",
+   "ko": "50세 전 심혈관 질환 가족력",
+   "en": "Do you have close family members who had a cardiovascular disease problem before the age of 50?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_225"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_73": {
+   "id": "RF:DDX_E_73",
+   "kind": "RISK_FACTOR",
+   "ko": "에볼라 감염자 접촉(1개월 내)",
+   "en": "In the last month, have you been in contact with anyone infected with the Ebola virus?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_73"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_138": {
+   "id": "RF:DDX_E_138",
+   "kind": "RISK_FACTOR",
+   "ko": "섬유근육통",
+   "en": "Do you suffer from fibromyalgia?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_138"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_101": {
+   "id": "RF:DDX_E_101",
+   "kind": "RISK_FACTOR",
+   "ko": "지난 1년 천식으로 입원",
+   "en": "Have you been hospitalized for an asthma attack in the past year?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_101"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_46": {
+   "id": "RF:DDX_E_46",
+   "kind": "RISK_FACTOR",
+   "ko": "지난 1년 천식 발작 2회 이상",
+   "en": "Have you had 2 or more asthma attacks in the past year?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_46"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_119": {
+   "id": "RF:DDX_E_119",
+   "kind": "RISK_FACTOR",
+   "ko": "만성 부비동염 진단",
+   "en": "Have you been diagnosed with chronic sinusitis?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_119"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_72": {
+   "id": "RF:DDX_E_72",
+   "kind": "RISK_FACTOR",
+   "ko": "지난 1년 만성 폐쇄성 폐질환 악화",
+   "en": "Have you had one or several flare ups of chronic obstructive pulmonary disease (COPD) in the past year?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_72"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_198": {
+   "id": "RF:DDX_E_198",
+   "kind": "RISK_FACTOR",
+   "ko": "농업 종사",
+   "en": "Do you work in agriculture?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_198"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_200": {
+   "id": "RF:DDX_E_200",
+   "kind": "RISK_FACTOR",
+   "ko": "광업 종사",
+   "en": "Do you work in the mining sector?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_200"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_199": {
+   "id": "RF:DDX_E_199",
+   "kind": "RISK_FACTOR",
+   "ko": "건설업 종사",
+   "en": "Do you work in construction?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_199"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_121": {
+   "id": "RF:DDX_E_121",
+   "kind": "RISK_FACTOR",
+   "ko": "비중격 만곡",
+   "en": "Do you have a deviated nasal septum?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_121"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_120": {
+   "id": "RF:DDX_E_120",
+   "kind": "RISK_FACTOR",
+   "ko": "코 물혹(폴립)",
+   "en": "Do you have polyps in your nose?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_120"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_142": {
+   "id": "RF:DDX_E_142",
+   "kind": "RISK_FACTOR",
+   "ko": "어머니의 천식",
+   "en": "Does your mother suffer from asthma?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_142"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_195": {
+   "id": "RF:DDX_E_195",
+   "kind": "RISK_FACTOR",
+   "ko": "교외 거주",
+   "en": "Do you live in the suburbs?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_195"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_183": {
+   "id": "RF:DDX_E_183",
+   "kind": "RISK_FACTOR",
+   "ko": "농촌 거주",
+   "en": "Do you live in a rural area?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_183"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_224": {
+   "id": "RF:DDX_E_224",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 폐암",
+   "en": "Do you have family members who have had lung cancer?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_224"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_223": {
+   "id": "RF:DDX_E_223",
+   "kind": "RISK_FACTOR",
+   "ko": "가족의 췌장암",
+   "en": "Are there members of your family who have been diagnosed with pancreatic cancer?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_223"
+   ],
+   "implies": [],
+   "auto": true
+  },
+  "RF:DDX_E_5": {
+   "id": "RF:DDX_E_5",
+   "kind": "RISK_FACTOR",
+   "ko": "폐에 물이 찬 적 있음",
+   "en": "Have you ever had fluid in your lungs?",
+   "engine": null,
+   "interp": null,
+   "hpo": null,
+   "hpo_name": null,
+   "ddx": [
+    "E_5"
+   ],
+   "implies": [],
+   "auto": true
+  }
+ },
+ "alias": {
+  "12세전초경": "RF:DDX_E_141",
+  "1개월내수술": "RF:RECENT_SURGERY",
+  "2주내감기": "RF:DDX_E_116",
+  "3일넘게거동못함(4주내)": "RF:IMMOBILISATION",
+  "4명이상과함께거주": "RF:DDX_E_48",
+  "4주내해외여행": "RF:DDX_E_204",
+  "50세전심혈관질환가족력": "RF:DDX_E_225",
+  "9개월넘는모유수유": "RF:DDX_E_11",
+  "copd": "RF:COPD",
+  "copd진단과거력": "RF:COPD",
+  "hiv감염": "RF:DDX_E_2",
+  "hiv양성상대와성관계(12개월내)": "RF:DDX_E_189",
+  "가까운가족의정신질환": "RF:DDX_E_29",
+  "가래": "SX:SPUTUM",
+  "가래가늘었음": "SX:SPUTUM_INCREASE",
+  "가래증가": "SX:SPUTUM_INCREASE",
+  "가려움": "SX:PRURITUS",
+  "가만히있어도가슴통증": "SX:CHEST_PAIN_AT_REST",
+  "가벼운어지러움": "SX:DIZZINESS",
+  "가슴답답함": "SX:CHEST_TIGHTNESS",
+  "가슴두근거림": "SX:PALPITATIONS",
+  "가슴아픔": "SX:CHEST_PAIN",
+  "가슴이답답함": "SX:CHEST_TIGHTNESS",
+  "가슴이아픔": "SX:CHEST_PAIN",
+  "가슴통증": "SX:CHEST_PAIN",
+  "가족의군발두통": "RF:DDX_E_25",
+  "가족의기흉": "RF:DDX_E_165",
+  "가족의빈혈": "RF:DDX_E_26",
+  "가족의알레르기·꽃가루병·습진": "RF:DDX_E_86",
+  "가족의중증근무력증": "RF:DDX_E_28",
+  "가족의천식": "RF:DDX_E_87",
+  "가족의췌장암": "RF:DDX_E_223",
+  "가족의폐암": "RF:DDX_E_224",
+  "각성제규칙적복용": "RF:DDX_E_62",
+  "간경변": "RF:DDX_E_126",
+  "갑상선기능항진증": "RF:DDX_E_19",
+  "객담": "SX:SPUTUM",
+  "객혈": "SX:HEMOPTYSIS",
+  "건설업종사": "RF:DDX_E_199",
+  "검은변": "SX:MELENA",
+  "경련": "SX:SEIZURE",
+  "경련하며의식을잃음·멍해짐": "SX:SEIZURE",
+  "계속피곤함·잠을자도개운하지않음": "SX:FATIGUE",
+  "고열": "SX:FEVER",
+  "고콜레스테롤또는치료약복용": "RF:DDX_E_71",
+  "고혈압때문에진료": "RF:DDX_E_102",
+  "고혈압또는혈압약복용": "RF:DDX_E_104",
+  "골다공증치료중": "RF:DDX_E_153",
+  "과거흡연": "RF:SMOKING",
+  "과음·알코올의존": "RF:DDX_E_78",
+  "과체중": "RF:OBESITY",
+  "과체중·비만": "RF:OBESITY",
+  "관절통증": "SX:ARTHRALGIA",
+  "광업종사": "RF:DDX_E_200",
+  "교외거주": "RF:DDX_E_195",
+  "구역질": "SX:NAUSEA",
+  "구토": "SX:VOMITING",
+  "귀감염항생제복용": "RF:DDX_E_1",
+  "귀통증": "SX:OTALGIA",
+  "근육경련": "SX:MUSCLE_SPASM",
+  "근육경련(얼굴·목등)": "SX:MUSCLE_SPASM",
+  "근육통": "SX:MYALGIA",
+  "기분변화": "SX:MOOD_CHANGES",
+  "기억력저하": "SX:MEMORY_IMPAIRMENT",
+  "기절": "SX:SYNCOPE",
+  "기침": "SX:COUGH",
+  "기침악화": "SX:COUGH_WORSENING",
+  "기침이늘어남": "SX:COUGH_WORSENING",
+  "기침한뒤토함": "SX:POST_TUSSIVE_VOMITING",
+  "기침할때피가나옴": "SX:HEMOPTYSIS",
+  "낭포성섬유증": "RF:DDX_E_18",
+  "내몸이나주변이낯설게느껴짐": "SX:DEPERSONALIZATION",
+  "내분비·호르몬질환진단": "RF:DDX_E_158",
+  "냄새를못맡음": "SX:ANOSMIA",
+  "농업종사": "RF:DDX_E_198",
+  "농촌거주": "RF:DDX_E_183",
+  "뇌졸중과거력": "RF:DDX_E_107",
+  "누런·초록콧물": "SX:PURULENT_RHINORRHEA",
+  "눈가려움": "SX:EYE_ITCH",
+  "눈꺼풀이잘안올라감": "SX:PTOSIS",
+  "눈꺼풀처짐": "SX:PTOSIS",
+  "눈동자를원하는방향으로못움직임": "SX:OPHTHALMOPLEGIA",
+  "눈물이많이남": "SX:EPIPHORA",
+  "눈분비물": "SX:EYE_DISCHARGE",
+  "눈이심하게가려움": "SX:EYE_ITCH",
+  "눈전체가충혈됨": "SX:RED_EYE",
+  "눈충혈": "SX:RED_EYE",
+  "눈통증": "SX:EYE_PAIN",
+  "다리가부음": "SX:LEG_SWELLING",
+  "다리부종": "SX:LEG_SWELLING",
+  "다리혈전": "RF:VTE_HISTORY",
+  "단백질이빠지는신장질환": "RF:DDX_E_197",
+  "담배": "RF:SMOKING",
+  "당뇨병": "RF:DDX_E_69",
+  "대도시거주": "RF:DDX_E_207",
+  "두근거림": "SX:PALPITATIONS",
+  "두통": "SX:HEADACHE",
+  "들숨때쌕쌕거림또는기침뒤거친숨소리": "SX:WHEEZING",
+  "딸꾹질": "SX:HICCUPS",
+  "땀과다": "SX:DIAPHORESIS",
+  "땀이많이남": "SX:DIAPHORESIS",
+  "떨림": "SX:TREMOR",
+  "뜻하지않은체중감소": "SX:WEIGHT_LOSS",
+  "류마티스관절염": "RF:DDX_E_20",
+  "림프절(멍울)부음·통증": "SX:LYMPHADENOPATHY",
+  "림프절부음": "SX:LYMPHADENOPATHY",
+  "림프절제거수술과거력": "RF:DDX_E_137",
+  "마비": "SX:PARALYSIS",
+  "만성부비동염진단": "RF:DDX_E_119",
+  "만성불안": "RF:DDX_E_81",
+  "만성신부전": "RF:DDX_E_113",
+  "만성췌장염": "RF:DDX_E_6",
+  "만성폐쇄성폐질환": "RF:COPD",
+  "말어눌함": "SX:DYSARTHRIA",
+  "말하기어려움·발음이어눌함": "SX:DYSARTHRIA",
+  "매일간접흡연": "RF:DDX_E_222",
+  "머리외상과거력": "RF:DDX_E_185",
+  "먹는항응고제(아픽사반등)복용": "RF:DDX_E_146",
+  "멍": "SX:BRUISING",
+  "멍·이상출혈": "SX:BRUISING",
+  "메스꺼움": "SX:NAUSEA",
+  "메스꺼움·구역질": "SX:NAUSEA",
+  "면역저하": "RF:IMMUNOCOMPROMISED",
+  "목결림": "SX:NECK_PAIN",
+  "목경직": "SX:NUCHAL_RIGIDITY",
+  "목근육경련으로고개를못돌림": "SX:TORTICOLLIS",
+  "목소리변화(쉰목소리)": "SX:HOARSENESS",
+  "목아픔": "SX:SORE_THROAT",
+  "목이물감": "SX:GLOBUS",
+  "몸어딘가의저림·감각저하": "SX:PARESTHESIA",
+  "몸이부음": "SX:EDEMA",
+  "물체가둘로보임": "SX:DIPLOPIA",
+  "미각이상": "SX:DYSGEUSIA",
+  "발목부종": "SX:LEG_SWELLING",
+  "발열": "SX:FEVER",
+  "발저림·감각저하": "SX:PARESTHESIA",
+  "발진": "SX:RASH",
+  "배가부풀어오름": "SX:ABDOMINAL_DISTENSION",
+  "배뇨곤란": "SX:URINARY_HESITANCY",
+  "배뇨통": "SX:DYSURIA",
+  "배아픔": "SX:ABDOMINAL_PAIN",
+  "백일해환자접촉": "RF:DDX_E_40",
+  "변비": "SX:CONSTIPATION",
+  "변에붉은피·핏덩어리": "SX:HEMATOCHEZIA",
+  "복부팽만": "SX:ABDOMINAL_DISTENSION",
+  "복통": "SX:ABDOMINAL_PAIN",
+  "볼이갑자기빨개짐": "SX:FLUSHING",
+  "부실한식사": "RF:DDX_E_7",
+  "부종": "SX:EDEMA",
+  "불면": "SX:INSOMNIA",
+  "불안감": "SX:ANXIETY",
+  "붉은살생선·스위스치즈섭취": "RF:DDX_E_187",
+  "비슷한증상자접촉(2주내)": "RF:DDX_E_41",
+  "비중격만곡": "RF:DDX_E_121",
+  "빈뇨": "SX:URINARY_FREQUENCY",
+  "빈혈진단과거력": "RF:DDX_E_24",
+  "살이빠짐": "SX:WEIGHT_LOSS",
+  "삼키기어려움·삼킬때걸리는느낌": "SX:DYSPHAGIA",
+  "삼킴곤란": "SX:DYSPHAGIA",
+  "새로생긴피로·몸살기운": "SX:FATIGUE",
+  "색이옅은변과진한소변": "SX:PALE_STOOL_DARK_URINE",
+  "색이있거나양이많아진가래": "SX:SPUTUM_INCREASE",
+  "생리통": "SX:DYSMENORRHEA",
+  "설사": "SX:DIARRHEA",
+  "설사또는배변횟수증가": "SX:DIARRHEA",
+  "섬유근육통": "RF:DDX_E_138",
+  "성매개감염과거력": "RF:DDX_E_27",
+  "소염진통제복용": "RF:DDX_E_10",
+  "소화불량": "SX:DYSPEPSIA",
+  "속쓰림": "SX:HEARTBURN",
+  "속쓰림(타는느낌이목으로올라옴)": "SX:HEARTBURN",
+  "손발차가움": "SX:COLD_EXTREMITIES",
+  "수면무호흡": "SX:SLEEP_APNEA",
+  "숨가쁨": "SX:DYSPNEA",
+  "숨내쉴때쌕쌕거림": "SX:WHEEZING",
+  "숨들이쉴때높은소리": "SX:STRIDOR",
+  "숨들이쉴때소리가나는발작적기침": "SX:COUGH_FITS",
+  "숨들이쉴때심해지는통증": "SX:PLEURITIC_PAIN",
+  "숨쉬기힘듦": "SX:DYSPNEA",
+  "숨쉴때아픔": "SX:PLEURITIC_PAIN",
+  "숨을깊이쉬면심해지는통증": "SX:PLEURITIC_PAIN",
+  "숨이가쁨": "SX:DYSPNEA",
+  "숨이막히는느낌": "SX:CHOKING",
+  "숨이차요": "SX:DYSPNEA",
+  "숨이참": "SX:DYSPNEA",
+  "숨차요": "SX:DYSPNEA",
+  "숨참": "SX:DYSPNEA",
+  "숨참악화": "SX:DYSPNEA_WORSENING",
+  "쉰목소리": "SX:HOARSENESS",
+  "스테로이드제복용": "RF:DDX_E_44",
+  "시야이상": "SX:VISION_ABNORMAL",
+  "식욕감소": "SX:ANOREXIA",
+  "식욕부진": "SX:ANOREXIA",
+  "식은땀": "SX:DIAPHORESIS",
+  "식은땀·땀이많이남": "SX:DIAPHORESIS",
+  "실신": "SX:SYNCOPE",
+  "실신할것같음": "SX:PRESYNCOPE",
+  "심근경색과거력또는협심증": "RF:DDX_E_105",
+  "심낭염과거력": "RF:DDX_E_3",
+  "심부전": "RF:DDX_E_106",
+  "심부정맥혈전증": "RF:VTE_HISTORY",
+  "심부정맥혈전증과거력": "RF:VTE_HISTORY",
+  "심장기형(선천성등)": "RF:DDX_E_139",
+  "심장이매우불규칙하게뜀": "SX:IRREGULAR_HEARTBEAT",
+  "심장이불규칙하게뜀": "SX:IRREGULAR_HEARTBEAT",
+  "심장판막질환": "RF:DDX_E_22",
+  "심한기침발작": "SX:COUGH_FITS",
+  "심한음식알레르기": "RF:DDX_E_12",
+  "쌕쌕거림": "SX:WHEEZING",
+  "쓰러질것같은어지러움": "SX:PRESYNCOPE",
+  "아시아계혈통": "RF:DDX_E_17",
+  "안구운동이상": "SX:OPHTHALMOPLEGIA",
+  "안면홍조": "SX:FLUSHING",
+  "알레르기체질": "RF:DDX_E_226",
+  "야간호흡곤란": "SX:PND",
+  "야뇨": "SX:NOCTURIA",
+  "양팔·양다리·입주변저림": "SX:PARESTHESIA",
+  "양팔·양다리힘빠짐": "SX:LIMB_WEAKNESS",
+  "어린이집출입·근무": "RF:DDX_E_49",
+  "어머니의천식": "RF:DDX_E_142",
+  "어지러움": "SX:DIZZINESS",
+  "어지럼증": "SX:DIZZINESS",
+  "어지럽고쓰러질것같음": "SX:PRESYNCOPE",
+  "얼굴·눈근육힘빠짐": "SX:FACIAL_WEAKNESS",
+  "얼굴근육약화": "SX:FACIAL_WEAKNESS",
+  "에너지음료규칙적섭취": "RF:DDX_E_60",
+  "에볼라감염자접촉(1개월내)": "RF:DDX_E_73",
+  "여러번토함": "SX:VOMITING",
+  "여러상대와무방비성관계(6개월내)": "RF:DDX_E_115",
+  "열": "SX:FEVER",
+  "열공탈장": "RF:DDX_E_98",
+  "예방접종완료": "RF:DDX_E_209",
+  "오한": "SX:CHILLS",
+  "오한(춥고떨림)": "SX:CHILLS",
+  "온몸근육통": "SX:MYALGIA",
+  "요통": "SX:BACK_PAIN",
+  "우울감": "SX:DEPRESSED_MOOD",
+  "우울증진단과거력": "RF:DDX_E_80",
+  "월경량이많거나기간이김": "SX:MENORRHAGIA",
+  "월경이상": "SX:MENSTRUAL_IRREGULARITY",
+  "위식도역류진단과거력": "RF:DDX_E_125",
+  "의식을잃음": "SX:SYNCOPE",
+  "이명": "SX:TINNITUS",
+  "이상한출혈이나멍": "SX:BRUISING",
+  "이인감": "SX:DEPERSONALIZATION",
+  "이전정맥혈전색전증(다리혈전)": "RF:VTE_HISTORY",
+  "인후통": "SX:SORE_THROAT",
+  "일상생활이힘들만큼피곤함": "SX:FATIGUE",
+  "임신(가능성포함)": "RF:DDX_E_167",
+  "입냄새": "SX:HALITOSIS",
+  "입마름": "SX:XEROSTOMIA",
+  "입맛없음": "SX:ANOREXIA",
+  "입맛이없음·금방배부름": "SX:ANOREXIA",
+  "입벌리기어려움": "SX:TRISMUS",
+  "입안이헐거나아픈궤양": "SX:ORAL_PAIN",
+  "입안통증": "SX:ORAL_PAIN",
+  "입이안벌어지거나벌릴때턱통증": "SX:TRISMUS",
+  "잇몸출혈": "SX:GUM_BLEEDING",
+  "자는동안숨이멈춤": "SX:SLEEP_APNEA",
+  "자다가숨이막혀깸": "SX:PND",
+  "자다가숨이차서깸": "SX:PND",
+  "자연기흉과거력": "RF:DDX_E_21",
+  "잠깐숨이막혀말도못함": "SX:CHOKING",
+  "재채기": "SX:SNEEZING",
+  "저림": "SX:PARESTHESIA",
+  "저체중(bmi18.5미만)": "RF:DDX_E_208",
+  "전실신": "SX:PRESYNCOPE",
+  "전이암": "RF:ACTIVE_CANCER",
+  "정맥주사약물사용": "RF:DDX_E_61",
+  "조금만움직여도숨이참": "SX:DYSPNEA_ON_EXERTION",
+  "조산또는출생시합병증": "RF:DDX_E_160",
+  "종아리당김": "SX:CALF_TIGHTNESS",
+  "종아리통증": "SX:CALF_TIGHTNESS",
+  "주4회이상규칙적운동": "RF:DDX_E_143",
+  "죽을것같은공포": "SX:FEAR_OF_DYING",
+  "죽을것같은두려움": "SX:FEAR_OF_DYING",
+  "중증만성폐쇄성폐질환": "RF:COPD",
+  "지난1년만성폐쇄성폐질환악화": "RF:DDX_E_72",
+  "지난1년천식발작2회이상": "RF:DDX_E_46",
+  "지난1년천식으로입원": "RF:DDX_E_101",
+  "질분비물": "SX:VAGINAL_DISCHARGE",
+  "질식감": "SX:CHOKING",
+  "질출혈": "SX:VAGINAL_BLEEDING",
+  "짜증·기분변화가심함": "SX:MOOD_CHANGES",
+  "창백함": "SX:PALLOR",
+  "천명": "SX:WHEEZING",
+  "천식또는기관지확장제사용과거력": "RF:DDX_E_124",
+  "청력저하": "SX:HEARING_LOSS",
+  "청색증": "SX:CYANOSIS",
+  "체중감소": "SX:WEIGHT_LOSS",
+  "체중증가": "SX:WEIGHT_GAIN",
+  "최근7일내항정신병약복용": "RF:DDX_E_15",
+  "최근바이러스감염": "RF:DDX_E_0",
+  "최근병원주사치료(구역·흥분·중독등)": "RF:DDX_E_147",
+  "최근체중증가": "SX:WEIGHT_GAIN",
+  "최근코막힘약·각성성분복용": "RF:DDX_E_213",
+  "치통": "SX:TOOTHACHE",
+  "침과다": "SX:SIALORRHEA",
+  "침이많이나옴": "SX:SIALORRHEA",
+  "칼슘통로차단제복용": "RF:DDX_E_149",
+  "커피·차규칙적섭취": "RF:DDX_E_35",
+  "코·목가려움": "SX:NOSE_THROAT_ITCH",
+  "코골이": "SX:SNORING",
+  "코나목안쪽가려움": "SX:NOSE_THROAT_ITCH",
+  "코막힘": "SX:NASAL_CONGESTION",
+  "코물혹(폴립)": "RF:DDX_E_120",
+  "코피": "SX:EPISTAXIS",
+  "콧물": "SX:RHINORRHEA",
+  "크론병·궤양성대장염": "RF:DDX_E_47",
+  "크루프병력(본인·가족)": "RF:DDX_E_4",
+  "탈모": "SX:ALOPECIA",
+  "턱통증·힘빠짐": "SX:JAW_PAIN",
+  "토혈": "SX:HEMATEMESIS",
+  "투석중": "RF:DDX_E_8",
+  "파킨슨병": "RF:DDX_E_95",
+  "팔다리·얼굴마비나힘빠짐": "SX:PARALYSIS",
+  "팔다리힘빠짐": "SX:LIMB_WEAKNESS",
+  "편두통병력(본인·가족)": "RF:DDX_E_99",
+  "평소보다숨이더참": "SX:DYSPNEA_WORSENING",
+  "폐렴과거력": "RF:DDX_E_118",
+  "폐쇄성수면무호흡진단": "RF:DDX_E_186",
+  "폐에물이찬적있음": "RF:DDX_E_5",
+  "피가래": "SX:HEMOPTYSIS",
+  "피곤함": "SX:FATIGUE",
+  "피로": "SX:FATIGUE",
+  "피로·스트레스로심해지는근력저하": "SX:FATIGABLE_WEAKNESS",
+  "피를토함": "SX:HEMATEMESIS",
+  "피부가창백함": "SX:PALLOR",
+  "피부이상(발진·붉어짐)": "SX:RASH",
+  "한쪽얼굴마비·힘빠짐": "SX:FACIAL_WEAKNESS",
+  "항문통증": "SX:ANAL_PAIN",
+  "허리통증": "SX:BACK_PAIN",
+  "헷갈리거나정신이혼란스러움": "SX:CONFUSION",
+  "혀를입안에두기어려움": "SX:TONGUE_PROTRUSION",
+  "현재앓고있는암": "RF:ACTIVE_CANCER",
+  "혈관확장제복용": "RF:DDX_E_184",
+  "혈뇨": "SX:HEMATURIA",
+  "혈담": "SX:HEMOPTYSIS",
+  "혈변": "SX:HEMATOCHEZIA",
+  "혈액순환문제": "RF:DDX_E_108",
+  "호르몬제복용": "RF:DDX_E_100",
+  "호흡곤란": "SX:DYSPNEA",
+  "혼란": "SX:CONFUSION",
+  "황달": "SX:JAUNDICE",
+  "후각상실": "SX:ANOSMIA",
+  "흉통": "SX:CHEST_PAIN",
+  "흡연": "RF:SMOKING",
+  "흰변·진한소변": "SX:PALE_STOOL_DARK_URINE"
+ }
+}

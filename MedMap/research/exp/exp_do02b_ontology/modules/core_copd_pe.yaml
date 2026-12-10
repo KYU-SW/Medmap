@@ -1,0 +1,161 @@
+# EXP-DO-02B 핵심 모듈: COPD·PE 개념(01B 46관계가 가리키는 개념 + 질병 구조).
+# 의학 관계(46개)는 이 파일에 없다 — ontology/migrate_relations.py 가 01B knowledge/relations.yaml(원본 불변)에서 변환한다.
+# 공식 코드: 로컬 원본으로 확인한 ID 만(tools/extract_official_ids.py → modules/official_ids_20261124.json).
+#   SNOMEDCT: RF2 International 20260901 Concept active=1 + FSN 확인 / HPO: hp.obo hp/releases/2026-09-01
+#   NCIT·ICD10CM·LOINC: UMLS 2026AA MRCONSO(SAB=NCI 2025_08D, ICD10CM 2026, LNC 2.82) 같은 CUI 로 확인
+#   MONDO: DisMech(commit eaa5fe99) disease_term 이 인용한 ID — MONDO 원본 미보유(검증 안 됨)
+# legacy_m3_id: 01B M3/M4 입력 개념 이름(호환 어댑터 전용). 없으면 M3 입력과 연결되지 않는다.
+module: core_copd_pe
+version: "0.1.0"
+description: "COPD(보유·악화 상태)·PE 개념과 질병 구조. 01B 관계 마이그레이션의 개념 기반."
+sources:
+  - {source_id: SRC:HPO, citation: "Human Phenotype Ontology hp.obo", source_type: EvidenceSource, version: "hp/releases/2026-09-01", url: "local:~/medmap/data/hpo/hp.obo", license: "HPO license (free use with attribution; hpo.jax.org/license)"}
+  - {source_id: SRC:SNOMEDCT_INT, citation: "SNOMED CT International RF2", source_type: EvidenceSource, version: "20260901", url: "local:~/medmap/data/snomed", license: "SNOMED CT Affiliate License — 내용 재배포 금지, ID 참조만"}
+  - {source_id: SRC:UMLS, citation: "UMLS Metathesaurus", source_type: EvidenceSource, version: "2026AA", url: "local:~/medmap/data/umls", license: "UMLS License Agreement — SAB 별 SRL, 내용 재배포 금지, ID 참조만"}
+  - {source_id: SRC:01B_DESIGN, citation: "EXP-DO-01B DESIGN.md / coexistence_audit.py 상태 모델(COPD 보유 vs 악화 가설)", source_type: EvidenceSource, version: "FREEZE 2026-11-24", url: "local:exp/exp_do01b_coexistence/docs/DESIGN.md", license: "internal"}
+  - {source_id: SRC:02B_MODEL, citation: "EXP-DO-02B 스키마 설계(검사 개념 ↔ 결과 범주 분리)", source_type: EvidenceSource, version: "0.1.0", url: "local:exp/exp_do02b_ontology/docs/SCHEMA.md", license: "internal"}
+assertion_defaults:
+  source_version: "-"
+  population_scope: "일반(특정 인구 아님)"
+  clinical_context: "구조 표현"
+  limitations: "구조 관계 — 환자 판정 근거 아님"
+  validation_status: UNVALIDATED
+  permitted_use: REFERENCE_ONLY
+  created_at: "2026-11-24"
+  updated_at: "2026-11-24"
+  applicability_conditions: "해당 없음(구조)"
+concepts:
+  # ---- 질병·상태 ----
+  - concept_id: MM:COPD
+    concept_type: Disease
+    label: "Chronic obstructive pulmonary disease"
+    definition_source: "SNOMEDCT 13645005 active / DisMech COPD"
+    codes:
+      - {system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1, FSN 확인(로컬)"}
+      - {system: NCIT, code: "C3199", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED(로컬)"}
+      - {system: MONDO, code: "MONDO:0005002", match: EXACT_MATCH, provenance: "DisMech disease_term 인용(MONDO 원본 미보유, 미검증)"}
+      - {system: ICD10CM, code: "J44.9", match: RELATED_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED — 분류 코드라 RELATED 로 보수 표기"}
+  - concept_id: MM:COPD_PRESENT
+    concept_type: DiseaseState
+    label: "COPD 보유(안정·기저 상태)"
+    legacy_m3_id: COPD_PRESENT
+    definition_source: "01B 상태 모델(R001~R004 disease_state)"
+  - concept_id: MM:COPD_EXACERBATION
+    concept_type: DiseaseState
+    label: "COPD 급성 악화(가설 상태)"
+    legacy_m3_id: COPD_EXACERBATION
+    definition_source: "01B 상태 모델(R010~R016 disease_state)"
+    codes:
+      - {system: SNOMEDCT, code: "SNOMED_REDACTED", match: RELATED_MATCH, provenance: "SNOMED RF2 20260901 active=1 — SNOMED 는 장애(disorder), MedMap 은 가설 상태라 RELATED"}
+      - {system: ICD10CM, code: "J44.1", match: RELATED_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}
+  - concept_id: MM:PE
+    concept_type: Disease
+    label: "Pulmonary embolism"
+    legacy_m3_id: PE
+    definition_source: "SNOMEDCT 59282003 active"
+    codes:
+      - {system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1, FSN 확인(로컬)"}
+      - {system: NCIT, code: "C50713", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED"}
+      - {system: MONDO, code: "MONDO:0005279", match: EXACT_MATCH, provenance: "DisMech disease_term 인용(미검증)"}
+      - {system: ICD10CM, code: "I26", match: RELATED_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED — 분류 범주"}
+      - {system: HPO, code: "HP:0002204", match: RELATED_MATCH, provenance: "UMLS 2026AA 같은 CUI — HPO 는 표현형 개념"}
+  - concept_id: MM:ACUTE_PE
+    concept_type: DiseaseSubtype
+    label: "Acute pulmonary embolism"
+    definition_source: "SNOMEDCT 706870000 IS_A 59282003"
+    codes:
+      - {system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}
+      - {system: NCIT, code: "C148633", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED"}
+  - concept_id: MM:DVT
+    concept_type: Disease
+    label: "Deep venous thrombosis"
+    definition_source: "SNOMEDCT 128053003 active; 01B R061 매핑 금지 대상"
+    codes:
+      - {system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}
+      - {system: HPO, code: "HP:0002625", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED + 01B R061 표기"}
+  # ---- 소견(01A 어댑터 개념) ----
+  - {concept_id: MM:CC_DYSPNEA, concept_type: Symptom, label: "Dyspnea (주호소 핵심어)", legacy_m3_id: CC_DYSPNEA, definition_source: "01A asof_adapter CONCEPTS", codes: [{system: HPO, code: "HP:0002094", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - {concept_id: MM:CC_COUGH, concept_type: Symptom, label: "Cough (주호소 핵심어)", legacy_m3_id: CC_COUGH, definition_source: "01A asof_adapter CONCEPTS", codes: [{system: HPO, code: "HP:0012735", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - {concept_id: MM:CC_CHEST_PAIN, concept_type: Symptom, label: "Chest pain, 일반(흉막성 아님)", legacy_m3_id: CC_CHEST_PAIN, definition_source: "01A asof_adapter CONCEPTS", codes: [{system: HPO, code: "HP:0100749", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - {concept_id: MM:CC_HEMOPTYSIS, concept_type: Symptom, label: "Hemoptysis", legacy_m3_id: CC_HEMOPTYSIS, definition_source: "01A asof_adapter CONCEPTS", codes: [{system: HPO, code: "HP:0002105", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - {concept_id: MM:CC_SYNCOPE, concept_type: Symptom, label: "Syncope", legacy_m3_id: CC_SYNCOPE, definition_source: "01A asof_adapter CONCEPTS", codes: [{system: HPO, code: "HP:0001279", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - concept_id: MM:CC_LEG_PAIN_OR_SWELLING
+    concept_type: Symptom
+    label: "하지 통증 또는 부종(좌우 미구분)"
+    legacy_m3_id: CC_LEG_PAIN_OR_SWELLING
+    definition_source: "01A asof_adapter CONCEPTS(hp 없음)"
+    codes:
+      - {system: HPO, code: "HP:0012514", match: RELATED_MATCH, provenance: "HPO Lower limb pain — 통증 또는 부종 묶음이라 RELATED"}
+      - {system: HPO, code: "HP:0012398", match: RELATED_MATCH, provenance: "HPO Peripheral edema — 묶음이라 RELATED"}
+  - {concept_id: MM:RR, concept_type: Sign, label: "Tachypnea (호흡수 기준치 초과)", legacy_m3_id: RR, definition_source: "01A asof_adapter CONCEPTS + CUTOFFS", codes: [{system: HPO, code: "HP:0002789", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - {concept_id: MM:HR, concept_type: Sign, label: "Tachycardia (심박수 기준치 초과)", legacy_m3_id: HR, definition_source: "01A asof_adapter CONCEPTS + CUTOFFS", codes: [{system: HPO, code: "HP:0001649", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  - {concept_id: MM:SPO2, concept_type: Sign, label: "Hypoxemia (SpO2 기준치 미만)", legacy_m3_id: SPO2, definition_source: "01A asof_adapter CONCEPTS + CUTOFFS", codes: [{system: HPO, code: "HP:0012418", match: EXACT_MATCH, provenance: "01A asof_adapter CONCEPTS hp 선언(미검증)"}]}
+  # ---- 01B 확장 소견(어댑터에 없음) ----
+  - {concept_id: MM:PLEURITIC_CHEST_PAIN, concept_type: Symptom, label: "Pleuritic chest pain", legacy_m3_id: "EXT:HP:0033771", definition_source: "01B R033 finding.hpo", codes: [{system: HPO, code: "HP:0033771", match: EXACT_MATCH, provenance: "hp.obo 2026-09-01 확인"}]}
+  - concept_id: MM:UNILATERAL_LEG_PAIN_OR_SWELLING
+    concept_type: ClinicalFinding
+    label: "일측 하지 통증·심부정맥 촉진 통증 또는 일측 부종(후조합)"
+    legacy_m3_id: "EXT:HP:0012514|HP:0012398 + HP:0012833(Unilateral)"
+    definition_source: "01B R036 finding(후조합: 초점 + 좌우 수식어)"
+    components: [[focus, "HP:0012514|HP:0012398"], [laterality, "HP:0012833"]]
+    attrs: {postcoord_focus_concepts: [MM:CC_LEG_PAIN_OR_SWELLING, MM:LOWER_LIMB_PAIN, MM:PEDAL_EDEMA], postcoord_laterality_values: [LEFT, RIGHT], postcoord_rule: "좌 또는 우 한쪽만 명시 = 일측(어휘 정의). BILATERAL·UNSPECIFIED 는 유도 안 함. 초점: 01B R036 finding.concept·HP:0012514 + HPO 상 하지 부종(HP:0010741 is_a HP:0002814 하지 이상). HP:0012398(말초 부종)은 부위가 하지로 한정되지 않고 02A 규칙(하지·일측 변환 금지)과 충돌해 초점에서 제외 — 전문가 검토 대상"}
+    codes:
+      - {system: HPO, code: "HP:0012514", match: RELATED_MATCH, provenance: "후조합 초점(단독 매핑 아님)"}
+      - {system: HPO, code: "HP:0012398", match: RELATED_MATCH, provenance: "후조합 초점(단독 매핑 아님)"}
+      - {system: HPO, code: "HP:0012833", match: RELATED_MATCH, provenance: "후조합 좌우 수식어 Unilateral"}
+  - {concept_id: MM:LOWER_LIMB_PAIN, concept_type: Symptom, label: "Lower limb pain", definition_source: "HPO HP:0012514(02A 사전 EXACT)", codes: [{system: HPO, code: "HP:0012514", match: EXACT_MATCH, provenance: "hp.obo 2026-09-01"}]}
+  - {concept_id: MM:PEDAL_EDEMA, concept_type: Sign, label: "Pedal edema (하지 부종)", definition_source: "HPO HP:0010741(02A 사전 EXACT)", codes: [{system: HPO, code: "HP:0010741", match: EXACT_MATCH, provenance: "hp.obo 2026-09-01 (is_a HP:0002814 Abnormality of the lower limb)"}]}
+  - {concept_id: MM:PERIPHERAL_EDEMA, concept_type: Sign, label: "Peripheral edema (부위 미한정)", definition_source: "HPO HP:0012398(02A 사전)", codes: [{system: HPO, code: "HP:0012398", match: EXACT_MATCH, provenance: "hp.obo 2026-09-01"}]}
+  - {concept_id: MM:INCREASED_SPUTUM, concept_type: Symptom, label: "Increased sputum production", definition_source: "01B R003", codes: [{system: HPO, code: "HP:0033709", match: EXACT_MATCH, provenance: "01B R003 finding.hpo"}]}
+  - {concept_id: MM:RESP_INFECTION_SIGNS, concept_type: ClinicalFinding, label: "호흡기 감염 징후 / 화농성 객담", definition_source: "01B R015(표준 코드 없음)"}
+  - {concept_id: MM:EXACERBATION_CAUSE_UNKNOWN, concept_type: ClinicalFinding, label: "악화 원인 불명", definition_source: "01B R016(표준 코드 없음)"}
+  - {concept_id: MM:PACO2_DECREASE_5MMHG, concept_type: TestResult, label: "PaCO2 5 mmHg 이상 감소", definition_source: "01B R032(표준 코드 없음)"}
+  - {concept_id: MM:HEART_FAILURE_SIGNS, concept_type: ClinicalFinding, label: "심부전 징후", definition_source: "01B R034(표준 코드 없음)"}
+  # ---- 검사·결과 범주 ----
+  - concept_id: MM:DDIMER
+    concept_type: LaboratoryTest
+    label: "D-dimer 검사(방법·단위 미구분)"
+    legacy_m3_id: DDIMER
+    definition_source: "01A asof_adapter CONCEPTS"
+    codes:
+      - {system: LOINC, code: "48065-7", match: RELATED_MATCH, provenance: "UMLS 2026AA LNC — FEU 방법(어댑터는 방법 미구분)"}
+      - {system: LOINC, code: "48066-5", match: RELATED_MATCH, provenance: "UMLS 2026AA LNC — DDU 방법(어댑터는 방법 미구분)"}
+  - {concept_id: MM:DDIMER_RESULT_NEGATIVE, concept_type: TestResult, label: "D-dimer 음성(원천 범주)", definition_source: "01B R050 label", attrs: {polarity: NEGATIVE}}
+  - {concept_id: MM:DDIMER_RESULT_POSITIVE, concept_type: TestResult, label: "D-dimer 양성(원천 범주)", definition_source: "01B R051 label", attrs: {polarity: POSITIVE}}
+  - {concept_id: MM:BNP, concept_type: LaboratoryTest, label: "BNP 검사", legacy_m3_id: BNP, definition_source: "01A asof_adapter CONCEPTS", codes: [{system: LOINC, code: "30934-4", match: RELATED_MATCH, provenance: "UMLS 2026AA LNC — 어댑터가 BNP/NT-proBNP 구분 여부 미확인"}]}
+  - {concept_id: MM:BNP_RESULT_ELEVATED, concept_type: TestResult, label: "BNP 상승(연속값)", definition_source: "01B R031 label", attrs: {polarity: POSITIVE}}
+  - {concept_id: MM:CTPA, concept_type: ImagingProcedure, label: "CT pulmonary angiography(참조 기준 — 모델 입력 금지)", legacy_m3_id: CTPA, definition_source: "01A asof_adapter CONCEPTS(reference=True)"}
+  - {concept_id: MM:REVISED_GENEVA, concept_type: AssessmentInstrument, label: "Revised Geneva score", definition_source: "01B R054"}
+  - {concept_id: MM:WELLS_PE, concept_type: AssessmentInstrument, label: "Wells score (PE)", definition_source: "01B R055"}
+  - {concept_id: MM:YEARS_ALGORITHM, concept_type: AssessmentInstrument, label: "YEARS algorithm", definition_source: "01B R056"}
+  - {concept_id: MM:PERC, concept_type: AssessmentInstrument, label: "PERC rule", definition_source: "01B R057"}
+  - {concept_id: MM:PERC_POSITIVE, concept_type: TestResult, label: "PERC 불충족(1개 이상 양성)", definition_source: "01B R058", attrs: {polarity: POSITIVE}}
+  # ---- 위험요인·과거력 ----
+  - {concept_id: MM:HX_VTE, concept_type: MedicalHistory, label: "과거 VTE(DVT/PE)", legacy_m3_id: HX_VTE, definition_source: "01A asof_adapter CONCEPTS"}
+  - {concept_id: MM:HX_MALIGNANCY, concept_type: MedicalHistory, label: "악성종양 과거 진단 코드(활성 여부 불명)", legacy_m3_id: HX_MALIGNANCY, definition_source: "01A asof_adapter CONCEPTS"}
+  - {concept_id: MM:HX_RECENT_SURGERY_OR_FRACTURE, concept_type: RiskFactor, label: "최근 수술·골절·외상", legacy_m3_id: HX_RECENT_SURGERY_OR_FRACTURE, definition_source: "01A asof_adapter CONCEPTS"}
+  - {concept_id: MM:HX_IMMOBILIZATION, concept_type: RiskFactor, label: "부동", legacy_m3_id: HX_IMMOBILIZATION, definition_source: "01A asof_adapter CONCEPTS"}
+  - {concept_id: MM:HX_AF, concept_type: MedicalHistory, label: "심방세동 과거력", legacy_m3_id: HX_AF, definition_source: "01A asof_adapter CONCEPTS"}
+  - {concept_id: MM:AGE_OVER_65, concept_type: Demographic, label: "나이 > 65", legacy_m3_id: AGE_OVER_65, definition_source: "01A asof_adapter CONCEPTS"}
+  # ---- 적용 조건 ----
+  - {concept_id: MM:PRETEST_NON_HIGH_DOCUMENTED, concept_type: ApplicabilityCondition, label: "비고확률(저·중간/unlikely) 검사 전 확률 기록 확인", legacy_m3_id: PRETEST_NON_HIGH_DOCUMENTED, definition_source: "01B V1_TABLE R050"}
+  - {concept_id: MM:ACTIVE_MALIGNANCY_DOCUMENTED, concept_type: ApplicabilityCondition, label: "활성 악성종양 기록 확인", legacy_m3_id: ACTIVE_MALIGNANCY_DOCUMENTED, definition_source: "01B V1_TABLE R041"}
+  - {concept_id: MM:LOW_PRETEST_ASSESSMENT_ONLY, concept_type: ApplicabilityCondition, label: "저확률 임상 평가만 있고 검사 없음", definition_source: "01B R070"}
+  - {concept_id: MM:PHYSICIAN_NOT_SUSPECTING_PE, concept_type: ApplicabilityCondition, label: "의사가 PE 를 의심하지 않음(기록)", definition_source: "01B R071"}
+  - {concept_id: MM:ACTIVE_PE_SEARCH_STRATEGY, concept_type: Intervention, label: "능동 PE 탐색 전략", definition_source: "01B R073"}
+  - {concept_id: MM:COND_DDIMER_LOW_SPECIFICITY, concept_type: TestApplicabilityCondition, label: "D-dimer 특이도 저하 조건", definition_source: "01B R052"}
+  - {concept_id: MM:COND_DDIMER_ADJUSTED_CUTOFF, concept_type: TestApplicabilityCondition, label: "나이·임상 적응 D-dimer 기준치 적용 조건", definition_source: "01B R053"}
+  - {concept_id: MM:COND_GENEVA_POPULATION, concept_type: TestApplicabilityCondition, label: "Revised Geneva 원 대상·적용 제한", definition_source: "01B R054"}
+  - {concept_id: MM:COND_WELLS, concept_type: TestApplicabilityCondition, label: "Wells score 적용 제한", definition_source: "01B R055"}
+  - {concept_id: MM:COND_YEARS, concept_type: TestApplicabilityCondition, label: "YEARS 적용 제한", definition_source: "01B R056"}
+  - {concept_id: MM:COND_PERC, concept_type: TestApplicabilityCondition, label: "PERC 적용 조건(COPD 악화 부적용)", definition_source: "01B R057"}
+  - {concept_id: MM:COND_CTPA_HIGH_PROB, concept_type: TestApplicabilityCondition, label: "고확률 → CTPA 경로 조건", definition_source: "01B R059"}
+assertions:
+  - {assertion_id: CORE-S001, subject_id: MM:COPD, predicate: HAS_STATE, object_id: MM:COPD_PRESENT, source_id: SRC:01B_DESIGN, source_location: "DESIGN.md / ChronicContext.present", evidence_type: MODEL_DESIGN, source_refs: [{source_id: SRC:01B_DESIGN, citation: "01B ChronicContext", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-S002, subject_id: MM:COPD, predicate: HAS_STATE, object_id: MM:COPD_EXACERBATION, source_id: SRC:01B_DESIGN, source_location: "DESIGN.md / ChronicContext.exacerbation_origin", evidence_type: MODEL_DESIGN, limitations: "보유와 악화 가설은 배타 아님(악화 가설은 보유일 때만)", source_refs: [{source_id: SRC:01B_DESIGN, citation: "01B ChronicContext", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-H001, subject_id: MM:ACUTE_PE, predicate: IS_A, object_id: MM:PE, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "sct2_Relationship_Snapshot 706870000 116680003 59282003", evidence_type: OFFICIAL_TERMINOLOGY_HIERARCHY, permitted_use: ACTIVE_FOR_REASONING, limitations: "공식 용어 계층 — 임상 인과 아님", source_refs: [{source_id: SRC:SNOMEDCT_INT, citation: "SNOMED CT INT 20260901", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-H002, subject_id: MM:PLEURITIC_CHEST_PAIN, predicate: IS_A, object_id: MM:CC_CHEST_PAIN, source_id: SRC:HPO, source_version: "hp/releases/2026-09-01", source_location: "[Term] HP:0033771 is_a HP:0100749", evidence_type: OFFICIAL_TERMINOLOGY_HIERARCHY, permitted_use: ACTIVE_FOR_REASONING, limitations: "상위(일반 흉통) 기록 → 하위(흉막성) 유도 금지(01B R060)", source_refs: [{source_id: SRC:HPO, citation: "hp.obo 2026-09-01", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-T001, subject_id: MM:DDIMER, predicate: HAS_RESULT, object_id: MM:DDIMER_RESULT_NEGATIVE, source_id: SRC:02B_MODEL, source_location: "SCHEMA.md 검사↔결과 범주", evidence_type: MODEL_DESIGN, source_refs: [{source_id: SRC:02B_MODEL, citation: "02B schema", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-T002, subject_id: MM:DDIMER, predicate: HAS_RESULT, object_id: MM:DDIMER_RESULT_POSITIVE, source_id: SRC:02B_MODEL, source_location: "SCHEMA.md 검사↔결과 범주", evidence_type: MODEL_DESIGN, source_refs: [{source_id: SRC:02B_MODEL, citation: "02B schema", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-T003, subject_id: MM:BNP, predicate: HAS_RESULT, object_id: MM:BNP_RESULT_ELEVATED, source_id: SRC:02B_MODEL, source_location: "SCHEMA.md 검사↔결과 범주", evidence_type: MODEL_DESIGN, source_refs: [{source_id: SRC:02B_MODEL, citation: "02B schema", verification: LOCAL_FILE}]}
+  - {assertion_id: CORE-T004, subject_id: MM:PERC, predicate: HAS_RESULT, object_id: MM:PERC_POSITIVE, source_id: SRC:02B_MODEL, source_location: "SCHEMA.md 검사↔결과 범주", evidence_type: MODEL_DESIGN, source_refs: [{source_id: SRC:02B_MODEL, citation: "02B schema", verification: LOCAL_FILE}]}

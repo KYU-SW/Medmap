@@ -1,0 +1,133 @@
+{
+ "protocol": "docs/PREREG_TRAIN90.md",
+ "dev_n": 4321,
+ "eval_n": 2092,
+ "cv_detect_at_medmap_rate": {
+  "M1": 558,
+  "M2": 566,
+  "M3": 582,
+  "M4": 586
+ },
+ "cv_per_fold": {
+  "M1": [
+   118,
+   106,
+   113,
+   96,
+   125
+  ],
+  "M2": [
+   119,
+   114,
+   114,
+   95,
+   124
+  ],
+  "M3": [
+   131,
+   110,
+   121,
+   100,
+   120
+  ],
+  "M4": [
+   124,
+   112,
+   122,
+   103,
+   125
+  ]
+ },
+ "cv_auroc_per_fold": {
+  "M1": [
+   0.78,
+   0.719,
+   0.74,
+   0.759,
+   0.759
+  ],
+  "M2": [
+   0.785,
+   0.736,
+   0.74,
+   0.763,
+   0.76
+  ],
+  "M3": [
+   0.808,
+   0.752,
+   0.774,
+   0.761,
+   0.764
+  ],
+  "M4": [
+   0.809,
+   0.755,
+   0.766,
+   0.77,
+   0.772
+  ]
+ },
+ "selected": "M4",
+ "eval": {
+  "budget_K": 677,
+  "n_not": 444,
+  "n_conf": 1648,
+  "medmap": {
+   "detect": 239,
+   "unnecessary": 438
+  },
+  "M1": {
+   "detect": 292,
+   "unnecessary": 385,
+   "auroc": 0.779
+  },
+  "selected": {
+   "model": "M4",
+   "detect": 291,
+   "unnecessary": 386,
+   "auroc": 0.799
+  },
+  "selected_minus_medmap_95ci": [
+   0.069,
+   0.163
+  ],
+  "selected_minus_M1_95ci": [
+   -0.036,
+   0.031
+  ],
+  "per_disease": {
+   "MM:PNEUMONIA": {
+    "n_not": 282,
+    "medmap": 194,
+    "M1": 233,
+    "best": 232
+   },
+   "MM:HEART_FAILURE": {
+    "n_not": 36,
+    "medmap": 1,
+    "M1": 0,
+    "best": 0
+   },
+   "MM:MYOCARDIAL_INFARCTION": {
+    "n_not": 68,
+    "medmap": 25,
+    "M1": 18,
+    "best": 22
+   },
+   "MM:COPD_EXACERBATION": {
+    "n_not": 52,
+    "medmap": 16,
+    "M1": 41,
+    "best": 37
+   },
+   "MM:PE": {
+    "n_not": 6,
+    "medmap": 3,
+    "M1": 0,
+    "best": 0
+   }
+  },
+  "selected_alerts_with_medmap_reason": "634/677"
+ }
+}

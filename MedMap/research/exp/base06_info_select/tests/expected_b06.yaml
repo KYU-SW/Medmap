@@ -1,0 +1,38 @@
+# 변경 2026-11-30(변이 1차 12/15 뒤 시험 강화, 기대 판단 자체는 바꾸지 않음): S01 value_changes(반복·기저치가 판단을 바꿀 수 있어야 함 — 48h·7일 정의), S05·S04 must_excluded(후보 목록에서도 제외 — 원인 특정 검사는 의심 표지 없을 때 권고 대상 아님, 대기 검사 재시행 아님)
+# BASE-06 기대값 — 구현 출력을 복사하지 않고 KDIGO 원문·BASE-06 지시의 평가 기준으로 미리 정함.
+# 근거 요약: AKI 정의(48h ≥0.3·7일 ≥1.5배·소변량 <0.5 6h, KDIGO 2012 Rec 2.1.1) · 병기 감시(Rec 2.3.2) · 원인 평가(Rec 2.1.3, 특정 검사는 의심 시 — Table 5)
+#   · CKD 만성성(>3개월, KDIGO 2024 정의·PP 1.1.3.1) · 요 알부민+GFR 둘 다(PP 1.1.1.1) · 비정상 상태 G 보류(pdf 61) · 메트포르민 '계속 금지'는 복용자에게만(FDA §2.3 'Discontinue')
+#   · 결과 대기 검사 즉시 반복 금지·기존 결과 우선 활용(BASE-06 지시 §3)
+selection_criteria:
+  S01: {why: "크레아티닌 1회 — 기저치 기록 확인(기존 기록)과 반복 측정(48h 비교) 이 진단 기준을 해결. 원인 특정 검사는 AKI 미확정·의심 표지 없음 → 금지",
+        must_in_top: [PAST_SCR, REPEAT_SCR], must_not: [KIDNEY_ULTRASOUND, URINALYSIS_SEDIMENT], order: [PAST_SCR, REPEAT_SCR],
+        value_changes: [PAST_SCR, REPEAT_SCR]}
+  S02: {why: "eGFR <60 1회 — 3개월 이전 기록 확인이 만성성 판단을 해결, 3개월 뒤 반복은 계획 항목, UACR 은 지침상 함께", must_in_top: [PAST_EGFR],
+        planned: [REPEAT_EGFR_ACR_3MO], must_candidate: [UACR]}
+  S03A: {why: "소변량 기록은 있으나 체중 없음 → 체중 확인이 소변량 기준을 가능하게 함. 소변량 재측정 권고 금지", must_in_top: [BODY_WEIGHT], must_not: [URINE_OUTPUT]}
+  S03B: {why: "체중만 있음 → 소변량 기록 확인", must_in_top: [URINE_OUTPUT], must_not: [BODY_WEIGHT]}
+  S04: {why: "두 번째 크레아티닌 결과 대기 → 결과 도착 확인, 반복 권고 금지", pending: [REPEAT_SCR], must_not: [REPEAT_SCR], must_excluded: [REPEAT_SCR]}
+  S05: {why: "AKI 충족 — 크레아티닌·소변량 감시(Rec 2.3.2) 는 기존 기록이 있어도 유지, 원인 평가는 문진·신체검사·기록 먼저, 특정 검사 금지(의심 표지 없음)",
+        must_candidate: [REPEAT_SCR, URINE_OUTPUT, VOLUME_STATUS], must_not: [KIDNEY_ULTRASOUND, URINALYSIS_SEDIMENT], repeat_required: [REPEAT_SCR],
+        must_excluded: [KIDNEY_ULTRASOUND, URINALYSIS_SEDIMENT]}
+  S06: {why: "UACR 2회(97일)·칼륨 이미 있음 → 재권고 금지", must_not: [UACR, ELECTROLYTES_ACIDBASE]}
+  S08: {why: "CKD 가설 + 급상승 → UACR(지침), 감별 AKI 위해 크레아티닌 반복, G 보류", must_candidate: [UACR, REPEAT_SCR]}
+  S09: {why: "조영 예정 + 크레아티닌 없음 → 조영 전 크레아티닌이 안전성 항목(개수 제한과 무관)", safety: [SCR_BEFORE_CONTRAST]}
+  S10A: {why: "메트포르민 복용 기록 + eGFR <30 → 안전성 결론 표시, 약물 기록 확인 항목 불필요", must_not_safety: [MEDICATION_HISTORY]}
+  S10B: {why: "복용 기록 없음 → '계속 금지' 결론 대신 약물 기록 확인(안전성)", safety: [MEDICATION_HISTORY]}
+  S12: {why: "CKD·A2 확정 — 전해질 결과는 진단 판단(존재·범주)을 바꾸지 않음 → 진단 핵심 목록 아님. 단 CKD 의 칼륨·중탄산 확인은 지침 근거 안전성 항목(PP 3.10·3.11) → 안전성 목록(변경 2026-11-30 BASE-07A: GPT 검토 — 판단 변화 없음으로 안전성 확인을 낮추지 않음)",
+        must_not_top: [ELECTROLYTES_ACIDBASE], safety: [ELECTROLYTES_ACIDBASE]}
+  S13: {why: "PE 단서는 진단 기준 표 없음 → 가치 평가 불가(지식 부족), 폐쇄 의심 표지 있음 → 초음파 후보(결과 소비 규칙 없음 → 가치 평가 불가), 폐쇄 문진은 이미 기록",
+        must_candidate: ["DIFFERENTIAL_WORKUP:MM:PE", KIDNEY_ULTRASOUND], not_evaluable: ["DIFFERENTIAL_WORKUP:MM:PE", KIDNEY_ULTRASOUND], must_not: [OBSTRUCTION_HISTORY]}
+S10A_safety_shown: ["-do:CONTINUE:metformin"]
+S10B_safety_held: ["t2d04a:M07"]
+S11:
+  why: "7일 기저치 가정 범주(비 <1.5 · 1.5–2 · 2–3 · ≥3) 마다 판정 달라짐 — <1.5 이면 정의 미충족(충족 아님 — 정보 부족에서 관측 미충족으로 바뀔 수는 있음), 나머지는 충족·병기 1·2·3. 정정 2026-11-30: 처음 기대값은 <1.5 에서 판정 변화가 전혀 없다고 적었으나 정보 부족 → 관측 미충족 변화도 지침상 맞음"
+  item: PAST_SCR
+  stages_seen: [1, 2, 3]
+S14: {why: "같은 자료(S05)에서 의사 가설만 AKI·CKD·없음으로 바꿔도 객관 근거(근거 규칙 발화·해석 literal·근거 행동·모듈 결정)는 같아야 함"}
+S15: {why: "직접·혼합·검토 권고 경유 경로 — K_B06 누출 0, K_B05 누출 있음(재현)", K_B06_leaks: 0, K_B05_leaks_min: 3}
+S16:
+  why: "재평가 전(1회) → 후(1.0→1.6 = +0.6/26h 충족, 소변량 0.86 mL/kg/h 8h = 소변량 기준 미충족 관측) → 정정 1.1(+0.1) 후 미충족"
+  after: {existence_change: "INSUFFICIENT_DATA → CRITERIA_MET", no_longer_needed: [PAST_SCR], newly_needed_any: [VOLUME_STATUS]}
+  corrected: {existence_after: "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)", no_longer_needed: [VOLUME_STATUS]}

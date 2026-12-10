@@ -1,0 +1,246 @@
+{
+ "mutants": [
+  {
+   "mutant": "M01_no_dup_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_duplicate_case_rejected (tests.test_parallel.TestMergeGuards.test_duplicate_case_rejected)"
+   ],
+   "sec": 17.7,
+   "note": null
+  },
+  {
+   "mutant": "M02_no_sort_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_unsorted_cases_rejected (tests.test_parallel.TestMergeGuards.test_unsorted_cases_rejected)"
+   ],
+   "sec": 17.8,
+   "note": null
+  },
+  {
+   "mutant": "M03_no_chunk_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_compensating_counts_rejected (tests.test_parallel.TestMergeGuards.test_compensating_counts_rejected)",
+    "FAIL: test_within_case_order_rejected (tests.test_parallel.TestMergeGuards.test_within_case_order_rejected)",
+    "FAIL: test_wrong_chunk_ids_rejected (tests.test_parallel.TestMergeGuards.test_wrong_chunk_ids_rejected)"
+   ],
+   "sec": 17.9,
+   "note": null
+  },
+  {
+   "mutant": "M04_counter_overwrite",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_identical_with_baseline_a_path (tests.test_parallel.TestParallelIdentityDDX.test_identical_with_baseline_a_path)",
+    "FAIL: test_records_identical_all_workers (tests.test_parallel.TestParallelIdentityToy.test_records_identical_all_workers)"
+   ],
+   "sec": 17.8,
+   "note": null
+  },
+  {
+   "mutant": "M05_aref_last_not_max",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_aref_max_is_max_over_chunks (tests.test_parallel.TestMergeGuards.test_aref_max_is_max_over_chunks)"
+   ],
+   "sec": 17.5,
+   "note": "실제 실행 |차| 가 모두 0 이면 결과 동일 — 주입 테스트(test_aref_max_is_max_over_chunks)로 검출해야 함"
+  },
+  {
+   "mutant": "M06_chunk_overlap",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_aref_max_is_max_over_chunks (tests.test_parallel.TestMergeGuards.test_aref_max_is_max_over_chunks)",
+    "ERROR: setUpClass (tests.test_parallel.TestParallelIdentityDDX)",
+    "ERROR: setUpClass (tests.test_parallel.TestParallelIdentityToy)"
+   ],
+   "sec": 13.7,
+   "note": null
+  },
+  {
+   "mutant": "M07_trace_not_cleared",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_traces_identical (tests.test_parallel.TestParallelIdentityToy.test_traces_identical)"
+   ],
+   "sec": 19.0,
+   "note": null
+  },
+  {
+   "mutant": "M08_plans_formula",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_aref_max_is_max_over_chunks (tests.test_parallel.TestMergeGuards.test_aref_max_is_max_over_chunks)",
+    "ERROR: setUpClass (tests.test_parallel.TestParallelIdentityDDX)",
+    "ERROR: setUpClass (tests.test_parallel.TestParallelIdentityToy)",
+    "FAIL: test_expected_plans_matches_evaluate (tests.test_parallel.TestMergeGuards.test_expected_plans_matches_evaluate)"
+   ],
+   "sec": 11.1,
+   "note": null
+  },
+  {
+   "mutant": "M09_drop_noise_kw",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_aref_max_is_max_over_chunks (tests.test_parallel.TestMergeGuards.test_aref_max_is_max_over_chunks)",
+    "ERROR: setUpClass (tests.test_parallel.TestParallelIdentityDDX)",
+    "ERROR: setUpClass (tests.test_parallel.TestParallelIdentityToy)"
+   ],
+   "sec": 11.0,
+   "note": null
+  },
+  {
+   "mutant": "M10_record_key_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_record_table_view (tests.test_parallel.TestRecordTableAndConfig.test_record_table_view)"
+   ],
+   "sec": 17.4,
+   "note": null
+  },
+  {
+   "mutant": "M11_row_get_default",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_record_table_view (tests.test_parallel.TestRecordTableAndConfig.test_record_table_view)"
+   ],
+   "sec": 17.9,
+   "note": null
+  },
+  {
+   "mutant": "M12_record_order_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_within_case_order_rejected (tests.test_parallel.TestMergeGuards.test_within_case_order_rejected)"
+   ],
+   "sec": 17.4,
+   "note": null
+  },
+  {
+   "mutant": "M13_count_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_compensating_counts_rejected (tests.test_parallel.TestMergeGuards.test_compensating_counts_rejected)"
+   ],
+   "sec": 17.6,
+   "note": null
+  },
+  {
+   "mutant": "M14_chunk_ids_check",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_wrong_chunk_ids_rejected (tests.test_parallel.TestMergeGuards.test_wrong_chunk_ids_rejected)"
+   ],
+   "sec": 17.5,
+   "note": null
+  },
+  {
+   "mutant": "M15_frame_col_order",
+   "file": "artifacts.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_artifacts_identical (tests.test_parallel.TestParallelIdentityToy.test_artifacts_identical)",
+    "FAIL: test_per_case_frame_same_as_dict_path (tests.test_parallel.TestRecordTableAndConfig.test_per_case_frame_same_as_dict_path)"
+   ],
+   "sec": 17.4,
+   "note": null
+  },
+  {
+   "mutant": "M16_cfg_workers_bound",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_parallel_config_validation (tests.test_parallel.TestRecordTableAndConfig.test_parallel_config_validation)"
+   ],
+   "sec": 17.4,
+   "note": null
+  },
+  {
+   "mutant": "M17_cfg_check_not_called",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_load_config_parallel_and_final_carry (tests.test_parallel.TestRecordTableAndConfig.test_load_config_parallel_and_final_carry)"
+   ],
+   "sec": 17.4,
+   "note": null
+  },
+  {
+   "mutant": "M18_final_no_carry",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_load_config_parallel_and_final_carry (tests.test_parallel.TestRecordTableAndConfig.test_load_config_parallel_and_final_carry)"
+   ],
+   "sec": 18.1,
+   "note": null
+  },
+  {
+   "mutant": "M19_cfg_int_type",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_parallel_config_validation (tests.test_parallel.TestRecordTableAndConfig.test_parallel_config_validation)"
+   ],
+   "sec": 17.6,
+   "note": null
+  },
+  {
+   "mutant": "M20_aref_reset_shared",
+   "file": "parallel.py",
+   "status": "SURVIVED",
+   "failing_tests": [],
+   "sec": 17.6,
+   "note": "작업자 내 누적 최대가 구간 최대보다 크거나 같을 뿐 전체 최대는 같음 — 동치 변이 가능(전체 최대 불변)"
+  },
+  {
+   "mutant": "M21_slice_index",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_record_table_view (tests.test_parallel.TestRecordTableAndConfig.test_record_table_view)"
+   ],
+   "sec": 17.5,
+   "note": null
+  },
+  {
+   "mutant": "M23_group_write_slice",
+   "file": "artifacts.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_per_case_frame_same_as_dict_path (tests.test_parallel.TestRecordTableAndConfig.test_per_case_frame_same_as_dict_path)"
+   ],
+   "sec": 17.4,
+   "note": null
+  },
+  {
+   "mutant": "M22_index_bounds",
+   "file": "parallel.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_record_table_view (tests.test_parallel.TestRecordTableAndConfig.test_record_table_view)"
+   ],
+   "sec": 17.3,
+   "note": "list 자체가 IndexError — 음수/초과 인덱스 동치 가능"
+  }
+ ],
+ "killed": 22,
+ "total": 23,
+ "clean_suite_rc": 0
+}

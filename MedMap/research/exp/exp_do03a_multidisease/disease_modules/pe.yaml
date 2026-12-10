@@ -1,0 +1,10 @@
+# EXP-DO-03A 질병 모듈(데이터 전용). copd.yaml 머리말과 같은 규칙.
+module_id: pe
+disease_concept: MM:PE
+version: "0.1.0"
+description: "폐색전증. 검토 단서(R033·R035·R036)·공유 비특이·위험요인·D-dimer 적용 조건·비정보 관계"
+knowledge_basis: "01B relations.yaml disease 필드 = PE 또는 [COPD, PE]"
+relation_ids: [R020, R021, R022, R023, R024, R030, R031, R032, R033, R034, R035, R036, R040, R041, R042, R043, R044, R045, R050, R051, R052, R053, R054, R055, R056, R057, R058, R059, R070, R071, R072, R073, R060, R061, R062]
+from_02b_modules: []
+exclusion_rules: []      # R050(D-dimer 음성)은 WEAKENS(약화 ≠ 배제 확정) — 배제 규칙 아님
+state_activation: {}

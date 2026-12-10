@@ -12,3 +12,6 @@ logs/
 /MedMap/code/data/ddxplus/en/*
 !/MedMap/code/data/ddxplus/en/release_evidences.json
 !/MedMap/code/data/ddxplus/en/NOTICE.md
+
+# 박진형 최신본(jammi123852/Medmap)에서 합침
+MedMap/code/.demo_run/

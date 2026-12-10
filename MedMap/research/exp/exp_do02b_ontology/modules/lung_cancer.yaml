@@ -1,0 +1,71 @@
+# 폐암 구조 검증 모듈(사양 C). 핵심 엔진 코드 수정 없이 데이터로만 추가한다.
+# 계층(IS_A): 로컬 공식 원본에서 확인한 것만, 출처별로 따로 단언한다(병합·덮어쓰기 금지).
+#   HPO 2026-09-01 / SNOMED CT INT 20260901 / NCIt 2025_08D(UMLS 2026AA MRREL SAB=NCI REL=PAR) — modules/official_ids_20261124.json
+#   출처 간 불일치(예: 편평상피암이 NSCLC 아래인지)는 conflict_group 으로 묶어 보존하고 검증기가 '전문가 검토 필요'로 보고한다.
+# 검사·유전자·치료 관계는 '합성 스키마 검증용'(evidence_type SYNTHETIC_SCHEMA_TEST, permitted_use UNVALIDATED) — 의학 지식 아님.
+module: lung_cancer
+version: "0.1.0"
+description: "폐암·NSCLC·SCLC·선암·편평상피암 계층 + 병리·분자 검사·치료 스키마 검증"
+sources:
+  - {source_id: SRC:NCIT_UMLS, citation: "NCI Thesaurus via UMLS 2026AA MRREL", source_type: EvidenceSource, version: "NCI 2025_08D", url: "local:~/medmap/data/umls/2026AA/relations/MRREL.RRF", license: "NCIt CC BY 4.0 / UMLS 경유 조회"}
+  - {source_id: SRC:SYNTHETIC_SCHEMA, citation: "합성 스키마 검증용(의학 출처 아님)", source_type: EvidenceSource, version: "0.1.0", url: "", license: "internal"}
+  - {source_id: SRC:DISMECH, citation: "DisMech kb/disorders disease_term", source_type: EvidenceSource, version: "commit eaa5fe99", url: "local:~/medmap/data/dismech", license: "BSD-3-Clause"}
+assertion_defaults:
+  source_version: "-"
+  population_scope: "일반"
+  clinical_context: "폐암 계층"
+  limitations: "공식 용어 계층 — 임상 인과·진단 기준 아님"
+  validation_status: UNVALIDATED
+  permitted_use: ACTIVE_FOR_REASONING
+  created_at: "2026-11-24"
+  updated_at: "2026-11-24"
+  applicability_conditions: "해당 없음(계층)"
+  evidence_type: OFFICIAL_TERMINOLOGY_HIERARCHY
+concepts:
+  - {concept_id: MM:LUNG_MALIGNANT_NEOPLASM, concept_type: Disease, label: "Malignant neoplasm of lung", definition_source: "SNOMEDCT 363358000", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C7377", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED"}]}
+  - {concept_id: MM:LUNG_MALIGNANT_EPITHELIAL_NEOPLASM, concept_type: Disease, label: "Malignant epithelial neoplasm of lung", definition_source: "SNOMEDCT 448993007", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}]}
+  - {concept_id: MM:LUNG_CARCINOMA, concept_type: Disease, label: "Lung carcinoma", definition_source: "NCIt C4878 / DisMech Lung_Carcinoma", codes: [{system: NCIT, code: "C4878", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: MONDO, code: "MONDO:0005138", match: EXACT_MATCH, provenance: "DisMech disease_term 인용(미검증)"}]}
+  - {concept_id: MM:LUNG_NEOPLASM_HPO, concept_type: Disease, label: "Neoplasm of the lung (HPO, 양성 포함 가능)", definition_source: "HPO HP:0100526", codes: [{system: HPO, code: "HP:0100526", match: EXACT_MATCH, provenance: "hp.obo 2026-09-01"}]}
+  - {concept_id: MM:NSCLC, concept_type: DiseaseSubtype, label: "Non-small cell lung carcinoma", definition_source: "SNOMEDCT 254637007 / NCIt C2926 / HPO HP:0030358", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C2926", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0030358", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI CUI_REDACTED"}, {system: MONDO, code: "MONDO:0005233", match: EXACT_MATCH, provenance: "DisMech 인용(미검증)"}]}
+  - {concept_id: MM:NON_SQUAMOUS_NSCLC, concept_type: DiseaseSubtype, label: "Lung non-squamous non-small cell carcinoma", definition_source: "NCIt C135017", codes: [{system: NCIT, code: "C135017", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}]}
+  - {concept_id: MM:SCLC, concept_type: DiseaseSubtype, label: "Small cell lung carcinoma", definition_source: "SNOMEDCT 254632001 / NCIt C4917 / HPO HP:0030357", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C4917", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0030357", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}, {system: MONDO, code: "MONDO:0008433", match: EXACT_MATCH, provenance: "DisMech 인용(미검증)"}]}
+  - {concept_id: MM:LUNG_ADENOCARCINOMA, concept_type: DiseaseSubtype, label: "Lung adenocarcinoma", definition_source: "SNOMEDCT 254626006 / NCIt C3512 / HPO HP:0030078", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C3512", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0030078", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}]}
+  - {concept_id: MM:LUNG_SQUAMOUS_CELL_CARCINOMA, concept_type: DiseaseSubtype, label: "Squamous cell lung carcinoma", definition_source: "SNOMEDCT 254634000 / NCIt C3493 / HPO HP:0030359", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C3493", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0030359", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}]}
+  - {concept_id: MM:LUNG_CANCER_STAGE_IV, concept_type: DiseaseStage, label: "폐암 병기 IV(합성 스키마 자리표시자 — AJCC 표 미사용)", synthetic: true, definition_source: "합성 — AJCC 병기표는 저작권 자료라 미사용"}
+  - {concept_id: MM:LUNG_HISTOPATHOLOGY, concept_type: PathologyProcedure, label: "폐 조직 병리 검사", definition_source: "합성 스키마 — 표준 코드 미연결(UNMAPPED)", synthetic: true}
+  - {concept_id: MM:HISTOLOGY_RESULT_ADENOCARCINOMA, concept_type: TestResult, label: "병리 결과 범주: 선암", synthetic: true, definition_source: "합성 스키마"}
+  - {concept_id: MM:EGFR_GENE, concept_type: Gene, label: "EGFR gene", definition_source: "HGNC:3236", codes: [{system: HGNC, code: "HGNC:3236", match: EXACT_MATCH, provenance: "UMLS 2026AA SAB=HGNC 2025_04"}]}
+  - {concept_id: MM:ALK_GENE, concept_type: Gene, label: "ALK gene", definition_source: "HGNC:427", codes: [{system: HGNC, code: "HGNC:427", match: EXACT_MATCH, provenance: "UMLS 2026AA SAB=HGNC 2025_04"}]}
+  - {concept_id: MM:EGFR_MUTATION_ANALYSIS, concept_type: GeneticTest, label: "EGFR gene targeted mutation analysis", definition_source: "LOINC 21665-5", codes: [{system: LOINC, code: "21665-5", match: EXACT_MATCH, provenance: "UMLS 2026AA SAB=LNC 2.82"}]}
+  - {concept_id: MM:EGFR_ACTIVATING_MUTATION, concept_type: GeneticVariant, label: "EGFR 활성 변이(변이 수준 미세분, 합성)", synthetic: true, definition_source: "합성 스키마 — HGVS 수준 미모델"}
+  - {concept_id: MM:EGFR_RESULT_DETECTED, concept_type: TestResult, label: "EGFR 변이 검출(결과 범주)", synthetic: true, definition_source: "합성 스키마"}
+  - {concept_id: MM:EGFR_RESULT_NOT_DETECTED, concept_type: TestResult, label: "EGFR 변이 미검출(결과 범주)", synthetic: true, definition_source: "합성 스키마"}
+  - {concept_id: MM:OSIMERTINIB, concept_type: Medication, label: "osimertinib", definition_source: "RxNorm 1721560", codes: [{system: RXNORM, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "UMLS 2026AA SAB=RXNORM IN"}]}
+  - {concept_id: MM:CISPLATIN, concept_type: Medication, label: "cisplatin", definition_source: "RxNorm 2555", codes: [{system: RXNORM, code: "2555", match: EXACT_MATCH, provenance: "UMLS 2026AA SAB=RXNORM IN"}]}
+  - {concept_id: MM:COND_EGFR_DETECTED, concept_type: ApplicabilityCondition, label: "EGFR 변이 검출 기록 확인(합성)", synthetic: true, definition_source: "합성 스키마"}
+assertions:
+  # ---- 공식 계층(출처별) ----
+  - {assertion_id: LC-H-HPO-1, subject_id: MM:LUNG_ADENOCARCINOMA, predicate: IS_A, object_id: MM:NSCLC, source_id: SRC:HPO, source_version: "hp/releases/2026-09-01", source_location: "HP:0030078 is_a HP:0030358", conflict_group: "CG-LC-ADENO-PARENT"}
+  - {assertion_id: LC-H-HPO-2, subject_id: MM:LUNG_SQUAMOUS_CELL_CARCINOMA, predicate: IS_A, object_id: MM:NSCLC, source_id: SRC:HPO, source_version: "hp/releases/2026-09-01", source_location: "HP:0030359 is_a HP:0030358", conflict_group: "CG-LC-SCC-PARENT"}
+  - {assertion_id: LC-H-HPO-3, subject_id: MM:NSCLC, predicate: IS_A, object_id: MM:LUNG_NEOPLASM_HPO, source_id: SRC:HPO, source_version: "hp/releases/2026-09-01", source_location: "HP:0030358 is_a HP:0100526"}
+  - {assertion_id: LC-H-HPO-4, subject_id: MM:SCLC, predicate: IS_A, object_id: MM:LUNG_NEOPLASM_HPO, source_id: SRC:HPO, source_version: "hp/releases/2026-09-01", source_location: "HP:0030357 is_a HP:0100526"}
+  - {assertion_id: LC-H-SCT-1, subject_id: MM:NSCLC, predicate: IS_A, object_id: MM:LUNG_MALIGNANT_EPITHELIAL_NEOPLASM, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "254637007 IS_A 448993007"}
+  - {assertion_id: LC-H-SCT-2, subject_id: MM:SCLC, predicate: IS_A, object_id: MM:LUNG_MALIGNANT_EPITHELIAL_NEOPLASM, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "254632001 IS_A 448993007"}
+  - {assertion_id: LC-H-SCT-3, subject_id: MM:LUNG_ADENOCARCINOMA, predicate: IS_A, object_id: MM:LUNG_MALIGNANT_EPITHELIAL_NEOPLASM, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "254626006 IS_A 448993007", conflict_group: "CG-LC-ADENO-PARENT"}
+  - {assertion_id: LC-H-SCT-4, subject_id: MM:LUNG_SQUAMOUS_CELL_CARCINOMA, predicate: IS_A, object_id: MM:LUNG_MALIGNANT_EPITHELIAL_NEOPLASM, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "254634000 IS_A 448993007", conflict_group: "CG-LC-SCC-PARENT"}
+  - {assertion_id: LC-H-SCT-5, subject_id: MM:LUNG_MALIGNANT_EPITHELIAL_NEOPLASM, predicate: IS_A, object_id: MM:LUNG_MALIGNANT_NEOPLASM, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "448993007 IS_A 363358000"}
+  - {assertion_id: LC-H-NCI-1, subject_id: MM:LUNG_ADENOCARCINOMA, predicate: IS_A, object_id: MM:NON_SQUAMOUS_NSCLC, source_id: SRC:NCIT_UMLS, source_version: "NCI 2025_08D", source_location: "C3512 PAR C135017", conflict_group: "CG-LC-ADENO-PARENT"}
+  - {assertion_id: LC-H-NCI-2, subject_id: MM:NON_SQUAMOUS_NSCLC, predicate: IS_A, object_id: MM:NSCLC, source_id: SRC:NCIT_UMLS, source_version: "NCI 2025_08D", source_location: "C135017 PAR C2926"}
+  - {assertion_id: LC-H-NCI-3, subject_id: MM:NSCLC, predicate: IS_A, object_id: MM:LUNG_CARCINOMA, source_id: SRC:NCIT_UMLS, source_version: "NCI 2025_08D", source_location: "C2926 PAR C4878"}
+  - {assertion_id: LC-H-NCI-4, subject_id: MM:LUNG_SQUAMOUS_CELL_CARCINOMA, predicate: IS_A, object_id: MM:LUNG_CARCINOMA, source_id: SRC:NCIT_UMLS, source_version: "NCI 2025_08D", source_location: "C3493 PAR C4878", conflict_group: "CG-LC-SCC-PARENT"}
+  - {assertion_id: LC-H-NCI-5, subject_id: MM:LUNG_CARCINOMA, predicate: IS_A, object_id: MM:LUNG_MALIGNANT_NEOPLASM, source_id: SRC:NCIT_UMLS, source_version: "NCI 2025_08D", source_location: "C4878 PAR C7377"}
+  # ---- 검사·유전자·치료(합성 스키마 검증용 — 의학 지식 아님) ----
+  - {assertion_id: LC-SYN-1, subject_id: MM:EGFR_MUTATION_ANALYSIS, predicate: MEASURES, object_id: MM:EGFR_GENE, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY, limitations: "합성 스키마 검증용 — LOINC 명칭상 대상은 EGFR 이나 관계 자체는 검증 안 됨"}
+  - {assertion_id: LC-SYN-2, subject_id: MM:EGFR_MUTATION_ANALYSIS, predicate: HAS_RESULT, object_id: MM:EGFR_RESULT_DETECTED, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY}
+  - {assertion_id: LC-SYN-3, subject_id: MM:EGFR_MUTATION_ANALYSIS, predicate: HAS_RESULT, object_id: MM:EGFR_RESULT_NOT_DETECTED, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY}
+  - {assertion_id: LC-SYN-4, subject_id: MM:NSCLC, predicate: EVALUATED_BY, object_id: MM:EGFR_MUTATION_ANALYSIS, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY, limitations: "합성 — 검사 권고 아님"}
+  - {assertion_id: LC-SYN-5, subject_id: MM:NSCLC, predicate: HAS_STAGE, object_id: MM:LUNG_CANCER_STAGE_IV, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY}
+  - {assertion_id: LC-SYN-6, subject_id: MM:NSCLC, predicate: TREATED_WITH, object_id: MM:OSIMERTINIB, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY, required_conditions: [MM:COND_EGFR_DETECTED], applicability_conditions: "합성 조건: EGFR 변이 검출 기록(치료 권고 아님)", limitations: "합성 — 치료 관계 검증 안 됨"}
+  - {assertion_id: LC-SYN-7, subject_id: MM:LUNG_CARCINOMA, predicate: EVALUATED_BY, object_id: MM:LUNG_HISTOPATHOLOGY, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY}
+  - {assertion_id: LC-SYN-8, subject_id: MM:LUNG_HISTOPATHOLOGY, predicate: HAS_RESULT, object_id: MM:HISTOLOGY_RESULT_ADENOCARCINOMA, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY}
+  - {assertion_id: LC-SYN-9, subject_id: MM:EGFR_RESULT_DETECTED, predicate: DERIVED_FROM, object_id: MM:EGFR_ACTIVATING_MUTATION, source_id: SRC:SYNTHETIC_SCHEMA, source_location: "-", evidence_type: SYNTHETIC_SCHEMA_TEST, permitted_use: UNVALIDATED, validation_status: SYNTHETIC_TEST_ONLY}

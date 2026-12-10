@@ -10,11 +10,11 @@ from pathlib import Path
 EXP = Path(os.environ.get("HYBRID_EXP_ROOT") or Path(__file__).resolve().parents[2])
 HP_OBO = Path("/home/<user>/medmap/data/hpo/hp.obo")
 DEFINED = {
-    "PE_DIAGNOSIS": {"graph": "DX:Pulmonary embolism", "codes": {"UMLS": "C0034065", "MeSH": "D011655", "MONDO": "MONDO:0005279"},
+    "PE_DIAGNOSIS": {"graph": "DX:Pulmonary embolism", "codes": {"MeSH": "D011655", "MONDO": "MONDO:0005279"},
                      "terms": ["pulmonary embolism", "pulmonary embolisms", "pulmonary emboli", "pulmonary embolus", "pulmonary thromboembolism", "pulmonary thromboemboli", "pulmonary artery embolism", "pulmonary arterial embolism"]},
-    "PERICARDITIS_DIAGNOSIS": {"graph": "DX:Pericarditis", "codes": {"UMLS": "C0031046", "MeSH": "D010493", "MONDO": "MONDO:0005904"}, "terms": ["pericarditis"]},
-    "MYOCARDITIS_DIAGNOSIS": {"graph": "DX:Myocarditis", "codes": {"UMLS": "C0027059", "MeSH": "D009205", "MONDO": "MONDO:0004496"}, "terms": ["myocarditis"]},
-    "TB_DIAGNOSIS": {"graph": "DX:Tuberculosis", "codes": {"UMLS": "C0041296", "MeSH": "D014376", "MONDO": "MONDO:0018076"}, "terms": ["tuberculosis"]},
+    "PERICARDITIS_DIAGNOSIS": {"graph": "DX:Pericarditis", "codes": {"MeSH": "D010493", "MONDO": "MONDO:0005904"}, "terms": ["pericarditis"]},
+    "MYOCARDITIS_DIAGNOSIS": {"graph": "DX:Myocarditis", "codes": {"MeSH": "D009205", "MONDO": "MONDO:0004496"}, "terms": ["myocarditis"]},
+    "TB_DIAGNOSIS": {"graph": "DX:Tuberculosis", "codes": {"MeSH": "D014376", "MONDO": "MONDO:0018076"}, "terms": ["tuberculosis"]},
     "CTPA_STUDY": {"graph": "TEST:Pulmonary_Embolism:0", "codes": {}, "terms": ["ctpa", "ct-pa", "ct pulmonary angiogram", "ct pulmonary angiography", "computed tomography pulmonary angiography", "computed tomographic pulmonary angiography",
                                                                                "cta chest", "chest cta", "ct angiography of the chest", "ct angiogram of the chest", "ct angiography chest", "chest ct angiography", "chest ct angiogram", "ct chest angiography", "ct chest angiogram", "ct angiogram of the pulmonary vasculature",
                                                                                "computed tomography ct angiogram of the pulmonary vasculature", "pe protocol", "pulmonary embolism protocol"]},

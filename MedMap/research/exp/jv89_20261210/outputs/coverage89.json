@@ -1,0 +1,240 @@
+{
+ "friend_app_names": {
+  "total": 105,
+  "mapped": 105,
+  "unmapped": [],
+  "to_engine_code": 6
+ },
+ "ddxplus_evidences": {
+  "total": 223,
+  "symptom": 110,
+  "symptom_mapped": 84,
+  "symptom_attribute_unmapped": [
+   "E_55",
+   "E_53",
+   "E_57",
+   "E_54",
+   "E_59",
+   "E_56",
+   "E_58",
+   "E_133",
+   "E_130",
+   "E_134",
+   "E_132",
+   "E_136",
+   "E_135",
+   "E_131",
+   "E_33",
+   "E_218",
+   "E_216",
+   "E_217",
+   "E_215",
+   "E_152",
+   "E_42",
+   "E_150",
+   "E_221",
+   "E_219",
+   "E_13",
+   "E_174"
+  ],
+  "antecedent": 113,
+  "antecedent_curated": 12,
+  "antecedent_auto": 101
+ },
+ "ddxplus_names_resolvable": {
+  "symptom": 83,
+  "antecedent": 113,
+  "symptom_total_named": 110,
+  "antecedent_total_named": 113
+ },
+ "interpreter_findings": {
+  "total": 64,
+  "linked": 25,
+  "unlinked": [
+   "MM:CHRONIC_COUGH_OR_SPUTUM",
+   "FIND:UNILATERAL_LEG_SWELLING",
+   "FIND:ORTHOPNEA",
+   "FIND:CRACKLES",
+   "FIND:JVD",
+   "FIND:S3",
+   "MM:ISCHAEMIC_SYMPTOMS",
+   "MM:NEW_ISCHAEMIC_ECG_CHANGES",
+   "MM:NEW_PATHOLOGICAL_Q_WAVES",
+   "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS",
+   "MM:CORONARY_THROMBUS_IDENTIFIED",
+   "MM:HAEMODYNAMIC_INSTABILITY",
+   "MM:HX_LOWER_LIMB_FRACTURE",
+   "FIND:DVT_SIGNS",
+   "FIND:PE_MOST_LIKELY",
+   "MM:HX_RECURRENT_LRTI",
+   "MM:LUNG_MASS_OR_NODULE_ON_IMAGING",
+   "MM:OBJECTIVE_CONGESTION",
+   "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED",
+   "MM:HEART_FAILURE_SIGNS",
+   "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED",
+   "MM:HF_SETTING_ACUTE",
+   "MM:HF_SETTING_NONACUTE",
+   "MM:ADVANCED_DECOMPENSATED_HF",
+   "MM:FLASH_PULMONARY_OEDEMA",
+   "MM:RIGHT_SIDED_AHF",
+   "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED",
+   "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED",
+   "MM:SEPTIC_SHOCK_VASOPRESSORS",
+   "MM:RESP_FAILURE_MECH_VENT",
+   "MM:HOSPITAL_ONSET",
+   "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+   "MM:HYPERGLYCEMIC_CRISIS",
+   "MM:ISLET_AUTOANTIBODY_POSITIVE",
+   "MM:A1C_INTERFERENCE_CONDITION",
+   "FIND:TACHYCARDIA",
+   "FIND:HEPATOJUGULAR_REFLUX",
+   "FIND:HYPOXIA",
+   "FIND:CONSOLIDATION"
+  ]
+ },
+ "engine_observations": {
+  "total": 47,
+  "linked": 13,
+  "linked_codes": [
+   "MM:CC_CHEST_PAIN",
+   "MM:CC_COUGH",
+   "MM:CC_DYSPNEA",
+   "MM:CC_HEMOPTYSIS",
+   "MM:CC_SYNCOPE",
+   "MM:COUGH_SPUTUM_INCREASE",
+   "MM:DYSPNEA_WORSENING",
+   "MM:HX_COPD_DIAGNOSED",
+   "MM:HX_RISK_EXPOSURE",
+   "MM:HX_VTE",
+   "MM:IMMUNOCOMPROMISED",
+   "MM:WEIGHT_LOSS",
+   "MM:WORSENING_COUGH"
+  ]
+ },
+ "concepts": {
+  "symptom": 126,
+  "risk_curated": 8,
+  "risk_auto": 101,
+  "with_hpo": 104,
+  "without_hpo": [
+   "SX:DYSPNEA_WORSENING",
+   "SX:CHEST_PAIN_AT_REST",
+   "SX:COUGH_WORSENING",
+   "SX:COUGH_FITS",
+   "SX:POST_TUSSIVE_VOMITING",
+   "SX:SPUTUM",
+   "SX:DIZZINESS",
+   "SX:WEIGHT_GAIN",
+   "SX:CALF_TIGHTNESS",
+   "SX:PURULENT_RHINORRHEA",
+   "SX:SNEEZING",
+   "SX:NOSE_THROAT_ITCH",
+   "SX:GLOBUS",
+   "SX:TOOTHACHE",
+   "SX:HEARTBURN",
+   "SX:HICCUPS",
+   "SX:URINARY_FREQUENCY",
+   "SX:VAGINAL_DISCHARGE",
+   "SX:FLUSHING",
+   "SX:COLD_EXTREMITIES",
+   "SX:FEAR_OF_DYING",
+   "SX:EYE_DISCHARGE"
+  ],
+  "with_engine": 14
+ },
+ "relations": {
+  "total": 921,
+  "by_source_role": {
+   "DDXPlus:MAY_PRESENT": 617,
+   "DDXPlus:RISK_FACTOR": 283,
+   "진료 지침(MedMap 판단 지식):CRITERION_FINDING": 5,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 13,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_RISK": 3
+  },
+  "ddx_conditions": 49,
+  "ddx_mapped_to_mm": {
+   "Pulmonary embolism": [
+    "MM:PE",
+    "SAME"
+   ],
+   "Pneumonia": [
+    "MM:PNEUMONIA",
+    "SAME"
+   ],
+   "Acute COPD exacerbation / infection": [
+    "MM:COPD_EXACERBATION",
+    "SAME"
+   ],
+   "Possible NSTEMI / STEMI": [
+    "MM:MYOCARDIAL_INFARCTION",
+    "SAME"
+   ],
+   "Pulmonary neoplasm": [
+    "MM:LUNG_CANCER",
+    "SAME"
+   ],
+   "Acute pulmonary edema": [
+    "MM:HEART_FAILURE",
+    "NARROWER"
+   ],
+   "Anemia": [
+    "MM:IRON_DEFICIENCY_ANEMIA",
+    "BROADER"
+   ]
+  },
+  "hpo_annotation_rows_used": {
+   "OMIM:211980": 3,
+   "OMIM:125853": 3
+  }
+ },
+ "per_mm_disease": {
+  "MM:COPD": {
+   "진료 지침(MedMap 판단 지식):CRITERION_FINDING": 2,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 1,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_RISK": 1
+  },
+  "MM:COPD_EXACERBATION": {
+   "DDXPlus:MAY_PRESENT": 4,
+   "DDXPlus:RISK_FACTOR": 8,
+   "진료 지침(MedMap 판단 지식):CRITERION_FINDING": 3,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 1
+  },
+  "MM:HEART_FAILURE": {
+   "DDXPlus:MAY_PRESENT": 5,
+   "DDXPlus:RISK_FACTOR": 6,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 1
+  },
+  "MM:IRON_DEFICIENCY_ANEMIA": {
+   "DDXPlus:MAY_PRESENT": 8,
+   "DDXPlus:RISK_FACTOR": 8
+  },
+  "MM:LUNG_CANCER": {
+   "DDXPlus:MAY_PRESENT": 6,
+   "DDXPlus:RISK_FACTOR": 4,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 3,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_RISK": 1
+  },
+  "MM:MYOCARDIAL_INFARCTION": {
+   "DDXPlus:MAY_PRESENT": 5,
+   "DDXPlus:RISK_FACTOR": 10,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 1
+  },
+  "MM:PE": {
+   "DDXPlus:MAY_PRESENT": 5,
+   "DDXPlus:RISK_FACTOR": 6,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 5,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_RISK": 1
+  },
+  "MM:PNEUMONIA": {
+   "DDXPlus:MAY_PRESENT": 13,
+   "DDXPlus:RISK_FACTOR": 12,
+   "진료 지침(MedMap 판단 지식):GUIDELINE_COMPATIBLE": 1
+  }
+ },
+ "mm_diseases_without_external_relation": [
+  "MM:COPD",
+  "MM:IRON_DEFICIENCY",
+  "MM:T2D"
+ ],
+ "problems": []
+}

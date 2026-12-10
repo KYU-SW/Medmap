@@ -1,0 +1,181 @@
+{
+ "protocol": "docs/PREREG_TEST90.md",
+ "unseal": "docs/UNSEAL_TEST_90.md",
+ "test_stays_all": 2897,
+ "test_labeled": 2549,
+ "test_patients": 1974,
+ "n_not": 570,
+ "n_conf": 1979,
+ "budget_K": 886,
+ "step1": {
+  "J1": {
+   "detect": 359,
+   "detect_rate": 0.63,
+   "unnecessary": 527,
+   "ppv": 0.405,
+   "auroc": 0.757,
+   "per_disease": {
+    "MM:PNEUMONIA": [
+     307,
+     392
+    ],
+    "MM:HEART_FAILURE": [
+     1,
+     37
+    ],
+    "MM:MYOCARDIAL_INFARCTION": [
+     18,
+     73
+    ],
+    "MM:COPD_EXACERBATION": [
+     33,
+     58
+    ],
+    "MM:PE": [
+     0,
+     10
+    ]
+   }
+  },
+  "J0b": {
+   "detect": 292,
+   "detect_rate": 0.512,
+   "unnecessary": 594,
+   "ppv": 0.33,
+   "auroc": 0.651,
+   "per_disease": {
+    "MM:PNEUMONIA": [
+     248,
+     392
+    ],
+    "MM:HEART_FAILURE": [
+     7,
+     37
+    ],
+    "MM:MYOCARDIAL_INFARCTION": [
+     11,
+     73
+    ],
+    "MM:COPD_EXACERBATION": [
+     25,
+     58
+    ],
+    "MM:PE": [
+     1,
+     10
+    ]
+   }
+  },
+  "J0s": {
+   "detect": 337,
+   "detect_rate": 0.591,
+   "unnecessary": 549,
+   "ppv": 0.38,
+   "auroc": 0.729,
+   "per_disease": {
+    "MM:PNEUMONIA": [
+     242,
+     392
+    ],
+    "MM:HEART_FAILURE": [
+     12,
+     37
+    ],
+    "MM:MYOCARDIAL_INFARCTION": [
+     29,
+     73
+    ],
+    "MM:COPD_EXACERBATION": [
+     46,
+     58
+    ],
+    "MM:PE": [
+     8,
+     10
+    ]
+   }
+  },
+  "R": {
+   "detect": 314,
+   "detect_rate": 0.551,
+   "unnecessary": 572,
+   "ppv": 0.354,
+   "auroc": 0.631,
+   "per_disease": {
+    "MM:PNEUMONIA": [
+     270,
+     392
+    ],
+    "MM:HEART_FAILURE": [
+     4,
+     37
+    ],
+    "MM:MYOCARDIAL_INFARCTION": [
+     19,
+     73
+    ],
+    "MM:COPD_EXACERBATION": [
+     15,
+     58
+    ],
+    "MM:PE": [
+     6,
+     10
+    ]
+   }
+  },
+  "J1_minus_R_95ci": [
+   0.034,
+   0.122
+  ],
+  "J1_minus_J0s_95ci": [
+   -0.009,
+   0.084
+  ],
+  "J1_minus_J0b_95ci": [
+   0.073,
+   0.161
+  ]
+ },
+ "step2_alt": {
+  "n_need": 215,
+  "J1_alert_J0s_alt": 123,
+  "R_alert_medmap_list": 76,
+  "diff_95ci": [
+   0.137,
+   0.296
+  ]
+ },
+ "step3_voi": {
+  "recommended": {
+   "DDIMER": 2203,
+   "CK": 135,
+   "PO2": 71,
+   "TROPONIN_T_HS": 99,
+   "LACTATE": 20,
+   "NTPROBNP": 11,
+   "PCO2": 8
+  },
+  "validation": {
+   "VOI": {
+    "n": 110,
+    "toward": 76,
+    "brier_gain": 1.313,
+    "toward_rate": 0.691
+   },
+   "RANDOM": {
+    "n": 321,
+    "toward": 75,
+    "brier_gain": -0.424,
+    "toward_rate": 0.234
+   },
+   "COMMON": {
+    "n": 320,
+    "toward": 118,
+    "brier_gain": 0.309,
+    "toward_rate": 0.369
+   }
+  }
+ },
+ "J1_alerts_with_medmap_reason": "798/886"
+}

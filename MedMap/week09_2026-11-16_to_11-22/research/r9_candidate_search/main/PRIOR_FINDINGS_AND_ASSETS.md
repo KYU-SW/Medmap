@@ -6,7 +6,7 @@ R1 Gate0(JNP·MDQ NO-GO) · R2 K1·K7(NO-GO; K7 은 MedMap 구현 결함 stateAs
 
 ## 보유 데이터 (사용자 PhysioNet 자격 인증 보유 — 사용 시 규칙 준수)
 - 공개: MIMIC-IV Demo v2.2(ODbL, `~/medmap-patient-lab-gap-pilot/data/raw/hosp/` 6파일)
-- 자격 인증(로컬, `C:\Users\<user>\Downloads\`): mimic_raw/mimiciv_3.1/hosp(labevents·d_labitems·patients·admissions), mimic-iv-note_2.2 radiology·radiology_detail, mimic-iv-ed-2.2, mimic-iv-ecg 일부·ecg-ext-icd 라벨, mimic-iv-ext-cardiac-disease, MIMIC-IV-Ext-PE(전문가 2인 라벨), ER-REASON v1.1.0(전문의 가능성 변화 점수)
+- 자격 인증(로컬, `<다운로드 폴더>\`): mimic_raw/mimiciv_3.1/hosp(labevents·d_labitems·patients·admissions), mimic-iv-note_2.2 radiology·radiology_detail, mimic-iv-ed-2.2, mimic-iv-ecg 일부·ecg-ext-icd 라벨, mimic-iv-ext-cardiac-disease, MIMIC-IV-Ext-PE(전문가 2인 라벨), ER-REASON v1.1.0(전문의 가능성 변화 점수)
 - 규칙: 자격 인증 데이터는 **로컬 스크립트만**, 세션·외부 LLM·웹에는 스키마·코드·집계만. G: 드라이브 금지. 51회차 결정: 정식 MIMIC-IV 3.1 은 데모 파일럿에 쓰지 않음(새 사용은 사용자 승인 필요).
 - 전문의 섭외 불가(사용자 결정 40회차) → 독립 정답은 기존 공개 전문가 라벨·실제 기록 사건·수학 정답에서만.
 

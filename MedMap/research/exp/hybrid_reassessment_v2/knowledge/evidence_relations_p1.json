@@ -1,0 +1,68 @@
+{
+ "catalog_version": "pe-pilot-1-p1 (2026-11-06, PE-DDIMER-NORMAL 적용 조건만 변경)",
+ "review_note": "세션이 공개 원문에서 문구를 확인한 관계. 의료 전문가 검토 없음. 인용은 짧은 발췌만.",
+ "sources": {
+  "ESC2019": {"name": "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism", "doi": "10.1093/eurheartj/ehz405", "url": "https://academic.oup.com/eurheartj/article/41/4/543/5556136", "year": 2019},
+  "GALLO2021": {"name": "Gallo, Valerio, Barco. The 2019 European guidelines on pulmonary embolism illustrated with the aid of an exemplary case report. Eur Heart J Case Rep 5(2):ytaa542", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7873787", "year": 2021}
+ },
+ "relations": [
+  {"id": "PE-CTPA-POSITIVE", "hypothesis": "DX:Pulmonary embolism", "finding": "CTPA_REPORTS_PE", "relation": "SUPPORTS_HYPOTHESIS",
+   "by_context": [
+    {"when": {"level": ["SEGMENTAL_OR_PROXIMAL"], "pretest": ["INTERMEDIATE", "HIGH"]}, "direction": "SUPPORT"},
+    {"when": {"level": ["SUBSEGMENTAL"]}, "direction": "UNCERTAIN", "note": "아분절 PE 임상 의미 불명(표 6)"},
+    {"when": {"pretest": ["LOW"]}, "direction": "UNCERTAIN", "note": "낮은 임상 확률의 양성 CTPA 는 근거 문구(중간·높음) 적용 범위 밖"}
+   ],
+   "requires_context": ["level", "pretest"], "applicability": "혈역학적으로 안정된 PE 의심 환자의 CTPA 판독", "exceptions": "아분절 단독, 낮은 임상 확률, 종양 등 유사 소견",
+   "evidence": [{"source": "ESC2019", "location": "Figure 5 각주 d", "summary": "분절 이상 수준 PE 를 보이면 CTPA 를 진단적으로 봄", "quote": "CTPA is considered diagnostic of PE if it shows PE at the segmental or more proximal level."},
+                {"source": "GALLO2021", "location": "진단 절", "summary": "중간·높은 임상 확률에서 양성 CTPA 면 PE 진단 수용(I, B)", "quote": "accepting the diagnosis of PE if CTPA is positive in patients with an intermediate or high clinical probability"}],
+   "verification": "SOURCE_TEXT_CHECKED"},
+  {"id": "PE-CTPA-NEGATIVE", "hypothesis": "DX:Pulmonary embolism", "finding": "CTPA_NORMAL", "relation": "WEAKENS_HYPOTHESIS",
+   "by_context": [
+    {"when": {"pretest": ["LOW", "INTERMEDIATE"]}, "direction": "WEAKEN"},
+    {"when": {"pretest": ["HIGH"]}, "direction": "UNCERTAIN", "note": "높은 임상 확률에서 음성 CTPA 는 추가 영상 고려"}
+   ],
+   "requires_context": ["pretest"], "applicability": "PE 의심 환자의 정상 CTPA", "exceptions": "높은 임상 확률, 영상 품질 제한, 부분 음성",
+   "evidence": [{"source": "GALLO2021", "location": "진단 절", "summary": "낮음·중간 임상 확률에서 CTPA 정상이면 PE 진단 기각(I, A)", "quote": "rejecting the diagnosis PE if CTPA is normal in patients with a low or intermediate clinical probability of PE"},
+                {"source": "ESC2019", "location": "§4.5, Figure 5 각주 e", "summary": "높은 사전 확률에서 음성 예측도 낮음, 추가 영상 고려", "quote": "its negative predictive value was only 60% if the pre-test probability was high"}],
+   "verification": "SOURCE_TEXT_CHECKED"},
+  {"id": "PE-DDIMER-NORMAL", "hypothesis": "DX:Pulmonary embolism", "finding": "DDIMER_NORMAL", "relation": "WEAKENS_HYPOTHESIS",
+   "by_context": [
+    {"when": {"clinical_phase": ["CONFIRMED_PE", "UNDER_TREATMENT", "POST_TREATMENT_FOLLOWUP"]}, "direction": "NOT_APPLICABLE", "note": "의심 PE 진단 알고리즘의 적용 범위 밖. 정상 D-dimer 를 기존 PE 반증으로 쓰지 않음"},
+    {"when": {"clinical_phase": ["RECURRENCE_EVALUATION"]}, "direction": "UNCERTAIN", "note": "재발 평가에서의 D-dimer 해석 문구를 지침에서 확인하지 못함"},
+    {"when": {"pretest": ["HIGH"]}, "direction": "NOT_APPLICABLE", "note": "높은 임상 확률에서 D-dimer 음성은 안전한 배제가 아님"},
+    {"when": {"assay": ["POINT_OF_CARE"], "pretest": ["INTERMEDIATE"]}, "direction": "NOT_APPLICABLE", "note": "현장 검사는 낮은 임상 확률에서만"},
+    {"when": {"clinical_phase": ["SUSPECTED_ACUTE_PE_EVALUATION"], "pretest": ["LOW", "INTERMEDIATE"]}, "direction": "WEAKEN", "note": "검사법 민감도·판정 기준은 문장에서 확인되지 않음"}
+   ],
+   "requires_context": ["clinical_phase", "pretest"], "applicability": "PE 의심 평가 단계, 민감한 검사법의 정상 D-dimer", "exceptions": "높은 임상 확률, 현장 검사(낮은 확률만), 기준값은 나이·검사법에 따름, 확진·치료·추적·재발 평가는 범위 밖",
+   "evidence": [{"source": "ESC2019", "location": "§4.4", "summary": "민감한 검사로 낮음·중간 사전 확률에서 PE 배제 가능", "quote": "exclude PE in patients with either low or intermediate pre-test probability"},
+                {"source": "ESC2019", "location": "§7.1 Figure 5 제목", "summary": "진단 알고리즘의 대상은 혈역학 불안정이 없는 PE 의심 환자", "quote": "Diagnostic algorithm for patients with suspected pulmonary embolism without haemodynamic instability"},
+                {"source": "ESC2019", "location": "§4.4", "summary": "현장 검사는 낮은 사전 확률에서만", "quote": "point-of-care D-dimer assays should only be used in patients with a low pre-test probability"},
+                {"source": "GALLO2021", "location": "진단 절", "summary": "높은 임상 확률에서는 D-dimer 권고 안 함", "quote": "D-dimer testing is not recommended in patients with high clinical probability of PE"}],
+   "verification": "SOURCE_TEXT_CHECKED"},
+  {"id": "PE-DDIMER-ELEVATED", "hypothesis": "DX:Pulmonary embolism", "finding": "DDIMER_ELEVATED", "relation": "EVALUATES_HYPOTHESIS",
+   "by_context": [{"when": {}, "direction": "NO_CLEAR_EFFECT", "note": "상승은 확인 근거로 쓰지 않음"}],
+   "requires_context": [], "applicability": "상승 D-dimer", "exceptions": "",
+   "evidence": [{"source": "ESC2019", "location": "§4.4", "summary": "상승 D-dimer 의 양성 예측도 낮고 확인에 유용하지 않음", "quote": "the positive predictive value of elevated D-dimer levels is low and D-dimer testing is not useful for confirmation of PE"}],
+   "verification": "SOURCE_TEXT_CHECKED"},
+  {"id": "PE-PERFUSION-NORMAL", "hypothesis": "DX:Pulmonary embolism", "finding": "PERFUSION_SCAN_NORMAL", "relation": "WEAKENS_HYPOTHESIS",
+   "by_context": [{"when": {}, "direction": "WEAKEN"}],
+   "requires_context": [], "applicability": "정상 관류 폐 스캔", "exceptions": "",
+   "evidence": [{"source": "ESC2019", "location": "§4.6", "summary": "정상 관류 스캔이면 항응고 보류가 안전", "quote": "it is safe to withhold anticoagulant therapy in patients with a normal perfusion scan"}],
+   "verification": "SOURCE_TEXT_CHECKED"},
+  {"id": "PE-PROXIMAL-DVT", "hypothesis": "DX:Pulmonary embolism", "finding": "PROXIMAL_DVT_ON_ULTRASOUND", "relation": "SUPPORTS_HYPOTHESIS",
+   "by_context": [{"when": {"suspected": [true]}, "direction": "SUPPORT", "note": "치료 근거 수준의 문구. PE 직접 확인 아님"}],
+   "requires_context": ["suspected"], "applicability": "PE 가 의심되는 환자에서 초음파 근위부 DVT", "exceptions": "원위부 DVT 는 문구 범위 밖",
+   "evidence": [{"source": "ESC2019", "location": "§4.10", "summary": "PE 의심 환자의 근위부 DVT 는 항응고 치료 근거로 충분", "quote": "finding a proximal DVT in patients suspected of having PE is considered sufficient to warrant anticoagulant treatment"}],
+   "verification": "SOURCE_TEXT_CHECKED"},
+  {"id": "PE-FILLING-DEFECT", "hypothesis": "DX:Pulmonary embolism", "finding": "CTPA_FILLING_DEFECT_ONLY", "relation": "UNCERTAIN_RELATIONSHIP",
+   "by_context": [{"when": {}, "direction": "UNCERTAIN", "note": "판독이 PE 를 명시하지 않은 충만 결손"}],
+   "requires_context": [], "applicability": "CT 충만 결손 기술(판독자 PE 판단 없음)", "exceptions": "",
+   "evidence": [{"source": "ESC2019", "location": "§4.7", "summary": "충만 결손 문구는 고전적 폐혈관조영 기준. CTPA 소견 정의 문구는 확인 못 함", "quote": "either as a filling defect or as amputation of a pulmonary arterial branch"}],
+   "verification": "SOURCE_TEXT_CHECKED_SCOPE_DIFFERENT"},
+  {"id": "PE-HISTORY-VTE", "hypothesis": "DX:Pulmonary embolism", "finding": "HISTORY_PE_OR_VTE", "relation": "ASSOCIATED_WITH",
+   "by_context": [{"when": {}, "direction": "INSUFFICIENT_EVIDENCE", "note": "과거력은 위험 요인·점수 항목. 현재 PE 근거 아님"}],
+   "requires_context": [], "applicability": "과거 PE·DVT", "exceptions": "",
+   "evidence": [{"source": "ESC2019", "location": "§3.2 표 3, §4.2", "summary": "과거 VTE 는 강한 위험 요인, Geneva 항목", "quote": "Previous PE or DVT"}],
+   "verification": "SOURCE_TEXT_CHECKED"}
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "timestamp": "2026-09-21T23:16:32",
+ "git_commit": "a3253feac1135048c0afcc150863a2b5c2a93de0",
+ "disease_count": 10,
+ "source_count_used": 34,
+ "source_count_attempted": 51,
+ "fact_count": 367,
+ "value_level_fact_count": 259,
+ "review_count": 237,
+ "concept_status": {
+  "PARTIAL": 155,
+  "ATTRIBUTE_NOT_MAPPED": 145,
+  "EXACT": 54,
+  "AMBIGUOUS_MULTI_CUI": 13
+ },
+ "file_sha256": {
+  "00_source_registry.csv": "7c451cc0dae2f92d821e1af4f048bea7788d9ea5c93905d83a43c3383a6a9d4d",
+  "01_disease_profile_facts.csv": "146c5cbf47efb94d2493bcf06e7b4016e304492259d58302782a76da4928935d",
+  "02_disease_profile_concepts.csv": "896f2140c927ff140d422e1888c8e97d65ff228c82ade2b3172251518b050fc6",
+  "03_profile_quality_audit.csv": "5abf454656392219f6bec6dce1082bf85036924dea30a8fb1142c259959b58da",
+  "04_external_pair_differences.csv": "de5c46cebd7a295d9b9e2a01bd99ee7d856a301b737b89df6dcbeb2e22a7174e",
+  "05_manual_review_queue.csv": "352cb48262165c3b70147272c7a3028e810afdf50205f0b07d53272d1694b27f",
+  "06_HUMAN_REVIEW_SHEET.csv": "f2217c94bcfb004b61fc607767b68db18b549405e89db45170258632293ee95b",
+  "07_scaleup_estimate.csv": "621e07357e8a02ecb73975e4e809966ae62dd95eebd0b54001fb92577e51c28f",
+  "08_v1_v2_quality_comparison.csv": "cdcbf23ce70c280231a2c9792f02577f39b13123479813e11ddc42affd46ee45"
+ },
+ "script_sha256": {
+  "s15v2_build.py": "15f43eb2c9cfc8646e5f7d336f1da9be53208ea574405d1ae06453d15f6d5b52",
+  "s15v2_concepts.py": "69654e3fe689c21b9b16a65bb845a6871bdb00b30358445a3a5426a98c240c81",
+  "s15v2_efetch.py": "0b680cac450e8cae4b9b4685f27877152907c6353b5440677b1d6fdc7a6ab693",
+  "s15v2_facts_part1.py": "0c029f546389c55fbc91368944fc8319b431ba55086b7b3a567f31a3c269b884",
+  "s15v2_facts_part2.py": "a466d02987b469269c7c8152ffab43cfc818669d5090892c126c63270878e9a2",
+  "s15v2_fetch.py": "459f4df7d4b68bb9443a262cd2c350aaa9e20a523c0bb895f421b810baa56538",
+  "s15v2_final.py": "348c7f82fc247347aab4ca9b9cf18d106434b3906c191fb2c51386eadc2fb923",
+  "s15v2_postbuild.py": "8808606b6040c08d9ead945bd557eaaed1e8625b29a99660f0e874d4370e512a",
+  "s15v2_registry.py": "a6fb01dbb18bc4b423b5cef1c0cb7b51047bad431065d6583e5609ada7050419",
+  "s15v2_schema.py": "11ca09207a0fbe0f69d4d7114b4c979d2ed6983961cb65afaced9d30c1e76a86"
+ },
+ "raw_dir": "data/disease_profiles_v2/raw",
+ "raw_sha256sums": "data/disease_profiles_v2/raw/SHA256SUMS.txt",
+ "blind_status": "BLIND_VALID",
+ "blind_disclosure": "This session did NOT open DDXPlus patient data, release_evidences.json, release_conditions.json, train/validate/test, Step8 evidence map, Step13/14 error analyses, or v1 files 04-08 (DDXPlus comparison). Disclosure: per CLAUDE.md the project memory index (.claude/memory/medmap-progress-2026-09-21.md) was read at session start; it contains one-line summaries of prior steps (e.g., a statement that DDXPlus has no duration question). No evidence names or question texts were seen. v1 files 00/01/02/03/08 were read only for structural metrics (column placement, quote verification, counts). Reviewer may downgrade to BLIND_INVALID if the memory summary is judged disqualifying.",
+ "guardian_verdict": "STEP15_V2_PROFILE_PARTIAL_GO",
+ "note": "Frozen. No edits to 00-08 after this timestamp; DDXPlus comparison belongs to a separate evaluator session."
+}

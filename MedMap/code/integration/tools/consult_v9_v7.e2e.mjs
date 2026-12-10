@@ -1,0 +1,172 @@
+// V9 판: consult_v7.e2e.mjs 와 같고 수신 확인 선택자만 ACKED(V9 상태 단계 추가). 확인 개수 32 유지.
+// V7 추가 브라우저 시험(빈 저장소에서). 기존 consult_visits.e2e.mjs(39)와 별개로 V7 요구를 확인한다.
+// 1회차 초진(의뢰): 배제 뒤 재검토 알림·확인함·판단 유지 / 서버 중계 전송 상태 / 환자 증상 체크 → 의사 자기보고 / 추가 설명·거절·동의(미시행) 구분 /
+//   다른 환자 혼입 없음 / 확인 안 된 말 판단은 환자 기록 제외(마무리 경고)
+// 2회차 결과 확인: 동의만 하고 안 받은 검사 이어 받기 → 시행 기록 → 결과 정상
+// 3회차 경과 재진: 확정 진단 없이 재진, 방문 날짜 지정, 치료 중 새 증상(가래) = 새로 생김
+// 실행: node integration/tools/consult_v7.e2e.mjs http://127.0.0.1:8768 integration/demo_screens_consult_v7
+import { createRequire } from 'node:module'
+import { mkdirSync, writeFileSync } from 'node:fs'
+
+const require = createRequire(import.meta.url)
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright')
+const BASE = process.argv[2] ?? 'http://127.0.0.1:8768'
+const OUT = process.argv[3] ?? 'integration/demo_screens_consult_v7'
+mkdirSync(OUT, { recursive: true })
+const results = []
+const check = (scn, name, ok, detail = '') => { results.push({ scn, name, ok: Boolean(ok), detail: String(detail).slice(0, 300) }); if (!ok) process.exitCode = 1 }
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? `${process.env.HOME}/.cache/ms-playwright/chromium-1252/chrome-linux64/chrome` })
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+const page = await ctx.newPage()
+const errors = []
+page.on('pageerror', (e) => errors.push(e.message))
+page.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) errors.push(m.text()) })
+page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('/favicon.ico')) errors.push(`HTTP ${r.status()} ${r.url()}`) })
+const row = (label) => page.locator('.dx-row', { has: page.locator('h4', { hasText: label }) })
+const testLi = (name) => page.locator('li', { has: page.locator('.cs-test__name', { hasText: name }) })
+const stepOnce = async () => {
+  await page.waitForFunction(() => [...document.querySelectorAll('.cs-run__ctl button')].find((b) => b.textContent === '다음 발화' && !b.disabled), null, { timeout: 20000 })
+  await page.getByRole('button', { name: '다음 발화' }).click()
+  await page.waitForTimeout(1200)
+}
+const openPatient = async () => {
+  await page.getByRole('button', { name: '진료 대기 목록' }).click()
+  await page.locator('tr', { hasText: '김○○' }).getByRole('button', { name: '열기' }).click()
+  await page.getByRole('heading', { name: 'MedMap 방문 기록' }).waitFor()
+  await page.waitForTimeout(800)
+}
+
+// ===== 1회차 =====
+await page.goto(`${BASE}/#/consult`)
+await page.locator('tr', { hasText: '김○○' }).getByRole('button', { name: '열기' }).click()
+await page.getByText('MedMap 에 저장된 방문 기록이 없습니다').waitFor({ timeout: 10000 })
+await page.getByRole('button', { name: '초진(검사 의뢰 후 귀가)' }).click()
+await page.locator('.cs-run__engine', { hasText: '검토 1회' }).waitFor({ timeout: 20000 })
+for (let i = 0; i < 8; i += 1) await stepOnce()
+await row('폐색전증').waitFor({ timeout: 20000 })
+check('1', '말에서 뽑은 판단 = 확인 대기 표시 + 원문', (await row('COPD 급성 악화').locator('.dx-src').innerText()).includes('확인 대기') && (await row('COPD 급성 악화').locator('.dx-src').innerText()).includes('COPD가 좀 나빠진'))
+check('1', '질문 카드: 답 방식(시연 대본) 표시', (await page.locator('.dq-mode').innerText()).includes('시연 대본'))
+await row('폐색전증').getByRole('button', { name: '배제' }).click()
+await page.waitForTimeout(2500)
+check('1', '배제 직후(새 근거 없음) 재검토 알림 없음', (await row('폐색전증').locator('.dx-recon').count()) === 0)
+const vteTop = (await page.locator('.dq-q').innerText()).includes('혈전')
+await (vteTop ? page.locator('.dq-act').getByRole('button', { name: '이 질문 하기' }) : page.locator('.dq-list li', { hasText: '혈전' }).getByRole('button', { name: '이 질문 하기' })).click()
+await row('폐색전증').locator('.dx-recon').waitFor({ timeout: 30000 })
+const recon = await row('폐색전증').locator('.dx-recon').innerText()
+check('1', '배제한 병에 새 근거 → MedMap 재검토 필요(새 근거·단계 변화 표시)', recon.includes('재검토') && recon.includes('정맥혈전색전증'), recon)
+check('1', 'MedMap 은 의사 판단을 바꾸지 않음(배제 유지)', (await row('폐색전증').getAttribute('data-cert')) === 'RULED_OUT')
+check('1', '의사 판단·MedMap 독립 검토·진단 기준 세 칸 분리', (await row('폐색전증').locator('.dx-cell').count()) === 3)
+await page.$eval('.ws-col--mm', (el) => { el.scrollTop = 300 })
+await page.screenshot({ path: `${OUT}/01_reconsider.png` })
+await row('폐색전증').getByRole('button', { name: '확인함' }).click()
+await page.waitForTimeout(600)
+check('1', '확인함 → 같은 근거로 다시 알리지 않음', (await row('폐색전증').locator('.dx-recon').count()) === 0)
+await row('폐색전증').getByRole('button', { name: '의심' }).click()
+await page.waitForTimeout(600)
+// 검사 설명 → 서버 중계
+await testLi('가슴 CT 혈관조영').waitFor({ timeout: 30000 })
+await testLi('가슴 CT 혈관조영').getByRole('button', { name: '환자 앱으로 보내기' }).click()
+await testLi('가슴 CT 혈관조영').locator('.cs-test__deliv[data-state="QUEUED"]').waitFor({ timeout: 10000 })
+check('1', '전송 상태: 서버 전달, 환자 앱 수신 대기(환자 앱 열기 전)', true)
+const pt = await ctx.newPage()
+await pt.setViewportSize({ width: 430, height: 900 })
+await pt.goto(`${BASE}/#/share`)
+await pt.locator('.pm-live #cs-share-title').waitFor({ timeout: 10000 })
+// V9: 환자 화면이 메시지를 받아 화면에 반영한 뒤 수신 확인(ACKED). 가져가기만 한 상태(DELIVERED)는 '전달됨, 수신 확인 대기'.
+await testLi('가슴 CT 혈관조영').locator('.cs-test__deliv[data-state="ACKED"]').waitFor({ timeout: 10000 })
+check('1', '전송 상태: 환자 앱 수신 확인(실제 받아 화면에 반영한 뒤에만)', true)
+// 다른 환자 혼입 없음
+const other = await ctx.newPage()
+await other.goto(`${BASE}/#/share`)
+await other.evaluate(() => { localStorage.setItem('medmap.sharePid', 'SYN-0377'); localStorage.setItem('medmap.shareName', '이○○') })
+await other.reload()
+await other.waitForTimeout(2500)
+check('1', '다른 환자(SYN-0377) 환자 앱에는 검사 설명이 오지 않음', (await other.locator('.pm-live').count()) === 0)
+await other.evaluate(() => { localStorage.setItem('medmap.sharePid', 'SYN-0412'); localStorage.setItem('medmap.shareName', '김○○') })
+await other.close()
+// 환자 증상 체크 → 의사 화면
+const boxes = pt.locator('.cs-share__disease', { hasText: '폐색전증' }).locator('input[type="checkbox"]')
+await boxes.nth(2).check()
+await boxes.nth(1).check()
+await pt.getByRole('button', { name: /체크한 증상 의사에게 보내기/ }).click()
+await pt.locator('.cs-share__symsend [data-state="SENT"]').waitFor({ timeout: 10000 })
+await pt.screenshot({ path: `${OUT}/02_patient_symptom_check.png`, fullPage: true })
+await page.locator('.pr2 li').first().waitFor({ timeout: 10000 })
+const rep = await page.locator('.pr2').innerText()
+check('1', '환자 체크 증상 → 의사 화면 자기보고(진단 아님)', rep.includes('한쪽 다리가 붓거나 아픔') && rep.includes('폐색전증 쪽 증상'), rep)
+check('1', '자기보고는 의사 판단을 바꾸지 않음', (await row('폐색전증').getAttribute('data-cert')) === 'SUSPECT')
+// 결정 구분: 추가 설명 → 거절 → 동의(미시행)
+await pt.getByRole('button', { name: '설명을 더 듣고 싶어요' }).click()
+await testLi('가슴 CT 혈관조영').locator('.tt-st[data-status="MORE"]').waitFor({ timeout: 10000 })
+check('1', '추가 설명 요청 상태 구분', true)
+await pt.getByRole('button', { name: '받지 않겠습니다' }).click()
+await testLi('가슴 CT 혈관조영').locator('.tt-st[data-status="DECLINED"]').waitFor({ timeout: 10000 })
+check('1', '거절 상태 구분', true)
+await pt.getByRole('button', { name: '검사 받겠습니다' }).click()
+await testLi('가슴 CT 혈관조영').locator('.tt-st[data-status="CONSENTED"]').waitFor({ timeout: 10000 })
+check('1', '동의 = 동의·미시행(시행으로 처리하지 않음)', (await page.locator('.tt').first().innerText()).includes('동의, 미시행'))
+await page.$eval('.ws-col--mm', (el) => { el.scrollTop = el.scrollHeight })
+await page.screenshot({ path: `${OUT}/03_tests_consent.png` })
+// 마무리: 확인 안 된 말 판단 경고·환자 기록 제외
+await page.getByRole('button', { name: '진료 마무리' }).first().click()
+await page.getByRole('heading', { name: /진료 마무리/ }).waitFor()
+check('1', '마무리: 확인 안 된 말 판단 경고', (await page.locator('.cl-unverified').innerText()).includes('COPD 급성 악화'))
+const rec1 = await page.locator('.cl-phone').innerText()
+check('1', '환자 기록: 확인 안 된 말 판단 제외·의사 확인 판단(폐색전증 의심) 포함·동의 미시행 표시', !rec1.includes('COPD 급성 악화') && rec1.includes('폐색전증') && rec1.includes('받기로 했고 아직 받지 않았습니다'), rec1.slice(0, 300))
+await page.getByLabel('다음 진료 날짜').fill('2026-12-08')
+await page.getByText('미리보기 내용을 확인했습니다').click()
+await page.getByRole('button', { name: '승인하고 환자 앱으로 보내기' }).click()
+await page.locator('.cl-saved').waitFor()
+check('1', '저장 + 환자 앱 알림 성공 표시', (await page.locator('.cl-saved').innerText()).includes('환자 앱으로 보냈습니다') && !(await page.locator('.cl-saved').innerText()).includes('알림은 실패'))
+await pt.locator('.pm-item').first().waitFor({ timeout: 10000 })
+check('1', '환자 앱: 저장된 기록 도착(서버 알림으로 갱신)', (await pt.locator('.pm-item').count()) === 1)
+
+// ===== 2회차: 검사 안 받은 채 결과 확인 방문 =====
+await openPatient()
+await page.getByLabel('방문 날짜').fill('2026-12-08')
+await page.getByRole('button', { name: '검사 결과 확인 방문' }).click()
+await page.locator('.cs-run__engine', { hasText: '검토 1회' }).waitFor({ timeout: 20000 })
+check('2', '방문 날짜 지정 반영(12/8)', (await page.locator('.pb').innerText()).includes('12/8'))
+check('2', '동의만 하고 안 받은 검사 = 동의·미시행으로 이어 받음', (await page.locator('.tt').first().innerText()).includes('동의, 미시행'))
+await testLi('가슴 CT 혈관조영').getByRole('button', { name: '검사 시행(의뢰) 기록' }).click()
+await page.waitForTimeout(500)
+check('2', '시행 기록 → 결과 대기', (await page.locator('.tt').first().innerText()).includes('시행, 결과 대기') && (await page.locator('.pb-status').innerText()) === '검사 결과 대기')
+await testLi('가슴 CT 혈관조영').getByLabel('가슴 CT 혈관조영(CTPA) 결과').selectOption('NORMAL')
+await testLi('가슴 CT 혈관조영').getByRole('button', { name: '반영' }).click()
+await page.locator('.tt .tone[data-tone="NORMAL"]').waitFor({ timeout: 10000 })
+check('2', '결과 정상 표시(미확인·미시행과 구분)', (await page.locator('.tt').first().innerText()).includes('정상'))
+await page.waitForTimeout(2500)
+await page.screenshot({ path: `${OUT}/04_result_normal.png` })
+await page.getByRole('button', { name: '진료 마무리' }).first().click()
+await page.getByText('미리보기 내용을 확인했습니다').click()
+await page.getByRole('button', { name: '승인하고 환자 앱으로 보내기' }).click()
+await page.locator('.cl-saved').waitFor()
+check('2', '환자 기록: CT 결과 정상 쉬운 말', (await page.locator('.cl-phone').innerText()).includes('혈전이 보이지 않았습니다'))
+
+// ===== 3회차: 확정 없이 재진, 치료 중 새 증상 =====
+await openPatient()
+check('3', '확정 진단이 없어도 재진 시작 가능', await page.getByRole('button', { name: '경과 재진' }).isEnabled())
+await page.getByLabel('방문 날짜').fill('2026-12-20')
+await page.getByRole('button', { name: '경과 재진' }).click()
+await page.locator('.cs-run__engine', { hasText: '검토 1회' }).waitFor({ timeout: 20000 })
+check('3', '재진 3회차·12/20', (await page.locator('.pb').innerText()).includes('재진 3회차') && (await page.locator('.pb').innerText()).includes('12/20'))
+await page.getByRole('button', { name: '자동 진행' }).click()
+await page.locator('.cs-ended').waitFor({ timeout: 60000 })
+await page.waitForTimeout(2500)
+const pc = await page.locator('.pc').innerText()
+check('3', '치료 중 새 증상(가래) = 새로 생김, 지난 방문과 구분', /가래[^\n]*\n?[^\n]*\n?[^\n]*새로 생김/.test(pc) || pc.includes('새로 생김'), pc)
+check('3', '과거 진단 언급은 판단이 아님(대화 창에 과거 진단 표시)', (await page.locator('.ms-chips li', { hasText: '과거 진단' }).count()) >= 1)
+await page.screenshot({ path: `${OUT}/05_revisit_new_symptom.png` })
+
+for (const [w, h] of [[1280, 800], [768, 1024], [375, 812]]) {
+  await page.setViewportSize({ width: w, height: h })
+  await page.waitForTimeout(300)
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  check('화면', `가로 넘침 없음 ${w}px`, over <= 1, `overflow=${over}`)
+}
+check('화면', '브라우저 오류 없음', !errors.length, errors.join(' | '))
+writeFileSync(`${OUT}/results.json`, JSON.stringify({ base: BASE, results }, null, 1))
+for (const r of results) console.log(r.ok ? 'PASS' : 'FAIL', `[${r.scn}]`, r.name, r.ok ? '' : r.detail)
+console.log(`${results.filter((r) => r.ok).length}/${results.length}`)
+await browser.close()

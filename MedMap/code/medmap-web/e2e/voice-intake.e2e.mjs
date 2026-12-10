@@ -4,10 +4,10 @@
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright')
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright')
 const BASE = process.env.MEDMAP_WEB ?? 'http://127.0.0.1:5173'
 const OUT = process.env.OUT_DIR ?? '../logs'
-const WAV = process.env.VOICE_WAV ?? '../stt/samples/medmap_tts_test.wav'
+const WAV = process.env.VOICE_WAV ?? '~/medmap/stt/samples/medmap_tts_test.wav'
 const RECORD_MS = Number(process.env.RECORD_MS ?? 9000)
 
 const browser = await chromium.launch({

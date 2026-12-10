@@ -1,0 +1,11 @@
+name: repo-checks
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 개인·절대 경로 검사(저장소 전체)
+        run: bash scripts/check_no_personal_paths.sh
+      - name: 문서 상대 링크 검사(README·docs·demo)
+        run: python3 scripts/check_doc_links.py

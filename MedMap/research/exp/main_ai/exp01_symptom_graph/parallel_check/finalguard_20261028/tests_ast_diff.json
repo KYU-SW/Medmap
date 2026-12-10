@@ -1,0 +1,23 @@
+{
+ "modules": {
+  "par_world.py": "SAME",
+  "test_audit_fixes.py": "CHANGED",
+  "test_baseline_a_path.py": "SAME",
+  "test_exp01_models.py": "SAME",
+  "test_final_guard.py": "ADDED",
+  "test_parallel.py": "SAME",
+  "test_split_rules.py": "SAME"
+ },
+ "changed_defs": {
+  "test_audit_fixes.py": [
+   "TestGate6LockCompare",
+   "TestReauditGate5Fixes"
+  ]
+ },
+ "added_defs": {
+  "test_audit_fixes.py": []
+ },
+ "removed_defs": {
+  "test_audit_fixes.py": []
+ }
+}

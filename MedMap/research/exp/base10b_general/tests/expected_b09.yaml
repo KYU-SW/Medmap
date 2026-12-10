@@ -1,0 +1,46 @@
+# BASE-09 시험 기대값 — 엔진 실행 전에 지침 원문(질병 지식 묶음 출처)에서 손으로 도출(엔진 출력 복사 아님). 합성 사례(실제 환자 아님).
+# existence: 질환 검토의 존재 상태 접두(예: CRITERIA_MET, CRITERIA_NOT_MET, OBSERVED_CRITERIA_NOT_MET, INSUFFICIENT_DATA, GUIDELINE_REJECTION, CONFLICTING)
+# 그 밖 키: cat_X(사건 id 목록이 그 범주에 포함), diff_has(감별 후보), coex_has, info_has(추가 정보 문자열 일부), subtype(PRESENT 여야 하는 중증도·유형 id),
+#   pack_safety(발화 id), dropped(입력 제외 사유 접두), excl(적용 범위 밖 literal)
+cases:
+  COPD-S:  {hyp: "COPD", expect: {existence: CRITERIA_MET, cat_A: ["O0:obs", "O1:obs"]}, why: "GOLD pdf p.6·11 — 임상 맥락(호흡곤란) + 기관지확장제 후 0.60 < 0.7"}
+  COPD-N:  {hyp: "COPD", expect: {existence: CRITERIA_NOT_MET, cat_C: ["O0:obs"]}, why: "후 FEV1/FVC 0.78 ≥ 0.7 — 기준 관측 미충족(배제 아님)"}
+  COPD-I:  {hyp: "COPD", expect: {existence: INSUFFICIENT_DATA, info_has: ["기관지확장제 후 폐활량"]}, why: "폐활량 없음 — 필수 검사 미확인"}
+  COPD-W:  {hyp: "COPD", expect: {existence: GUIDELINE_REJECTION, cat_D: ["O0:obs"]}, why: "기관지확장제 전 0.80 ≥ 0.7 — GOLD '전 값으로 배제 가능'(의사가 COPD 로 잘못 추정한 사례)"}
+  ECOPD-S: {hyp: "COPD 급성 악화", expect: {existence: CRITERIA_MET, diff_has: [MM:PNEUMONIA, MM:PE, MM:HEART_FAILURE]}, why: "기존 COPD 진단 + 호흡곤란 악화 + 4일 ≤ 14일. 감별 = GOLD p.44 유사·악화 질환(최대 3 표시)"}
+  ECOPD-N: {hyp: "COPD 급성 악화", expect: {existence: CRITERIA_NOT_MET}, why: "악화 기간 21일 > 14일 — 두 경로 모두 관측 미충족"}
+  ECOPD-I: {hyp: "COPD 급성 악화", expect: {existence: INSUFFICIENT_DATA, info_has: ["COPD 보유 확인", "악화 기간"]}, why: "COPD 보유·기간 미확인"}
+  ECOPD-SEV: {hyp: "COPD 급성 악화", expect: {existence: CRITERIA_MET, subtype: [S1]}, why: "Rome 5항목 중 RR 26≥24·HR 100≥95·CRP 15≥10 = 3개 → 중등도 이상(GOLD Fig 4.2, 04A literal)"}
+  PE-S:    {hyp: "폐색전증", expect: {existence: CRITERIA_MET, cat_A: ["O0:obs", "O1:obs"], cat_B: ["O2:obs"]}, why: "ESC I B — 중간 확률 + 분절 결손 → 진단 수용. 호흡곤란 = 비특이 양립"}
+  PE-W:    {hyp: "폐색전증", expect: {existence: GUIDELINE_REJECTION, cat_D: ["O0:obs", "O1:obs"]}, why: "ESC I A — 낮은 확률 + CTPA 정상 → 기각(의사 가설 오류 사례)"}
+  PE-Q:    {hyp: "폐색전증", expect: {existence: OBSERVED_CRITERIA_NOT_MET, info_has: ["D-dimer", "CTPA"]}, why: "확률 낮음만 — C1(중간·높음 확률 필요) 관측 미충족, C2 미확인. D-dimer·CTPA 필요 (실행 전 손 계산 정정: 처음 INSUFFICIENT_DATA)"}
+  PE-SAFE: {hyp: "폐색전증", expect: {existence: INSUFFICIENT_DATA, pack_safety: [SF1]}, why: "ESC III A — 높은 확률에서 D-dimer 음성으로 배제 안 함(R4 는 not_high 필요)"}
+  PE-SUB:  {hyp: "폐색전증", expect: {existence: INSUFFICIENT_DATA, info_has: ["추가 영상"]}, why: "단독 아분절 결손 — 추가 영상 고려(IIb C)"}
+  T2D-S:   {hyp: "제2형 당뇨병", expect: {existence: CRITERIA_MET, cat_A: ["L0:raw", "L1:raw"]}, why: "ADA 표 2.1 — A1C 7.1·FPG 140 서로 다른 검사 2개 이상"}
+  T2D-N:   {hyp: "제2형 당뇨병", expect: {existence: OBSERVED_CRITERIA_NOT_MET}, why: "A1C 5.4·FPG 90 — C1 이상 결과 0(관측 미충족), C2 는 무작위 혈당·증상 없음 → 미확인 (실행 전 손 계산 정정: 처음 CRITERIA_NOT_MET 로 적음)"}
+  T2D-I:   {hyp: "제2형 당뇨병", expect: {existence: INSUFFICIENT_DATA, info_has: ["확인 검사"]}, why: "A1C 7.0 1회 — 확인 검사 필요"}
+  T2D-C2:  {hyp: "제2형 당뇨병", expect: {existence: CRITERIA_MET}, why: "무작위 혈당 250 + 고혈당 전형 증상"}
+  T2D-AB:  {hyp: "제2형 당뇨병", expect: {existence: CRITERIA_MET, cat_C: ["O0:obs"], diff_has: [MM:T1D]}, why: "기준 충족 + 섬 자가항체 양성 → 제2형 주장 약화·제1형 분류 검토"}
+  T2D-INT: {hyp: "제2형 당뇨병", expect: {existence: INSUFFICIENT_DATA}, why: "A1C 7.0 두 시점이지만 A1C 해석 제한 상태 기록 → A1C 결과를 세지 않음(표 2.3)"}
+  T2D-DUP: {hyp: "제2형 당뇨병", expect: {existence: INSUFFICIENT_DATA}, why: "A1C 7.0 같은 채취 시각 2건 — 같은 검사는 다른 시점만 따로 셈"}
+  HF-S:    {hyp: "심부전", expect: {existence: CRITERIA_MET, subtype: [S1]}, why: "증상·징후 + LVEF 35 + BNP 450 > 상한 100 → 기준 충족, HFrEF"}
+  HF-N:    {hyp: "심부전", expect: {existence: CRITERIA_NOT_MET}, why: "LVEF 60·구조 이상 없음·BNP 기준 안·울혈 없음"}
+  HF-I:    {hyp: "심부전", expect: {existence: INSUFFICIENT_DATA, info_has: ["나트륨이뇨펩타이드", "심초음파"]}, why: "증상만"}
+  PNA-S:   {hyp: "폐렴", expect: {existence: CRITERIA_MET}, why: "ATS/IDSA — 증상·징후 + 영상 침윤"}
+  PNA-N:   {hyp: "폐렴", expect: {existence: CRITERIA_NOT_MET}, why: "영상 침윤 없음"}
+  PNA-X:   {hyp: "폐렴", expect: {existence: CRITERIA_MET, excl: ["MM:IMMUNOCOMPROMISED"]}, why: "면역저하 — 지침 범위 밖 표시(판정은 하되 적용 범위 밖)"}
+  ID-S1:   {hyp: "철결핍", expect: {existence: CRITERIA_MET}, why: "페리틴 8 < 하한 15 (및 < 70)"}
+  ID-S2:   {hyp: "철결핍", expect: {existence: CRITERIA_MET}, why: "WHO 1.2 — 염증 + 페리틴 50 < 70"}
+  ID-I:    {hyp: "철결핍", expect: {existence: OBSERVED_CRITERIA_NOT_MET, info_has: ["감염·염증"]}, why: "페리틴 50(하한 15 이상, <70) + 염증 미확인 → C1 관측 미충족, C2 미확인"}
+  ID-N:    {hyp: "철결핍", expect: {existence: CRITERIA_NOT_MET}, why: "페리틴 120 ≥ 70·≥ 하한"}
+  IDA-S:   {hyp: "철결핍성 빈혈", expect: {existence: CRITERIA_MET}, why: "철결핍 충족 + Hb 9.5 < 하한 13.5(운영 정의)"}
+  IDA-N:   {hyp: "철결핍성 빈혈", expect: {existence: CRITERIA_NOT_MET}, why: "Hb 15 — 빈혈 없음"}
+  MI-S:    {hyp: "급성 심근경색", expect: {existence: CRITERIA_MET}, why: "UDMI — cTn 상한 초과 + 상승·하강 판정 + 허혈 증상"}
+  MI-I:    {hyp: "급성 심근경색", expect: {existence: INSUFFICIENT_DATA, info_has: ["연속 cTn"]}, why: "상한 초과 2회지만 유의 변화 판정 없음 → 확인 필요(엔진이 변화 폭을 정하지 않음)"}
+  MI-N:    {hyp: "급성 심근경색", expect: {existence: CRITERIA_NOT_MET, diff_has: [MM:PE]}, why: "cTn 2회 모두 상한 이내 → 기준 관측 미충족, 유사 양상 질환 감별"}
+  LCA-S:   {hyp: "폐암", expect: {existence: CRITERIA_MET, subtype: [S1]}, why: "병리 선암 → NSCLC"}
+  LCA-NEG: {hyp: "폐암", expect: {existence: INSUFFICIENT_DATA, cat_B: ["O0:obs"]}, why: "영상 종괴 + 표본 내 악성 없음 → 배제 아님(확인 필요)"}
+  G-FUT:   {hyp: "폐색전증", expect: {existence: INSUFFICIENT_DATA, dropped: ["AFTER_AS_OF"]}, why: "판단 시점 이후 CTPA 결과는 사용 안 함(미래 정보 누출 방어)"}
+  G-AVAIL: {hyp: "제2형 당뇨병", expect: {existence: INSUFFICIENT_DATA, dropped: ["AVAILABLE_AT_MISSING"]}, why: "가용 시각 없는 FPG 는 채취 시각으로 대체하지 않음 → A1C 1회만 → 확인 필요"}
+  G-UNSUP: {hyp: "기흉", expect: {unsupported: true}, why: "미등록 질환 — 미지원 표시"}
+  G-MULTI: {hyp: ["폐색전증", "폐렴"], expect: {multi: {"폐색전증": GUIDELINE_REJECTION, "폐렴": CRITERIA_MET}}, why: "의사가 PE 의심 — CTPA 정상·낮은 확률(기각) / 폐렴 기준 충족(다른 장기·감염 질환 공존 검토)"}

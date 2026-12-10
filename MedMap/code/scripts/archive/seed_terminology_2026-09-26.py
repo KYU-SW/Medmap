@@ -12,7 +12,7 @@
 """One-time seed of medmap/data/terminology_ko.json (canonical). After this, canonical is hand-edited."""
 import json, pickle, sys
 from pathlib import Path
-R = Path('~/medmap-worktrees/korean-terminology')
+R = Path(__import__("os").path.expanduser('~/medmap-worktrees/korean-terminology'))
 ev = json.loads((R/'data/ddxplus/en/release_evidences.json').read_text())
 ql = json.loads((R/'medmap/data/question_labels_ko.json').read_text())
 ini = {i['evidence_id']: i['label_ko'] for i in json.loads((R/'medmap/data/initial_evidence_ko.json').read_text())['items']}

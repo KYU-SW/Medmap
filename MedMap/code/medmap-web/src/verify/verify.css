@@ -1,0 +1,16 @@
+.jv-app { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; font-family: inherit; color: #1d1d24; line-height: 1.55; }
+.jv-header h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.jv-card { border: 1px solid #dcdce4; border-radius: 10px; padding: 16px 20px; margin: 16px 0; background: #fff; }
+.jv-card h2 { font-size: 1.1rem; margin: 0 0 10px; }
+.jv-hint { color: #5a5a68; font-size: 0.92rem; }
+.jv-error { color: #a1001a; }
+.jv-input { display: block; width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 0.9rem; margin: 10px 0; }
+.jv-axes { display: grid; grid-template-columns: 11rem 1fr; gap: 6px 16px; margin: 0; }
+.jv-axes dt { font-weight: 600; }
+.jv-axes dd { margin: 0; }
+.jv-axes ul { margin: 0; padding-left: 1.1rem; }
+.jv-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+.jv-table td, .jv-table th { overflow-wrap: anywhere; }
+.jv-table col.k { width: 34%; } .jv-table col.a { width: 20%; } .jv-table col.d { width: 12%; }
+.jv-table th, .jv-table td { border-bottom: 1px solid #e6e6ee; text-align: left; padding: 4px 8px; vertical-align: top; }
+.jv-table th { background: #f4f4f8; }

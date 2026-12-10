@@ -1,0 +1,10 @@
+{
+ "schema": "medmap.intake_v2_assembly_rule/1",
+ "recorded_before_evaluation": true,
+ "reason": "원 v2(337문장, sonnet 작성, SHA a63b5666…)가 v1 fixture와 수렴: 완전 일치 24, 유사도>=0.9 45, >=0.8 77, 내부 중복 2. v1 실패 문장도 포함. 사용자 규칙 'v1 문장 복사/변형 금지·기존 실패 문장 재사용 금지' 위반 소지.",
+ "filter": "difflib.SequenceMatcher(None, v2_text, v1_text).ratio() 의 v1 최대값 >= 0.80 이면 제외 + v2 내부 완전 중복(두 번째부터) 제외. 매퍼 출력과 무관한 기계적 규칙.",
+ "result_original": {"kept": 259, "dropped": 78},
+ "topup": "다른 모델(opus) 작성자가 동일 gold 규칙으로 110문장 추가(짧은 정형 문장 회피 지시). 같은 필터를 v1 전체 + 이미 채택된 v2 문장에 대해 적용.",
+ "final_min_items": 300,
+ "gold_review": "조립 후 매퍼 비수정 에이전트가 gold 검수(구조 검사 + 의미 검사) → 수정 이력 기록 → SHA 동결 → 1회 평가"
+}

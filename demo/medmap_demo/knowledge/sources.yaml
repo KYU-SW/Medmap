@@ -1,0 +1,62 @@
+sources:
+  B09-ADA26:
+    doi: 10.2337/dc26-S002
+    license: PMC 공개 열람(출판사 XML 다운로드 불허) — 반출 금지
+    title: '2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026.
+      Diabetes Care 2026;49(Suppl 1):S27-S49'
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/
+  B09-CAP19:
+    doi: 10.1164/rccm.201908-1581ST
+    license: Europe PMC 전문 XML(공개 접근) — 반출 금지(해시만)
+    title: Metlay JP et al. Diagnosis and Treatment of Adults with Community-acquired
+      Pneumonia. An Official Clinical Practice Guideline of the ATS and IDSA. AJRCCM
+      2019;200:e45-e67
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/
+  B09-ESC19:
+    doi: 10.1093/eurheartj/ehz405
+    license: 저작권 자료(대학 기관 저장소 공개본) — 반출 금지
+    title: 2019 ESC Guidelines for the diagnosis and management of acute pulmonary
+      embolism. Eur Heart J 2020;41:543-603
+    url: https://archive-ouverte.unige.ch/unige:137278
+  B09-GOLD26:
+    license: 저작권 자료 — 재배포 금지(04A 사본 복사, 반출 금지)
+    title: GOLD Pocket Guide 2026 v1.1 (20 Nov 2025)
+  B09-HFUD:
+    license: PMC 공개 열람 — 반출 금지
+    title: Chandramouli C et al. Clinical implications of the universal definition
+      for the prevention and treatment of heart failure. Clin Cardiol 2022;45(Suppl
+      1):S2-S12 (Bozkurt B et al. Universal definition and classification of HF, 2021
+      의 정의 인용)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9254673/
+  B09-NCIPDQ:
+    license: 미국 정부 공개 저작물(PDQ)
+    title: PDQ Adult Treatment Editorial Board. Non-Small Cell Lung Cancer Treatment
+      (PDQ) — Health Professional Version. NCI
+    url: https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq
+  B09-POLICY:
+    title: MedMap BASE-09 연구 정책(의학 주장 아님 — 표현 범위·사용 금지 규칙)
+  B09-UDMI4:
+    doi: 10.1093/eurheartj/ehy462
+    license: 저작권 자료(학회 게시 사본) — 반출 금지
+    title: Fourth universal definition of myocardial infarction (2018). Eur Heart
+      J 2019;40:237-269
+    url: https://www.sfmu.org/upload/definition_IDM2019.pdf
+  B09-WHOFER:
+    license: CC BY-NC-SA 3.0 IGO
+    title: 'WHO guideline on use of ferritin concentrations to assess iron status
+      in individuals and populations. Geneva: WHO; 2020 (Executive summary)'
+    url: https://www.ncbi.nlm.nih.gov/books/NBK569877/
+  B10A-KDIGO-CKD24:
+    license: 저작권(무료 공개) — 반출 금지
+    title: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management
+      of CKD. Kidney Int 2024;105(4S)
+  B10B-KDIGO-AKI12:
+    license: 저작권(무료 공개) — 반출 금지
+    title: KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl
+      2012;2:1-138
+  ESC-HF-2021:
+    license: ESC 저작물 — 반출 금지(인용 문장만 지식 묶음에 보존)
+    title: McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment
+      of acute and chronic heart failure. Eur Heart J 2021;42:3599-3726 (EJHF 동시 게재
+      doi:10.1002/ejhf.2333)
+    url: https://www.heartfailurematters.org/wp-content/uploads/2022/05/ESC-Heart-Failure-Guidelines-2021.pdf

@@ -1,0 +1,28 @@
+{
+ "mutants": [
+  {
+   "mutant": "F05_no_ledger_write",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_A_first_run_allowed_with_select_outputs_present (tests.test_final_guard.FinalGuardScenarios.test_A_first_run_allowed_with_select_outputs_present)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 5.3,
+   "note": null
+  },
+  {
+   "mutant": "F07_missing_dir_ok",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 5.3,
+   "note": null
+  }
+ ],
+ "killed": 2,
+ "total": 2,
+ "clean_suite_rc": 0
+}

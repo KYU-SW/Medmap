@@ -1,0 +1,142 @@
+{
+ "dropped": [
+  {
+   "id": "A018",
+   "src": "A",
+   "max_sim_prior": 0.837,
+   "max_sim_kept_v3": 0.354
+  },
+  {
+   "id": "A040",
+   "src": "A",
+   "max_sim_prior": 0.837,
+   "max_sim_kept_v3": 0.393
+  },
+  {
+   "id": "A065",
+   "src": "A",
+   "max_sim_prior": 0.806,
+   "max_sim_kept_v3": 0.491
+  },
+  {
+   "id": "A144",
+   "src": "A",
+   "max_sim_prior": 1.0,
+   "max_sim_kept_v3": 0.529
+  },
+  {
+   "id": "A149",
+   "src": "A",
+   "max_sim_prior": 0.882,
+   "max_sim_kept_v3": 0.444
+  },
+  {
+   "id": "A150",
+   "src": "A",
+   "max_sim_prior": 0.8,
+   "max_sim_kept_v3": 0.48
+  },
+  {
+   "id": "A171",
+   "src": "A",
+   "max_sim_prior": 0.8,
+   "max_sim_kept_v3": 0.51
+  },
+  {
+   "id": "A231",
+   "src": "A",
+   "max_sim_prior": 0.912,
+   "max_sim_kept_v3": 0.528
+  },
+  {
+   "id": "A233",
+   "src": "A",
+   "max_sim_prior": 0.8,
+   "max_sim_kept_v3": 0.545
+  },
+  {
+   "id": "B022",
+   "src": "B",
+   "max_sim_prior": 0.833,
+   "max_sim_kept_v3": 0.605
+  },
+  {
+   "id": "B032",
+   "src": "B",
+   "max_sim_prior": 0.875,
+   "max_sim_kept_v3": 0.526
+  },
+  {
+   "id": "B052",
+   "src": "B",
+   "max_sim_prior": 0.8,
+   "max_sim_kept_v3": 0.711
+  },
+  {
+   "id": "B067",
+   "src": "B",
+   "max_sim_prior": 0.625,
+   "max_sim_kept_v3": 0.8
+  },
+  {
+   "id": "B101",
+   "src": "B",
+   "max_sim_prior": 0.438,
+   "max_sim_kept_v3": 0.825
+  },
+  {
+   "id": "B104",
+   "src": "B",
+   "max_sim_prior": 0.44,
+   "max_sim_kept_v3": 0.851
+  },
+  {
+   "id": "B148",
+   "src": "B",
+   "max_sim_prior": 0.812,
+   "max_sim_kept_v3": 0.552
+  },
+  {
+   "id": "B188",
+   "src": "B",
+   "max_sim_prior": 0.933,
+   "max_sim_kept_v3": 0.595
+  },
+  {
+   "id": "B201",
+   "src": "B",
+   "max_sim_prior": 0.562,
+   "max_sim_kept_v3": 0.821
+  },
+  {
+   "id": "B209",
+   "src": "B",
+   "max_sim_prior": 0.582,
+   "max_sim_kept_v3": 0.882
+  },
+  {
+   "id": "B212",
+   "src": "B",
+   "max_sim_prior": 0.566,
+   "max_sim_kept_v3": 0.882
+  },
+  {
+   "id": "B215",
+   "src": "B",
+   "max_sim_prior": 0.368,
+   "max_sim_kept_v3": 0.84
+  },
+  {
+   "id": "B218",
+   "src": "B",
+   "max_sim_prior": 0.4,
+   "max_sim_kept_v3": 0.8
+  },
+  {
+   "id": "B225",
+   "src": "B",
+   "max_sim_prior": 0.428,
+   "max_sim_kept_v3": 0.802
+  }
+ ]
+}

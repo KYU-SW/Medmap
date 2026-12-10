@@ -1,0 +1,36 @@
+disease: MM:IRON_DEFICIENCY_ANEMIA
+module_id: b09_ida
+version: "0.1.0"
+label_ko: "철결핍성 빈혈"
+labels: ["철결핍성 빈혈", "철결핍 빈혈"]
+priority: P1
+organ_system: 혈액
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "철결핍 기준 충족 + 빈혈(헤모글로빈 검사실 참고범위 미만) — 운영 정의(WHO 헤모글로빈 기준치 원문 미확보)"
+  source: {id: B09-POLICY, location: "운영 정의 — 철결핍(이 엔진) ∧ 빈혈(검사실 참고범위)", quote: ""}
+applicability:
+  - "빈혈 판정은 검사실이 보고한 참고범위로만(성별·임신 기준표 미구현)"
+findings: {}
+observations: {}
+criteria:
+  - {id: C1, label_ko: "철결핍 기준 충족 + 헤모글로빈 참고범위 미만", all_of: ["state:MM:IRON_DEFICIENCY_CRITERIA_MET", hemoglobin_below_lab_ref],
+     source: {id: B09-POLICY, location: "운영 정의", quote: ""}}
+refuting: []
+weakening: []
+compatible: []
+risk_factors: []
+severity: []
+differential:
+  - {candidate: MM:CKD, when: ALWAYS, why_ko: "CKD(특히 G4–G5)는 빈혈을 동반할 수 있음 — 빈혈의 다른 원인·공존 검토(지침 명시)", coexistence: true,
+     source: {id: B10A-KDIGO-CKD24, location: "Chapter 4(G4–G5 합병증)", quote: "complications of CKD including anemia"}}
+coexistence:
+  - {with: MM:CKD, note_ko: "CKD 빈혈과 공존 가능(상호 배타 아님)", source: {id: B09-POLICY, location: "BASE-05 RVK-CKD-C01 재사용", quote: ""}}
+info_items:
+  - {id: I1, item_ko: "헤모글로빈(검사실 참고범위 포함)", purpose: CRITERIA, resolves: [hemoglobin_below_lab_ref], source: {id: B09-POLICY, location: "운영 정의", quote: ""}}
+  - {id: I2, item_ko: "페리틴·염증 상태(철결핍 기준)", purpose: CRITERIA, resolves: ["state:MM:IRON_DEFICIENCY_CRITERIA_MET"], source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores"}}
+safety: []
+safety_scope: {status: NA, reason_ko: "운영 정의 진단 — 안전성 규칙 없음"}
+not_implemented:
+  - "WHO 2024 헤모글로빈 기준치(성별·연령·임신·흡연 보정) — 원문 미확보"

@@ -1,0 +1,336 @@
+{
+ "state_counts": {
+  "SUPPORTED": 185,
+  "NEEDS_CHECK": 177,
+  "INSUFFICIENT": 126,
+  "OPPOSE": 17,
+  "NO_DOCTOR_JUDGMENT": 30
+ },
+ "per_state": {
+  "SUPPORTED": {
+   "n": 185,
+   "cls": {
+    "B": 141,
+    "C": 17,
+    "D": 27
+   },
+   "cls_thr03": {
+    "B": 141,
+    "C": 9,
+    "D": 35
+   },
+   "cls_thr07": {
+    "B": 141,
+    "C": 40,
+    "D": 4
+   },
+   "F_oppose_ge1": 0,
+   "clin_indep_0": 141,
+   "clin_indep_1": 23,
+   "clin_indep_ge2": 21,
+   "zero_without_mention(clin0&crit0&b05 0)": 141,
+   "only_mention": 64,
+   "has_mention": 82,
+   "only_generic": 9,
+   "only_hier": 9,
+   "has_direct": 27,
+   "has_lab_derived_or_lab_numeric": 0,
+   "has_crit": 0,
+   "unexpl_sig_ge1": 173,
+   "unexpl_sig_ge1_no_alt_explaining": 136,
+   "alt_explaining_but_h_ranked_higher": 38,
+   "strong_unasked_ge1": 36,
+   "questions_ge1": 5,
+   "alert_new": 0,
+   "confirm": 0,
+   "doctor_matches_final": 99,
+   "median_iqr": {
+    "n_prof": "70 [18–147]",
+    "n_rel_total": "77 [18–151]",
+    "n_clin_items": "0 [0–0]",
+    "n_clin_indep": "0 [0–0]",
+    "n_exact": "0 [0–0]",
+    "n_hier": "0 [0–0]",
+    "n_datacc": "0 [0–0]",
+    "n_direct": "0 [0–0]",
+    "n_generic": "0 [0–0]",
+    "n_mention": "0 [0–1]",
+    "n_crit": "0 [0–0]",
+    "n_oppose": "0 [0–0]",
+    "n_numeric": "0 [0–0]",
+    "n_unexpl": "4 [3–6]",
+    "n_unexpl_sig": "3 [2–4]",
+    "n_strong_unasked": "0 [0–0]",
+    "n_present_findings": "4 [3–6]",
+    "n_questions": "0 [0–0]"
+   }
+  },
+  "NEEDS_CHECK": {
+   "n": 177,
+   "cls": {
+    "B": 156,
+    "C": 10,
+    "D": 11
+   },
+   "cls_thr03": {
+    "B": 156,
+    "C": 3,
+    "D": 18
+   },
+   "cls_thr07": {
+    "B": 156,
+    "C": 19,
+    "D": 2
+   },
+   "F_oppose_ge1": 0,
+   "clin_indep_0": 156,
+   "clin_indep_1": 8,
+   "clin_indep_ge2": 13,
+   "zero_without_mention(clin0&crit0&b05 0)": 156,
+   "only_mention": 41,
+   "has_mention": 46,
+   "only_generic": 7,
+   "only_hier": 3,
+   "has_direct": 11,
+   "has_lab_derived_or_lab_numeric": 0,
+   "has_crit": 0,
+   "unexpl_sig_ge1": 174,
+   "unexpl_sig_ge1_no_alt_explaining": 0,
+   "alt_explaining_but_h_ranked_higher": 177,
+   "strong_unasked_ge1": 25,
+   "questions_ge1": 7,
+   "alert_new": 63,
+   "confirm": 114,
+   "doctor_matches_final": 81,
+   "median_iqr": {
+    "n_prof": "77 [17–138]",
+    "n_rel_total": "78 [17–138]",
+    "n_clin_items": "0 [0–0]",
+    "n_clin_indep": "0 [0–0]",
+    "n_exact": "0 [0–0]",
+    "n_hier": "0 [0–0]",
+    "n_datacc": "0 [0–0]",
+    "n_direct": "0 [0–0]",
+    "n_generic": "0 [0–0]",
+    "n_mention": "0 [0–1]",
+    "n_crit": "0 [0–0]",
+    "n_oppose": "0 [0–0]",
+    "n_numeric": "0 [0–0]",
+    "n_unexpl": "6 [5–9]",
+    "n_unexpl_sig": "4 [3–5]",
+    "n_strong_unasked": "0 [0–0]",
+    "n_present_findings": "7 [5–9]",
+    "n_questions": "0 [0–0]"
+   }
+  },
+  "INSUFFICIENT": {
+   "n": 126,
+   "cls": {
+    "A": 126
+   },
+   "cls_thr03": {
+    "A": 126
+   },
+   "cls_thr07": {
+    "A": 126
+   },
+   "F_oppose_ge1": 1,
+   "clin_indep_0": 126,
+   "clin_indep_1": 0,
+   "clin_indep_ge2": 0,
+   "zero_without_mention(clin0&crit0&b05 0)": 126,
+   "only_mention": 28,
+   "has_mention": 28,
+   "only_generic": 0,
+   "only_hier": 0,
+   "has_direct": 0,
+   "has_lab_derived_or_lab_numeric": 0,
+   "has_crit": 0,
+   "unexpl_sig_ge1": 120,
+   "unexpl_sig_ge1_no_alt_explaining": 36,
+   "alt_explaining_but_h_ranked_higher": 86,
+   "strong_unasked_ge1": 0,
+   "questions_ge1": 0,
+   "alert_new": 0,
+   "confirm": 0,
+   "doctor_matches_final": 45,
+   "median_iqr": {
+    "n_prof": "0 [0–0]",
+    "n_rel_total": "0 [0–0]",
+    "n_clin_items": "0 [0–0]",
+    "n_clin_indep": "0 [0–0]",
+    "n_exact": "0 [0–0]",
+    "n_hier": "0 [0–0]",
+    "n_datacc": "0 [0–0]",
+    "n_direct": "0 [0–0]",
+    "n_generic": "0 [0–0]",
+    "n_mention": "0 [0–0]",
+    "n_crit": "0 [0–0]",
+    "n_oppose": "0 [0–0]",
+    "n_numeric": "0 [0–0]",
+    "n_unexpl": "6 [3–9]",
+    "n_unexpl_sig": "3.5 [2–6]",
+    "n_strong_unasked": "0 [0–0]",
+    "n_present_findings": "6 [3–9]",
+    "n_questions": "0 [0–0]"
+   }
+  },
+  "OPPOSE": {
+   "n": 17,
+   "cls": {
+    "B": 13,
+    "C": 1,
+    "D": 3
+   },
+   "cls_thr03": {
+    "B": 13,
+    "C": 1,
+    "D": 3
+   },
+   "cls_thr07": {
+    "B": 13,
+    "C": 4
+   },
+   "F_oppose_ge1": 17,
+   "clin_indep_0": 13,
+   "clin_indep_1": 1,
+   "clin_indep_ge2": 3,
+   "zero_without_mention(clin0&crit0&b05 0)": 13,
+   "only_mention": 2,
+   "has_mention": 4,
+   "only_generic": 0,
+   "only_hier": 1,
+   "has_direct": 3,
+   "has_lab_derived_or_lab_numeric": 0,
+   "has_crit": 0,
+   "unexpl_sig_ge1": 16,
+   "unexpl_sig_ge1_no_alt_explaining": 5,
+   "alt_explaining_but_h_ranked_higher": 11,
+   "strong_unasked_ge1": 5,
+   "questions_ge1": 1,
+   "alert_new": 0,
+   "confirm": 17,
+   "doctor_matches_final": 8,
+   "median_iqr": {
+    "n_prof": "103 [32–205]",
+    "n_rel_total": "103 [32–211]",
+    "n_clin_items": "0 [0–0]",
+    "n_clin_indep": "0 [0–0]",
+    "n_exact": "0 [0–0]",
+    "n_hier": "0 [0–0]",
+    "n_datacc": "0 [0–0]",
+    "n_direct": "0 [0–0]",
+    "n_generic": "0 [0–0]",
+    "n_mention": "0 [0–0]",
+    "n_crit": "0 [0–0]",
+    "n_oppose": "1 [1–1]",
+    "n_numeric": "0 [0–0]",
+    "n_unexpl": "6 [3–8]",
+    "n_unexpl_sig": "3 [2–6]",
+    "n_strong_unasked": "0 [0–1]",
+    "n_present_findings": "6 [5–8]",
+    "n_questions": "0 [0–0]"
+   }
+  },
+  "NO_DOCTOR_JUDGMENT": {
+   "n": 30,
+   "cls": {
+    "N/A": 30
+   },
+   "cls_thr03": {
+    "N/A": 30
+   },
+   "cls_thr07": {
+    "N/A": 30
+   },
+   "F_oppose_ge1": 0,
+   "clin_indep_0": 13,
+   "clin_indep_1": 8,
+   "clin_indep_ge2": 9,
+   "zero_without_mention(clin0&crit0&b05 0)": 13,
+   "only_mention": 12,
+   "has_mention": 27,
+   "only_generic": 2,
+   "only_hier": 1,
+   "has_direct": 14,
+   "has_lab_derived_or_lab_numeric": 0,
+   "has_crit": 0,
+   "unexpl_sig_ge1": 28,
+   "unexpl_sig_ge1_no_alt_explaining": 16,
+   "alt_explaining_but_h_ranked_higher": 12,
+   "strong_unasked_ge1": 14,
+   "questions_ge1": 5,
+   "alert_new": 0,
+   "confirm": 0,
+   "doctor_matches_final": 0,
+   "median_iqr": {
+    "n_prof": "141 [23–443]",
+    "n_rel_total": "141 [23–500]",
+    "n_clin_items": "1 [0–2]",
+    "n_clin_indep": "1 [0–2]",
+    "n_exact": "1 [0–1]",
+    "n_hier": "0 [0–0]",
+    "n_datacc": "0 [0–0]",
+    "n_direct": "0 [0–1]",
+    "n_generic": "0 [0–1]",
+    "n_mention": "1 [1–2]",
+    "n_crit": "0 [0–0]",
+    "n_oppose": "0 [0–0]",
+    "n_numeric": "0 [0–1]",
+    "n_unexpl": "5 [3–7]",
+    "n_unexpl_sig": "3 [2–5]",
+    "n_strong_unasked": "0 [0–2]",
+    "n_present_findings": "6.5 [3–8]",
+    "n_questions": "0 [0–0]"
+   }
+  }
+ },
+ "by_state_x_match": {
+  "SUPPORTED": {
+   "match": 99,
+   "nomatch": 86
+  },
+  "NEEDS_CHECK": {
+   "match": 81,
+   "nomatch": 96
+  },
+  "INSUFFICIENT": {
+   "match": 45,
+   "nomatch": 81
+  },
+  "OPPOSE": {
+   "match": 8,
+   "nomatch": 9
+  },
+  "NO_DOCTOR_JUDGMENT": {
+   "match": 0,
+   "nomatch": 30
+  }
+ },
+ "by_cls_x_match": {
+  "A": {
+   "match": 45,
+   "nomatch": 81
+  },
+  "B": {
+   "match": 142,
+   "nomatch": 168
+  },
+  "C": {
+   "match": 18,
+   "nomatch": 10
+  },
+  "D": {
+   "match": 28,
+   "nomatch": 13
+  },
+  "N/A": {
+   "match": 0,
+   "nomatch": 30
+  }
+ },
+ "insufficient_h_kind": {
+  "disease": 112,
+  "finding": 14
+ }
+}

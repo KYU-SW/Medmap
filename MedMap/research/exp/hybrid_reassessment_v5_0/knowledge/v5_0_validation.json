@@ -1,0 +1,86 @@
+{
+ "n_candidates": 37,
+ "by_disease": {
+  "DX:Pulmonary embolism": 8,
+  "ACUTE_MYOCARDIAL_INJURY": 1,
+  "MI": 3,
+  "MI_PRIMARY": 2,
+  "MI_SECONDARY": 1,
+  "MI_PROCEDURE_RELATED": 1,
+  "CHRONIC_MYOCARDIAL_INJURY": 1,
+  "UNSTABLE_ANGINA": 1,
+  "NSTEMI": 2,
+  "STEMI_WORKING": 1,
+  "MINOCA_WORKING": 1,
+  "ACS": 1,
+  "DX:Pericarditis": 14
+ },
+ "by_direction": {
+  "REVIEW_REQUIRED": 9,
+  "SUPPORT": 8,
+  "RISK_STRATIFICATION_ONLY": 3,
+  "INSUFFICIENT_SOURCE": 2,
+  "FOLLOWUP_RELATED": 2,
+  "NON_DISCRIMINATING": 4,
+  "WEAKEN": 3,
+  "CRITERION_COMPONENT": 5,
+  "ASSOCIATION_ONLY": 1
+ },
+ "by_category": {
+  "DIAGNOSTIC_EVALUATION_CONDITION": 4,
+  "DIAGNOSTIC_FINDING_CONDITIONAL": 3,
+  "RISK_STRATIFICATION": 4,
+  "DIAGNOSTIC_CRITERION": 21,
+  "FOLLOWUP": 1,
+  "ASSOCIATION": 1,
+  "SUBTYPE_CLASSIFICATION": 1,
+  "DIAGNOSIS_EPISODE_DEFINITION": 1,
+  "DIFFERENTIAL": 1
+ },
+ "by_source_verified": {
+  "SOURCE_VERIFIED_BODY_EXCERPT": 20,
+  "ABSTRACT_ONLY_NOT_VERIFIED": 2,
+  "SOURCE_VERIFIED_FULL_TEXT": 14,
+  "INTERNAL_NOT_GUIDELINE": 1
+ },
+ "by_priority": {
+  "PRIORITY_2": 17,
+  "PRIORITY_3": 14,
+  "PRIORITY_1": 6
+ },
+ "by_integration": {
+  "NEEDS_CONTEXT_EXTRACTION": 8,
+  "NEEDS_CLINICAL_REVIEW": 5,
+  "NEEDS_SCHEMA_EXTENSION": 9,
+  "UNSUPPORTED_BY_CURRENT_ENGINE": 3,
+  "READY_FOR_STRUCTURAL_INTEGRATION": 6,
+  "NEEDS_CONCEPT_LINKING": 6
+ },
+ "needs_ext_ops": {
+  "PERI5-01": [
+   "AT_LEAST_K"
+  ],
+  "PERI5-02": [
+   "EXACTLY_K"
+  ],
+  "PERI5-03": [
+   "EXACTLY_K"
+  ]
+ },
+ "matrix_rows": 48,
+ "matrix_findings": 16,
+ "matrix_by_direction": {
+  "ASSOCIATION_ONLY": 3,
+  "CRITERION_COMPONENT": 7,
+  "REVIEW_REQUIRED": 4,
+  "UNKNOWN": 21,
+  "NON_DISCRIMINATING": 5,
+  "SUPPORT": 3,
+  "WEAKEN": 2,
+  "NO_CLEAR_EFFECT": 1,
+  "FOLLOWUP_RELATED": 2
+ },
+ "engine_registered": 0,
+ "errors": [],
+ "warnings": []
+}

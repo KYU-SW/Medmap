@@ -25,8 +25,8 @@ from pathlib import Path
 
 csv.field_size_limit(sys.maxsize)
 
-MEDMAP_DATA = Path("/home/<user>/medmap/data")
-DL = Path("/mnt/c/Users/<user>/Downloads")
+MEDMAP_DATA = Path("~/medmap/data")
+DL = Path(os.environ.get("MEDMAP_RAW_DIR") or (Path.home() / "Downloads"))   # 자격 인증 원자료 폴더(환경변수로 지정)
 MIMIC_RAW = DL / "mimic_raw"
 SAMPLE_ROWS = 50
 

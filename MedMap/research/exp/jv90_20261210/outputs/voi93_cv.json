@@ -1,0 +1,36 @@
+{
+ "protocol": "voi93 docstring",
+ "stays_with_missing_candidate": 4320,
+ "recommended_test_counts": {
+  "DDIMER": 3012,
+  "PO2": 363,
+  "TROPONIN_T_HS": 244,
+  "PCO2": 69,
+  "CK": 529,
+  "NTPROBNP": 30,
+  "LACTATE": 73
+ },
+ "validation": {
+  "VOI": {
+   "n": 272,
+   "toward": 165,
+   "brier_gain": 1.527,
+   "toward_rate": 0.607,
+   "brier_gain_mean": 0.00561
+  },
+  "RANDOM": {
+   "n": 472,
+   "toward": 201,
+   "brier_gain": 1.366,
+   "toward_rate": 0.426,
+   "brier_gain_mean": 0.00289
+  },
+  "COMMON": {
+   "n": 467,
+   "toward": 175,
+   "brier_gain": 0.051,
+   "toward_rate": 0.375,
+   "brier_gain_mean": 0.00011
+  }
+ }
+}

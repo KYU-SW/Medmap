@@ -1,0 +1,27 @@
+{
+ "schema": "medmap.intake_mapper_freeze/1",
+ "version": "v1.2",
+ "frozen_at": "2026-09-24T18:52:14+09:00",
+ "negative_policy": {
+  "default": "ABSTAIN",
+  "safe": 23,
+  "unsafe": 18
+ },
+ "fixes": {
+  "negative_allowlist": "negative_policy.json의 negative_allowed=true evidence만 NEGATIVE 반환, 나머지 ABSTAIN",
+  "A_parallel_geona": "'-거나/-든지' 병렬: 뒤 mention이 NEGATIVE일 때만 함께 NEGATIVE, 그 외 버림",
+  "B_idiom": "장난 아니게·끊임없이·쉴 새 없이 등 관용 표현을 부정 단서 검사 전에 제거, 강조 부사로 인정",
+  "C_boundary": "'아픈데/부은데'(연결어미) ≠ '아픈 데'(곳): 데 뒤 조사 요구",
+  "D_mot": "짧은 '못'은 지각 동사(느끼·보·듣)일 때만 부정",
+  "v2_confirmed_types": "조건절 '때도/-해도', 걱정 '~까 봐', 과거 표지 '그땐/까지는', 도치 문장 끝 명사 버림, E_33의 E_53 implies 제거"
+ },
+ "sha256": {
+  "medmap/intake/aliases_ko.json": "5fbfda7c9d314e6354a1efb3239519de25bbe444ab309be9d52b2d13227543a2",
+  "medmap/intake/mapper.py": "3d52ff7dae74a31c72b472ef164cf57ba99b482611c00405c08d866a21799696",
+  "medmap/intake/negative_policy.json": "9d0ecedd03ac3af307996b0b70bd84358779325fb8c02ee666dd0995bda62e05",
+  "medmap/intake/__init__.py": "c253a41798e5d832a81fc7cb92904a9c7b208e2e5f864ae015674509abf1d6d1",
+  "tests/test_intake_mapper.py": "a045c9fe41b8a4d25f8635273d8aa0df5aa061647ec4a38b4222fe0590852163",
+  "scripts/eval_intake_mapper.py": "9dd3da6fee56d2a4caa45b24b98b636a8a6eaa604bd609d0d27cb53e1dc7ef34"
+ },
+ "rule": "blind v3 결과를 보기 전 매퍼 수정 금지. v3는 1회. v3 결과로 재튜닝 금지. FAIL이면 RULE_MAPPER_LIMIT_REACHED로 종료."
+}

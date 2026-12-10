@@ -1,0 +1,95 @@
+{
+ "diseases": {
+  "n": 49,
+  "external_id_mapped": 49,
+  "hpo_usable": 6,
+  "okg_usable": 6,
+  "either": 9,
+  "none": 40,
+  "status": {
+   "EXACT": 32,
+   "AMBIGUOUS": 12,
+   "PARTIAL": 5
+  },
+  "review_needed": 30
+ },
+ "evidence": {
+  "n": 223,
+  "finding_eligible": 83,
+  "risk_context_history": 140,
+  "eligible_with_hpo": 79,
+  "eligible_matched_any_disease": 21,
+  "too_generic": 17,
+  "bucket": {
+   "risk_history_context": 126,
+   "finding": 83,
+   "context_modifier": 14
+  }
+ },
+ "coverage": {
+  "count": 49.0,
+  "mean": 0.076,
+  "std": 0.21,
+  "min": 0.0,
+  "25%": 0.0,
+  "50%": 0.0,
+  "75%": 0.0,
+  "max": 1.0
+ },
+ "coverage_strict_nonself": {
+  "count": 49.0,
+  "mean": 0.052,
+  "std": 0.178,
+  "min": 0.0,
+  "25%": 0.0,
+  "50%": 0.0,
+  "75%": 0.0,
+  "max": 1.0
+ },
+ "diseases_with_nonself_knowledge": 9,
+ "diseases_nonzero_strict_nonself": 5,
+ "too_generic_among_eligible": 11,
+ "coverage_exact": {
+  "count": 49.0,
+  "mean": 0.061,
+  "std": 0.19,
+  "min": 0.0,
+  "25%": 0.0,
+  "50%": 0.0,
+  "75%": 0.0,
+  "max": 1.0
+ },
+ "edges": {
+  "n": 338,
+  "aspect_P": 316,
+  "with_frequency": 262,
+  "negative": 0,
+  "self_phenotype": 8,
+  "sources": {
+   "HPO_phenotype.hpoa": 264,
+   "OptimusKG(OPEN_TARGETS/HPO)": 74
+  },
+  "reference_type": {
+   "Orphanet": 222,
+   "OMIM": 66,
+   "PMID": 34,
+   "OMIM;PMID": 10,
+   "OMIM_familial_or_susceptibility": 6
+  },
+  "okg_edges_by_disease_reftype": {
+   "Atrial fibrillation|PMID": 18,
+   "Atrial fibrillation|OMIM;PMID": 2,
+   "Atrial fibrillation|OMIM": 1,
+   "Bronchospasm / acute asthma exacerbation|OMIM_familial_or_susceptibility": 5,
+   "GERD|OMIM": 5,
+   "Myasthenia gravis|OMIM": 15,
+   "Pancreatic neoplasm|OMIM": 4,
+   "Pancreatic neoplasm|PMID": 1,
+   "SLE|OMIM": 8,
+   "SLE|PMID": 7,
+   "SLE|OMIM;PMID": 7,
+   "SLE|OMIM_familial_or_susceptibility": 1
+  }
+ },
+ "review_queue": 69
+}

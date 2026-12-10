@@ -1,0 +1,152 @@
+# 89회차 통합 증상 어휘(한 코드 체계). 2026-12-10 작성.
+# 목적: 환자 앱 어휘 105(friendSymptoms.json) · DDXPlus 증거 223(release_evidences.json, 한국어 짧은 이름 terminology_ko)
+#       · 발화 해석기 FINDINGS 64(lexicon87) · 상담 화면 대응표(lexicon.js) → 개념 하나(SX:/RF:)로 묶는다.
+# 필드: ko(표시) · en(HPO 이름·동의어 정확 일치용, 빌드 스크립트가 HP 코드 찾음 — 못 찾으면 '미연결'로 집계)
+#       · hpo(직접 지정 시) · ddx(DDXPlus 증거 코드, 그 한국어 이름은 자동으로 별칭에 추가) · aliases(추가 한국어 이름)
+#       · engine(판단 엔진이 읽는 관찰 코드 — 엔진 /cdss/support 관찰 47개 안에 있는 것만. 없으면 null = 엔진 미반영)
+#       · interp(발화 해석기 코드, 엔진 코드와 다를 때) · implies(있음일 때만 함께 '있음'으로 보는 상위 개념. 없음은 전파하지 않음)
+#       · change(변화형 — '평소보다 늘어남'을 뜻함: 환자가 '평소에도 있던 증상'이라고 하면 '늘어남 없음'으로 본다)
+# 원칙: 엔진 코드는 의미가 같은 것만 연결(추정 연결 금지). 진단 기준(criteria)은 바꾸지 않는다.
+# '가슴 답답함'(89회차 2차 정리): 발화 해석기는 '가슴이 답답'을 흉통 패턴에 포함, 상담 화면 대응표는 엔진 미반영이었음 → 불일치.
+#   근거: 2021 AHA/ACC 흉통 지침 — 가슴의 pain·pressure·tightness·discomfort 를 모두 흉통(협심 증상)으로 봄(Top Things to Know, §1.4.2 Defining Chest Pain).
+#   처리: 가슴 답답함 '있음' → 흉통 '있음'으로 함의(implies). 직접 엔진 코드는 두지 않음(환자가 흉통을 따로 '없음'으로 기록하면 그 기록이 우선 — 충돌 방지).
+#   한국어 '답답하다'는 숨 답답함 뜻으로도 쓰여 모호 — 이름이 '가슴 답답함'인 기록만 해당.
+symptoms:
+  - {id: SX:DYSPNEA, ko: 호흡곤란, en: Dyspnea, ddx: [E_66], engine: "MM:CC_DYSPNEA", aliases: [호흡곤란, 숨참, 숨이 참, 숨 참, 숨이 차요, 숨차요, 숨가쁨, 숨 가쁨, 숨이 가쁨, 숨쉬기 힘듦]}
+  - {id: SX:DYSPNEA_WORSENING, ko: 평소보다 숨이 더 참, en: Worsening dyspnea, engine: "MM:DYSPNEA_WORSENING", change: true, implies: [SX:DYSPNEA], aliases: [평소보다 숨이 더 참, 숨참 악화]}
+  - {id: SX:DYSPNEA_ON_EXERTION, ko: 조금만 움직여도 숨이 참, en: Exertional dyspnea, ddx: [E_64], implies: [SX:DYSPNEA]}
+  - {id: SX:PND, ko: 야간 호흡곤란, en: Paroxysmal nocturnal dyspnea, ddx: [E_67], interp: "FIND:PND", implies: [SX:DYSPNEA], aliases: [야간 호흡곤란, 자다가 숨이 차서 깸]}
+  - {id: SX:CHOKING, ko: 숨이 막히는 느낌, en: Choking episodes, ddx: [E_75, E_128], aliases: [질식감]}
+  - {id: SX:CHEST_PAIN, ko: 흉통, en: Chest pain, engine: "MM:CC_CHEST_PAIN", aliases: [흉통, 가슴 통증, 가슴 아픔, 가슴이 아픔]}
+  - {id: SX:CHEST_PAIN_AT_REST, ko: 가만히 있어도 가슴 통증, en: Chest pain at rest, ddx: [E_14], implies: [SX:CHEST_PAIN]}
+  - {id: SX:PLEURITIC_PAIN, ko: 숨 들이쉴 때 심해지는 통증, en: Pleuritic chest pain, ddx: [E_220], implies: [SX:CHEST_PAIN], aliases: [숨 쉴 때 아픔]}   # 흉막성 흉통 = 흉통의 한 형태
+  - {id: SX:CHEST_TIGHTNESS, ko: 가슴 답답함, en: Chest tightness, implies: [SX:CHEST_PAIN], aliases: [가슴 답답함, 가슴이 답답함]}
+  - {id: SX:COUGH, ko: 기침, en: Cough, ddx: [E_201], engine: "MM:CC_COUGH", aliases: [기침]}
+  - {id: SX:COUGH_WORSENING, ko: 기침이 늘어남, en: Worsening cough, engine: "MM:WORSENING_COUGH", change: true, implies: [SX:COUGH], aliases: [기침이 늘어남, 기침 악화]}
+  - {id: SX:COUGH_FITS, ko: 심한 기침 발작, en: Paroxysmal cough, ddx: [E_203, E_202], implies: [SX:COUGH]}
+  - {id: SX:POST_TUSSIVE_VOMITING, ko: 기침한 뒤 토함, en: Post-tussive vomiting, ddx: [E_166], implies: [SX:COUGH, SX:VOMITING]}
+  - {id: SX:SPUTUM, ko: 가래, en: Sputum production, interp: "FIND:SPUTUM", aliases: [가래, 객담]}
+  - {id: SX:SPUTUM_INCREASE, ko: 가래 증가, en: Increased sputum production, ddx: [E_77], engine: "MM:COUGH_SPUTUM_INCREASE", change: true, implies: [SX:SPUTUM], aliases: [가래 증가, 가래가 늘었음]}
+  - {id: SX:HEMOPTYSIS, ko: 객혈, en: Hemoptysis, ddx: [E_45], engine: "MM:CC_HEMOPTYSIS", aliases: [객혈, 피가래, 혈담]}
+  - {id: SX:WHEEZING, ko: 쌕쌕거림, en: Wheezing, ddx: [E_214, E_112], interp: "FIND:WHEEZE", aliases: [쌕쌕거림, 천명]}
+  - {id: SX:STRIDOR, ko: 숨 들이쉴 때 높은 소리, en: Stridor, ddx: [E_194]}
+  - {id: SX:SYNCOPE, ko: 실신, en: Syncope, ddx: [E_159], engine: "MM:CC_SYNCOPE", aliases: [기절, 실신, 의식을 잃음]}
+  - {id: SX:PRESYNCOPE, ko: 쓰러질 것 같은 어지러움, en: Presyncope, ddx: [E_82], engine: "MM:CC_SYNCOPE", aliases: [전실신, 실신할 것 같음]}
+  - {id: SX:DIZZINESS, ko: 어지러움, en: Dizziness, ddx: [E_76], aliases: [어지러움, 어지럼증]}
+  - {id: SX:PALPITATIONS, ko: 두근거림, en: Palpitations, ddx: [E_155], interp: "FIND:PALPITATION", aliases: [두근거림, 가슴 두근거림]}
+  - {id: SX:IRREGULAR_HEARTBEAT, ko: 심장이 불규칙하게 뜀, en: Irregular heartbeat, ddx: [E_164], implies: [SX:PALPITATIONS]}
+  - {id: SX:FEVER, ko: 발열, en: Fever, ddx: [E_91], interp: "FIND:FEVER", aliases: [발열, 열, 고열]}
+  - {id: SX:CHILLS, ko: 오한, en: Chills, ddx: [E_94], interp: "FIND:CHILLS", aliases: [오한]}
+  - {id: SX:DIAPHORESIS, ko: 식은땀·땀이 많이 남, en: Diaphoresis, ddx: [E_50], interp: "FIND:DIAPHORESIS", aliases: [식은땀, 땀 과다]}
+  - {id: SX:FATIGUE, ko: 피로, en: Fatigue, ddx: [E_89, E_88, E_175], interp: "FIND:FATIGUE", aliases: [피로, 피곤함]}
+  - {id: SX:WEIGHT_LOSS, ko: 체중 감소, en: Weight loss, ddx: [E_162], engine: "MM:WEIGHT_LOSS", aliases: [체중 감소, 살이 빠짐]}
+  - {id: SX:WEIGHT_GAIN, ko: 체중 증가, en: Weight gain, ddx: [E_96], aliases: [체중 증가]}
+  - {id: SX:ANOREXIA, ko: 식욕부진, en: Anorexia, ddx: [E_32, E_161], aliases: [식욕부진, 입맛 없음]}
+  - {id: SX:EDEMA, ko: 부종, en: Edema, ddx: [E_151], aliases: [부종, 몸이 부음]}
+  - {id: SX:LEG_SWELLING, ko: 다리 부종, en: Edema of the lower limbs, interp: "FIND:LEG_SWELLING", implies: [SX:EDEMA], aliases: [다리 부종, 다리가 부음, 발목 부종]}
+  - {id: SX:CALF_TIGHTNESS, ko: 종아리 당김, en: Calf pain, aliases: [종아리 당김, 종아리 통증]}
+  - {id: SX:PALLOR, ko: 창백함, en: Pallor, ddx: [E_154], aliases: [창백함]}
+  - {id: SX:CYANOSIS, ko: 청색증, en: Cyanosis, aliases: [청색증]}
+  - {id: SX:HEADACHE, ko: 두통, en: Headache, aliases: [두통]}
+  - {id: SX:SORE_THROAT, ko: 인후통, en: Sore throat, ddx: [E_97], aliases: [인후통, 목 아픔]}
+  - {id: SX:RHINORRHEA, ko: 콧물, en: Rhinorrhea, ddx: [E_181], aliases: [콧물]}
+  - {id: SX:PURULENT_RHINORRHEA, ko: 누런·초록 콧물, en: Purulent rhinorrhea, ddx: [E_182], implies: [SX:RHINORRHEA]}
+  - {id: SX:NASAL_CONGESTION, ko: 코막힘, en: Nasal obstruction, ddx: [E_181], aliases: [코막힘]}
+  - {id: SX:SNEEZING, ko: 재채기, en: Sneezing, aliases: [재채기]}
+  - {id: SX:ANOSMIA, ko: 후각 상실, en: Anosmia, ddx: [E_103], aliases: [후각 상실]}
+  - {id: SX:NOSE_THROAT_ITCH, ko: 코·목 가려움, en: Itchy throat, ddx: [E_169], aliases: [코·목 가려움]}
+  - {id: SX:HOARSENESS, ko: 쉰 목소리, en: Hoarse voice, ddx: [E_212], aliases: [쉰 목소리]}
+  - {id: SX:DYSPHAGIA, ko: 삼킴 곤란, en: Dysphagia, ddx: [E_65], aliases: [삼킴 곤란]}
+  - {id: SX:GLOBUS, ko: 목 이물감, en: Globus sensation, aliases: [목 이물감]}
+  - {id: SX:SIALORRHEA, ko: 침 과다, en: Sialorrhea, ddx: [E_190], aliases: [침 과다]}
+  - {id: SX:XEROSTOMIA, ko: 입마름, en: Xerostomia, aliases: [입마름]}
+  - {id: SX:ORAL_PAIN, ko: 입안 통증, en: Oral ulcer, ddx: [E_206], aliases: [입안 통증]}
+  - {id: SX:TRISMUS, ko: 입 벌리기 어려움, en: Trismus, ddx: [E_205], aliases: [입 벌리기 어려움]}
+  - {id: SX:JAW_PAIN, ko: 턱 통증·힘 빠짐, en: Jaw pain, ddx: [E_38]}
+  - {id: SX:TOOTHACHE, ko: 치통, en: Toothache, aliases: [치통]}
+  - {id: SX:GUM_BLEEDING, ko: 잇몸 출혈, en: Gingival bleeding, aliases: [잇몸 출혈]}
+  - {id: SX:HALITOSIS, ko: 입냄새, en: Halitosis, aliases: [입냄새]}
+  - {id: SX:DYSGEUSIA, ko: 미각 이상, en: Dysgeusia, aliases: [미각 이상]}
+  - {id: SX:ABDOMINAL_PAIN, ko: 복통, en: Abdominal pain, aliases: [복통, 배 아픔]}
+  - {id: SX:ABDOMINAL_DISTENSION, ko: 복부 팽만, en: Abdominal distention, ddx: [E_30], aliases: [복부 팽만]}
+  - {id: SX:NAUSEA, ko: 메스꺼움, en: Nausea, ddx: [E_148], aliases: [메스꺼움, 구역질]}
+  - {id: SX:VOMITING, ko: 구토, en: Vomiting, ddx: [E_211], aliases: [구토]}
+  - {id: SX:HEMATEMESIS, ko: 토혈, en: Hematemesis, ddx: [E_210], aliases: [토혈]}
+  - {id: SX:DIARRHEA, ko: 설사, en: Diarrhea, ddx: [E_51], aliases: [설사]}
+  - {id: SX:CONSTIPATION, ko: 변비, en: Constipation, aliases: [변비]}
+  - {id: SX:HEMATOCHEZIA, ko: 혈변, en: Hematochezia, ddx: [E_179], aliases: [혈변]}
+  - {id: SX:MELENA, ko: 검은 변, en: Melena, ddx: [E_140]}
+  - {id: SX:PALE_STOOL_DARK_URINE, ko: 흰 변·진한 소변, en: Acholic stools, ddx: [E_188], aliases: [흰 변·진한 소변]}
+  - {id: SX:DYSPEPSIA, ko: 소화불량, en: Dyspepsia, aliases: [소화불량]}
+  - {id: SX:HEARTBURN, ko: 속쓰림, en: Pyrosis, ddx: [E_173], aliases: [속쓰림]}
+  - {id: SX:ANAL_PAIN, ko: 항문 통증, en: Anal pain, aliases: [항문 통증]}
+  - {id: SX:JAUNDICE, ko: 황달, en: Jaundice, aliases: [황달]}
+  - {id: SX:HICCUPS, ko: 딸꾹질, en: Hiccups, aliases: [딸꾹질]}
+  - {id: SX:HEMATURIA, ko: 혈뇨, en: Hematuria, aliases: [혈뇨]}
+  - {id: SX:DYSURIA, ko: 배뇨통, en: Dysuria, aliases: [배뇨통]}
+  - {id: SX:URINARY_FREQUENCY, ko: 빈뇨, en: Urinary frequency, aliases: [빈뇨]}
+  - {id: SX:URINARY_HESITANCY, ko: 배뇨 곤란, en: Urinary hesitancy, aliases: [배뇨 곤란]}
+  - {id: SX:NOCTURIA, ko: 야뇨, en: Nocturia, aliases: [야뇨]}
+  - {id: SX:VAGINAL_DISCHARGE, ko: 질 분비물, en: Vaginal discharge, ddx: [E_163], aliases: [질 분비물]}
+  - {id: SX:VAGINAL_BLEEDING, ko: 질 출혈, en: Abnormal vaginal bleeding, aliases: [질 출혈]}
+  - {id: SX:DYSMENORRHEA, ko: 생리통, en: Dysmenorrhea, aliases: [생리통]}
+  - {id: SX:MENSTRUAL_IRREGULARITY, ko: 월경 이상, en: Irregular menstruation, aliases: [월경 이상]}
+  - {id: SX:MENORRHAGIA, ko: 월경량이 많거나 기간이 김, en: Menorrhagia, ddx: [E_145]}
+  - {id: SX:RASH, ko: 발진, en: Skin rash, ddx: [E_129], aliases: [발진]}
+  - {id: SX:PRURITUS, ko: 가려움, en: Pruritus, aliases: [가려움]}
+  - {id: SX:BRUISING, ko: 멍·이상 출혈, en: Bruising susceptibility, ddx: [E_178], aliases: [멍]}
+  - {id: SX:FLUSHING, ko: 안면 홍조, en: Facial flushing, ddx: [E_92], aliases: [안면 홍조]}
+  - {id: SX:ALOPECIA, ko: 탈모, en: Alopecia, aliases: [탈모]}
+  - {id: SX:LYMPHADENOPATHY, ko: 림프절 부음, en: Lymphadenopathy, ddx: [E_9], aliases: [림프절 부음]}
+  - {id: SX:MYALGIA, ko: 근육통, en: Myalgia, ddx: [E_144], aliases: [근육통]}
+  - {id: SX:MUSCLE_SPASM, ko: 근육 경련, en: Muscle spasm, ddx: [E_193], aliases: [근육 경련]}
+  - {id: SX:ARTHRALGIA, ko: 관절 통증, en: Arthralgia, aliases: [관절 통증]}
+  - {id: SX:BACK_PAIN, ko: 요통, en: Low back pain, aliases: [요통, 허리 통증]}
+  - {id: SX:NECK_PAIN, ko: 목 결림, en: Neck pain, aliases: [목 결림]}
+  - {id: SX:NUCHAL_RIGIDITY, ko: 목 경직, en: Nuchal rigidity, aliases: [목 경직]}
+  - {id: SX:TORTICOLLIS, ko: 목 근육 경련으로 고개를 못 돌림, en: Torticollis, ddx: [E_192]}
+  - {id: SX:COLD_EXTREMITIES, ko: 손발 차가움, en: Cold extremities, aliases: [손발 차가움]}
+  - {id: SX:PARESTHESIA, ko: 저림, en: Paresthesia, ddx: [E_177, E_157, E_93], aliases: [저림]}
+  - {id: SX:PARALYSIS, ko: 마비, en: Paralysis, ddx: [E_176], aliases: [마비]}
+  - {id: SX:LIMB_WEAKNESS, ko: 팔다리 힘 빠짐, en: Limb muscle weakness, ddx: [E_84], aliases: [팔다리 힘 빠짐]}
+  - {id: SX:FATIGABLE_WEAKNESS, ko: 피로·스트레스로 심해지는 근력 저하, en: Fatigable weakness, ddx: [E_90]}
+  - {id: SX:FACIAL_WEAKNESS, ko: 얼굴 근육 약화, en: Facial palsy, ddx: [E_83, E_156], aliases: [얼굴 근육 약화]}
+  - {id: SX:PTOSIS, ko: 눈꺼풀 처짐, en: Ptosis, ddx: [E_172], aliases: [눈꺼풀 처짐]}
+  - {id: SX:OPHTHALMOPLEGIA, ko: 안구 운동 이상, en: Ophthalmoplegia, ddx: [E_180], aliases: [안구 운동 이상]}
+  - {id: SX:DIPLOPIA, ko: 물체가 둘로 보임, en: Diplopia, ddx: [E_52]}
+  - {id: SX:TONGUE_PROTRUSION, ko: 혀를 입 안에 두기 어려움, en: Tongue protrusion, ddx: [E_168]}
+  - {id: SX:DYSARTHRIA, ko: 말 어눌함, en: Dysarthria, ddx: [E_63], aliases: [말 어눌함]}
+  - {id: SX:SEIZURE, ko: 경련, en: Seizure, ddx: [E_43], aliases: [경련]}
+  - {id: SX:TREMOR, ko: 떨림, en: Tremor, aliases: [떨림]}
+  - {id: SX:CONFUSION, ko: 혼란, en: Confusion, ddx: [E_39], aliases: [혼란]}
+  - {id: SX:MEMORY_IMPAIRMENT, ko: 기억력 저하, en: Memory impairment, aliases: [기억력 저하]}
+  - {id: SX:INSOMNIA, ko: 불면, en: Insomnia, aliases: [불면]}
+  - {id: SX:SNORING, ko: 코골이, en: Snoring, aliases: [코골이]}
+  - {id: SX:SLEEP_APNEA, ko: 수면 무호흡, en: Sleep apnea, ddx: [E_23], aliases: [수면 무호흡]}
+  - {id: SX:DEPRESSED_MOOD, ko: 우울감, en: Depressivity, aliases: [우울감]}
+  - {id: SX:ANXIETY, ko: 불안감, en: Anxiety, ddx: [E_16], aliases: [불안감]}
+  - {id: SX:MOOD_CHANGES, ko: 기분 변화, en: Emotional lability, ddx: [E_114], aliases: [기분 변화]}
+  - {id: SX:DEPERSONALIZATION, ko: 이인감, en: Depersonalization, ddx: [E_171], aliases: [이인감]}
+  - {id: SX:FEAR_OF_DYING, ko: 죽을 것 같은 공포, en: Fear of dying, ddx: [E_111], aliases: [죽을 것 같은 공포]}
+  - {id: SX:EYE_PAIN, ko: 눈 통증, en: Eye pain, aliases: [눈 통증]}
+  - {id: SX:RED_EYE, ko: 눈 충혈, en: Red eye, ddx: [E_74], aliases: [눈 충혈]}
+  - {id: SX:EYE_DISCHARGE, ko: 눈 분비물, en: Ocular discharge, aliases: [눈 분비물]}
+  - {id: SX:EYE_ITCH, ko: 눈 가려움, en: Ocular pruritus, ddx: [E_170], aliases: [눈 가려움]}
+  - {id: SX:EPIPHORA, ko: 눈물이 많이 남, en: Epiphora, ddx: [E_127]}
+  - {id: SX:VISION_ABNORMAL, ko: 시야 이상, en: Abnormality of vision, aliases: [시야 이상]}
+  - {id: SX:OTALGIA, ko: 귀 통증, en: Otalgia, aliases: [귀 통증]}
+  - {id: SX:TINNITUS, ko: 이명, en: Tinnitus, aliases: [이명]}
+  - {id: SX:HEARING_LOSS, ko: 청력 저하, en: Hearing impairment, aliases: [청력 저하]}
+  - {id: SX:EPISTAXIS, ko: 코피, en: Epistaxis, aliases: [코피]}
+
+# 위험 요인·과거력(DDXPlus antecedent). engine 은 엔진 관찰 코드와 의미가 같은 것만.
+# 나머지 DDXPlus 선행요인은 빌드 시 RF:DDX_E_nn(한국어 이름 그대로)으로 자동 등록 — 관계 그래프에는 쓰되 엔진에는 안 들어감.
+risk_factors:
+  - {id: RF:SMOKING, ko: 흡연, en: Smoking, ddx: [E_79, E_191], engine: "MM:HX_RISK_EXPOSURE", aliases: [흡연, 담배]}
+  - {id: RF:COPD, ko: COPD 진단 과거력, ddx: [E_123, E_31], engine: "MM:HX_COPD_DIAGNOSED", aliases: [COPD, 만성 폐쇄성 폐질환]}
+  - {id: RF:VTE_HISTORY, ko: 이전 정맥혈전색전증(다리 혈전), ddx: [E_109], engine: "MM:HX_VTE", aliases: [심부정맥 혈전증, 다리 혈전]}
+  - {id: RF:IMMUNOCOMPROMISED, ko: 면역 저하, ddx: [E_227], engine: "MM:IMMUNOCOMPROMISED", aliases: [면역 저하]}
+  - {id: RF:RECENT_SURGERY, ko: 1개월 내 수술, ddx: [E_196], interp: "FIND:RECENT_SURGERY_OR_IMMOBILISATION"}
+  - {id: RF:IMMOBILISATION, ko: 3일 넘게 거동 못함(4주 내), ddx: [E_110], interp: "FIND:RECENT_SURGERY_OR_IMMOBILISATION"}
+  - {id: RF:ACTIVE_CANCER, ko: 현재 앓고 있는 암, ddx: [E_34, E_37], interp: "FIND:ACTIVE_MALIGNANCY"}
+  - {id: RF:OBESITY, ko: 과체중·비만, ddx: [E_70], interp: "MM:OBESITY"}

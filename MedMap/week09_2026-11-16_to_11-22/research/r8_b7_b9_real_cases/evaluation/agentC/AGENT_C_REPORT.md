@@ -70,13 +70,13 @@ MAJOR(일부): R4 "실제 사례"가 구성 사례, R5 실제 선호 희소·마
 
 ## 8. 산출물
 
-- /home/<user>/medmap-original-b7-b9-clinical-validation/evaluation/agentC/GOLD_LEVEL_AUDIT.md
-- /home/<user>/medmap-original-b7-b9-clinical-validation/evaluation/agentC/gold_sources.csv
-- /home/<user>/medmap-original-b7-b9-clinical-validation/evaluation/agentC/METRIC_DESIGN.md
-- /home/<user>/medmap-original-b7-b9-clinical-validation/evaluation/agentC/AGENT_C_REPORT.md
-- /home/<user>/medmap-original-b7-b9-clinical-validation/red-team/PREEMPTION_CHECK.md
-- /home/<user>/medmap-original-b7-b9-clinical-validation/red-team/RED_TEAM_OBJECTIONS.md
-- /home/<user>/medmap-original-b7-b9-clinical-validation/red-team/SELECTION_BIAS_CHECKLIST.md
-- /home/<user>/medmap-original-b7-b9-clinical-validation/red-team/sources.csv
+- ~/medmap-original-b7-b9-clinical-validation/evaluation/agentC/GOLD_LEVEL_AUDIT.md
+- ~/medmap-original-b7-b9-clinical-validation/evaluation/agentC/gold_sources.csv
+- ~/medmap-original-b7-b9-clinical-validation/evaluation/agentC/METRIC_DESIGN.md
+- ~/medmap-original-b7-b9-clinical-validation/evaluation/agentC/AGENT_C_REPORT.md
+- ~/medmap-original-b7-b9-clinical-validation/red-team/PREEMPTION_CHECK.md
+- ~/medmap-original-b7-b9-clinical-validation/red-team/RED_TEAM_OBJECTIONS.md
+- ~/medmap-original-b7-b9-clinical-validation/red-team/SELECTION_BIAS_CHECKLIST.md
+- ~/medmap-original-b7-b9-clinical-validation/red-team/sources.csv
 
-원자료 임시 사본(MGCDS docx, 논문 텍스트)은 세션 scratchpad에만 있음: /tmp/claude-1000/-home-<user>/159b4551-4368-4d10-8c70-78d3445e5a4d/scratchpad/mgcds_dl
+원자료 임시 사본(MGCDS docx, 논문 텍스트)은 세션 scratchpad에만 있음: <세션 임시 폴더>/mgcds_dl

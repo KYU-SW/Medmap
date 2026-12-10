@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "development_rows": 393,
+    "encounters": 193,
+    "patients": 192,
+    "rows": 745,
+    "validation_rows": 352
+  },
+  "file_sha256": {
+    "inputs": "2682a937a5c45caa67cf15f0ec1534c717990113186ea45fa53e7c5241ef80ca",
+    "labels": "a6cf8e82bcb3509ae39d048d893ac2a4f043039cd5b356122d3016541b8676d1",
+    "source_preparation": "036fc67a39d23d63eeb871f1aa3021f7f64c9420e64346773dd231e1b6fcfc42"
+  },
+  "summary_scope": "DATASET_PROVIDED_VIGNETTE_REAL_TIME_UNVERIFIED"
+}

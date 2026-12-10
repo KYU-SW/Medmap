@@ -1,0 +1,408 @@
+{
+  "identity": {
+    "inputs_sha256": {
+      "~/medmap-worktrees/main-ai/exp/base16_eval/outputs/b16/pred_DEV_P1.jsonl": "8e7c3e698cdab4a1be66ca5f51e47196b3fff6ca1845250a0ec3773df97353d5",
+      "~/medmap-worktrees/main-ai/exp/base16_eval/outputs/b16/set_DEV.csv": "437d797a04463e486f7babee4045c0bf20fa62551374f5487ebd813a5b272134",
+      "~/medmap_b11_external/data/release_evidences.json": "281c78b044ae60514e28ecc9052d08a8225dd3e2db3f00f8788b99c47b05e0c0",
+      "~/medmap/exp/step16b_next_information_validation/ig_table_step16b_train.npz": "34069a83148cdeea70add1f3f770ee1e6dfb69cd189e8f8d9761e27725873f08"
+    },
+    "model": {
+      "metadata_sha256": {
+        "config.json": "c10b35d48319d02617f103eaf08200239fc378fe973490e4a2b69c570e6a1396",
+        "generation_config.json": "a52b5c482438cc48a8bd0ded9b282f6bb5990be8071e944e9cd57e60921b8550",
+        "model.safetensors.index.json": "37203a09a859da62f362c3589ccf1e744fd45543e4ca0dbbd7fb0c5757b7f9c1",
+        "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "tokenizer_config.json": "da7cad3f3ef185265d045bf384ae33ae598999a49328de1001f1e70ff5e4d92b",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "shards_stat_only": {
+        "model-00001-of-00004.safetensors": {
+          "size": 4928978296,
+          "mtime_ns": 1796370210744526643
+        },
+        "model-00002-of-00004.safetensors": {
+          "size": 4910738160,
+          "mtime_ns": 1796370076433994537
+        },
+        "model-00003-of-00004.safetensors": {
+          "size": 4892409608,
+          "mtime_ns": 1796370125363275161
+        },
+        "model-00004-of-00004.safetensors": {
+          "size": 499145816,
+          "mtime_ns": 1796370074399746499
+        }
+      },
+      "note": "Shard bytes are not hashed; size and mtime do not prove contents."
+    },
+    "policy": "MEDMAP",
+    "q": 3,
+    "protocol": "fixed-information replay; H withheld; no question-selection comparison",
+    "basd": "matched-information replay not run or verified"
+  },
+  "classes": [
+    "Acute COPD exacerbation / infection",
+    "Acute dystonic reactions",
+    "Acute laryngitis",
+    "Acute otitis media",
+    "Acute pulmonary edema",
+    "Acute rhinosinusitis",
+    "Allergic sinusitis",
+    "Anaphylaxis",
+    "Anemia",
+    "Atrial fibrillation",
+    "Boerhaave",
+    "Bronchiectasis",
+    "Bronchiolitis",
+    "Bronchitis",
+    "Bronchospasm / acute asthma exacerbation",
+    "Chagas",
+    "Chronic rhinosinusitis",
+    "Cluster headache",
+    "Croup",
+    "Ebola",
+    "Epiglottitis",
+    "GERD",
+    "Guillain-Barré syndrome",
+    "HIV (initial infection)",
+    "Influenza",
+    "Inguinal hernia",
+    "Larygospasm",
+    "Localized edema",
+    "Myasthenia gravis",
+    "Myocarditis",
+    "PSVT",
+    "Pancreatic neoplasm",
+    "Panic attack",
+    "Pericarditis",
+    "Pneumonia",
+    "Possible NSTEMI / STEMI",
+    "Pulmonary embolism",
+    "Pulmonary neoplasm",
+    "SLE",
+    "Sarcoidosis",
+    "Scombroid food poisoning",
+    "Spontaneous pneumothorax",
+    "Spontaneous rib fracture",
+    "Stable angina",
+    "Tuberculosis",
+    "URTI",
+    "Unstable angina",
+    "Viral pharyngitis",
+    "Whooping cough"
+  ],
+  "cases": [
+    {
+      "i": 0,
+      "age": 0,
+      "sex": "F",
+      "initial": {
+        "code": "E_181",
+        "question": "Do you have nasal congestion or a clear runny nose?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_53",
+          "question": "Do you have pain somewhere, related to your reason for consulting?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "No"
+        },
+        {
+          "code": "E_123",
+          "question": "Do you have a chronic obstructive pulmonary disease (COPD)?",
+          "answer": "Yes"
+        }
+      ],
+      "H": "Bronchitis",
+      "truth": "Bronchitis",
+      "medmap_top1": "Bronchitis",
+      "medmap_top1_index": 13
+    },
+    {
+      "i": 1,
+      "age": 18,
+      "sex": "F",
+      "initial": {
+        "code": "E_67",
+        "question": "Do you have bouts of choking or shortness of breath that wake you up at night?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_151",
+          "question": "Do you have swelling in one or more areas of your body?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_106",
+          "question": "Do you have heart failure?",
+          "answer": "No"
+        },
+        {
+          "code": "E_5",
+          "question": "Have you ever had fluid in your lungs?",
+          "answer": "Yes"
+        }
+      ],
+      "H": "Unstable angina",
+      "truth": "Acute pulmonary edema",
+      "medmap_top1": "Acute pulmonary edema",
+      "medmap_top1_index": 4
+    },
+    {
+      "i": 2,
+      "age": 68,
+      "sex": "M",
+      "initial": {
+        "code": "E_53",
+        "question": "Do you have pain somewhere, related to your reason for consulting?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_25",
+          "question": "Have any of your family members been diagnosed with cluster headaches?",
+          "answer": "No"
+        },
+        {
+          "code": "E_184",
+          "question": "Do you take medication that dilates your blood vessels?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "No"
+        }
+      ],
+      "H": "Cluster headache",
+      "truth": "Cluster headache",
+      "medmap_top1": "Cluster headache",
+      "medmap_top1_index": 17
+    },
+    {
+      "i": 3,
+      "age": 61,
+      "sex": "M",
+      "initial": {
+        "code": "E_53",
+        "question": "Do you have pain somewhere, related to your reason for consulting?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_151",
+          "question": "Do you have swelling in one or more areas of your body?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_137",
+          "question": "Have you ever had surgery to remove lymph nodes?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_66",
+          "question": "Are you experiencing shortness of breath or difficulty breathing in a significant way?",
+          "answer": "No"
+        }
+      ],
+      "H": "Localized edema",
+      "truth": "Localized edema",
+      "medmap_top1": "Localized edema",
+      "medmap_top1_index": 27
+    },
+    {
+      "i": 4,
+      "age": 49,
+      "sex": "F",
+      "initial": {
+        "code": "E_151",
+        "question": "Do you have swelling in one or more areas of your body?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_12",
+          "question": "Do you have a known severe food allergy?",
+          "answer": "No"
+        },
+        {
+          "code": "E_42",
+          "question": "Have you been in contact with or ate something that you have an allergy to?",
+          "answer": "Yes"
+        }
+      ],
+      "H": "Anaphylaxis",
+      "truth": "Anaphylaxis",
+      "medmap_top1": "Anaphylaxis",
+      "medmap_top1_index": 7
+    },
+    {
+      "i": 5,
+      "age": 75,
+      "sex": "F",
+      "initial": {
+        "code": "E_66",
+        "question": "Are you experiencing shortness of breath or difficulty breathing in a significant way?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_53",
+          "question": "Do you have pain somewhere, related to your reason for consulting?",
+          "answer": "No"
+        },
+        {
+          "code": "E_18",
+          "question": "Do you have cystic fibrosis?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_227",
+          "question": "Are you immunosuppressed?",
+          "answer": "Yes"
+        }
+      ],
+      "H": "Bronchiectasis",
+      "truth": "Bronchiectasis",
+      "medmap_top1": "Bronchiectasis",
+      "medmap_top1_index": 11
+    },
+    {
+      "i": 6,
+      "age": 43,
+      "sex": "F",
+      "initial": {
+        "code": "E_127",
+        "question": "Do you feel that your eyes produce excessive tears?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "No"
+        },
+        {
+          "code": "E_25",
+          "question": "Have any of your family members been diagnosed with cluster headaches?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_184",
+          "question": "Do you take medication that dilates your blood vessels?",
+          "answer": "No"
+        }
+      ],
+      "H": "Cluster headache",
+      "truth": "Cluster headache",
+      "medmap_top1": "Cluster headache",
+      "medmap_top1_index": 17
+    },
+    {
+      "i": 7,
+      "age": 49,
+      "sex": "F",
+      "initial": {
+        "code": "E_181",
+        "question": "Do you have nasal congestion or a clear runny nose?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "No"
+        },
+        {
+          "code": "E_124",
+          "question": "Do you have asthma or have you ever had to use a bronchodilator in the past?",
+          "answer": "No"
+        },
+        {
+          "code": "E_114",
+          "question": "Are you more irritable or has your mood been very unstable recently?",
+          "answer": "No"
+        }
+      ],
+      "H": "Acute otitis media",
+      "truth": "Acute otitis media",
+      "medmap_top1": "URTI",
+      "medmap_top1_index": 45
+    },
+    {
+      "i": 8,
+      "age": 35,
+      "sex": "F",
+      "initial": {
+        "code": "E_9",
+        "question": "Do you have swollen or painful lymph nodes?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_189",
+          "question": "Have you had sexual intercourse with an HIV-positive partner in the past 12 months?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_115",
+          "question": "Have you had unprotected sex with more than one partner in the last 6 months?",
+          "answer": "Yes"
+        }
+      ],
+      "H": "Chagas",
+      "truth": "HIV (initial infection)",
+      "medmap_top1": "HIV (initial infection)",
+      "medmap_top1_index": 23
+    },
+    {
+      "i": 9,
+      "age": 2,
+      "sex": "F",
+      "initial": {
+        "code": "E_53",
+        "question": "Do you have pain somewhere, related to your reason for consulting?",
+        "answer": "Yes"
+      },
+      "questions": [
+        {
+          "code": "E_9",
+          "question": "Do you have swollen or painful lymph nodes?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_129",
+          "question": "Do you have any lesions, redness or problems on your skin that you believe are related to the condition you are consulting for?",
+          "answer": "Yes"
+        },
+        {
+          "code": "E_189",
+          "question": "Have you had sexual intercourse with an HIV-positive partner in the past 12 months?",
+          "answer": "No"
+        }
+      ],
+      "H": "HIV (initial infection)",
+      "truth": "HIV (initial infection)",
+      "medmap_top1": "HIV (initial infection)",
+      "medmap_top1_index": 23
+    }
+  ]
+}

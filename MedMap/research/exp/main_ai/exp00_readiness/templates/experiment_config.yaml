@@ -1,0 +1,50 @@
+# 메인 AI 실험 설정 기본 형식 (EXP-00). 값이 정해지지 않은 항목은 UNKNOWN 으로 둔다.
+experiment_id: EXP-01            # EXP-01 ~ EXP-06
+run_id: UNKNOWN                  # YYYYMMDD_HHMMSS
+status: DRAFT                    # DRAFT | GATED | RUNNING | COMPLETE | ABORTED
+rg_lock: UNKNOWN                 # protocol.lock.json 해시
+git_head: UNKNOWN
+
+data:
+  source: DDXPlus                # DDXPlus | MIMIC-IV | ...
+  files:                         # 경로와 SHA256
+    - path: ~/medmap/data/ddxplus/en/release_train_patients
+      sha256: UNKNOWN
+  split:
+    train: TRAIN16
+    select: SELECT
+    final: FINAL
+    unit: case                   # case | subject_id
+    final_uses_allowed: 1
+  forbidden_inputs:
+    - release_conditions.json
+    - DIFFERENTIAL_DIAGNOSIS
+    - release_validate_patients
+    - release_test_patients
+
+model:
+  name: UNKNOWN                  # baseline_a | baseline_b | baseline_c | proposed_a | proposed_b | proposed_c
+  scorer: UNKNOWN
+  selector: UNKNOWN
+  uses_negative: UNKNOWN
+  uses_relation_types: UNKNOWN
+  working_dx_mode: none          # none | correct | plausible_wrong | random_wrong
+  params: {}
+
+protocol:
+  question_budgets: [3, 5, 10]
+  candidate_k: [5, 8]
+  seeds: [42, 43, 44]
+  critical_definition: "DDXPlus severity <= 2 (evaluation metadata only)"
+  bootstrap: {unit: case, n: 2000, ci: 0.95}
+  multiple_comparison: holm
+  primary_comparisons: [C_vs_PA, PA_vs_PB, PB_vs_PC]
+
+resources:
+  device: cpu
+  max_ram_pct: 90
+  wrapper: "~/scripts/wait_for_resources.sh + ram_guard.sh"
+
+outputs:
+  dir: UNKNOWN                   # exp/main_ai/<exp>/outputs/<run_id>/
+  overwrite: false

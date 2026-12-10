@@ -1,0 +1,88 @@
+# BASE-09 검사 카탈로그 추가분 — b05 카탈로그(base05_dx_review/knowledge/lab_catalog_b05.yaml, 동결 대상이라 수정 안 함) 위에 실행 시 합친다(labresult_b04._OVERRIDE 쌓기 경로).
+# 형식·의미는 b04/b05 와 같다. 단위 변환은 UCUM 접두어 대수만(질량↔몰 변환 없음). 개념 이름 RR·HR·SAO2·CRP·BNP·NTPROBNP 는 04A 해석 계층(lab_concepts.yaml) 이름과 같게 맞춘다
+# (04A Rome 중증도 literal·BNP 검사실 기준 literal 이 그대로 생성되도록 — 새 해석 코드 없음).
+version: "b09-catalog-add-0.1.0"
+concepts:
+  GLUCOSE_FASTING:
+    names: ["Glucose (fasting)"]
+    loinc: {"1558-6": "fasting glucose, serum/plasma"}
+    specimen: [Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/dL"
+    units: {"mg/dL": {factor: 1.0, source: UCUM-2.2}, "mmol/L": {convertible: false, reason: "질량↔몰 변환은 분자량 필요 — 출처 확인 전 변환 안 함"}}
+    value_rules: {invalid: "value <= 0", review: {low: 10, high: 2000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+    limits: ["공복 = 8시간 이상 칼로리 섭취 없음(ADA 2026 Table 2.1) — 공복 여부는 검사 코드(1558-6)로만 판단, 일반 혈당(2345-7)을 공복으로 간주하지 않음"]
+  GLUCOSE_2H_OGTT:
+    names: ["Glucose 2h post 75 g OGTT"]
+    loinc: {"1518-0": "2 h post 75 g glucose PO"}
+    specimen: [Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/dL"
+    units: {"mg/dL": {factor: 1.0, source: UCUM-2.2}, "mmol/L": {convertible: false, reason: "질량↔몰 변환 안 함"}}
+    value_rules: {invalid: "value <= 0", review: {low: 10, high: 2000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  FERRITIN:
+    names: ["Ferritin"]
+    loinc: {"2276-4": "mass (ng/mL)"}
+    specimen: [Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "ug/L"
+    units: {"ug/L": {factor: 1.0, source: UCUM-2.2}, "μg/L": {same_as: "ug/L"}, "ng/mL": {factor: 1.0, source: UCUM-2.2, note: "n/m = u/L 접두어 대수"}}
+    value_rules: {invalid: "value < 0", review: {high: 100000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  CRP:
+    names: ["C-Reactive Protein"]
+    loinc: {"1988-5": "mass (mg/L)"}
+    specimen: [Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/L"
+    units: {"mg/L": {factor: 1.0, source: UCUM-2.2}, "mg/dL": {factor: 10.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0", review: {high: 1000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  BNP:
+    names: ["BNP"]
+    loinc: {"30934-4": "mass (pg/mL)"}
+    specimen: [Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "pg/mL"
+    units: {"pg/mL": {factor: 1.0, source: UCUM-2.2}, "ng/L": {factor: 1.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0", review: {high: 100000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  NTPROBNP:
+    names: ["NT-proBNP"]
+    loinc: {"33762-6": "mass (pg/mL)"}
+    specimen: [Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "pg/mL"
+    units: {"pg/mL": {factor: 1.0, source: UCUM-2.2}, "ng/L": {factor: 1.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0", review: {high: 200000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  RR:
+    names: ["Respiratory rate"]
+    loinc: {"9279-1": "breaths/min"}
+    specimen: []
+    kind: QUANTITATIVE
+    canonical_unit: "/min"
+    units: {"/min": {factor: 1.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0", review: {high: 80, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  HR:
+    names: ["Heart rate"]
+    loinc: {"8867-4": "beats/min"}
+    specimen: []
+    kind: QUANTITATIVE
+    canonical_unit: "/min"
+    units: {"/min": {factor: 1.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0", review: {high: 300, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  SAO2:
+    names: ["SaO2 (arterial)"]
+    loinc: {"2708-6": "arterial"}
+    specimen: [Blood]
+    kind: QUANTITATIVE
+    canonical_unit: "%"
+    units: {"%": {factor: 1.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0 or value > 100"}
+    reference: LAB_ONLY
+    limits: ["맥박산소측정 SpO2 를 SaO2 로 대체하지 않음(04A 동일)"]

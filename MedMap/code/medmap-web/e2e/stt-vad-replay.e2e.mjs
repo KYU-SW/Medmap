@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { pct, score, tPartialSamples } from './replayScore.mjs'
 
 const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright')
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright')
 const BASE = process.env.MEDMAP_WEB ?? 'http://127.0.0.1:8010'
 const OUT = process.env.OUT_DIR ?? '../logs'
 const LABEL = process.env.LABEL ?? 'replay'

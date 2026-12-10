@@ -1,0 +1,31 @@
+{
+ "n_evidence": 223,
+ "auto_grade": {
+  "fail": 127,
+  "partial_candidate": 81,
+  "exact_candidate": 15
+ },
+ "by_type": {
+  "binary|fail": 118,
+  "binary|partial_candidate": 75,
+  "binary|exact_candidate": 15,
+  "multichoice(16)|fail": 1,
+  "multichoice(165)|fail": 2,
+  "multichoice(165)|partial_candidate": 2,
+  "numeric_scale(11)|fail": 3,
+  "numeric_scale(11)|partial_candidate": 3,
+  "numeric_scale(12)|fail": 1,
+  "numeric_scale(2)|fail": 2,
+  "numeric_scale(6)|partial_candidate": 1
+ },
+ "antecedent_grade": {
+  "False|fail": 67,
+  "False|partial_candidate": 37,
+  "False|exact_candidate": 6,
+  "True|fail": 60,
+  "True|partial_candidate": 44,
+  "True|exact_candidate": 9
+ },
+ "n_multichoice_values": 698,
+ "hpo_terms": 19894
+}

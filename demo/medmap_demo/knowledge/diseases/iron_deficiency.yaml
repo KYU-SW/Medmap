@@ -1,0 +1,48 @@
+disease: MM:IRON_DEFICIENCY
+module_id: b09_id
+version: "0.1.0"
+label_ko: "철결핍"
+labels: ["철결핍", "철 결핍"]
+priority: P1
+organ_system: 혈액
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "페리틴은 철 저장의 좋은 표지 — 건강해 보이는 사람에서 철결핍 진단에 사용, 감염·염증 시 성인 페리틴 < 70 μg/L 를 철결핍 지표로 사용 가능"
+  source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores and should be used to diagnose iron deficiency in otherwise apparently healthy individuals"}
+applicability:
+  - "건강인 페리틴 수치 기준(WHO 표 1)은 확보한 요약본에 없음 → 검사실 참고범위 미만을 운영 정의로 사용(한계)"
+  - "CKD 환자의 철결핍 기준(TSAT 등, KDIGO 빈혈 지침)은 미확보 — 미구현"
+findings:
+  ferritin_below_lab_ref: {kind: LAB_REF, concept: FERRITIN, direction: LOW, label_ko: "페리틴 검사실 참고범위 미만(운영 정의)",
+    source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "should be used to diagnose iron deficiency in otherwise apparently healthy individuals"}}
+  ferritin_lt_70: {kind: LAB_THRESHOLD, concept: FERRITIN, op: "<", value: 70, unit: "ug/L", label_ko: "페리틴 < 70 μg/L",
+    source: {id: B09-WHOFER, location: "Recommendation 1.2", quote: "a ferritin concentration below 30 μg/L in children and 70 μg/L in adults may be used to indicate iron deficiency"}}
+  inflammation_present: {kind: ANY, of: ["MM:INFECTION_OR_INFLAMMATION_DOCUMENTED", crp_gt_5], label_ko: "감염·염증(의사 기록 또는 CRP > 5 mg/L)",
+    source: {id: B09-WHOFER, location: "Recommendation 1.2 / 인구 집단 제외 방법", quote: "as defined by a CRP concentration >5 mg/L"}}
+  crp_gt_5: {kind: LAB_THRESHOLD, concept: CRP, op: ">", value: 5, unit: "mg/L", label_ko: "CRP > 5 mg/L(인구 집단 염증 정의 — 개인 적용은 한계)",
+    source: {id: B09-WHOFER, location: "Question 4 방법", quote: "as defined by a CRP concentration >5 mg/L"}}
+observations:
+  "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED": "감염·염증 상태(의사 기록)"
+criteria:
+  - {id: C1, label_ko: "페리틴 검사실 참고범위 미만이면서 < 70 μg/L(염증 여부와 무관하게 두 권고 모두 충족 — 운영 정의)", all_of: [ferritin_below_lab_ref, ferritin_lt_70],
+     source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "should be used to diagnose iron deficiency in otherwise apparently healthy individuals"}}
+  - {id: C2, label_ko: "감염·염증 + 페리틴 < 70 μg/L(성인)", all_of: [ferritin_lt_70, inflammation_present],
+     source: {id: B09-WHOFER, location: "Recommendation 1.2", quote: "In individuals with infection or inflammation, a ferritin concentration below 30 μg/L in children and 70 μg/L in adults may be used to indicate iron deficiency"}}
+refuting: []
+weakening: []
+compatible: []
+risk_factors: []
+severity: []
+differential: []
+differential_gap: {kind: KNOWLEDGE_GAP, reason_ko: "철결핍은 저장철 감소 상태 — 원인 감별(실혈 등) 지식은 확보한 WHO 요약본에 없음. 염증에 의한 페리틴 상승은 기준 선택(C2)으로 반영"}
+coexistence:
+  - {with: MM:CKD, note_ko: "CKD 에서 빈혈 동반 가능(KDIGO CKD 2024) — 철결핍과 상호 배타 아님", source: {id: B09-POLICY, location: "BASE-05 RVK-CKD-C01 재사용", quote: ""}}
+info_items:
+  - {id: I1, item_ko: "페리틴", purpose: CRITERIA, resolves: [ferritin_below_lab_ref, ferritin_lt_70], source: {id: B09-WHOFER, location: "Recommendation 1.1", quote: "Ferritin concentration is a good marker of iron stores"}}
+  - {id: I2, item_ko: "감염·염증 상태(CRP 등) — 페리틴 기준 선택에 필요", purpose: CRITERIA, resolves: [inflammation_present], source: {id: B09-WHOFER, location: "Recommendation 1.2", quote: "In individuals with infection or inflammation"}}
+safety: []
+safety_scope: {status: NA, reason_ko: "WHO 페리틴 권고(진단 지표)에 안전성 규칙 없음 — 철 과부하 기준은 범위 밖"}
+not_implemented:
+  - "건강인 페리틴 수치 기준(WHO 표 1) — 원문 표 미확보"
+  - "철 과부하 기준(Recommendation 1.3) — 범위 밖"

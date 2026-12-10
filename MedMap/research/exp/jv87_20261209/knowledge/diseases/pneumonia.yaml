@@ -1,0 +1,63 @@
+disease: MM:PNEUMONIA
+module_id: b09_pna
+version: "0.1.0"
+label_ko: "지역사회 획득 폐렴"
+labels: ["폐렴", "지역사회 획득 폐렴", "지역사회획득폐렴"]
+priority: P1
+organ_system: 호흡기(감염)
+target_level: L3
+activity_type: ACUTE
+definition:
+  text_ko: "폐렴의 임상 진단 = 폐렴의 증상·징후 + 영상 확인(병원 밖 획득, 면역저하 없는 성인)"
+  source: {id: B09-CAP19, location: "Introduction", quote: "clinical diagnosis of pneumonia (i.e., signs and symptoms of pneumonia with radiographic confirmation)"}
+applicability:
+  - "병원 밖에서 획득한 폐렴(지역사회 획득)"
+  - "면역저하 성인 제외(지침 범위 밖) — 면역저하 기록 시 적용 범위 밖 표시"
+  - "지침은 초기 임상 진단 기준(증상 목록)을 다루지 않음 — 증상·징후는 의사 기록으로 받음"
+findings:
+  pna_symptoms_signs: {kind: ANY, of: ["MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED"], label_ko: "폐렴 증상·징후(의사 기록)",
+    source: {id: B09-CAP19, location: "Introduction", quote: "The document does not address either the initial clinical diagnostic criteria or prevention of pneumonia"}}
+  radiographic_infiltrate: {kind: OBS_CATEGORY, code: "OBS:CHEST_IMAGING_PNEUMONIA", match: [NEW_INFILTRATE], known: [NEW_INFILTRATE, NO_INFILTRATE, INDETERMINATE], uncertain: [INDETERMINATE],
+    label_ko: "흉부 영상 폐렴 확인(새 침윤)", source: {id: B09-CAP19, location: "Introduction", quote: "signs and symptoms of pneumonia with radiographic confirmation"}}
+  severe_cap_major: {kind: ANY, of: ["MM:SEPTIC_SHOCK_VASOPRESSORS", "MM:RESP_FAILURE_MECH_VENT"], label_ko: "중증 CAP 주기준(혈압상승제 필요 패혈성 쇼크 또는 기계환기 호흡부전)",
+    source: {id: B09-CAP19, location: "Table 1", quote: "Septic shock with need for vasopressors Respiratory failure requiring mechanical ventilation"}}
+observations:
+  "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED": "폐렴 증상·징후(의사 기록)"
+  "OBS:CHEST_IMAGING_PNEUMONIA": "흉부 영상(NEW_INFILTRATE/NO_INFILTRATE/INDETERMINATE)"
+  "MM:SEPTIC_SHOCK_VASOPRESSORS": "혈압상승제가 필요한 패혈성 쇼크"
+  "MM:RESP_FAILURE_MECH_VENT": "기계환기가 필요한 호흡부전"
+  "MM:IMMUNOCOMPROMISED": "면역저하 상태"
+  "MM:HOSPITAL_ONSET": "병원 내 발생"
+  "MM:CC_COUGH": "기침"
+  "MM:HX_COPD_DIAGNOSED": "판단 시점 이전 COPD 진단 기록"
+  "MM:LUNG_MASS_OR_NODULE_ON_IMAGING": "흉부 영상 폐 종괴·결절"
+criteria:
+  - {id: C1, label_ko: "증상·징후 + 영상 확인", all_of: [pna_symptoms_signs, radiographic_infiltrate],
+     source: {id: B09-CAP19, location: "Introduction", quote: "signs and symptoms of pneumonia with radiographic confirmation"}}
+refuting: []
+weakening: []
+applicability_exclusions:
+  - {literal: "MM:IMMUNOCOMPROMISED", label_ko: "면역저하 — 지침 적용 범위 밖", source: {id: B09-CAP19, location: "범위", quote: "This guideline"}}
+  - {literal: "MM:HOSPITAL_ONSET", label_ko: "병원 내 발생 — 지역사회 획득 아님(지침 범위 밖)", source: {id: B09-CAP19, location: "Introduction", quote: "pneumonia that is acquired outside of the hospital setting"}}
+compatible:
+  - {literal: "MM:CC_COUGH", label_ko: "기침(비특이)", source: {id: B09-CAP19, location: "Introduction", quote: "given the known inaccuracy of clinical signs and symptoms alone for CAP diagnosis"}}
+risk_factors: []
+severity:
+  - {id: S1, label_ko: "중증 CAP(주기준 1개 이상 — 부기준 3개 경로는 미구현)", all_of: ["state:MM:PNEUMONIA_CRITERIA_MET", severe_cap_major],
+     source: {id: B09-CAP19, location: "Table 1", quote: "Validated definition includes either one major criterion or three or more minor criteria"}}
+differential:
+  - {candidate: MM:COPD_EXACERBATION, when_any: ["MM:HX_COPD_DIAGNOSED"], why_ko: "COPD 환자에서 폐렴은 악화를 흉내 내거나 악화시킴(지침 명시)", coexistence: true,
+     source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+  - {candidate: MM:LUNG_CANCER, when_any: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"], why_ko: "폐암은 '해소되지 않는 폐렴'으로 나타날 수 있음(지침 명시)", coexistence: true,
+     source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "pleural effusion or lobar collapse, unresolved pneumonia"}}
+coexistence:
+  - {with: MM:COPD_EXACERBATION, note_ko: "폐렴은 COPD 악화 유사·악화 요인", source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+  - {with: MM:HEART_FAILURE, note_ko: "상호 배타 아님(공존 빈도 출처 없음, 복합질환 연구 대상 조합)", source: {id: B09-POLICY, location: "논리적 비배타", quote: ""}}
+info_items:
+  - {id: I1, item_ko: "흉부 영상(X선 또는 CT)으로 침윤 확인", purpose: CRITERIA, resolves: [radiographic_infiltrate], source: {id: B09-CAP19, location: "Introduction", quote: "we have focused on studies that used radiographic criteria for defining CAP"}}
+  - {id: I2, item_ko: "폐렴 증상·징후 기록", purpose: CRITERIA, resolves: [pna_symptoms_signs], source: {id: B09-CAP19, location: "Introduction", quote: "signs and symptoms of pneumonia with radiographic confirmation"}}
+safety: []
+safety_scope: {status: NA, reason_ko: "이 구현 범위(진단 확인·중증 주기준)에 안전성 규칙 없음 — 항생제 선택 등 치료 권고는 범위 밖"}
+not_implemented:
+  - "중증 CAP 부기준 9항목 계산(호흡수·PaO2/FiO2·다엽 침윤·의식 변화·BUN·백혈구·혈소판·저체온·저혈압) — 미구현"
+  - "원인균 검사·치료 권고 — 범위 밖"

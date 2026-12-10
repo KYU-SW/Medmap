@@ -1,0 +1,60 @@
+# COPD(안정기 보유 상태) — 지식 묶음 v1. 출처 인용은 sources_local 원문과 자동 대조(registry_b09.verify_quotes).
+disease: MM:COPD
+module_id: b09_copd
+version: "0.1.0"
+label_ko: "만성 폐쇄성 폐질환(COPD)"
+labels: ["copd", "만성 폐쇄성 폐질환", "만성폐쇄성폐질환"]
+priority: P0
+organ_system: 호흡기
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "적절한 임상 맥락에서 기관지확장제 후 FEV1/FVC < 0.7(완전히 가역적이지 않은 기류 제한)이 진단을 확정"
+  source: {id: B09-GOLD26, location: "pdf p.6 Diagnostic criteria", quote: "FEV1/FVC < 0.7 post-bronchodilation) measured by spirometry confirms the diagnosis of COPD"}
+applicability:
+  - "성인 — 소아 기준 아님"
+  - "기관지확장제 전 값으로 기관지확장제 후 기준을 대체하지 않음"
+findings:
+  spiro_postbd_fev1_fvc_lt_0_7: {kind: OBS_THRESHOLD, code: "OBS:SPIRO_POSTBD_FEV1_FVC", op: "<", value: 0.7, valid: [0.01, 1.0], label_ko: "기관지확장제 후 FEV1/FVC < 0.7",
+    source: {id: B09-GOLD26, location: "pdf p.11", quote: "spirometry with post-bronchodilator FEV1/FVC < 0.7 is mandatory to establish the diagnosis of COPD"}}
+  spiro_prebd_fev1_fvc_ge_0_7: {kind: OBS_THRESHOLD, code: "OBS:SPIRO_PREBD_FEV1_FVC", op: ">=", value: 0.7, valid: [0.01, 1.0], label_ko: "기관지확장제 전 FEV1/FVC ≥ 0.7",
+    source: {id: B09-GOLD26, location: "pdf p.11", quote: "Pre-bronchodilator spirometry can be used to exclude a diagnosis of COPD"}}
+  copd_clinical_context: {kind: ANY, of: ["MM:CC_DYSPNEA", "MM:CHRONIC_COUGH_OR_SPUTUM", "MM:HX_RECURRENT_LRTI", "MM:HX_RISK_EXPOSURE"], label_ko: "임상 맥락(호흡곤란·만성 기침/객담·반복 하기도 감염·위험 노출)",
+    source: {id: B09-GOLD26, location: "pdf p.11", quote: "dyspnea, chronic cough or sputum production, a history of recurrent lower respiratory tract infections and/or a history of exposure to risk factors"}}
+observations:   # 이 질환이 쓰는 관찰 코드(의사 화면·API 입력 어휘)
+  "MM:CC_DYSPNEA": "호흡곤란"
+  "MM:CHRONIC_COUGH_OR_SPUTUM": "만성 기침 또는 객담"
+  "MM:HX_RECURRENT_LRTI": "반복 하기도 감염 병력"
+  "MM:HX_RISK_EXPOSURE": "위험인자 노출 병력(흡연 등)"
+  "OBS:SPIRO_POSTBD_FEV1_FVC": "폐활량 검사 기관지확장제 후 FEV1/FVC(비율)"
+  "OBS:SPIRO_PREBD_FEV1_FVC": "폐활량 검사 기관지확장제 전 FEV1/FVC(비율)"
+  "MM:DYSPNEA_WORSENING": "호흡곤란 악화(평소보다 증가)"
+  "MM:LUNG_MASS_OR_NODULE_ON_IMAGING": "흉부 영상 폐 종괴·결절"
+criteria:
+  - {id: C1, label_ko: "임상 맥락 + 기관지확장제 후 FEV1/FVC < 0.7", all_of: [spiro_postbd_fev1_fvc_lt_0_7, copd_clinical_context],
+     source: {id: B09-GOLD26, location: "pdf p.6", quote: "In the appropriate clinical context"}}
+refuting:
+  - {id: R1, label_ko: "기관지확장제 전 FEV1/FVC ≥ 0.7 — 지침상 COPD 배제에 쓸 수 있음(의사 확인)", all_of: [spiro_prebd_fev1_fvc_ge_0_7],
+     source: {id: B09-GOLD26, location: "pdf p.11", quote: "Pre-bronchodilator spirometry can be used to exclude a diagnosis of COPD"}}
+compatible:
+  - {literal: "MM:CC_DYSPNEA", label_ko: "호흡곤란", source: {id: B09-GOLD26, location: "pdf p.6 Clinical presentation", quote: "Patients with COPD typically complain of dyspnea, activity limitation and/or cough with or without sputum production"}}
+  - {literal: "MM:CHRONIC_COUGH_OR_SPUTUM", label_ko: "만성 기침·객담", source: {id: B09-GOLD26, location: "pdf p.6", quote: "Patients with COPD typically complain of dyspnea, activity limitation and/or cough with or without sputum production"}}
+risk_factors:
+  - {literal: "MM:HX_RISK_EXPOSURE", label_ko: "위험인자 노출(흡연 등)", source: {id: B09-GOLD26, location: "pdf p.11", quote: "a history of exposure to risk factors"}}
+severity: []
+differential:
+  - {candidate: MM:PE, when_any: ["MM:DYSPNEA_WORSENING"], why_ko: "기존 폐질환 환자에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음(지침 명시)", coexistence: true,
+     source: {id: B09-ESC19, location: "§4.1", quote: "In patients with pre- existing heart failure or pulmonary disease, worsening dyspnoea may be the only symptom indicative of PE"}}
+  - {candidate: MM:LUNG_CANCER, when_any: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"], why_ko: "폐암 환자에서 COPD 징후가 동반될 수 있음 — 영상 종괴가 있으면 폐암 확인(지침 명시)", coexistence: true,
+     source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "signs of associated disease such as chronic obstructive pulmonary disease or pulmonary fibrosis"}}
+differential_gap: {kind: KNOWLEDGE_GAP_PARTIAL, reason_ko: "GOLD 2026 감별진단 표(Figure 2.2 — 천식·심부전·기관지확장증 등)는 그림이라 문자 대조 불가 — 표의 관계는 미등록"}
+coexistence:
+  - {with: MM:PE, note_ko: "COPD 등 기존 폐질환 환자에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음", source: {id: B09-ESC19, location: "§4.1 p.554", quote: "worsening dyspnoea may be the only symptom indicative of PE"}}
+info_items:
+  - {id: I1, item_ko: "기관지확장제 후 폐활량 검사(FEV1/FVC)", purpose: CRITERIA, resolves: [spiro_postbd_fev1_fvc_lt_0_7], source: {id: B09-GOLD26, location: "pdf p.11", quote: "spirometry with post-bronchodilator FEV1/FVC < 0.7 is mandatory to establish the diagnosis of COPD"}}
+  - {id: I2, item_ko: "임상 맥락 확인(호흡곤란·만성 기침/객담·반복 하기도 감염·위험 노출)", purpose: CRITERIA, resolves: [copd_clinical_context], source: {id: B09-GOLD26, location: "pdf p.11", quote: "a history of exposure to risk factors"}}
+safety: []
+safety_scope: {status: NA, reason_ko: "GOLD 진단 기준 범위에 진단 관련 안전성 규칙 없음(치료 단계 권고는 이 검토 범위 밖)"}
+not_implemented:
+  - "GOLD 기류 제한 등급(FEV1 %예측치) — 원문이 그림(이미지)이라 문자 대조 불가, 미구현"
+  - "감별진단 표(GOLD Figure 2.2) — 그림, 미구현"

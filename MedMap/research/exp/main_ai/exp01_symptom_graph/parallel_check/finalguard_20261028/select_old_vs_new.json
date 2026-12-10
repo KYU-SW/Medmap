@@ -1,0 +1,203 @@
+{
+ "old": "exp/main_ai/exp01_symptom_graph/outputs/select_20261028_0320",
+ "new": "exp/main_ai/exp01_symptom_graph/outputs/select_20261028_1147",
+ "rows": [
+  8811560,
+  8811560
+ ],
+ "schema_equal": true,
+ "columns_equal": true,
+ "per_case_columns": {
+  "row_index": {
+   "mismatch": 0
+  },
+  "truth": {
+   "mismatch": 0
+  },
+  "model": {
+   "mismatch": 0
+  },
+  "budget": {
+   "mismatch": 0
+  },
+  "wd_mode": {
+   "mismatch": 0
+  },
+  "seed": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "tau": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "noise": {
+   "mismatch": 0
+  },
+  "rank": {
+   "mismatch": 0
+  },
+  "top1": {
+   "mismatch": 0
+  },
+  "top3": {
+   "mismatch": 0
+  },
+  "top5": {
+   "mismatch": 0
+  },
+  "in8": {
+   "mismatch": 0
+  },
+  "p_top1": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "top1_correct": {
+   "mismatch": 0
+  },
+  "brier": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "n_questions": {
+   "mismatch": 0
+  },
+  "first_top5_step": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "counter": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "ms": {
+   "mismatch": 8811538,
+   "note": "실행시간 메타 — 다름이 정상",
+   "old_median": 1.6934599843807518,
+   "new_median": 1.6919005138333887
+  },
+  "truth_gap": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "wrong_term": {
+   "mismatch": 0
+  },
+  "prune_steps": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "cand_steps": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "reactivations": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "neg_events": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "neg_hits": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "init_top1": {
+   "mismatch": 0
+  },
+  "wd": {
+   "mismatch": 0
+  },
+  "diff_recall": {
+   "mismatch": 0,
+   "max_abs_diff": 0.0
+  },
+  "novel": {
+   "mismatch": 0
+  },
+  "age": {
+   "mismatch": 0
+  },
+  "sex": {
+   "mismatch": 0
+  },
+  "leak": {
+   "mismatch": 0
+  }
+ },
+ "per_case_identical_except_ms": true,
+ "case_ids": {
+  "n_unique_old": 102460,
+  "dup_rows_per_case_old": 86
+ },
+ "combos": {
+  "n_old": 86,
+  "n_new": 86,
+  "equal": true,
+  "per_combo_rows": [
+   102460
+  ]
+ },
+ "metrics_identical_except_ms": true,
+ "subgroups.csv": true,
+ "graph_stats.json": true,
+ "tau_selection.json": true,
+ "split_manifest.json": true,
+ "comparisons.csv": true,
+ "summary_rows_identical_except_ms": true,
+ "run_meta_keys_differ": {
+  "elapsed_s": "DIFF",
+  "parallel": "DIFF",
+  "peak_rss_mb": "DIFF",
+  "run_lock": "DIFF"
+ },
+ "run_meta_select_compare": {
+  "config_equal": true,
+  "config_sha_equal": true,
+  "n_records": [
+   8811560,
+   8811560
+  ],
+  "aref_checks": [
+   2151660,
+   2151660
+  ],
+  "aref_max_abs_diff": [
+   0.0,
+   0.0
+  ],
+  "graph_reference_checks": [
+   56557920,
+   56557920
+  ],
+  "input_sha_equal": true,
+  "lock_parts_equal": {
+   "config": true,
+   "code": false,
+   "external": true,
+   "models": true,
+   "medmap_head": true
+  },
+  "code_files_changed": [
+   "exp01_symptom_graph/tests/test_final_guard.py",
+   "exp01_symptom_graph/par_mutation.py",
+   "exp01_symptom_graph/run_exp01.py",
+   "exp01_symptom_graph/tests/test_audit_fixes.py"
+  ],
+  "elapsed_s": [
+   13127.73,
+   13040.33
+  ],
+  "peak_rss_mb": [
+   7650.984375,
+   7587.71875
+  ],
+  "parallel_wall_s": [
+   13050.21,
+   12958.35
+  ]
+ },
+ "VERDICT": "IDENTICAL_EXCEPT_META"
+}

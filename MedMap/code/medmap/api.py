@@ -218,6 +218,9 @@ async def _session_invalid(request: Request, exc: SessionValidationError):
 
 @app.exception_handler(ValueError)
 async def _value_error(request: Request, exc: ValueError):
+    if request.url.path.startswith("/v1/integration/jv/"):
+        LOG.warning("JV_REQUEST_FAILED")
+        return _error_response(500, "INTERNAL_ERROR", "internal error")
     code = _code_of(exc)
     if not code.startswith("MEDMAP_"):
         LOG.exception("unhandled value error")
@@ -227,6 +230,8 @@ async def _value_error(request: Request, exc: ValueError):
 
 @app.exception_handler(RequestValidationError)
 async def _request_invalid(request: Request, exc: RequestValidationError):
+    if request.url.path.startswith("/v1/integration/jv/"):
+        return _error_response(422, "REQUEST_VALIDATION_ERROR", "invalid request body", "request")
     first = exc.errors()[0] if exc.errors() else {}
     field = ".".join(str(p) for p in first.get("loc", [])[1:]) or None
     return _error_response(422, "REQUEST_VALIDATION_ERROR", first.get("msg", "invalid request body"), field)

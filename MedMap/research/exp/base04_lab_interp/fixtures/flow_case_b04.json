@@ -1,0 +1,121 @@
+{
+ "T": "2150-03-10T10:00:00+00:00",
+ "labs": [
+  {
+   "record_id": "s1",
+   "test_code": "LOINC:2160-0",
+   "state": "INDETERMINATE",
+   "value": 141.4,
+   "unit": "umol/L",
+   "collected_at": "2149-10-11T10:00:00+00:00",
+   "result_available_at": "2149-10-11T10:45:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "s2",
+   "test_code": "LOINC:2160-0",
+   "state": "INDETERMINATE",
+   "value": 1.6,
+   "unit": "mg/dL",
+   "collected_at": "2150-01-09T10:00:00+00:00",
+   "result_available_at": "2150-01-09T10:45:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "s3",
+   "test_code": "LOINC:2160-0",
+   "state": "INDETERMINATE",
+   "value": 1.6,
+   "unit": "mg/dL",
+   "collected_at": "2150-03-09T04:00:00+00:00",
+   "result_available_at": "2150-03-09T04:45:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "s4",
+   "test_code": "LOINC:2160-0",
+   "state": "INDETERMINATE",
+   "value": 2.4,
+   "unit": "mg/dL",
+   "collected_at": "2150-03-10T07:00:00+00:00",
+   "result_available_at": "2150-03-10T07:45:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "u1",
+   "test_code": "LOINC:9318-7",
+   "state": "INDETERMINATE",
+   "value": 250,
+   "unit": "mg/g",
+   "collected_at": "2149-11-30T10:00:00+00:00",
+   "result_available_at": "2149-11-30T10:45:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "u2",
+   "test_code": "LOINC:9318-7",
+   "state": "INDETERMINATE",
+   "value": 30,
+   "unit": "mg/mmol",
+   "collected_at": "2150-03-10T06:00:00+00:00",
+   "result_available_at": "2150-03-10T06:45:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "d1",
+   "test_code": "LOINC:5794-3",
+   "state": "INDETERMINATE",
+   "value": "Large",
+   "unit": null,
+   "collected_at": "2150-03-10T05:30:00+00:00",
+   "result_available_at": "2150-03-10T06:15:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "d2",
+   "test_code": "LOINC:5804-0",
+   "state": "INDETERMINATE",
+   "value": "2+",
+   "unit": null,
+   "collected_at": "2150-03-10T05:30:00+00:00",
+   "result_available_at": "2150-03-10T06:15:00+00:00",
+   "source": "EHR_LAB"
+  },
+  {
+   "record_id": "b1",
+   "test_code": "LOINC:1963-8",
+   "state": "INDETERMINATE",
+   "value": 16,
+   "unit": "mmol/L",
+   "collected_at": "2150-03-10T07:00:00+00:00",
+   "result_available_at": "2150-03-10T07:45:00+00:00",
+   "source": "EHR_LAB",
+   "method": "chemistry"
+  },
+  {
+   "record_id": "k1",
+   "test_code": "LOINC:2823-3",
+   "state": "INDETERMINATE",
+   "value": 5.8,
+   "unit": "mEq/L",
+   "collected_at": "2150-03-10T07:00:00+00:00",
+   "result_available_at": "2150-03-10T07:45:00+00:00",
+   "source": "EHR_LAB",
+   "reference_range": "3.5-5.1"
+  }
+ ],
+ "flags": [
+  {
+   "kind": "IODINATED_CONTRAST_PLANNED_IV",
+   "at": "2150-03-10T09:00:00+00:00"
+  }
+ ],
+ "wd": {
+  "label": "급성 신손상",
+  "entered_at": "2150-03-10T08:00:00+00:00"
+ },
+ "demographics": {
+  "age": 72,
+  "sex": "M"
+ }
+}

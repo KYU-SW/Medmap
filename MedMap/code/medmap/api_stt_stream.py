@@ -640,3 +640,32 @@ def stt_stream_close(request: Request) -> dict:
     stream.close()
     LOG.info("stt_stream sid=%s event=close", _h(sid))
     return {"closed": True}
+
+
+# ---------------- 한 발화 받아쓰기(진료 대화 PC판, 2026-12-10) ----------------
+# 브라우저가 말 구간을 나누고(팀원 화자 분리 consult/pctalk) 화자를 정한 뒤, 한 발화(16 kHz s16le)를 통째로 보낸다.
+# 스트림 세션 없이 같은 추론 대기열(scheduler)로 처리 — 오디오·전사문은 로그에 남기지 않는다.
+UTTERANCE_MAX_S = 30.0
+
+
+@router.post("/v1/stt/utterance")
+async def stt_utterance(request: Request) -> dict:
+    if not _origin_ok(request.headers):
+        raise _api_error(403, "ORIGIN_REJECTED")
+    body = bytearray()
+    limit = int(UTTERANCE_MAX_S * SAMPLE_RATE * 2)
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body) > limit:
+            raise _api_error(413, "AUDIO_TOO_LARGE")
+    if not body or len(body) % 2:
+        raise _api_error(400, "AUDIO_INVALID")
+    import numpy as np  # 이 모듈은 numpy 를 지연 로드한다
+
+    audio = np.frombuffer(bytes(body), dtype="<i2").astype(np.float32) / 32768.0
+    try:
+        text, ms = await scheduler().submit_final("utterance", audio)
+    except Exception as exc:  # noqa: BLE001 — 종류만 알림(내용 없음)
+        LOG.info("stt_utterance event=error kind=%s", type(exc).__name__)
+        raise _api_error(503, "STT_UNAVAILABLE") from None
+    return {"text": text or "", "audio_ms": round(audio.size / SAMPLE_RATE * 1000), "ms": ms}

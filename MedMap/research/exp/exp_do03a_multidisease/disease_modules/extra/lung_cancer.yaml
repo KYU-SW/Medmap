@@ -1,0 +1,11 @@
+# 추가 실험 E: 02B lung_cancer 모듈 단언만 참조하는 데이터 파일. 엔진 코드 변경 없이 추가.
+# 02B 모듈에는 진단 방향 관계(검토 단서·지지·약화)가 없고(계층·합성 스키마뿐) → 엔진은 '판정 지식 없음'으로 보고해야 한다.
+module_id: lung_cancer
+disease_concept: MM:LUNG_MALIGNANT_NEOPLASM
+version: "0.1.0"
+description: "폐암 계층(공식 용어 IS_A) + 합성 스키마(판정 미사용)"
+knowledge_basis: "02B modules/lung_cancer.yaml"
+relation_ids: []
+from_02b_modules: [lung_cancer]
+exclusion_rules: []
+state_activation: {}

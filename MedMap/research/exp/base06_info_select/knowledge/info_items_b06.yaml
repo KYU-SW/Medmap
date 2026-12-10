@@ -1,0 +1,157 @@
+# BASE-06 추가 확인 정보 항목(신기능 영역). 항목 = '무엇을 어떤 방식으로 확인하는가'. 판단은 기존 엔진(K_B06)·BASE-05 검토 결과가 한다.
+# kind(행동 종류 — 서로 다른 행동으로 관리): RECORD_REVIEW 기존 의료기록 확인 · EXISTING_RESULT_REVIEW 기존 검사 결과 확인 · MEDICATION_RECORD 약물·치료 기록 확인 ·
+#   PATIENT_QUESTION 환자 질문 · PHYSICAL_EXAM 신체검사 · BLOOD_TEST 새 혈액검사 · URINE_TEST 소변검사 · IMAGING 영상검사 · REPEAT_TEST 반복 검사
+# purpose: DIAGNOSIS 진단 기준 · STAGING 병기·범주 · DIFFERENTIAL 감별 · CAUSE 원인 감별 · INTERPRETATION 검사값 해석 · SAFETY 약물·검사 안전성
+# 비용·시간·침습성: 출처 있는 값이 없어 모두 '미확인'(임의 수치·가중치 금지). 순서는 kind 순서 규칙(기존 정보 재사용 먼저)만 쓴다.
+# source id = BASE-03 sources_b03.yaml(KDIGO) · 04A 출처(FDA-MET 등). quote 는 verify_quotes_b06.py 로 원문 대조(있을 때만).
+version: "b06-info-0.1.0"
+kind_order: [EXISTING_RESULT_REVIEW, RECORD_REVIEW, MEDICATION_RECORD, PATIENT_QUESTION, PHYSICAL_EXAM, URINE_TEST, BLOOD_TEST, REPEAT_TEST, IMAGING]
+kind_order_basis: "BASE-06 지시 '이미 검사 결과가 존재한다면 우선 해당 결과를 활용' + 기존 정보 재사용 우선. 새 검사들(URINE·BLOOD·REPEAT·IMAGING) 사이 순서는 비용·침습성 출처가 없어 동순위로 표시(목록 순서는 결정적 표시용일 뿐 우열 아님)"
+items:
+  PAST_SCR:
+    label: "과거 크레아티닌 기록 확인(기저치)"
+    kind: RECORD_REVIEW
+    concepts: [RAW:CREATININE]
+    resolves: [aki_scr_ge_1_5x_baseline_7d, aki_scr_stage_ge_2, aki_scr_stage_ge_3, egfr_persistent_lt_60_ge_3mo]
+    purposes: [DIAGNOSIS, STAGING, DIFFERENTIAL]
+    distinguishes: ["MM:AKI(7일 안 변화) vs MM:CKD(≥3개월 지속)"]
+    source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11) 정의 — 7일 안 기저치 대비 1.5배", quote: "which is known or presumed to have occurred within the prior 7 days"}
+    note: "기존 기록 확인(새 검사 아님). 이 기록이 없을 때만 반복 측정(REPEAT_SCR)으로 대체"
+  REPEAT_SCR:
+    label: "크레아티닌 반복 측정"
+    kind: REPEAT_TEST
+    concepts: [RAW:CREATININE]
+    resolves: [aki_scr_rise_ge_0_3_48h, aki_scr_stage_ge_2, aki_scr_stage_ge_3, scr_not_steady_state]
+    purposes: [DIAGNOSIS, STAGING]
+    repeat_required_when: ["AKI 기준 충족 — 병기 감시(Rec 2.3.2)", "48시간 비교 쌍 없음(단일 측정)", "크레아티닌 비정상 상태로 CKD G 범주 보류(KDIGO 2024 pdf 61)"]
+    source: {id: KDIGO-AKI-2012, location: "Rec 2.3.2 p.8(pdf 11)", quote: "Monitor patients with AKI with measurements of SCr and urine output to stage the severity"}
+    note: "기존 크레아티닌이 있어도 위 조건이면 권고 유지(기록 존재 ≠ 반복 불필요). 결과 대기 중이면 재시행 권고 안 함"
+  URINE_OUTPUT:
+    label: "소변량 기록 확인·측정(시간당)"
+    kind: RECORD_REVIEW
+    concepts: [RAW:URINE_OUTPUT]
+    resolves: [aki_uo_lt_0_5_6h, aki_uo_lt_0_5_12h, aki_uo_lt_0_3_24h, aki_uo_anuria_12h]
+    purposes: [DIAGNOSIS, STAGING]
+    requires: [BODY_WEIGHT]
+    source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1·Table 2 p.8(pdf 11)", quote: "Urine volume o0.5 ml/kg/h for 6 hours."}
+    note: "간호 기록 확인이 먼저. 체중 없으면 mL/kg/h 해석 불가(의존 관계)"
+  BODY_WEIGHT:
+    label: "체중 확인(기록 또는 측정)"
+    kind: PHYSICAL_EXAM
+    concepts: [RAW:BODY_WEIGHT]
+    resolves: [aki_uo_lt_0_5_6h, aki_uo_lt_0_5_12h, aki_uo_lt_0_3_24h]
+    purposes: [INTERPRETATION]
+    source: {id: KDIGO-AKI-2012, location: "Table 2 — 소변량 기준 단위 mL/kg/h"}
+    note: "소변량 해석의 전제 조건(단독으로는 진단 정보 없음)"
+  PAST_EGFR:
+    label: "과거 eGFR·검사실 보고 eGFR 확인(식·단위 포함)"
+    kind: EXISTING_RESULT_REVIEW
+    concepts: [RAW:EGFR, RAW:CREATININE]
+    resolves: [egfr_persistent_lt_60_ge_3mo, egfr_latest_lt_60]
+    purposes: [DIAGNOSIS, STAGING, INTERPRETATION]
+    source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.1 pdf 34(만성성 확인 — 과거 측정 검토)", quote: "repeat measurements within and beyond the 3-month point"}
+  REPEAT_EGFR_ACR_3MO:
+    label: "eGFR·ACR 3개월 이후 반복(만성성 확인)"
+    kind: REPEAT_TEST
+    concepts: [RAW:CREATININE, RAW:UACR]
+    resolves: [egfr_persistent_lt_60_ge_3mo, acr_ge_30_mg_g_persistent_ge_3mo]
+    purposes: [DIAGNOSIS]
+    timing: FUTURE_ONLY
+    repeat_required_when: ["신장 표지 이상의 만성성 미입증(C30·C31 발화)"]
+    source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.1(vi)·1.1.1.2 pdf 34", quote: "repeat tests to conﬁrm presence of CKD"}
+    note: "지금 시점에 결과를 얻을 수 없음(3개월 뒤) — 현재 판단 변화 평가 대상 아님, 계획 항목"
+  UACR:
+    label: "소변 알부민/크레아티닌 비(UACR)"
+    kind: URINE_TEST
+    concepts: [RAW:UACR]
+    resolves: [acr_cat_A1, acr_cat_A2, acr_cat_A3, acr_ge_30_mg_g_persistent_ge_3mo]
+    purposes: [DIAGNOSIS, STAGING]
+    repeat_required_when: ["단일 무작위 ACR ≥30 mg/g — 확인 검사(PP 1.3.1.2)", "만성성 미입증(PP 1.1.3.1)"]
+    source: {id: KDIGO-CKD-2024, location: "PP 1.1.1.1 pdf 34(C32) · PP 1.3.1.2"}
+  URINALYSIS_SEDIMENT:
+    label: "요검사·요침사"
+    kind: URINE_TEST
+    concepts: [RAW:URINE_PROTEIN_DIPSTICK, RAW:URINE_BLOOD_DIPSTICK, RAW:URINE_RBC, RAW:URINE_SEDIMENT]
+    resolves: [cause_suspected_intrinsic_kidney_disease]
+    purposes: [CAUSE]
+    prerequisite: {any_true: [cause_suspected_intrinsic_kidney_disease], or_rule_fired: ["aki_b03:A22"]}
+    source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25) — 사구체신염·혈관염·간질성 신염 의심 시 요침사·혈청·혈액 검사(A22)"}
+    note: "모든 AKI 에 일괄 권고하지 않음 — 신장 내 원인 의심 표지가 있을 때만"
+  VOLUME_STATUS:
+    label: "체액 상태(문진·신체검사 — 탈수·출혈·저혈압 여부)"
+    kind: PHYSICAL_EXAM
+    concepts: []
+    resolves: [cause_suspected_kidney_hypoperfusion]
+    purposes: [CAUSE]
+    prerequisite: {rule_fired: ["aki_b03:A20"]}
+    source: {id: KDIGO-AKI-2012, location: "Rec 2.1.3 p.8(pdf 11)", quote: "Evaluate patients with AKI promptly to determine the cause, with special attention to reversible causes."}
+    note: "원인 평가 1단계 = 문진·신체검사(새 검사 아님). 원 문서에 문항 목록 없음 — 범주만"
+  MEDICATION_HISTORY:
+    label: "약물 복용·변경 이력(신독성 약물·조영제·메트포르민)"
+    kind: MEDICATION_RECORD
+    concepts: []
+    resolves: [nephrotoxic_drug_exposure, iodinated_contrast_administered, on_metformin]
+    purposes: [CAUSE, SAFETY]
+    prerequisite: {rule_fired_any: ["aki_b03:A20"], or_literal_true: [egfr_lt_45, egfr_lt_30]}
+    source: {id: KDIGO-CKD-2024, location: "Chapter 4 medication review(Figure 46 주변)", quote: "Perform thorough medication review periodically and at transitions of care"}
+  DIALYSIS_HISTORY:
+    label: "투석·신대체요법 이력 확인"
+    kind: RECORD_REVIEW
+    concepts: []
+    resolves: [krt_initiated]
+    purposes: [STAGING, INTERPRETATION]
+    source: {id: KDIGO-AKI-2012, location: "Table 2 — 3단계 '신대체요법 시작'"}
+    note: "투석 환자는 크레아티닌 변동 해석이 달라짐(NHS 가이드 §9 위양성 예)"
+  OBSTRUCTION_HISTORY:
+    label: "요로 폐쇄 관련 증상·병력(문진·기록)"
+    kind: PATIENT_QUESTION
+    concepts: []
+    resolves: [cause_suspected_urinary_obstruction]
+    purposes: [CAUSE]
+    prerequisite: {rule_fired: ["aki_b03:A20"]}
+    source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25) Urinary tract obstruction"}
+    note: "문항 자체는 원문에 없음 — 범주만. 의심 표지가 생기면 KIDNEY_ULTRASOUND"
+  KIDNEY_ULTRASOUND:
+    label: "신장 초음파(요로 폐쇄)"
+    kind: IMAGING
+    concepts: []
+    resolves: []
+    purposes: [CAUSE]
+    prerequisite: {any_true: [cause_suspected_urinary_obstruction], or_rule_fired: ["aki_b03:A23"]}
+    source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25) — Kidney ultrasound"}
+    note: "폐쇄 의심 표지가 있을 때만"
+  ELECTROLYTES_ACIDBASE:
+    label: "전해질(칼륨)·중탄산"
+    kind: BLOOD_TEST
+    concepts: [RAW:POTASSIUM, RAW:BICARBONATE]
+    resolves: [potassium_above_lab_ref, bicarbonate_below_lab_ref]
+    purposes: [SAFETY, STAGING]
+    prerequisite: {any_state: ["state:MM:AKI_CRITERIA_MET", "state:MM:CKD_PRESENT"]}
+    source: {id: KDIGO-AKI-2012, location: "Chapter 5.1(용질 불균형 — azotemia·hyperkalemia·acidosis)", quote: "(azotemia, hyperkalemia, severe acidosis)"}
+    note: "합병증 평가(진단 기준 아님). 칼륨 치료 임계 규칙은 없음 — 결과 해석은 참고범위만"
+  SCR_BEFORE_CONTRAST:
+    label: "조영 전 크레아티닌(안전성)"
+    kind: BLOOD_TEST
+    concepts: [RAW:CREATININE]
+    resolves: [scr_result_available]
+    purposes: [SAFETY]
+    safety_rule: "renal_safety_b03:SF02"
+    source: {id: KDIGO-AKI-2012, location: "renal_safety_b03 SF02 출처(Rec 4.2.1 p.10)"}
+  PENDING_RESULT:
+    label: "대기 중 결과 도착 확인"
+    kind: EXISTING_RESULT_REVIEW
+    concepts: []
+    resolves: []
+    purposes: [INTERPRETATION]
+    source: {id: B06-POLICY, location: "BASE-06 지시 — 결과 대기 검사는 즉시 반복 권고하지 않음"}
+  LAB_REPORT_REVIEW:
+    label: "원 검사 보고서 확인(단위·식·검체)"
+    kind: EXISTING_RESULT_REVIEW
+    concepts: []
+    resolves: []
+    purposes: [INTERPRETATION]
+    source: {id: B06-POLICY, location: "labresult_b04 계약 상태(UNIT_UNKNOWN 등) — 해석 불가 값은 새 검사보다 원 보고 확인이 먼저"}
+safety_context:      # 안전성 결론을 보여 주려면 필요한 맥락(없으면 결론 대신 '맥락 확인' 항목으로)
+  "t2d04a:M07": {requires_true_any: [on_metformin], label: "메트포르민 계속 금지(eGFR <30)", missing_item: MEDICATION_HISTORY}
+  "t2d04a:M06": {requires_true_any: [dx_t2d, on_metformin], label: "메트포르민 시작 금지(eGFR <30)", missing_item: MEDICATION_HISTORY}
+  "t2d04a:M05": {requires_true_any: [on_metformin], label: "메트포르민 이득·위험 재검토(eGFR 30–45)", missing_item: MEDICATION_HISTORY}

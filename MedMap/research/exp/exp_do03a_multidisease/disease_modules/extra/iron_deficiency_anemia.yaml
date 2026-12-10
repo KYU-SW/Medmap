@@ -1,0 +1,10 @@
+# 추가 실험 E: 02B ckd_iron_deficiency 모듈 참조. 진단 관계는 전부 합성(UNVALIDATED) → 판정 지식 없음으로 보고해야 한다.
+module_id: iron_deficiency_anemia
+disease_concept: MM:IRON_DEFICIENCY_ANEMIA
+version: "0.1.0"
+description: "철결핍 빈혈(계층 공식, 검사 해석 관계는 합성)"
+knowledge_basis: "02B modules/ckd_iron_deficiency.yaml"
+relation_ids: []
+from_02b_modules: [ckd_iron_deficiency]
+exclusion_rules: []
+state_activation: {}

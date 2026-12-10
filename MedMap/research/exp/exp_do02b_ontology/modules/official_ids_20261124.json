@@ -1,0 +1,695 @@
+{
+ "HPO": {
+  "HP:0000819": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001279": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001635": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001649": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001658": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001891": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001903": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0001931": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002090": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002094": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002105": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002204": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002625": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002789": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0002814": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0006510": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0010741": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0012398": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0012418": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0012514": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0012622": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0012735": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0012833": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0030078": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0030357": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0030358": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0030359": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0033709": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0033771": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0100526": {
+   "active": true,
+   "exists": true
+  },
+  "HP:0100749": {
+   "active": true,
+   "exists": true
+  }
+ },
+ "SNOMEDCT": {
+  "128053003": {
+   "active": true,
+   "exists": true
+  },
+  "13645005": {
+   "active": true,
+   "exists": true
+  },
+  "195951007": {
+   "active": true,
+   "exists": true
+  },
+  "22298006": {
+   "active": true,
+   "exists": true
+  },
+  "233604007": {
+   "active": true,
+   "exists": true
+  },
+  "254626006": {
+   "active": true,
+   "exists": true
+  },
+  "254632001": {
+   "active": true,
+   "exists": true
+  },
+  "254634000": {
+   "active": true,
+   "exists": true
+  },
+  "254637007": {
+   "active": true,
+   "exists": true
+  },
+  "271737000": {
+   "active": true,
+   "exists": true
+  },
+  "363358000": {
+   "active": true,
+   "exists": true
+  },
+  "448993007": {
+   "active": true,
+   "exists": true
+  },
+  "59282003": {
+   "active": true,
+   "exists": true
+  },
+  "66612000": {
+   "active": true,
+   "exists": true
+  },
+  "706870000": {
+   "active": true,
+   "exists": true
+  },
+  "709044004": {
+   "active": true,
+   "exists": true
+  },
+  "73211009": {
+   "active": true,
+   "exists": true
+  },
+  "84114007": {
+   "active": true,
+   "exists": true
+  },
+  "87522002": {
+   "active": true,
+   "exists": true
+  },
+  "93880001": {
+   "active": true,
+   "exists": true
+  }
+ },
+ "UMLS": {
+  "HGNC": {
+   "HGNC:3236": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "HGNC:427": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   }
+  },
+  "ICD10CM": {
+   "D50.9": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "E08-E13": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "I21": {
+    "cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "I26": {
+    "cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "I50.9": {
+    "cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "J44.1": {
+    "cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "J44.9": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "N18.9": {
+    "cuis": [
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED",
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   }
+  },
+  "LNC": {
+   "2160-0": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "21665-5": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "2276-4": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "2345-7": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "2498-4": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "2502-3": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "30934-4": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "33762-6": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "4548-4": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "48065-7": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "48066-5": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "718-7": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "98979-8": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   }
+  },
+  "NCI": {
+   "C135017": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C148633": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C27996": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C2869": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C2926": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C2985": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C3199": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C3333": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C3493": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C3512": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C4878": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C4917": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C50577": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C50713": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C7377": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C80078": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "C84484": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   }
+  },
+  "RXNORM": {
+   "1114195": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "1364430": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "1433693": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "1721560": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "24909": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "24947": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "2555": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   },
+   "6809": {
+    "cuis": [
+     "CUI_REDACTED"
+    ],
+    "exists": true,
+    "unsuppressed": true
+   }
+  }
+ },
+ "generated_at": "2026-11-24T16:34:21",
+ "isa": [
+  [
+   "SNOMEDCT",
+   "195951007",
+   "13645005"
+  ],
+  [
+   "SNOMEDCT",
+   "254626006",
+   "448993007"
+  ],
+  [
+   "SNOMEDCT",
+   "254632001",
+   "448993007"
+  ],
+  [
+   "SNOMEDCT",
+   "254634000",
+   "448993007"
+  ],
+  [
+   "SNOMEDCT",
+   "254637007",
+   "448993007"
+  ],
+  [
+   "SNOMEDCT",
+   "448993007",
+   "363358000"
+  ],
+  [
+   "SNOMEDCT",
+   "66612000",
+   "271737000"
+  ],
+  [
+   "SNOMEDCT",
+   "706870000",
+   "59282003"
+  ],
+  [
+   "SNOMEDCT",
+   "87522002",
+   "66612000"
+  ],
+  [
+   "SNOMEDCT",
+   "93880001",
+   "363358000"
+  ],
+  [
+   "HPO",
+   "HP:0001891",
+   "HP:0001931"
+  ],
+  [
+   "HPO",
+   "HP:0010741",
+   "HP:0002814"
+  ],
+  [
+   "HPO",
+   "HP:0030078",
+   "HP:0030358"
+  ],
+  [
+   "HPO",
+   "HP:0030357",
+   "HP:0100526"
+  ],
+  [
+   "HPO",
+   "HP:0030358",
+   "HP:0100526"
+  ],
+  [
+   "HPO",
+   "HP:0030359",
+   "HP:0030358"
+  ],
+  [
+   "HPO",
+   "HP:0033771",
+   "HP:0100749"
+  ],
+  [
+   "NCIT",
+   "C135017",
+   "C2926"
+  ],
+  [
+   "NCIT",
+   "C2926",
+   "C4878"
+  ],
+  [
+   "NCIT",
+   "C3493",
+   "C4878"
+  ],
+  [
+   "NCIT",
+   "C3512",
+   "C135017"
+  ],
+  [
+   "NCIT",
+   "C4878",
+   "C7377"
+  ]
+ ],
+ "note": "ID·존재·활성 여부·seed 사이 IS_A 만. 용어 문자열 미기록(라이선스).",
+ "sources": {
+  "HPO": "hp/releases/2026-09-01",
+  "SNOMEDCT": "INT RF2 20260901",
+  "UMLS": "2026AA (NCI 2025_08D, LNC 2.82, RXNORM 20AA_260302F, HGNC 2025_04, ICD10CM 2026)"
+ }
+}

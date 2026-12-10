@@ -1,0 +1,776 @@
+{
+ "schema": "medmap.integration.mm2_symptom_ddxplus/1",
+ "generated_from": {
+  "vocabulary_sha256": "696f45039d72b564217b18b4f191d6ec60fec9f0c1514c7822a92c109f1515eb",
+  "aliases_ko_sha256": "5fbfda7c9d314e6354a1efb3239519de25bbe444ab309be9d52b2d13227543a2"
+ },
+ "summary": {
+  "PRODUCT_ALIAS": 23,
+  "UNMAPPED": 50,
+  "TEAM_VOCAB_CODE": 27,
+  "CONFLICT": 1
+ },
+ "symptoms": {
+  "가래": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "가려움": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "가슴 답답함": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "객혈": {
+   "evidence_id": "E_45",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_45"
+   ],
+   "many_to_one": false
+  },
+  "경련": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "관절 통증": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "구토": {
+   "evidence_id": "E_148",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_148"
+   ],
+   "many_to_one": true
+  },
+  "귀 통증": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "근육 경련": {
+   "evidence_id": "E_193",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_193",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "근육통": {
+   "evidence_id": "E_175",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_175"
+   ],
+   "many_to_one": false
+  },
+  "기분 변화": {
+   "evidence_id": "E_114",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_114",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "기절": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "기침": {
+   "evidence_id": "E_201",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_201"
+   ],
+   "many_to_one": false
+  },
+  "눈 가려움": {
+   "evidence_id": "E_170",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_170",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "눈 분비물": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "눈 충혈": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "눈 통증": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "눈꺼풀 처짐": {
+   "evidence_id": "E_172",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_172",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "두근거림": {
+   "evidence_id": "E_155",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_155"
+   ],
+   "many_to_one": false
+  },
+  "두통": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "딸꾹질": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "땀 과다": {
+   "evidence_id": "E_50",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_50",
+   "product_alias": [
+    "E_50"
+   ],
+   "many_to_one": true
+  },
+  "떨림": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "림프절 부음": {
+   "evidence_id": "E_9",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_9",
+   "product_alias": [
+    "E_9"
+   ],
+   "many_to_one": false
+  },
+  "마비": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "말 어눌함": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "멍": {
+   "evidence_id": "E_178",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_178",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "메스꺼움": {
+   "evidence_id": "E_148",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_148"
+   ],
+   "many_to_one": true
+  },
+  "목 결림": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "목 경직": {
+   "evidence_id": "E_192",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_192",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "목 이물감": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "미각 이상": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "발열": {
+   "evidence_id": "E_91",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_91"
+   ],
+   "many_to_one": false
+  },
+  "발진": {
+   "evidence_id": "E_129",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_129"
+   ],
+   "many_to_one": false
+  },
+  "배뇨 곤란": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "배뇨통": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "변비": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "복부 팽만": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "복통": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "부종": {
+   "evidence_id": "E_151",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_151"
+   ],
+   "many_to_one": false
+  },
+  "불면": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "불안감": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "빈뇨": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "삼킴 곤란": {
+   "evidence_id": "E_65",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_65",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "생리통": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "설사": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "소화불량": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "속쓰림": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "손발 차가움": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "수면 무호흡": {
+   "evidence_id": "E_23",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_23",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "쉰 목소리": {
+   "evidence_id": "E_212",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_212"
+   ],
+   "many_to_one": false
+  },
+  "시야 이상": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "식욕부진": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "식은땀": {
+   "evidence_id": "E_50",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_50"
+   ],
+   "many_to_one": true
+  },
+  "쌕쌕거림": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "안구 운동 이상": {
+   "evidence_id": "E_180",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_180",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "안면 홍조": {
+   "evidence_id": "E_92",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_92",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "야간 호흡곤란": {
+   "evidence_id": null,
+   "source": "CONFLICT",
+   "team_code": "E_67",
+   "product_alias": [
+    "E_66"
+   ],
+   "many_to_one": false
+  },
+  "야뇨": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "어지러움": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "얼굴 근육 약화": {
+   "evidence_id": "E_83",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_83",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "오한": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "요통": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "우울감": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "월경 과다": {
+   "evidence_id": "E_145",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_145",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "이명": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "이인감": {
+   "evidence_id": "E_171",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_171",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "인후통": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "입 벌리기 어려움": {
+   "evidence_id": "E_205",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_205",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "입냄새": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "입마름": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "입안 통증": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "잇몸 출혈": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "재채기": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "저림": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "죽을 것 같은 공포": {
+   "evidence_id": "E_111",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_111",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "질 분비물": {
+   "evidence_id": "E_163",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_163",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "질식감": {
+   "evidence_id": "E_75",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_75",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "창백함": {
+   "evidence_id": "E_154",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_154",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "청력 저하": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "체중 감소": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "체중 증가": {
+   "evidence_id": "E_96",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_96",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "치통": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "침 과다": {
+   "evidence_id": "E_190",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_190",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "코·목 가려움": {
+   "evidence_id": "E_169",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_169",
+   "product_alias": [
+    "E_169"
+   ],
+   "many_to_one": false
+  },
+  "코골이": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "코막힘": {
+   "evidence_id": "E_181",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_181"
+   ],
+   "many_to_one": true
+  },
+  "코피": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "콧물": {
+   "evidence_id": "E_181",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_181"
+   ],
+   "many_to_one": true
+  },
+  "탈모": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "토혈": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "팔다리 힘 빠짐": {
+   "evidence_id": "E_84",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_84",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "피로": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "혈뇨": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "혈변": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "호흡곤란": {
+   "evidence_id": "E_66",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_66"
+   ],
+   "many_to_one": false
+  },
+  "혼란": {
+   "evidence_id": "E_39",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_39",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "황달": {
+   "evidence_id": null,
+   "source": "UNMAPPED",
+   "team_code": null,
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "후각 상실": {
+   "evidence_id": "E_103",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_103",
+   "product_alias": [],
+   "many_to_one": false
+  },
+  "흉통": {
+   "evidence_id": "E_53",
+   "source": "PRODUCT_ALIAS",
+   "team_code": null,
+   "product_alias": [
+    "E_53"
+   ],
+   "many_to_one": true
+  },
+  "흰 변·진한 소변": {
+   "evidence_id": "E_188",
+   "source": "TEAM_VOCAB_CODE",
+   "team_code": "E_188",
+   "product_alias": [],
+   "many_to_one": false
+  }
+ }
+}

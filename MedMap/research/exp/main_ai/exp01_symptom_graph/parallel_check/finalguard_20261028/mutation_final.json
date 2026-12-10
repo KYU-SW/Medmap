@@ -1,0 +1,142 @@
+{
+ "mutants": [
+  {
+   "mutant": "F01_out_outside_allowed",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E3_out_outside_outputs_blocked (tests.test_final_guard.FinalGuardScenarios.test_E3_out_outside_outputs_blocked)"
+   ],
+   "sec": 6.2,
+   "note": null
+  },
+  {
+   "mutant": "F02_no_marker_check",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalGuardScenarios.test_E2_evidence_without_marker_blocks)"
+   ],
+   "sec": 6.1,
+   "note": null
+  },
+  {
+   "mutant": "F03_metrics_written_false",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.FinalGuardScenarios.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_C2_only_stats_file_in_attempt_dir (tests.test_final_guard.FinalGuardScenarios.test_C2_only_stats_file_in_attempt_dir)",
+    "FAIL: test_C_partial_stat_files_block_retry (tests.test_final_guard.FinalGuardScenarios.test_C_partial_stat_files_block_retry)",
+    "FAIL: test_D_completed_final_blocks_rerun (tests.test_final_guard.FinalGuardScenarios.test_D_completed_final_blocks_rerun)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 10.8,
+   "note": null
+  },
+  {
+   "mutant": "F04_per_case_not_metric",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.FinalGuardScenarios.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalGuardScenarios.test_E6_attempt_file_detected_without_ledger)",
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.FinalGuardScenarios.test_E_final_results_in_other_folder_without_attempt_file)"
+   ],
+   "sec": 6.9,
+   "note": null
+  },
+  {
+   "mutant": "F05_no_ledger_write",
+   "status": "NOT_APPLIED",
+   "count": 0
+  },
+  {
+   "mutant": "F06_no_attempt_file",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_A_first_run_allowed_with_select_outputs_present (tests.test_final_guard.FinalGuardScenarios.test_A_first_run_allowed_with_select_outputs_present)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalGuardScenarios.test_E6_attempt_file_detected_without_ledger)",
+    "FAIL: test_H_environmental_retry_only_when_allowed (tests.test_final_guard.FinalGuardScenarios.test_H_environmental_retry_only_when_allowed)"
+   ],
+   "sec": 4.6,
+   "note": null
+  },
+  {
+   "mutant": "F07_missing_dir_ok",
+   "file": "run_exp01.py",
+   "status": "SURVIVED",
+   "failing_tests": [],
+   "sec": 5.4,
+   "note": null
+  },
+  {
+   "mutant": "F08_unreadable_ok",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E5_unreadable_meta_blocks (tests.test_final_guard.FinalGuardScenarios.test_E5_unreadable_meta_blocks)"
+   ],
+   "sec": 5.4,
+   "note": null
+  },
+  {
+   "mutant": "F09_summary_split_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalGuardScenarios.test_E2_evidence_without_marker_blocks)"
+   ],
+   "sec": 6.2,
+   "note": null
+  },
+  {
+   "mutant": "F10_attempt_file_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalGuardScenarios.test_E6_attempt_file_detected_without_ledger)"
+   ],
+   "sec": 5.5,
+   "note": null
+  },
+  {
+   "mutant": "F11_ledger_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 5.3,
+   "note": null
+  },
+  {
+   "mutant": "F12_runmeta_split_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.FinalGuardScenarios.test_E_final_results_in_other_folder_without_attempt_file)"
+   ],
+   "sec": 6.1,
+   "note": null
+  },
+  {
+   "mutant": "F13_extra_files_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.FinalGuardScenarios.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_C2_only_stats_file_in_attempt_dir (tests.test_final_guard.FinalGuardScenarios.test_C2_only_stats_file_in_attempt_dir)",
+    "FAIL: test_C_partial_stat_files_block_retry (tests.test_final_guard.FinalGuardScenarios.test_C_partial_stat_files_block_retry)",
+    "FAIL: test_D_completed_final_blocks_rerun (tests.test_final_guard.FinalGuardScenarios.test_D_completed_final_blocks_rerun)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalGuardScenarios.test_E6_attempt_file_detected_without_ledger)"
+   ],
+   "sec": 8.6,
+   "note": null
+  }
+ ],
+ "killed": 11,
+ "total": 13,
+ "clean_suite_rc": 0
+}

@@ -1,0 +1,194 @@
+{
+ "provenance": {
+  "umls": {
+   "status": "BLOCKED",
+   "reason": "UMLS 2026AA full/metathesaurus zip not found in Desktop/Downloads (only umls-2026AA-mrconso.zip present; a .crdownload in progress was observed)"
+  },
+  "dismech": {
+   "repo": "https://github.com/monarch-initiative/dismech.git",
+   "commit": "eaa5fe99bd0289e737d65646456d928b1f973282",
+   "license": "Copyright (c) 2025 My Name",
+   "n_disorder_yaml": 3052
+  },
+  "medline": {
+   "repo": "https://github.com/hetio/medline",
+   "commit": "1cd80d12335b6550e18d5195507d62c9c924f04d",
+   "sha256_disease_symptom": "1251935eb12a1f96216c5fd3ef17e8805ede9a1df096a0339362c4282c97cdca",
+   "rows": 56658,
+   "diseases": 133,
+   "symptoms": 426,
+   "license": "not stated in repo (no LICENSE file) \u2192 RESEARCH_USE_CHECK_REQUIRED"
+  },
+  "wikidata": {
+   "endpoint": "https://query.wikidata.org/sparql",
+   "queried": "2026-09-21",
+   "disease_items": 54,
+   "diseases_matched": 17,
+   "edges": 91,
+   "edges_with_reference": 48
+  }
+ },
+ "eligible_findings": 83,
+ "dismech_map": {
+  "FAIL": 32,
+  "PARTIAL": 13,
+  "AMBIGUOUS": 4
+ },
+ "dismech_edges": 237,
+ "dismech_edges_with_pmid": 123,
+ "medline_map": {
+  "FAIL": 43,
+  "AMBIGUOUS": 3,
+  "EXACT": 2,
+  "PARTIAL": 1
+ },
+ "medline_finding_map": {
+  "FAIL": 42,
+  "EXACT": 41
+ },
+ "medline_edges": 2556,
+ "wikidata": {
+  "endpoint": "https://query.wikidata.org/sparql",
+  "queried": "2026-09-21",
+  "disease_items": 54,
+  "diseases_matched": 17,
+  "edges": 91,
+  "edges_with_reference": 48
+ },
+ "incremental": [
+  {
+   "stage": "HPO_OKG(step9)",
+   "mean_cov": 0.052,
+   "median_cov": 0.0,
+   "mean_cov_nongeneric": 0.056,
+   "mean_cov_strict": 0.062,
+   "median_cov_strict": 0.0,
+   "zero_cov_diseases": 44,
+   "zero_strict": 44,
+   "ge50": 3,
+   "ge50_strict": 3,
+   "total_matched_findings": 20,
+   "new_matched_vs_prev": "",
+   "newly_alive_diseases": ""
+  },
+  {
+   "stage": "+HSDN(step10)",
+   "mean_cov": 0.457,
+   "median_cov": 0.5,
+   "mean_cov_nongeneric": 0.411,
+   "mean_cov_strict": 0.41,
+   "median_cov_strict": 0.455,
+   "zero_cov_diseases": 13,
+   "zero_strict": 14,
+   "ge50": 30,
+   "ge50_strict": 24,
+   "total_matched_findings": 143,
+   "new_matched_vs_prev": 123,
+   "newly_alive_diseases": 31
+  },
+  {
+   "stage": "+UMLS_MRREL",
+   "mean_cov": 0.457,
+   "median_cov": 0.5,
+   "mean_cov_nongeneric": 0.411,
+   "mean_cov_strict": 0.41,
+   "median_cov_strict": 0.455,
+   "zero_cov_diseases": 13,
+   "zero_strict": 14,
+   "ge50": 30,
+   "ge50_strict": 24,
+   "total_matched_findings": 143,
+   "new_matched_vs_prev": 0,
+   "newly_alive_diseases": 0
+  },
+  {
+   "stage": "+DISMECH",
+   "mean_cov": 0.476,
+   "median_cov": 0.6,
+   "mean_cov_nongeneric": 0.432,
+   "mean_cov_strict": 0.433,
+   "median_cov_strict": 0.5,
+   "zero_cov_diseases": 13,
+   "zero_strict": 14,
+   "ge50": 31,
+   "ge50_strict": 26,
+   "total_matched_findings": 150,
+   "new_matched_vs_prev": 7,
+   "newly_alive_diseases": 0
+  },
+  {
+   "stage": "+MEDLINE",
+   "mean_cov": 0.476,
+   "median_cov": 0.6,
+   "mean_cov_nongeneric": 0.432,
+   "mean_cov_strict": 0.433,
+   "median_cov_strict": 0.5,
+   "zero_cov_diseases": 13,
+   "zero_strict": 14,
+   "ge50": 31,
+   "ge50_strict": 26,
+   "total_matched_findings": 150,
+   "new_matched_vs_prev": 0,
+   "newly_alive_diseases": 0
+  },
+  {
+   "stage": "+WIKIDATA",
+   "mean_cov": 0.484,
+   "median_cov": 0.6,
+   "mean_cov_nongeneric": 0.442,
+   "mean_cov_strict": 0.442,
+   "median_cov_strict": 0.5,
+   "zero_cov_diseases": 13,
+   "zero_strict": 13,
+   "ge50": 32,
+   "ge50_strict": 26,
+   "total_matched_findings": 153,
+   "new_matched_vs_prev": 3,
+   "newly_alive_diseases": 0
+  }
+ ],
+ "per_source_contribution_vs_step10": {
+  "UMLS_MRREL": {
+   "new_findings_vs_step10": 0,
+   "newly_alive_diseases_vs_step10": 0,
+   "diseases_with_edges": 0
+  },
+  "DISMECH": {
+   "new_findings_vs_step10": 7,
+   "newly_alive_diseases_vs_step10": 0,
+   "diseases_with_edges": 15
+  },
+  "MEDLINE": {
+   "new_findings_vs_step10": 0,
+   "newly_alive_diseases_vs_step10": 0,
+   "diseases_with_edges": 6
+  },
+  "WIKIDATA": {
+   "new_findings_vs_step10": 7,
+   "newly_alive_diseases_vs_step10": 0,
+   "diseases_with_edges": 12
+  }
+ },
+ "relations_supported_by_ge2_sources": 75,
+ "review_queue": 4882,
+ "review_flags": {
+  "single_literature": 2929,
+  "disease_map_ambiguous": 2698,
+  "disease_map_partial": 955,
+  "possible_comorbidity_or_complication": 298,
+  "generic": 141,
+  "dismech_evidence_check": 114,
+  "hpo_redistribution_check_genetic": 74,
+  "wikidata_no_reference": 61,
+  "self_reference": 12
+ },
+ "long_edges": 6296,
+ "long_by_source": {
+  "HSDN": 3074,
+  "MEDLINE": 2556,
+  "HPO": 264,
+  "DISMECH": 237,
+  "WIKIDATA": 91,
+  "OPTIMUSKG": 74
+ }
+}

@@ -1,0 +1,116 @@
+/* 환자 앱 웹판(#/app). 팀원 휴대폰 앱 디자인 패턴을 따름: 연회색 바탕 + 흰 둥근 카드, 진한 파랑 주 버튼, 아래 탭 4개, 떠 있는 기록 버튼, 증상 상태 칩.
+   휴대폰 폭(최대 430px) 한 열. 색은 토큰으로만 쓴다. */
+.pa {
+  --pa-bg: #f1f3f7; --pa-card: #ffffff; --pa-ink: #111827; --pa-muted: #6b7280; --pa-line: #e3e6ee;
+  --pa-blue: #2340c4; --pa-blue-ink: #ffffff; --pa-blue-soft: #eef1fd; --pa-red: #c0262d; --pa-dark: #111827;
+  --pa-radius: 16px; --pa-gap: 12px;
+  max-width: 430px; margin: 0 auto; min-height: 100dvh; background: var(--pa-bg); color: var(--pa-ink);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; position: relative;
+}
+.pa-main { padding: 20px 20px 160px; }
+.pa h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 12px; }
+.pa h2, .pa-h2 { font-size: 18px; font-weight: 800; margin: 0 0 6px; }
+.pa-mt { margin-top: 28px !important; }
+.pa-muted { color: var(--pa-muted); font-size: 14px; margin: 4px 0; }
+.pa .num { font-variant-numeric: tabular-nums; }
+.pa-card { background: var(--pa-card); border: 1px solid var(--pa-line); border-radius: var(--pa-radius); padding: 16px; margin: 0 0 var(--pa-gap); }
+.pa-card--soft { background: var(--pa-bg); border: 0; display: grid; gap: 10px; }
+.pa-ico { color: var(--pa-blue); }
+.pa-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.pa-btn { border-radius: 12px; padding: 12px 16px; font-weight: 700; font-size: 15px; border: 1px solid var(--pa-line); background: var(--pa-card); color: var(--pa-ink); cursor: pointer; }
+.pa-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pa-btn--primary { background: var(--pa-blue); color: var(--pa-blue-ink); border-color: var(--pa-blue); }
+.pa-btn--ghost { background: var(--pa-blue-soft); color: var(--pa-blue); border-color: #c9d1f5; }
+.pa-btn--danger { background: #fff; color: var(--pa-red); border-color: #f0c2c4; margin-top: 16px; }
+.pa-btn--block { width: 100%; margin-top: 10px; }
+.pa-btn--big { padding: 18px; font-size: 17px; border-radius: 16px; box-shadow: 0 8px 18px rgba(35, 64, 196, 0.25); }
+.pa-msg { color: var(--pa-blue); font-weight: 700; margin: 8px 0 14px; }
+.pa-ok { color: var(--pa-blue); }
+
+/* 이번 주 달력 띠 */
+.pa-week__head h1 { margin-top: 2px; }
+.pa-strip { display: grid; grid-template-columns: 24px repeat(7, 1fr) 24px; align-items: center; gap: 2px; margin: 4px -8px 16px; }
+.pa-arrow { background: none; border: 0; font-size: 26px; color: var(--pa-muted); cursor: pointer; }
+.pa-day { display: grid; justify-items: center; gap: 4px; padding: 8px 0 6px; border: 0; background: none; border-radius: 14px; cursor: pointer; color: var(--pa-ink); }
+.pa-day__w { font-size: 13px; color: var(--pa-muted); }
+.pa-day__d { font-size: 19px; font-weight: 800; }
+.pa-day[aria-pressed='true'] { background: var(--pa-dark); color: #fff; }
+.pa-day[aria-pressed='true'] .pa-day__w { color: #d1d5db; }
+.pa-dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.pa-dot[data-on] { background: var(--pa-red); }
+.pa-day[aria-pressed='true'] .pa-dot[data-on] { background: #fff; }
+.pa-sheetcard { background: var(--pa-card); border-radius: 24px 24px 0 0; margin: 0 -20px; padding: 22px 20px 28px; min-height: 52vh; }
+.pa-sub { font-weight: 700; color: #374151; margin: 18px 0 8px; display: flex; align-items: center; gap: 6px; }
+.pa-reddot { width: 7px; height: 7px; border-radius: 50%; background: var(--pa-red); display: inline-block; }
+
+/* 증상 칩 */
+.pa-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-chip { display: inline-flex; gap: 6px; align-items: baseline; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--pa-line); background: var(--pa-bg); font-size: 15px; }
+.pa-chip b { font-weight: 800; }
+.pa-chip em { font-style: normal; font-weight: 700; color: var(--pa-muted); }
+.pa-chip[data-state='new'] em, .pa-chip[data-state='worse'] em { color: var(--pa-blue); }
+.pa-chip[data-state='gone'] em { color: var(--pa-muted); }
+.pa-chip--add { background: #fff; cursor: pointer; font-weight: 700; color: var(--pa-blue); }
+.pa-quote { color: var(--pa-muted); font-size: 14px; margin: 6px 0 0; }
+.pa-rec + .pa-rec { border-top: 1px solid var(--pa-line); margin-top: 12px; padding-top: 12px; }
+
+/* 기록 시트 */
+.pa-sheet { position: fixed; inset: 0; max-width: 430px; margin: 0 auto; background: var(--pa-bg); overflow-y: auto; padding: 16px 20px 120px; z-index: 20; }
+.pa-sheet__head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pa-back { border: 0; background: none; font-size: 30px; line-height: 1; cursor: pointer; }
+.pa-field { display: grid; gap: 6px; font-weight: 700; margin: 8px 0; }
+.pa-field textarea, .pa-field input, .pa-pick input, .pa-code { font: inherit; font-weight: 500; padding: 12px; border-radius: 12px; border: 1px solid var(--pa-line); background: #fff; }
+.pa-code { flex: 1; letter-spacing: 0.12em; text-transform: uppercase; }
+.pa-note { color: var(--pa-muted); }
+.pa-items { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 10px; }
+.pa-item { background: #fff; border: 1px solid var(--pa-line); border-radius: 14px; padding: 12px; }
+.pa-item__top { display: flex; gap: 8px; align-items: baseline; }
+.pa-item__top b { font-size: 16px; }
+.pa-x { margin-left: auto; border: 0; background: none; font-size: 20px; color: var(--pa-muted); cursor: pointer; }
+.pa-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pa-seg button { border: 1px solid var(--pa-line); background: #fff; border-radius: 999px; padding: 7px 11px; font-size: 13px; font-weight: 700; color: #374151; cursor: pointer; }
+.pa-seg button[aria-pressed='true'] { background: var(--pa-blue); border-color: var(--pa-blue); color: #fff; }
+.pa-pick { margin: 14px 0; display: grid; gap: 10px; }
+.pa-pick__list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* 떠 있는 기록 버튼 + 아래 탭 */
+.pa-fab { position: fixed; right: max(20px, calc(50vw - 195px)); bottom: 92px; display: inline-flex; align-items: center; gap: 8px; padding: 16px 22px; border-radius: 999px; border: 0;
+  background: var(--pa-blue); color: #fff; font-weight: 800; font-size: 16px; box-shadow: 0 10px 24px rgba(35, 64, 196, 0.35); cursor: pointer; z-index: 10; }
+.pa-tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: grid; grid-template-columns: repeat(4, 1fr);
+  background: #fff; border-top: 1px solid var(--pa-line); padding: 8px 0 calc(10px + env(safe-area-inset-bottom)); z-index: 30; }
+.pa-tabs button { display: grid; justify-items: center; gap: 4px; border: 0; background: none; color: #4b5563; font-size: 13px; font-weight: 600; cursor: pointer; padding: 6px 0; }
+.pa-tabs button[aria-current='page'] { color: var(--pa-ink); font-weight: 800; }
+.pa .pm { margin: 8px -4px 0; }
+.pa details > summary { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .pa-btn, .pa-day, .pa-seg button { transition: background-color 0.15s, color 0.15s, transform 0.1s; } .pa-btn:active { transform: scale(0.98); } }
+
+/* 88회차: 위험 안내 · 오늘 할 일 · 달 달력 · 진료 전 요약 */
+.pa-danger { background: #fdecec; border: 1px solid #f0b4b7; color: #8a1c22; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+.pa-danger p { margin: 6px 0 0; font-size: 14px; }
+.pa-danger-soft { background: #fff6e8; border: 1px solid #f3d6a8; color: #7a4a06; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.pa-care { display: grid; gap: 8px; margin: 14px 0 6px; }
+.pa-task p { margin: 0 0 4px; }
+.pa-time { color: var(--pa-blue); margin-right: 6px; }
+.pa-task .pa-btn[aria-pressed='true'] { background: var(--pa-blue); color: #fff; border-color: var(--pa-blue); }
+.pa-revisit { background: var(--pa-blue-soft); border-color: #c9d1f5; }
+.pa-cond { background: #fff6e8; border-color: #f3d6a8; }
+.pa-emer { background: #fdecec; border-color: #f0b4b7; }
+.pa-cond ul, .pa-emer ul { margin: 6px 0 0; padding-left: 18px; }
+.pa-month__head { justify-content: space-between; }
+.pa-month__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; margin: 6px 0; }
+.pa-mday { border: 0; background: none; border-radius: 10px; padding: 8px 0; font-weight: 700; cursor: pointer; position: relative; color: var(--pa-ink); }
+.pa-mday[aria-pressed='true'] { background: var(--pa-dark); color: #fff; }
+.pa-mday[data-tone]::after { content: ''; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; border-radius: 50%; transform: translateX(-50%); background: #9ca3af; }
+.pa-mday[data-tone='warn']::after, .pa-legend[data-tone='warn'] { background: var(--pa-red); }
+.pa-mday[data-tone='good']::after, .pa-legend[data-tone='good'] { background: var(--pa-blue); }
+.pa-legend { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 4px 0 8px; }
+.pa-course { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 6px; }
+.pa-chip[aria-pressed='true'] { background: var(--pa-blue); color: #fff; border-color: var(--pa-blue); }
+.pa-sum__list { padding-left: 20px; display: grid; gap: 8px; }
+.pa-sum__list li[data-danger] b { color: var(--pa-red); }
+.pa-mah { list-style: none; padding: 0; display: grid; gap: 6px; margin: 10px 0; }
+.pa-mah li { border-left: 4px solid #9ca3af; padding: 4px 10px; background: var(--pa-bg); border-radius: 6px; }
+.pa-mah li[data-kind='allergy'] { border-color: var(--pa-red); }
+.pa-mah li[data-kind='med'] { border-color: var(--pa-blue); }
+.pa-field input { flex: 1; }
+@media print { .pa-tabs, .pa-fab, .pa-btn { display: none !important; } .pa { max-width: none; background: #fff; } }

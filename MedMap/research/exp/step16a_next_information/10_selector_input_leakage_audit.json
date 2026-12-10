@@ -1,0 +1,22 @@
+{
+ "prereg_sha_verified": {
+  "00_STEP16A_PREREGISTRATION.md": "31b30117a48c40a9b4a0f9b13a68910a041042b74912fecd29a5ce7c299a247d",
+  "00_step16a_rules.json": "e260afd5127dc781e9bd24cd7e6319bc15cb0fd13a12e234bb5a46d16e839274"
+ },
+ "frozen_after_run": {
+  "00_STEP16A_PREREGISTRATION.md": true,
+  "00_step16a_rules.json": true
+ },
+ "inputs_unchanged_after_run": true,
+ "test_reads": 0,
+ "validation_opens": 1,
+ "validation_open_evidence": "logs/step16a_run1_20260922_1309.log: 'VALIDATION opened once 132448'; s16_finalize.py\ub294 \uc800\uc7a5 CSV\ub9cc \uc0ac\uc6a9",
+ "hidden_reads_before_selection": "structural: reveal() is called only after chosen[] is fixed (s16_run.py step loop); in-process counter lost when the slow bootstrap stage was killed at 4,595 s \u2014 not re-derivable from artifacts",
+ "truth_in_selector_input": "structural: selector_input() asserts FORBIDDEN_KEYS; selectors receive (visible, posterior, top, pool, seed) only",
+ "q1_pool_identity_violations": "in-process counter lost; structural: RANDOM/INTERNAL_IG/PROFILE_FACT_ONLY/HYBRID share the same pool expression at step 1 (identical code path), 04d records the pool",
+ "repeated_question": "structural: pools exclude visible questions (currently_eligible); counter lost",
+ "process_note": "original s16_run.py killed during paired_boot (pandas per-patient loop, ~25 min/pair); 05/06/07 were already written; 08~12 produced by s16_finalize.py with vectorized cluster bootstrap (same rule: 1000 resamples, seed 42, patient cluster)",
+ "nan_in_metrics": 0,
+ "strict_audit": "PASS_WITH_NOTE (counters not persisted; structural guarantees + artifacts verified)",
+ "finished": "2026-09-22T14:27:19"
+}

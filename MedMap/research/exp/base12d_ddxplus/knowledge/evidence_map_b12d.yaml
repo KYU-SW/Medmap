@@ -1,0 +1,128 @@
+# BASE-12D DDXPlus 증거 → MedMap 관찰 어휘 대응표 v1 (2026-12-03, holdout A/B 채점 전 고정 — 대응은 문항 의미로만, 정답 라벨·질환별 증상 표(release_conditions.json)를 보지 않고 작성).
+# 규칙:
+#   - 문항(question_en) 의미가 기존 MedMap 관찰 코드 라벨과 같으면 그 코드(EXISTING). 문항이 'A 또는 B' 처럼 넓으면 좁은 코드에 붙이지 않는다.
+#   - 기존 코드가 없고 증상·병력 의미가 분명하면 새 어휘 코드(B12D:*, NEW). 새 어휘는 이 계층 규칙(suspicion_b12d.yaml)이 쓸 때만 판단에 영향.
+#   - 그 밖(질환 지식에 해당 관찰이 없는 문항)은 NOT_MAPPED — 감사표(tools/evmap_audit_b12d.py)가 223개 전부를 사유와 함께 출력.
+#   - 증거는 양성만 입력(DDXPlus 는 양성 증거만 기록) — 목록에 없는 증거는 '모름'(음성으로 만들지 않음, BASE-11 과 같음).
+#   - BASE-10A 대응 12개(EVMAP)는 그대로 유지(base: B10A).
+version: "1.0.0"
+vocabulary:            # 새 어휘(B12D:*) — 한국어 의미
+  B12D:FEVER: "발열(자각 또는 측정)"
+  B12D:CHILLS: "오한·떨림"
+  B12D:PALLOR: "평소보다 창백한 피부"
+  B12D:FATIGUE: "일상 활동이 어려울 정도의 피로"
+  B12D:FATIGUE_OR_POOR_SLEEP: "지속 피로 또는 개운하지 않은 수면(두 의미 혼합 — 피로로 쓰지 않음)"
+  B12D:MALAISE_NEW: "새 피로·막연한 불편·근육통·전신 상태 변화(혼합 문항)"
+  B12D:DIZZINESS: "어지럼·머리가 가벼운 느낌"
+  B12D:PALPITATIONS: "두근거림·빠르거나 불규칙한 심장 박동 느낌"
+  B12D:IRREGULAR_HEARTBEAT: "매우 불규칙한 심장 박동 느낌"
+  B12D:NOCTURNAL_DYSPNEA_AWAKENING: "밤에 숨참·질식감으로 깨는 발작(발작성 야간 호흡곤란 형태)"
+  B12D:WORSE_LYING_RELIEVED_SITTING: "누우면 증상 악화·앉으면 완화"
+  B12D:SWELLING: "몸 한 곳 이상 부종"
+  B12D:SWELLING_LOWER_LIMB: "하지(발목·종아리·발·정강이·허벅지·무릎) 부종"
+  B12D:PAIN_DEEP_BREATH: "깊게 들이쉴 때 심해지는 통증"
+  B12D:PAIN_MOVEMENT: "움직이면 심해지는 통증"
+  B12D:EXERTIONAL_SYMPTOMS: "운동 시 증가·휴식 시 완화되는 증상"
+  B12D:SYMPTOMS_WORSENING_2W: "2주 동안 증상 악화·더 적은 활동으로 증상 유발"
+  B12D:PAIN_SITE_UPPER_EXTREMITY: "상지(어깨·팔·팔꿈치·손목·손·손가락) 통증 또는 그쪽으로 뻗치는 통증"
+  B12D:PAIN_SITE_JAW: "턱·턱 아래 통증 또는 그쪽으로 뻗치는 통증"
+  B12D:PAIN_SITE_EPIGASTRIC: "명치(상복부) 통증 또는 그쪽으로 뻗치는 통증"
+  B12D:SWEATING: "땀이 크게 늘어남"
+  B12D:WHEEZE_EXPIRATORY: "숨 내쉴 때 쌕쌕거림"
+  B12D:NOISY_BREATHING: "들숨 쌕쌕거림·기침 후 시끄러운 호흡"
+  B12D:APPETITE_DECREASE: "식욕 감소"
+  B12D:WEIGHT_OR_APPETITE_LOSS: "의도치 않은 체중 감소 또는 식욕 소실(혼합 문항)"
+  B12D:HX_MI_OR_ANGINA: "심근경색 과거력 또는 협심증"
+  B12D:HX_HEART_FAILURE: "심부전 있음(병력)"
+  B12D:HX_ANEMIA: "빈혈 진단 과거력"
+  B12D:HX_PNEUMONIA: "폐렴 과거력(1회 이상)"
+  B12D:HX_DIABETES: "당뇨병 있음(병력)"
+  B12D:HX_CHRONIC_KIDNEY_FAILURE: "만성 신부전 있음(병력)"
+  B12D:HX_HYPERTENSION: "고혈압 또는 고혈압 약 복용"
+  B12D:HX_HYPERCHOLESTEROLEMIA: "고콜레스테롤혈증 또는 약 복용"
+  B12D:HX_ASTHMA_OR_BRONCHODILATOR: "천식 또는 기관지확장제 사용 경험"
+  B12D:OBESITY: "같은 키 대비 상당한 과체중"
+  B12D:HEAVY_MENSTRUATION: "매우 많거나 긴 월경"
+  B12D:BLACK_STOOL: "최근 검은 변"
+  B12D:HX_RECENT_SURGERY: "최근 1개월 안 수술"
+  B12D:IMMOBILIZATION_3D: "최근 4주 안 3일 이상 거동 불가"
+  B12D:ACTIVE_CANCER: "활동성 암"
+  B12D:METASTATIC_CANCER: "전이암"
+  B12D:HORMONE_USE: "현재 호르몬 복용"
+  B12D:PREGNANCY: "임신(추정 포함)"
+  B12D:FAMILY_HX_LUNG_CANCER: "가족 중 폐암"
+  B12D:SECONDHAND_SMOKE: "매일 간접흡연"
+binary:                # 증거 → 코드 목록
+  E_66: {codes: ["MM:CC_DYSPNEA"], base: B10A}
+  E_64: {codes: ["MM:CC_DYSPNEA"], base: B10A}
+  E_45: {codes: ["MM:CC_HEMOPTYSIS"], base: B10A}
+  E_201: {codes: ["MM:CC_COUGH"], base: B10A}
+  E_14: {codes: ["MM:CC_CHEST_PAIN"], base: B10A}
+  E_109: {codes: ["MM:HX_VTE"], base: B10A}
+  E_123: {codes: ["MM:HX_COPD_DIAGNOSED"], base: B10A}
+  E_31: {codes: ["MM:HX_COPD_DIAGNOSED"], base: B10A}
+  E_79: {codes: ["MM:HX_RISK_EXPOSURE"], base: B10A}
+  E_191: {codes: ["MM:HX_RISK_EXPOSURE"], base: B10A}
+  E_159: {codes: ["MM:CC_SYNCOPE"], base: B10A}
+  E_77: {codes: ["MM:COUGH_SPUTUM_INCREASE"], base: B10A}
+  E_82: {codes: ["MM:CC_SYNCOPE", "B12D:DIZZINESS"], why: "실신할 것 같은 느낌 = 전실신(기존 코드 라벨 '실신·전실신') + 어지럼"}
+  E_162: {codes: ["MM:WEIGHT_LOSS"], why: "3개월 비자발 체중 감소 = 체중 감소"}
+  E_227: {codes: ["MM:IMMUNOCOMPROMISED"], why: "면역저하 상태"}
+  E_203: {codes: ["MM:CC_COUGH"], why: "심한 기침 발작 = 기침 있음"}
+  E_202: {codes: ["MM:CC_COUGH"], why: "백일해 양상 기침 = 기침 있음"}
+  E_72: {codes: ["MM:HX_COPD_DIAGNOSED"], why: "지난 1년 COPD 악화 경험 — 문항이 COPD 보유를 전제"}
+  E_91: {codes: ["B12D:FEVER"]}
+  E_94: {codes: ["B12D:CHILLS"]}
+  E_154: {codes: ["B12D:PALLOR"]}
+  E_88: {codes: ["B12D:FATIGUE"]}
+  E_89: {codes: ["B12D:FATIGUE_OR_POOR_SLEEP"]}
+  E_175: {codes: ["B12D:MALAISE_NEW"]}
+  E_76: {codes: ["B12D:DIZZINESS"]}
+  E_155: {codes: ["B12D:PALPITATIONS"]}
+  E_164: {codes: ["B12D:IRREGULAR_HEARTBEAT"]}
+  E_67: {codes: ["B12D:NOCTURNAL_DYSPNEA_AWAKENING"], why: "'질식감 또는 숨참' 혼합 — 호흡곤란 코드(CC_DYSPNEA)에는 붙이지 않음"}
+  E_217: {codes: ["B12D:WORSE_LYING_RELIEVED_SITTING"], why: "증상 종류 미지정 — 기좌호흡은 호흡곤란과 함께일 때만(규칙에서 결합)"}
+  E_151: {codes: ["B12D:SWELLING"]}
+  E_220: {codes: ["B12D:PAIN_DEEP_BREATH"]}
+  E_216: {codes: ["B12D:PAIN_MOVEMENT"]}
+  E_218: {codes: ["B12D:EXERTIONAL_SYMPTOMS"]}
+  E_13: {codes: ["B12D:SYMPTOMS_WORSENING_2W"], why: "증상 종류 미지정 — 호흡곤란 악화 코드에 붙이지 않음"}
+  E_50: {codes: ["B12D:SWEATING"]}
+  E_214: {codes: ["B12D:WHEEZE_EXPIRATORY"]}
+  E_112: {codes: ["B12D:NOISY_BREATHING"]}
+  E_32: {codes: ["B12D:APPETITE_DECREASE"]}
+  E_174: {codes: ["B12D:WEIGHT_OR_APPETITE_LOSS"], why: "혼합 문항 — 체중 감소 코드에 붙이지 않음"}
+  E_105: {codes: ["B12D:HX_MI_OR_ANGINA"]}
+  E_106: {codes: ["B12D:HX_HEART_FAILURE"]}
+  E_24: {codes: ["B12D:HX_ANEMIA"]}
+  E_118: {codes: ["B12D:HX_PNEUMONIA"], why: "1회 과거력 — 반복 하기도 감염(HX_RECURRENT_LRTI) 아님"}
+  E_69: {codes: ["B12D:HX_DIABETES"]}
+  E_113: {codes: ["B12D:HX_CHRONIC_KIDNEY_FAILURE"]}
+  E_104: {codes: ["B12D:HX_HYPERTENSION"]}
+  E_71: {codes: ["B12D:HX_HYPERCHOLESTEROLEMIA"]}
+  E_124: {codes: ["B12D:HX_ASTHMA_OR_BRONCHODILATOR"]}
+  E_70: {codes: ["B12D:OBESITY"]}
+  E_145: {codes: ["B12D:HEAVY_MENSTRUATION"]}
+  E_140: {codes: ["B12D:BLACK_STOOL"]}
+  E_196: {codes: ["B12D:HX_RECENT_SURGERY"]}
+  E_110: {codes: ["B12D:IMMOBILIZATION_3D"]}
+  E_34: {codes: ["B12D:ACTIVE_CANCER"]}
+  E_37: {codes: ["B12D:METASTATIC_CANCER"]}
+  E_100: {codes: ["B12D:HORMONE_USE"]}
+  E_167: {codes: ["B12D:PREGNANCY"]}
+  E_224: {codes: ["B12D:FAMILY_HX_LUNG_CANCER"]}
+  E_222: {codes: ["B12D:SECONDHAND_SMOKE"], why: "간접흡연 — 흡연 노출 코드(HX_RISK_EXPOSURE: 흡연 등)와 같은 의미인지 불명확해 별도 어휘"}
+multi:                 # 다중 선택 문항: 값 → 코드
+  E_55:                # 통증 부위
+    "MM:CC_CHEST_PAIN": [V_29, V_101, V_55, V_56, V_170, V_171, V_159, V_160]          # 아래 가슴·위 가슴·옆 가슴·뒤 흉벽·유방 부위
+    "B12D:PAIN_SITE_UPPER_EXTREMITY": [V_194, V_195, V_30, V_31, V_177, V_178, V_45, V_46, V_27, V_28, V_78, V_79, V_74, V_75, V_80, V_81, V_76, V_77, V_142, V_143, V_63, V_64, V_65, V_66, V_67, V_68, V_69, V_70, V_151, V_152]
+    "B12D:PAIN_SITE_JAW": [V_121, V_163]
+    "B12D:PAIN_SITE_EPIGASTRIC": [V_197]
+  E_57:                # 통증이 뻗치는 곳 — 같은 부위 규칙(그 부위 불편감)
+    "MM:CC_CHEST_PAIN": [V_29, V_101, V_55, V_56, V_170, V_171, V_159, V_160]
+    "B12D:PAIN_SITE_UPPER_EXTREMITY": [V_194, V_195, V_30, V_31, V_177, V_178, V_45, V_46, V_27, V_28, V_78, V_79, V_74, V_75, V_80, V_81, V_76, V_77, V_142, V_143, V_63, V_64, V_65, V_66, V_67, V_68, V_69, V_70, V_151, V_152]
+    "B12D:PAIN_SITE_JAW": [V_121, V_163]
+    "B12D:PAIN_SITE_EPIGASTRIC": [V_197]
+  E_152:               # 부종 위치
+    "B12D:SWELLING_LOWER_LIMB": [V_23, V_24, V_34, V_35, V_43, V_44, V_72, V_73, V_119, V_120, V_172, V_173, V_51, V_52, V_92, V_93, V_47, V_48, V_164, V_165, V_149, V_150]
+not_mapped_reason: "MedMap 지원 질환 지식(12질환 묶음·의심 규칙)에 해당 관찰 어휘 없음 — 문항 의미로 대응할 대상 없음"

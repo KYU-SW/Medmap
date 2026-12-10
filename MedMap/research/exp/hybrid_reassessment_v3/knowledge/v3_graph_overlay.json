@@ -1,0 +1,23 @@
+{
+ "note": "v3 근거 그래프 덧층. 기존 EXP-01b 그래프(읽기 전용) 노드에 검사 결과 상태 노드와 검증 관계 간선을 얹는다. 방향 간선은 relation_catalog 의 검증 관계에서만 만든다. 새 의학 관계 없음.",
+ "relation_catalog": "../../hybrid_reassessment_v2/knowledge/evidence_relations_p2.json",
+ "concept_nodes": {"PE_DIAGNOSIS": "DX:Pulmonary embolism", "CTPA_STUDY": "TEST:Pulmonary_Embolism:0", "DDIMER": "TEST:Pulmonary_Embolism:2",
+                   "FILLING_DEFECT": "CONCEPT:ctpa_filling_defect", "DVT": "HP:0002625", "PERFUSION_SCAN": "V3:TEST:PERFUSION_SCAN", "ULTRASOUND": "V3:TEST:VENOUS_ULTRASOUND"},
+ "extra_nodes": [
+  {"id": "V3:TEST:PERFUSION_SCAN", "kind": "TEST", "label": "Lung perfusion scan", "note": "기존 그래프에 없음"},
+  {"id": "V3:TEST:VENOUS_ULTRASOUND", "kind": "TEST", "label": "Venous compression ultrasound", "note": "기존 그래프에 없음"},
+  {"id": "V3:HISTORY:PREVIOUS_VTE", "kind": "HISTORY", "label": "Previous PE or DVT", "note": "기존 그래프에 없음"}
+ ],
+ "result_states": {
+  "CTPA_REPORTS_PE": "TEST:Pulmonary_Embolism:0", "CTPA_NORMAL": "TEST:Pulmonary_Embolism:0", "CTPA_FILLING_DEFECT_ONLY": "TEST:Pulmonary_Embolism:0",
+  "DDIMER_NORMAL": "TEST:Pulmonary_Embolism:2", "DDIMER_ELEVATED": "TEST:Pulmonary_Embolism:2",
+  "PERFUSION_SCAN_NORMAL": "V3:TEST:PERFUSION_SCAN", "PROXIMAL_DVT_ON_ULTRASOUND": "V3:TEST:VENOUS_ULTRASOUND", "HISTORY_PE_OR_VTE": "V3:HISTORY:PREVIOUS_VTE"
+ },
+ "finding_links": {"CTPA_FILLING_DEFECT_ONLY": "CONCEPT:ctpa_filling_defect", "PROXIMAL_DVT_ON_ULTRASOUND": "HP:0002625"},
+ "exclusion_conditions": {
+  "relations": ["PE-CTPA-POSITIVE", "PE-CTPA-NEGATIVE", "PE-DDIMER-NORMAL"],
+  "when": {"haemodynamic_instability": [true]}, "direction": "NOT_APPLICABLE",
+  "note": "기록에 혈역학 불안정이 명시됨. 근거 알고리즘(ESC Figure 5)의 대상은 혈역학 불안정이 없는 의심 환자",
+  "evidence_ref": "ESC2019 §7.1 Figure 5 제목(카탈로그의 기존 인용)"
+ }
+}

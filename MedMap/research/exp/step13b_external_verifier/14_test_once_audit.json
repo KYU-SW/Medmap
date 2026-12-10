@@ -1,0 +1,13 @@
+{
+ "prereg_sha256": {
+  "00_SCORER_PREREGISTRATION.md": "df64bebbf19ec98f0f6c25fcf9c1fd055fb7aa341377c811683bd491e3cc4dbc",
+  "00_preregistered_generic_findings.csv": "1402a37d574aeeb7157e3cb9bd2158c5819e717fa9d7caf5e45d70d1bcbe9d99",
+  "00_preregistered_rules.json": "31ca3f3cdd45bbfbb2382c6173268ca0e603b80be61d0f6d98fbd58968f08038"
+ },
+ "test_runs": 1,
+ "started": "2026-09-21 18:59:54",
+ "test_opened_at": "2026-09-21 19:00:27",
+ "finished": "2026-09-21 19:06:40",
+ "test_rows": 1345290,
+ "existing_files_modified": []
+}

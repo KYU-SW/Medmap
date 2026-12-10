@@ -1,0 +1,258 @@
+{
+ "mode": "equiv",
+ "n_cases": 240,
+ "world": "ddx_world(가상 환자, DDXPlus 근거 정의·STEP16B 우도표·A 모델)",
+ "blas_serial": "기본(프로세스 시작 시 스레드 수)",
+ "blas_workers": 1,
+ "runs": {
+  "1": {
+   "wall_s": 154.9,
+   "counters": {
+    "aref_steps": 5040,
+    "reference_steps": 132480
+   },
+   "aref_max_abs_diff": 0.0,
+   "records": 20640,
+   "record_mismatches": [],
+   "float_max_abs_diff": {
+    "p_top1": 0.0,
+    "brier": 0.0,
+    "truth_gap": 0.0,
+    "diff_recall": 0.0
+   },
+   "ms_values_differ": 20640,
+   "traces_n": [
+    20640,
+    20640
+   ],
+   "traces_identical": true,
+   "counters_identical": true,
+   "case_ids_identical": true,
+   "tau_selection_identical": true,
+   "outputs": {
+    "per_case_rows": [
+     20640,
+     20640
+    ],
+    "per_case_identical_except_ms": true,
+    "subgroups.csv": true,
+    "graph_stats.json": true,
+    "tau_selection.json": true,
+    "split_manifest.json": true,
+    "metrics_identical_except_ms": true,
+    "metrics_ms_cols_differ_rows": 86
+   },
+   "confirmatory_identical": true,
+   "parallel_info": {
+    "workers": 1,
+    "chunk_cases": 10,
+    "n_chunks": 24,
+    "start_method": "fork",
+    "blas_threads_per_worker": 1,
+    "records_per_case": 86,
+    "wall_s": 154.54,
+    "worker_stats": [
+     {
+      "chunks": 24,
+      "cases": 240,
+      "sec": 153.90318480296992,
+      "peak_rss_mb": 573.83203125
+     }
+    ],
+    "children_peak_rss_mb": 573.83203125
+   }
+  },
+  "2": {
+   "wall_s": 85.8,
+   "counters": {
+    "aref_steps": 5040,
+    "reference_steps": 132480
+   },
+   "aref_max_abs_diff": 0.0,
+   "records": 20640,
+   "record_mismatches": [],
+   "float_max_abs_diff": {
+    "p_top1": 0.0,
+    "brier": 0.0,
+    "truth_gap": 0.0,
+    "diff_recall": 0.0
+   },
+   "ms_values_differ": 20640,
+   "traces_n": [
+    20640,
+    20640
+   ],
+   "traces_identical": true,
+   "counters_identical": true,
+   "case_ids_identical": true,
+   "tau_selection_identical": true,
+   "outputs": {
+    "per_case_rows": [
+     20640,
+     20640
+    ],
+    "per_case_identical_except_ms": true,
+    "subgroups.csv": true,
+    "graph_stats.json": true,
+    "tau_selection.json": true,
+    "split_manifest.json": true,
+    "metrics_identical_except_ms": true,
+    "metrics_ms_cols_differ_rows": 86
+   },
+   "confirmatory_identical": true,
+   "parallel_info": {
+    "workers": 2,
+    "chunk_cases": 10,
+    "n_chunks": 24,
+    "start_method": "fork",
+    "blas_threads_per_worker": 1,
+    "records_per_case": 86,
+    "wall_s": 85.32,
+    "worker_stats": [
+     {
+      "chunks": 12,
+      "cases": 120,
+      "sec": 84.88777503906749,
+      "peak_rss_mb": 990.390625
+     },
+     {
+      "chunks": 12,
+      "cases": 120,
+      "sec": 84.46474219212541,
+      "peak_rss_mb": 990.390625
+     }
+    ],
+    "children_peak_rss_mb": 990.390625
+   }
+  },
+  "4": {
+   "wall_s": 44.4,
+   "counters": {
+    "aref_steps": 5040,
+    "reference_steps": 132480
+   },
+   "aref_max_abs_diff": 0.0,
+   "records": 20640,
+   "record_mismatches": [],
+   "float_max_abs_diff": {
+    "p_top1": 0.0,
+    "brier": 0.0,
+    "truth_gap": 0.0,
+    "diff_recall": 0.0
+   },
+   "ms_values_differ": 20640,
+   "traces_n": [
+    20640,
+    20640
+   ],
+   "traces_identical": true,
+   "counters_identical": true,
+   "case_ids_identical": true,
+   "tau_selection_identical": true,
+   "outputs": {
+    "per_case_rows": [
+     20640,
+     20640
+    ],
+    "per_case_identical_except_ms": true,
+    "subgroups.csv": true,
+    "graph_stats.json": true,
+    "tau_selection.json": true,
+    "split_manifest.json": true,
+    "metrics_identical_except_ms": true,
+    "metrics_ms_cols_differ_rows": 86
+   },
+   "confirmatory_identical": true,
+   "parallel_info": {
+    "workers": 4,
+    "chunk_cases": 10,
+    "n_chunks": 24,
+    "start_method": "fork",
+    "blas_threads_per_worker": 1,
+    "records_per_case": 86,
+    "wall_s": 43.92,
+    "worker_stats": [
+     {
+      "chunks": 6,
+      "cases": 60,
+      "sec": 43.305204082105774,
+      "peak_rss_mb": 1053.83984375
+     },
+     {
+      "chunks": 6,
+      "cases": 60,
+      "sec": 43.09186811296968,
+      "peak_rss_mb": 1053.77734375
+     },
+     {
+      "chunks": 6,
+      "cases": 60,
+      "sec": 42.677389220974874,
+      "peak_rss_mb": 1054.0234375
+     },
+     {
+      "chunks": 6,
+      "cases": 60,
+      "sec": 43.540531103964895,
+      "peak_rss_mb": 1054.0234375
+     }
+    ],
+    "children_peak_rss_mb": 1054.0234375
+   }
+  }
+ },
+ "serial_s": 155.4,
+ "n_records": 20640,
+ "serial_counters": {
+  "aref_steps": 5040,
+  "reference_steps": 132480
+ },
+ "serial_aref_max_abs_diff": 0.0,
+ "serial_tau_selection": {
+  "tau": 0.001,
+  "status": "SELECTED",
+  "eligible": [
+   0.0001,
+   0.001,
+   0.01
+  ],
+  "tied": [
+   0.001,
+   0.01
+  ]
+ },
+ "coverage": {
+  "trace_runs": 20640,
+  "steps_with_active_set": 132480,
+  "neg_answers": 72976,
+  "value_answers": 1191,
+  "reactivations_total": 17573,
+  "prune_steps_total": 46671,
+  "leak_pass": 18720,
+  "severe_miss_records": 334,
+  "aref_steps": 5040,
+  "reference_steps": 132480
+ },
+ "VERDICT": "IDENTICAL",
+ "args": {
+  "mode": "equiv",
+  "n": 240,
+  "chunk": 10,
+  "boot": 300,
+  "workers": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "target_cases": 102460,
+  "tmp": null,
+  "out": "parallel_check/20261028_0233/equiv"
+ },
+ "elapsed_s": 460.1,
+ "env_threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ }
+}

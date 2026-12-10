@@ -1,0 +1,35 @@
+# BASE-04 출처(BASE-03 sources_b03.yaml 은 그대로 재사용 — 여기에는 추가분만)
+sources:
+  - id: UCUM-2.2
+    title: "The Unified Code for Units of Measure — ucum-essence.xml"
+    publisher: "Regenstrief Institute / UCUM Organization (ucum-org GitHub 공식 저장소)"
+    version: "2.2 (revision-date 2024-06-17)"
+    publication_status: FINAL
+    url_original: "https://raw.githubusercontent.com/ucum-org/ucum/main/ucum-essence.xml"
+    downloaded: "2026-11-29"
+    sha256: "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61"
+    local_copy: "base04_lab_interp/sources_local/ucum/ucum-essence.xml (로컬 전용 — ZIP 제외)"
+    used_for: "접두어 값(k 1e3, d 1e-1, c 1e-2, m 1e-3, u 1e-6, n 1e-9), L = l = dm3, eq = 1 mol, [lb_av] — 같은 차원 안 접두어·표기 변환만"
+    verification: ORIGINAL_THIS_SESSION
+    note: "ucum.org/ucum-essence.xml 경로는 HTML 문서를 돌려줌(2026-11-29) — 공식 GitHub 원본 사용"
+  - id: LOINC-UMLS-2026AA
+    title: "LOINC 코드(UMLS 2026AA Metathesaurus SAB=LNC 로컬)"
+    publisher: "Regenstrief Institute (UMLS 경유)"
+    version: "UMLS 2026AA"
+    publication_status: FINAL
+    verification: LOCAL_TERMINOLOGY
+    checked: "37개 코드 존재 확인(2160-0, 14682-9, 98979-8, 62238-1, 33914-3, 9318-7, 3094-0, 22664-7, 2951-2, 2823-3, 2075-0, 1963-8, 2028-9, 2744-1, 2019-8, 5804-0, 5794-3, 5821-4, 13945-1, 5811-5, 2965-2, 14957-5, 2890-2, 2345-7, 4548-4, 718-7, 1742-6, 1920-8, 89579-7, 67151-1, 48065-7, 48066-5, 9187-6, 29463-7 등)"
+    license: "UMLS 라이선스 — 코드 id 만 기록, 문자열 재배포 안 함"
+  - id: MIMIC-IV-DOCS
+    title: "MIMIC-IV documentation (mimic.mit.edu/docs/iv/modules) — outputevents, chartevents, procedureevents, omr"
+    publisher: "MIT Laboratory for Computational Physiology"
+    version: "접근 2026-11-29"
+    publication_status: FINAL
+    verification: ORIGINAL_THIS_SESSION
+    note: "PhysioNet 파일 목록(크기)은 자격 로그인 필요(403) — 새 파일 크기 확인 불가"
+  - id: B04-OPDEF
+    title: "BASE-04 연구자 조작적 정의(표시·보류 경계, 지침 미정 부분의 구현 선택) — 의학 근거 아님"
+    publisher: "MedMap 연구(TRACK A)"
+    version: "b04-opdef-1"
+    publication_status: RESEARCHER_OPERATIONAL_DEFINITION
+    verification: NOT_A_GUIDELINE

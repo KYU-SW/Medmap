@@ -1,0 +1,23 @@
+{
+ "ran_at": "2026-11-30T16:02:31.446867+00:00",
+ "tests": {
+  "base07b2_fix_eval/test_b07b2.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 5 tests in 13.976s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_governance_v5.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 21 tests in 0.549s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "passed": true,
+ "frozen_sha256": "5191fc7f30212d861ecb073b81292674c69326469a91639c96915230fe189a2a"
+}

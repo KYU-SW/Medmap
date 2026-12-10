@@ -1,0 +1,53 @@
+[
+ {
+  "test_code": "LOINC:2160-0",
+  "state": "INDETERMINATE",
+  "value": 1.9,
+  "unit": "mg/dL",
+  "reference_range": "0.5-1.1",
+  "ordered_at": "2150-03-01T08:10:00+00:00",
+  "collected_at": "2150-03-01T08:20:00+00:00",
+  "result_available_at": "2150-03-01T09:05:00+00:00",
+  "source": "EHR_LAB"
+ },
+ {
+  "test_code": "CREATININE",
+  "state": "INDETERMINATE",
+  "value": 1.0,
+  "unit": "mg/dL",
+  "reference_range": "0.5-1.1",
+  "ordered_at": "2150-01-10T08:00:00+00:00",
+  "collected_at": "2150-01-10T08:10:00+00:00",
+  "result_available_at": "2150-01-10T09:00:00+00:00",
+  "source": "EHR_LAB"
+ },
+ {
+  "test_code": "LOINC:89579-7",
+  "state": "PENDING",
+  "ordered_at": "2150-03-01T08:10:00+00:00",
+  "source": "EHR_LAB"
+ },
+ {
+  "test_code": "UACR",
+  "state": "NOT_RECORDED",
+  "source": "EHR_LAB"
+ },
+ {
+  "test_code": "URINE_PROTEIN_DIPSTICK",
+  "state": "POSITIVE",
+  "value": "1+",
+  "result_available_at": "2150-03-01T09:00:00+00:00",
+  "source": "EHR_LAB"
+ },
+ {
+  "test_code": "LOINC:2160-0",
+  "state": "INDETERMINATE",
+  "value": 2.4,
+  "unit": "mg/dL",
+  "reference_range": "0.5-1.1",
+  "ordered_at": "2150-03-01T11:00:00+00:00",
+  "collected_at": "2150-03-01T11:10:00+00:00",
+  "result_available_at": "2150-03-01T12:00:00+00:00",
+  "source": "EHR_LAB"
+ }
+]

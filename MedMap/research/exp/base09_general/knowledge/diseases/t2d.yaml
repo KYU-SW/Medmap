@@ -1,0 +1,64 @@
+disease: MM:T2D
+module_id: b09_t2d
+version: "0.1.0"
+label_ko: "제2형 당뇨병"
+labels: ["제2형 당뇨병", "2형 당뇨병", "제2형 당뇨"]
+priority: P0
+organ_system: 대사
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "당뇨병 진단 기준(A1C·FPG·2시간 OGTT·무작위 혈당+고혈당 증상) 충족. 명백한 고혈당이 없으면 서로 다른 검사 2개(같은 시각 가능) 또는 같은 검사의 다른 시점 2회 이상 결과 필요. 제1형·제2형 구분은 혈당 기준만으로 정하지 않음"
+  source: {id: B09-ADA26, location: "Table 2.1 footnote", quote: "In the absence of unequivocal hyperglycemia, diagnosis requires two abnormal results from different tests, which may be obtained at the same time (e.g., A1C and FPG), or the same test at two different time points."}
+applicability:
+  - "비임신 성인 기준(임신성 당뇨 기준 아님)"
+  - "공복 혈당은 공복 혈당 검사 코드(LOINC 1558-6)로만 — 일반 혈당은 무작위 혈당으로 취급"
+  - "A1C 는 적혈구 회전 변화·헤모글로빈 변이 등에서 해석 제한(표 2.3)"
+findings:
+  hba1c_ge_6_5: {kind: LAB_THRESHOLD, concept: HBA1C, op: ">=", value: 6.5, unit: "%", label_ko: "A1C ≥ 6.5%",
+    uncertain_if_any: ["MM:A1C_INTERFERENCE_CONDITION"], source: {id: B09-ADA26, location: "Table 2.1", quote: "A1C ≥6.5% (≥48 mmol/mol)"}}
+  fpg_ge_126: {kind: LAB_THRESHOLD, concept: GLUCOSE_FASTING, op: ">=", value: 126, unit: "mg/dL", label_ko: "공복 혈당 ≥ 126 mg/dL",
+    source: {id: B09-ADA26, location: "Table 2.1", quote: "FPG ≥126 mg/dL (≥7.0 mmol/L). Fasting is defined as no caloric intake for at least 8 h."}}
+  ogtt2h_ge_200: {kind: LAB_THRESHOLD, concept: GLUCOSE_2H_OGTT, op: ">=", value: 200, unit: "mg/dL", label_ko: "75 g OGTT 2시간 혈당 ≥ 200 mg/dL",
+    source: {id: B09-ADA26, location: "Table 2.1", quote: "2-h PG ≥200 mg/dL (≥11.1 mmol/L) during OGTT"}}
+  random_pg_ge_200: {kind: LAB_THRESHOLD, concept: GLUCOSE, op: ">=", value: 200, unit: "mg/dL", label_ko: "무작위 혈당 ≥ 200 mg/dL",
+    source: {id: B09-ADA26, location: "Table 2.1", quote: "a random plasma glucose ≥200 mg/dL (≥11.1 mmol/L)"}}
+  dm_two_abnormal_results: {kind: COUNT_DISTINCT, of: [hba1c_ge_6_5, fpg_ge_126, ogtt2h_ge_200], min: 2, label_ko: "이상 결과 2개 이상(다른 검사 또는 같은 검사 다른 시점)",
+    source: {id: B09-ADA26, location: "Table 2.1 footnote", quote: "diagnosis requires two abnormal results from different tests, which may be obtained at the same time (e.g., A1C and FPG), or the same test at two different time points"}}
+  hyperglycemia_symptoms_or_crisis: {kind: ANY, of: ["MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS", "MM:HYPERGLYCEMIC_CRISIS"], label_ko: "고혈당 전형 증상 또는 고혈당 위기",
+    source: {id: B09-ADA26, location: "Table 2.1", quote: "In an individual with classic symptoms of hyperglycemia or hyperglycemic crisis"}}
+observations:
+  "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS": "고혈당 전형 증상(다뇨·다음·설명 안 되는 체중 감소)"
+  "MM:HYPERGLYCEMIC_CRISIS": "고혈당 위기(DKA·HHS)"
+  "MM:ISLET_AUTOANTIBODY_POSITIVE": "섬 자가항체 양성(검증된 검사)"
+  "MM:A1C_INTERFERENCE_CONDITION": "A1C 해석 제한 상태(빈혈·철 상태 변화·비장 절제·실혈·수혈·헤모글로빈 변이 등)"
+criteria:
+  - {id: C1, label_ko: "이상 결과 2개 이상(확인 검사 충족)", all_of: [dm_two_abnormal_results],
+     source: {id: B09-ADA26, location: "Rec 2.1b", quote: "In the absence of unequivocal hyperglycemia (e.g., hyperglycemic crises), diagnosis requires confirmatory testing (Table 2.1)."}}
+  - {id: C2, label_ko: "무작위 혈당 ≥ 200 + 고혈당 증상·위기", all_of: [random_pg_ge_200, hyperglycemia_symptoms_or_crisis],
+     source: {id: B09-ADA26, location: "Table 2.1", quote: "In an individual with classic symptoms of hyperglycemia or hyperglycemic crisis, a random plasma glucose ≥200 mg/dL (≥11.1 mmol/L)."}}
+refuting: []
+weakening:
+  - {id: W1, label_ko: "섬 자가항체 양성 — 자가면역 β세포 파괴 당뇨는 제1형으로 분류(제2형 주장 약화, 비검증 검사 오분류 가능)", all_of: ["MM:ISLET_AUTOANTIBODY_POSITIVE"],
+     claim_attribute: type, source: {id: B09-ADA26, location: "Section 2 classification", quote: "all forms of diabetes mediated by autoimmune β-cell destruction independent of age of onset are included under the rubric of type 1 diabetes"}}
+compatible:
+  - {literal: "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS", label_ko: "고혈당 증상", source: {id: B09-ADA26, location: "Table 2.1", quote: "classic symptoms of hyperglycemia"}}
+risk_factors: []
+severity: []
+differential:
+  - {candidate: MM:T1D, when_any: ["MM:ISLET_AUTOANTIBODY_POSITIVE"], why_ko: "자가항체 양성 — 제1형(자가면역) 분류 검토(이 엔진 미지원)", coexistence: false,
+     source: {id: B09-ADA26, location: "Section 2", quote: "all forms of diabetes mediated by autoimmune β-cell destruction independent of age of onset are included under the rubric of type 1 diabetes"}}
+coexistence:
+  - {with: MM:CKD, note_ko: "당뇨병과 CKD 공존(KDIGO 2022 당뇨-CKD 지침 대상 — 메트포르민 안전성 규칙 t2d04a)", source: {id: B09-POLICY, location: "04A t2d04a·KD22 재사용", quote: ""}}
+  - {with: MM:MYOCARDIAL_INFARCTION, note_ko: "상호 배타 아님(공존 빈도·인과 출처 없음 — 복합질환 연구 대상 조합)", source: {id: B09-POLICY, location: "논리적 비배타", quote: ""}}
+info_items:
+  - {id: I1, item_ko: "확인 검사(다른 검사 또는 같은 검사 다른 시점)", purpose: CRITERIA, resolves: [dm_two_abnormal_results], requires_uncertain: [dm_two_abnormal_results],
+     source: {id: B09-ADA26, location: "Rec 2.1b", quote: "diagnosis requires confirmatory testing"}}
+  - {id: I2, item_ko: "A1C·공복 혈당·OGTT 중 하나 이상 검사", purpose: CRITERIA, resolves: [hba1c_ge_6_5, fpg_ge_126, ogtt2h_ge_200],
+     source: {id: B09-ADA26, location: "Screening and Diagnosis", quote: "FPG, 2-h PG during 75-g OGTT, and A1C are appropriate for screening and diagnosis"}}
+  - {id: I3, item_ko: "A1C 와 혈당 불일치 — 검사 간섭 평가", purpose: INTERPRETATION, resolves: [], requires_uncertain: [hba1c_ge_6_5],
+     source: {id: B09-ADA26, location: "Rec 2.3", quote: "Evaluate for the possibility of a problem or interference with either test when there is consistent and substantial discordance between blood glucose values and A1C test results."}}
+safety: []
+not_implemented:
+  - "제1형·제2형 구분 규칙(자가항체 외 임상 특징) — 약화 표시만"
+  - "당뇨 전단계(prediabetes) 기준"

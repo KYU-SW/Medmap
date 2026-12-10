@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "passed": 12,
+  "failed": 0,
+  "red_baseline": {
+    "module": "step15v2_evaluate",
+    "passed": 1,
+    "failed": 10
+  },
+  "green_fixed": {
+    "module": "step15v2_evaluate_fixed",
+    "passed": 12,
+    "failed": 0
+  },
+  "tests": {
+    "TEST_A": "PASS - old KG coverage uses intersection and cannot exceed 1.0",
+    "TEST_B": "PASS - E_218 extracts exertion trigger",
+    "TEST_C": "PASS - E_218 extracts rest relief",
+    "TEST_D": "PASS - E_13 extracts worsening/crescendo, reduced exertion threshold, and recent period",
+    "TEST_E": "PASS - E_14 extracts chest pain at rest",
+    "TEST_E_STRUCT": "PASS - E_14 keeps chest pain base separate from rest trigger",
+    "TEST_F": "PASS - generic pain does not prove larynx/pharynx location",
+    "TEST_G": "PASS - hoarseness presence does not prove temporal course",
+    "TEST_H": "PASS - PARTIAL is excluded from strict coverage",
+    "TEST_I": "PASS - identical frozen file snapshots compare equal",
+    "PAIR_KEY": "PASS - disease pair comparison is order-independent",
+    "FACT_ID_SPLIT": "PASS - semicolon-delimited fact IDs are split"
+  }
+}

@@ -1,0 +1,374 @@
+# ============================================================================
+# EXP-DO-04 PART D — 제2형 당뇨병 + 만성콩팥병 약물 선택 소형 지식 모듈
+# 알고리즘 검증용(논증·제약조건 추론·활성 규칙 선택). 임상 사용 불가.
+# - 용량·감시 간격·수치 목표는 넣지 않았다(행동 단위만).
+# - 모든 임계값은 아래 source 의 원문 값만 쓴다. 우선순위(priority_over)는 출처가 없어 전부 비어 있다.
+# - COPD+PE 진단 연구와 목적이 다르다. 이 모듈에서 충돌 해결이 되어도 COPD+PE 진단 개선을 뜻하지 않는다.
+# - 전문가 검증 전(NOT_EXPERT_VALIDATED). 상세 근거: ../docs/GUIDELINE_CONFLICT_SURVEY.md, 대조표: README.md
+# ============================================================================
+module_id: t2d_ckd_pharmacotherapy
+version: 0.1.0
+status_note: "ALGORITHM_TEST_ONLY; NOT_EXPERT_VALIDATED; created 2026-11-25"
+disease_concept: "MM:T2D_WITH_CKD"
+scope: >-
+  성인 제2형 당뇨병 + 만성콩팥병 환자에서 metformin·SGLT2i·RAS 억제제(ACEi/ARB)·MRA·GLP-1 RA 의
+  시작/계속/중단 행동 선택(용량 제외)과 CKD 진단 규칙 1개. 투석·신장이식·소아·임신 관리는 범위 밖
+  (해당 상태는 exceptions 로만 등장).
+source_guidelines:
+  - id: KD22
+    title: "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease"
+    publisher: "Kidney Disease: Improving Global Outcomes (KDIGO); Kidney Int 2022;102(5S):S1-S127"
+    year: 2022
+    url: "https://kdigo.org/wp-content/uploads/2022/10/KDIGO-2022-Clinical-Practice-Guideline-for-Diabetes-Management-in-CKD.pdf"
+    location: "Summary of recommendation statements and practice points, pp. S20-S26; chapter 4 text p. S80"
+    verification: ORIGINAL
+  - id: CON22
+    title: "Diabetes management in chronic kidney disease: a consensus report by the ADA and KDIGO"
+    publisher: "Kidney Int 2022;102:974-989. doi:10.1016/j.kint.2022.08.012"
+    year: 2022
+    url: "https://kdigo.org/wp-content/uploads/2023/04/Diabetes-Management-in-Chronic-Kidney-Disease-Consensus-Report-by-the-ADA-and-KDIGO.pdf"
+    location: "p. 975 (screening and diagnosis), Table 1 p. 981, Table 4 p. 984"
+    verification: ORIGINAL
+  - id: FDA-MET
+    title: "Metformin hydrochloride tablets - Prescribing Information (FDA SPL, set id 4670d280-53c3-4c51-b3c5-26d71e47bddc)"
+    publisher: "US FDA SPL (repackager label)"
+    year: 2024
+    url: "https://nctr-crs.fda.gov/fdalabel/services/spl/set-ids/4670d280-53c3-4c51-b3c5-26d71e47bddc/spl-doc"
+    location: "sections 2.3, 2.4, 4 (effectiveTime 2024-08-08)"
+    verification: ORIGINAL
+  - id: ADA25-S9
+    title: "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2025"
+    publisher: "American Diabetes Association; Diabetes Care 2025;48(Suppl 1). doi:10.2337/dc25-s009"
+    year: 2025
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635045/"
+    location: "body text, 'Glucose-Lowering Therapy for People With Chronic Kidney Disease' (not a numbered recommendation)"
+    verification: ORIGINAL   # 요약 도구 경유 발췌(ORIGINAL-EXTRACT). 문서 앞부분 100k 자만 읽힘
+  - id: FDA-EPL
+    title: "Eplerenone tablets - Prescribing Information (DailyMed set id 3a3047f2-0155-4a07-955f-839a312cf879)"
+    publisher: "US FDA SPL via DailyMed"
+    year: 2026
+    url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3a3047f2-0155-4a07-955f-839a312cf879"
+    location: "section 4 Contraindications (effectiveTime 2026-08-28)"
+    verification: ORIGINAL
+
+deprecated_rules: [DKM-R02]
+
+# ---------------------------------------------------------------------------
+# literal 사전(이 모듈 안에서만 의미 고정)
+#   상태: dx_t2d, dx_ckd, egfr_lt_30, egfr_ge_30, egfr_30_to_44, egfr_lt_45, egfr_ge_20, egfr_lt_20,
+#         egfr_ge_25, egfr_30_to_60, egfr_persistent_lt_60_ge_3mo, acr_ge_30_mg_g_persistent_ge_3mo,
+#         hypertension, albuminuria, serum_k_normal, on_max_tolerated_rasi, on_metformin, on_sglt2i,
+#         on_acei_or_arb, kidney_transplant_recipient, kidney_replacement_therapy_initiated,
+#         sglt2i_not_tolerated, scr_rise_gt_30pct_within_4wk_of_rasi_start_or_uptitration,
+#         symptomatic_hypotension, uncontrolled_hyperkalemia_despite_treatment, pregnant_or_considering_pregnancy,
+#         prolonged_fasting_or_surgery_or_critical_illness, iodinated_contrast_planned,
+#         history_liver_disease, alcoholism, heart_failure, intra_arterial_iodinated_contrast,
+#         glycemic_target_not_met_despite_metformin_and_sglt2i, unable_to_use_metformin_and_sglt2i,
+#         serum_k_gt_5_5_meq_l_at_initiation, crcl_le_30_ml_min, refractory_hypertension,
+#         t2d_with_microalbuminuria
+#   행동: do:metformin(=metformin 치료), do:initiate_metformin, do:continue_metformin,
+#         do:discontinue_metformin, do:assess_benefit_risk_metformin, do:hold_metformin_for_contrast,
+#         do:sglt2i, do:continue_sglt2i, do:withhold_sglt2i, do:acei_or_arb, do:acei, do:arb,
+#         do:continue_acei_or_arb, do:nonsteroidal_mra, do:steroidal_mra, do:eplerenone_for_hypertension,
+#         do:glp1ra
+#   주의: 행동 literal 사이의 함의(예: initiate_metformin → metformin)는 출처가 없어 규칙으로 넣지 않았다.
+# ---------------------------------------------------------------------------
+
+rules:
+  # ---------------- 진단(hyp:) ----------------
+  - id: DKM-D01
+    kind: DEFEASIBLE
+    premises: [egfr_persistent_lt_60_ge_3mo]
+    conditions: []
+    conclusion: "hyp:ckd"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: CON22, location: "p. 975, SCREENING AND DIAGNOSIS", quote_or_paraphrase: "CKD is defined as persistent eGFR <60 ml/min/1.73 m2, albuminuria (ACR >=30 mg/g), or other markers of kidney damage ... persistence for at least 3 months is therefore required for diagnosis."}
+    depends_on: []
+  - id: DKM-D02
+    kind: DEFEASIBLE
+    premises: [acr_ge_30_mg_g_persistent_ge_3mo]
+    conditions: []
+    conclusion: "hyp:ckd"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: CON22, location: "p. 975, SCREENING AND DIAGNOSIS", quote_or_paraphrase: "같은 정의 문장의 albuminuria (ACR >=30 mg/g) 분기 + 3개월 지속 요건"}
+    depends_on: []
+
+  # ---------------- metformin ----------------
+  - id: DKM-R01
+    kind: DEFEASIBLE
+    premises: [dx_t2d, dx_ckd]
+    conditions: [egfr_ge_30]
+    conclusion: "do:metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Recommendation 4.1.1, p. S26", quote_or_paraphrase: "We recommend treating patients with T2D, CKD, and an eGFR >=30 ml/min per 1.73 m2 with metformin (1B)."}
+    depends_on: []
+  - id: DKM-R02
+    kind: DEFEASIBLE
+    premises: [dx_t2d]
+    conditions: []
+    conclusion: "do:metformin"
+    exceptions: [egfr_lt_30]          # undercut. 출처: FDA-MET section 4 (contraindicated), KD22 Figure 27 (Stop metformin; do not initiate)
+    priority_over: []
+    status: DEPRECATED                # ADA 2022 9.4a. ADA 2025 S9 번호 권고에 이 문장 없음(ORIGINAL-EXTRACT). 예외 처리 시험용으로 보존
+    source: {id: CON22, location: "Table 1 p. 981 (ADA 2022 Standards 9.4a 재수록)", quote_or_paraphrase: "First-line therapy depends on comorbidities, patient-centered treatment factors, and management needs and generally includes metformin and comprehensive lifestyle modification (A)."}
+    depends_on: []
+  - id: DKM-R03
+    kind: DEFEASIBLE
+    premises: [dx_t2d, dx_ckd, egfr_30_to_44]
+    conditions: [-on_metformin]
+    conclusion: "do:initiate_metformin"
+    exceptions: []
+    priority_over: []                 # DKM-R04/R05 와 반대 방향. 우선순위 출처 없음 -> UNRESOLVED_REVIEW
+    status: ACTIVE
+    source: {id: KD22, location: "Figure 27 (Practice Point 4.1.3), p. S26", quote_or_paraphrase: "eGFR 30-44 칸: 'Initiate at half the dose and titrate upwards to half of maximum recommended dose' (등급 없는 suggested approach)"}
+    depends_on: []
+  - id: DKM-R04
+    kind: DEFEASIBLE
+    premises: [dx_t2d, egfr_30_to_44]
+    conditions: [-on_metformin]
+    conclusion: "-do:initiate_metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.3", quote_or_paraphrase: "Initiation of Metformin Hydrochloride Tablets in patients with an eGFR between 30 - 45 mL/minute/1.73 m2 is not recommended. (금기 아님; literal 은 원문 30-45 중 KDIGO 와 겹치는 30-44 구간만 사용)"}
+    depends_on: []
+  - id: DKM-R05
+    kind: DEFEASIBLE
+    premises: [dx_t2d, dx_ckd, egfr_lt_45]
+    conditions: [-on_metformin]
+    conclusion: "-do:initiate_metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: ADA25-S9, location: "body text, Glucose-Lowering Therapy for People With CKD (numbered recommendation 아님)", quote_or_paraphrase: "metformin should not be started in those whose eGFR is <45 mL/min/1.73 m2"}
+    depends_on: []
+  - id: DKM-R06
+    kind: STRICT
+    premises: [egfr_lt_30]
+    conditions: []
+    conclusion: "-do:metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 4 Contraindications", quote_or_paraphrase: "contraindicated in patients with: Severe renal impairment (eGFR below 30 mL/min/1.73 m2)"}
+    depends_on: []
+  - id: DKM-R07
+    kind: STRICT
+    premises: [egfr_lt_30]
+    conditions: []
+    conclusion: "-do:initiate_metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Figure 27, p. S26", quote_or_paraphrase: "eGFR < 30 -> 'Stop metformin; do not initiate metformin' (FDA-MET section 2.3 contraindication 과 같은 방향)"}
+    depends_on: []
+  - id: DKM-R08
+    kind: STRICT
+    premises: [on_metformin, egfr_lt_30]
+    conditions: []
+    conclusion: "do:discontinue_metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.3", quote_or_paraphrase: "Discontinue Metformin Hydrochloride Tablets if the patient's eGFR later falls below 30 mL/minute/1.73 m2"}
+    depends_on: []
+  - id: DKM-R09
+    kind: DEFEASIBLE
+    premises: [on_metformin, kidney_replacement_therapy_initiated]
+    conditions: []
+    conclusion: "do:discontinue_metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "chapter 4 text, p. S80", quote_or_paraphrase: "Treatment should be discontinued when the eGFR declines to <30 ml/min per 1.73 m2, or when the patient is initiated on dialysis, whichever is earlier."}
+    depends_on: []
+  - id: DKM-R10
+    kind: DEFEASIBLE
+    premises: [on_metformin, egfr_lt_45]
+    conditions: [-egfr_lt_30]
+    conclusion: "do:assess_benefit_risk_metformin"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.3", quote_or_paraphrase: "In patients taking ... whose eGFR later falls below 45 mL/min/1.73 m2, assess the benefit risk of continuing therapy."}
+    depends_on: []
+  - id: DKM-R11
+    kind: DEFEASIBLE
+    premises: [on_metformin, iodinated_contrast_planned, egfr_30_to_60]
+    conditions: []
+    conclusion: "do:hold_metformin_for_contrast"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.4", quote_or_paraphrase: "Discontinue ... at the time of, or prior to, an iodinated contrast imaging procedure in patients with an eGFR between 30 and 60 mL/min/1.73 m2"}
+    depends_on: []
+  - id: DKM-R12
+    kind: DEFEASIBLE
+    premises: [on_metformin, iodinated_contrast_planned, history_liver_disease]
+    conditions: []
+    conclusion: "do:hold_metformin_for_contrast"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.4", quote_or_paraphrase: "...; in patients with a history of liver disease, alcoholism, or heart failure; ... (liver disease 분기)"}
+    depends_on: []
+  - id: DKM-R13
+    kind: DEFEASIBLE
+    premises: [on_metformin, iodinated_contrast_planned, alcoholism]
+    conditions: []
+    conclusion: "do:hold_metformin_for_contrast"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.4", quote_or_paraphrase: "(alcoholism 분기, 위와 같은 문장)"}
+    depends_on: []
+  - id: DKM-R14
+    kind: DEFEASIBLE
+    premises: [on_metformin, iodinated_contrast_planned, heart_failure]
+    conditions: []
+    conclusion: "do:hold_metformin_for_contrast"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.4", quote_or_paraphrase: "(heart failure 분기, 위와 같은 문장)"}
+    depends_on: []
+  - id: DKM-R15
+    kind: DEFEASIBLE
+    premises: [on_metformin, intra_arterial_iodinated_contrast]
+    conditions: []
+    conclusion: "do:hold_metformin_for_contrast"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: FDA-MET, location: "section 2.4", quote_or_paraphrase: "... or in patients who will be administered intra-arterial iodinated contrast."}
+    depends_on: []
+
+  # ---------------- SGLT2i ----------------
+  - id: DKM-R20
+    kind: DEFEASIBLE
+    premises: [dx_t2d, dx_ckd]
+    conditions: [egfr_ge_20]
+    conclusion: "do:sglt2i"
+    exceptions: [kidney_transplant_recipient]   # KD22 Practice Point 1.3.7, p. S21
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Recommendation 1.3.1, p. S21 (예외: Practice Point 1.3.7)", quote_or_paraphrase: "We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR >=20 ml/min per 1.73 m2 with an SGLT2i (1A). / PP1.3.7: the recommendation to use SGLT2i does not apply to kidney transplant recipients"}
+    depends_on: []
+  - id: DKM-R21
+    kind: DEFEASIBLE
+    premises: [on_sglt2i, egfr_lt_20]
+    conditions: []
+    conclusion: "do:continue_sglt2i"
+    exceptions: [sglt2i_not_tolerated, kidney_replacement_therapy_initiated]
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Practice Point 1.3.6, p. S21", quote_or_paraphrase: "Once an SGLT2i is initiated, it is reasonable to continue an SGLT2i even if the eGFR falls below 20 ml/min per 1.73 m2, unless it is not tolerated or kidney replacement therapy is initiated."}
+    depends_on: []
+  - id: DKM-R22
+    kind: DEFEASIBLE
+    premises: [on_sglt2i, prolonged_fasting_or_surgery_or_critical_illness]
+    conditions: []
+    conclusion: "do:withhold_sglt2i"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Practice Point 1.3.3, p. S21", quote_or_paraphrase: "It is reasonable to withhold SGLT2i during times of prolonged fasting, surgery, or critical medical illness"}
+    depends_on: []
+
+  # ---------------- RAS 억제제 ----------------
+  - id: DKM-R30
+    kind: DEFEASIBLE
+    premises: [dx_t2d, hypertension, albuminuria]
+    conditions: []
+    conclusion: "do:acei_or_arb"
+    exceptions: [pregnant_or_considering_pregnancy]   # KD22 Practice Point 1.2.4, p. S20
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Recommendation 1.2.1, p. S20 (예외: Practice Point 1.2.4)", quote_or_paraphrase: "We recommend that treatment with an ACEi or an ARB be initiated in patients with diabetes, hypertension, and albuminuria ... (1B)."}
+    depends_on: []
+  - id: DKM-R31
+    kind: DEFEASIBLE
+    premises: [on_acei_or_arb]
+    conditions: []
+    conclusion: "do:continue_acei_or_arb"
+    exceptions: [scr_rise_gt_30pct_within_4wk_of_rasi_start_or_uptitration, symptomatic_hypotension, uncontrolled_hyperkalemia_despite_treatment, pregnant_or_considering_pregnancy]
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Practice Points 1.2.3, 1.2.6, 1.2.4, pp. S20-S21", quote_or_paraphrase: "Continue ACEi or ARB therapy unless serum creatinine rises by more than 30% within 4 weeks ... / Reduce the dose or discontinue ... symptomatic hypotension or uncontrolled hyperkalemia despite the medical treatment outlined in Practice Point 1.2.5 / discontinue ... considering pregnancy or who become pregnant"}
+    depends_on: [DKM-R30]
+
+  # ---------------- MRA ----------------
+  - id: DKM-R40
+    kind: DEFEASIBLE
+    premises: [dx_t2d, albuminuria, on_max_tolerated_rasi]
+    conditions: [egfr_ge_25, serum_k_normal]
+    conclusion: "do:nonsteroidal_mra"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Recommendation 1.4.1, p. S22", quote_or_paraphrase: "We suggest a nonsteroidal MRA ... for patients with T2D, an eGFR >=25 ml/min per 1.73 m2, normal serum potassium concentration, and albuminuria (>=30 mg/g) despite maximum tolerated dose of RASi (2A). ('normal' 의 수치 정의는 권고 문장에 없음)"}
+    depends_on: [DKM-R30]
+  - id: DKM-R41
+    kind: DEFEASIBLE
+    premises: [refractory_hypertension]
+    conditions: []
+    conclusion: "do:steroidal_mra"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Practice Point 1.4.5, p. S22", quote_or_paraphrase: "A steroidal MRA should be used for treatment of heart failure, hyperaldosteronism, or refractory hypertension, but may cause hyperkalemia or a reversible decline in glomerular filtration"}
+    depends_on: []
+
+  # ---------------- GLP-1 RA ----------------
+  - id: DKM-R50
+    kind: DEFEASIBLE
+    premises: [dx_t2d, dx_ckd, glycemic_target_not_met_despite_metformin_and_sglt2i]
+    conditions: []
+    conclusion: "do:glp1ra"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Recommendation 4.2.1, p. S26", quote_or_paraphrase: "who have not achieved individualized glycemic targets despite use of metformin and SGLT2i treatment ... we recommend a long-acting GLP-1 RA (1B)."}
+    depends_on: [DKM-R01, DKM-R20]
+  - id: DKM-R51
+    kind: DEFEASIBLE
+    premises: [dx_t2d, dx_ckd, unable_to_use_metformin_and_sglt2i]
+    conditions: []
+    conclusion: "do:glp1ra"
+    exceptions: []
+    priority_over: []
+    status: ACTIVE
+    source: {id: KD22, location: "Recommendation 4.2.1, p. S26", quote_or_paraphrase: "... or who are unable to use those medications, we recommend a long-acting GLP-1 RA (1B)."}
+    depends_on: []
+
+constraints:
+  - id: DKM-C01
+    type: FORBIDDEN_IF
+    actions: ["do:metformin", "do:initiate_metformin", "do:continue_metformin"]
+    condition: egfr_lt_30
+    source: {id: FDA-MET, location: "section 4; section 2.3", quote_or_paraphrase: "contraindicated in patients with ... eGFR below 30 mL/min/1.73 m2"}
+  - id: DKM-C02
+    type: MUTEX
+    actions: ["do:acei", "do:arb"]
+    source: {id: KD22, location: "Practice Point 1.2.7, p. S21", quote_or_paraphrase: "Use only one agent at a time to block the RAS. The combination of an ACEi with an ARB ... is potentially harmful."}
+  - id: DKM-C03
+    type: FORBIDDEN_IF
+    actions: ["do:eplerenone_for_hypertension"]
+    condition: t2d_with_microalbuminuria
+    source: {id: FDA-EPL, location: "section 4 (For the treatment of hypertension)", quote_or_paraphrase: "Type 2 diabetes with microalbuminuria"}
+  - id: DKM-C04
+    type: FORBIDDEN_IF
+    actions: ["do:eplerenone_for_hypertension"]
+    condition: serum_k_gt_5_5_meq_l_at_initiation
+    source: {id: FDA-EPL, location: "section 4 (For all patients)", quote_or_paraphrase: "Serum potassium >5.5 mEq/L at initiation"}
+  - id: DKM-C05
+    type: FORBIDDEN_IF
+    actions: ["do:eplerenone_for_hypertension"]
+    condition: crcl_le_30_ml_min
+    source: {id: FDA-EPL, location: "section 4 (For all patients)", quote_or_paraphrase: "Creatinine clearance <=30 mL/min"}

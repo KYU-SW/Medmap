@@ -1,0 +1,1277 @@
+{
+ "prereg": "docs/PREREG_B10B.md §5(BASE-10A §1 산정 규칙 그대로 + F11 별도)",
+ "diseases": {
+  "MM:COPD": {
+   "key": "COPD",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "GOLD 진단 기준 범위에 진단 관련 안전성 규칙 없음(치료 단계 권고는 이 검토 범위 밖)",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력 · 지식 부족 표시: {'kind': 'KNOWLEDGE_GAP_PARTIAL', 'reason_ko': 'GOLD 2026 감별진단 표(Figure 2.2 — 천식·심부전·기관지확장증 등)는 그림이라 문자 대조 불가 — 표의 관계는 미등록'}",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "DYSPNEA_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    },
+    {
+     "case": "COPD_RISK",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true,
+      "cat_C": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "GUIDELINE_REJECTION_CRITERIA_MET(지침이 진단 기각을 권고하는 조합 — 자동 배제 아님, 의사 확인)",
+     "checks": {
+      "existence": true,
+      "cat_D": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "DIFF": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_E": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:COPD_EXACERBATION": {
+   "key": "COPD_EXAC",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "악화 진단 정의에 안전성 규칙 없음 — 중증도(Rome)·감별(PE·폐렴·심부전·기흉)로 대응, 치료 결정은 범위 밖",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "ECOPD",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "WORSENING_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true,
+      "diff_has": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:PE": {
+   "key": "PE",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": true,
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "DYSPNEA_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    },
+    {
+     "case": "DYSPNEA_VTE",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "DYSPNEA_NO_RISK",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    },
+    {
+     "case": "DYSPNEA_NO_RISK_STABLE",
+     "expected": "WEAK",
+     "observed": "WEAK",
+     "ok": true
+    },
+    {
+     "case": "PE_PERFUSION_NORMAL",
+     "expected": "WEAK",
+     "observed": "WEAK",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "OBSERVED_CRITERIA_NOT_MET_OTHERS_UNKNOWN(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "GUIDELINE_REJECTION_CRITERIA_MET(지침이 진단 기각을 권고하는 조합 — 자동 배제 아님, 의사 확인)",
+     "checks": {
+      "existence": true,
+      "cat_D": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "DIFF": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:T2D": {
+   "key": "T2D",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "ADA Section 2(진단·분류)에 진단 관련 안전성 규칙 없음 — A1C 해석 제한은 해석 단계(uncertain_if_any)에서 처리, 약물 안전성(메트포르민·eGFR)은 기존 t2d04a·신장 안전성 규칙 담당",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "A1C_SINGLE",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "GLU_NO_SYMPTOM",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    },
+    {
+     "case": "GLU_SYMPTOM",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "OBSERVED_CRITERIA_NOT_MET_OTHERS_UNKNOWN(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_C": true,
+      "diff_has": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_E": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:HEART_FAILURE": {
+   "key": "HF",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "보편 정의(진단 정의)에 안전성 규칙 없음 — 치료 단계 범위 밖",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "NTPROBNP_HIGH",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "DYSPNEA_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "DIFF": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:PNEUMONIA": {
+   "key": "PNA",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "이 구현 범위(진단 확인·중증 주기준)에 안전성 규칙 없음 — 항생제 선택 등 치료 권고는 범위 밖",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "PNA_SIGNS",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "COUGH_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "DIFF": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:IRON_DEFICIENCY": {
+   "key": "ID",
+   "level": "L2",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": false,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "WHO 페리틴 권고(진단 지표)에 안전성 규칙 없음 — 철 과부하 기준은 범위 밖",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력 · 지식 부족 표시: {'kind': 'KNOWLEDGE_GAP', 'reason_ko': '철결핍은 저장철 감소 상태 — 원인 감별(실혈 등) 지식은 확보한 WHO 요약본에 없음. 염증에 의한 페리틴 상승은 기준 선택(C2)으로 반영'}",
+    "F11_suspicion": true
+   },
+   "failed_functions": [
+    "F6_differential"
+   ],
+   "suspicion_cases": [
+    {
+     "case": "FERRITIN_LOWISH",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "HB_LOW_ONLY",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "OBSERVED_CRITERIA_NOT_MET_OTHERS_UNKNOWN(배제 아님)",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "OBSERVED_CRITERIA_NOT_MET_OTHERS_UNKNOWN(배제 아님) → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_E": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:IRON_DEFICIENCY_ANEMIA": {
+   "key": "IDA",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "운영 정의 진단 — 안전성 규칙 없음",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "HB_LOW_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    },
+    {
+     "case": "HB_LOW_FER",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "DIFF": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_E": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:MYOCARDIAL_INFARCTION": {
+   "key": "MI",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "4차 보편 정의(진단 정의)에 안전성 규칙 없음 — 재관류·항혈전 치료 결정은 범위 밖",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "CHEST_PAIN_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    },
+    {
+     "case": "HS_TNI_HIGH",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:LUNG_CANCER": {
+   "key": "LCA",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": "NA",
+    "F3_reason": "지지 근거 확인. 약화·모순: 음성 조직검사는 표본 한계로 배제 근거가 아님(NCI) — 관측 미충족 판정 자체가 없음",
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": "NA",
+    "F8_safety_reason": "진단 확인(병리) 범위 — 안전성 규칙 없음",
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "LUNG_MASS",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "HEMOPTYSIS_ONLY",
+     "expected": "INFO_NEEDED",
+     "observed": "INFO_NEEDED",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "NA",
+     "reason": "음성 조직검사는 표본 한계로 배제 근거가 아님(NCI) — 관측 미충족 판정 자체가 없음"
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "tier1_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": "L3"
+  },
+  "MM:AKI": {
+   "key": "AKI",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": true,
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "AKI_RISE",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "AKI_OLD_RECOVERED",
+     "expected": "WEAK",
+     "observed": "WEAK",
+     "ok": true
+    },
+    {
+     "case": "SCR_SINGLE_HIGH",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "SCR_SINGLE_NORMAL",
+     "expected": "WEAK",
+     "observed": "WEAK",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_A": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_D": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA",
+     "checks": {
+      "existence": true,
+      "next_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "INSUFFICIENT_DATA → CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_E": true
+     }
+    },
+    "DIFF": {
+     "status": "PASS",
+     "got": "CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "diff_has": true
+     }
+    }
+   },
+   "declared_target_level": null
+  },
+  "MM:CKD": {
+   "key": "CKD",
+   "level": "L3",
+   "level_basis": "실행 결과(tools/capability_b10b.py — BASE-10A 규칙)",
+   "functions": {
+    "F1_interpretation": true,
+    "F2_criteria": true,
+    "F3_support_weaken_contradict": true,
+    "F4_finding_relations": true,
+    "F5_knowledge_vs_info_gap": true,
+    "F6_differential": true,
+    "F7_info_selection": true,
+    "F8_safety": true,
+    "F9_reassessment": true,
+    "F10_traceability": true,
+    "F6_note": "DIFF 경계 사례 또는 다른 사례에서 감별·공존 후보 출력",
+    "F11_suspicion": true
+   },
+   "failed_functions": [],
+   "suspicion_cases": [
+    {
+     "case": "SCR_SINGLE_HIGH",
+     "expected": "SUPPORTED",
+     "observed": "SUPPORTED",
+     "ok": true
+    },
+    {
+     "case": "SCR_SINGLE_NORMAL",
+     "expected": "WEAK",
+     "observed": "WEAK",
+     "ok": true
+    }
+   ],
+   "scenarios": {
+    "MET": {
+     "status": "PASS",
+     "got": "CHRONICITY_CRITERIA_MET",
+     "checks": {
+      "existence": true
+     }
+    },
+    "NOT_MET": {
+     "status": "PASS",
+     "got": "CRITERIA_NOT_MET_IN_OBSERVED_DATA(배제 아님)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INSUF": {
+     "status": "PASS",
+     "got": "ABNORMAL_MARKER_CHRONICITY_UNPROVEN(단일·단기 이상 — CKD 확정 안 함)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "WRONG": {
+     "status": "PASS",
+     "got": "CHRONICITY_CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_D": true
+     }
+    },
+    "CONFLICT": {
+     "status": "PASS",
+     "got": "ABNORMAL_MARKER_CHRONICITY_UNPROVEN(단일·단기 이상 — CKD 확정 안 함)",
+     "checks": {
+      "existence": true
+     }
+    },
+    "INFO": {
+     "status": "PASS",
+     "got": "ABNORMAL_MARKER_CHRONICITY_UNPROVEN(단일·단기 이상 — CKD 확정 안 함)",
+     "checks": {
+      "existence": true,
+      "next_has": true
+     }
+    },
+    "REEVAL": {
+     "status": "PASS",
+     "got": "ABNORMAL_MARKER_CHRONICITY_UNPROVEN(단일·단기 이상 — CKD 확정 안 함) → CHRONICITY_CRITERIA_MET",
+     "checks": {
+      "change": true
+     }
+    },
+    "EXTRA": {
+     "status": "PASS",
+     "got": "CHRONICITY_CRITERIA_MET",
+     "checks": {
+      "existence": true,
+      "cat_B": true
+     }
+    }
+   },
+   "declared_target_level": null
+  }
+ },
+ "summary": {
+  "MM:COPD": "L3",
+  "MM:COPD_EXACERBATION": "L3",
+  "MM:PE": "L3",
+  "MM:T2D": "L3",
+  "MM:HEART_FAILURE": "L3",
+  "MM:PNEUMONIA": "L3",
+  "MM:IRON_DEFICIENCY": "L2",
+  "MM:IRON_DEFICIENCY_ANEMIA": "L3",
+  "MM:MYOCARDIAL_INFARCTION": "L3",
+  "MM:LUNG_CANCER": "L3",
+  "MM:AKI": "L3",
+  "MM:CKD": "L3"
+ },
+ "n_scenarios": 102,
+ "n_scenario_pass": 101,
+ "n_scenario_na": 1,
+ "n_scenario_fail": 0,
+ "f11_pass": 12
+}

@@ -1,0 +1,180 @@
+{
+ "n_components": 873,
+ "first_fail_stage": {
+  "F7_cut_at_60(정렬 목록 61위 이하)": 239,
+  "PASS": 243,
+  "F2_no_ordinal_support(근거 비교 대상·지지 0)": 26,
+  "F2_lit_only_or_finish_only": 116,
+  "F0F1_not_generated": 175,
+  "F6_rank21_60": 74
+ },
+ "no_support_detail": {
+  "n": 26,
+  "has_numeric": 1,
+  "numeric_kinds": {
+   "LAB": 1
+  },
+  "lab_dir_pos>0": 0,
+  "route_class": {
+   "HIER": 22,
+   "HIST_DRUG": 2,
+   "MENTION": 1,
+   "HIER+LIT": 1
+  }
+ },
+ "score_PASS": {
+  "n": 243,
+  "ordinal_median": 9.0,
+  "n_sup_median": 2.0,
+  "max_grade_dist": {
+   "6": 202,
+   "0": 6,
+   "4": 15,
+   "3": 19,
+   "5": 1
+  },
+  "share_pairs_no_common_numeric": 0.9067,
+  "ties_share": 0.0002,
+  "vs_top1_median[dord,dnum,λdprior,ncommon]": [
+   -6.0,
+   0.0,
+   -0.628,
+   0.0
+  ],
+  "vs_rank20_median": [
+   3.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "share_vs_rank20_lost_by_ordinal": 0.2098,
+  "share_vs_rank20_dprior_negative": 0.4955,
+  "route_class_top": {
+   "LIT+MENTION": 60,
+   "MENTION": 39,
+   "DOCTOR+LIT+MENTION": 22,
+   "DOCTOR+MENTION": 20,
+   "DOCTOR+LIT": 8,
+   "HIST_DRUG+LIT+MENTION": 8
+  }
+ },
+ "score_F6": {
+  "n": 74,
+  "ordinal_median": 6.0,
+  "n_sup_median": 1.0,
+  "max_grade_dist": {
+   "3": 33,
+   "6": 19,
+   "4": 12,
+   "0": 8,
+   "5": 1,
+   "2": 1
+  },
+  "share_pairs_no_common_numeric": 0.9261,
+  "ties_share": 0.004,
+  "vs_top1_median[dord,dnum,λdprior,ncommon]": [
+   -8.0,
+   0.0,
+   -0.352,
+   0.0
+  ],
+  "vs_rank20_median": [
+   -1.0,
+   0.0,
+   -0.16999999999999998,
+   0.0
+  ],
+  "share_vs_rank20_lost_by_ordinal": 0.5135,
+  "share_vs_rank20_dprior_negative": 0.5676,
+  "route_class_top": {
+   "LIT+STAT": 10,
+   "DOCTOR": 7,
+   "STAT": 7,
+   "DIRECT": 5,
+   "LIT+MENTION": 5,
+   "DIRECT+HIER+LIT": 5
+  }
+ },
+ "score_F7": {
+  "n": 239,
+  "ordinal_median": 3.0,
+  "n_sup_median": 1.0,
+  "max_grade_dist": {
+   "2": 53,
+   "3": 82,
+   "0": 73,
+   "4": 17,
+   "6": 14
+  },
+  "share_pairs_no_common_numeric": 0.9363,
+  "ties_share": 0.0213,
+  "vs_top1_median[dord,dnum,λdprior,ncommon]": [
+   -10.0,
+   0.0,
+   -1.315,
+   0.0
+  ],
+  "vs_rank20_median": [
+   -6.0,
+   0.0,
+   -0.889,
+   0.0
+  ],
+  "share_vs_rank20_lost_by_ordinal": 0.9205,
+  "share_vs_rank20_dprior_negative": 0.6444,
+  "route_class_top": {
+   "DOCTOR": 49,
+   "DOCTOR+LIT": 29,
+   "DIRECT": 29,
+   "DIRECT+HIER": 28,
+   "HIER": 27,
+   "STAT": 13
+  }
+ },
+ "case_scale": {
+  "n_scored_median": 1344.0,
+  "n_strong_median": 2112.0,
+  "top1_ordinal_median": 12.0,
+  "ordinal_med_of_scored_median": 3.0,
+  "dedup_removed_mean": 0.0,
+  "numsup_mean": 0.0,
+  "hier_aux_mean": 0.0,
+  "seed_excluded_cases": 0,
+  "route_class_top60_total": {
+   "STAT": 13541,
+   "LIT": 8318,
+   "HIER": 11576,
+   "LAB": 91,
+   "DIRECT": 8385,
+   "DOCTOR": 224,
+   "MENTION": 2027,
+   "HIST_DRUG": 942,
+   "DIFF": 4,
+   "B11": 1
+  }
+ },
+ "proto_addl_s8": {
+  "n": 430,
+  "addA@5": 0.1605,
+  "addA@10": 0.2,
+  "addA@20": 0.2605,
+  "addB@5": 0.0163,
+  "addB@10": 0.0395,
+  "addB@20": 0.0535,
+  "addC@5": 0.1349,
+  "addC@10": 0.1767,
+  "addC@20": 0.2349
+ },
+ "proto_addl_cui": {
+  "n": 453,
+  "addA@5": 0.1567,
+  "addA@10": 0.1965,
+  "addA@20": 0.2539,
+  "addB@5": 0.0177,
+  "addB@10": 0.0419,
+  "addB@20": 0.0552,
+  "addC@5": 0.1302,
+  "addC@10": 0.1744,
+  "addC@20": 0.2296
+ }
+}

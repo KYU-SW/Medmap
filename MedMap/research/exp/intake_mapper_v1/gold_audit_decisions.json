@@ -1,0 +1,87 @@
+{
+ "reviewer": "independent (opus)",
+ "decisions": [
+  {
+   "item": "S012",
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 1: 환자가 기침을 하고 있음을 명시('~기침을 해요/기침에 가래 껴요'); 동일 fixture의 마른기침 항목과 일관 -> E_201 POSITIVE"
+  },
+  {
+   "item": "S034",
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 6: 신체 어느 부위든 명시적 통증 서술은 E_53 POSITIVE; 문장에 통증/아프다가 명시됨(수식 evidence와 별개)"
+  },
+  {
+   "item": "S035",
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 6: 신체 어느 부위든 명시적 통증 서술은 E_53 POSITIVE; 문장에 통증/아프다가 명시됨(수식 evidence와 별개)"
+  },
+  {
+   "item": "S036",
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 6: 신체 어느 부위든 명시적 통증 서술은 E_53 POSITIVE; 문장에 통증/아프다가 명시됨(수식 evidence와 별개)"
+  },
+  {
+   "item": "S095",
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 6: 신체 어느 부위든 명시적 통증 서술은 E_53 POSITIVE; 문장에 통증/아프다가 명시됨(수식 evidence와 별개)"
+  },
+  {
+   "item": "S096",
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 6: 신체 어느 부위든 명시적 통증 서술은 E_53 POSITIVE; 문장에 통증/아프다가 명시됨(수식 evidence와 별개)"
+  },
+  {
+   "item": "S110",
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 1: 환자가 기침을 하고 있음을 명시('~기침을 해요/기침에 가래 껴요'); 동일 fixture의 마른기침 항목과 일관 -> E_201 POSITIVE"
+  },
+  {
+   "item": "S163",
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 1: 환자가 기침을 하고 있음을 명시('~기침을 해요/기침에 가래 껴요'); 동일 fixture의 마른기침 항목과 일관 -> E_201 POSITIVE"
+  },
+  {
+   "item": "S186",
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "decision": "CONFIRMED_MISSING",
+   "reason": "v1 rule 1: 환자가 기침을 하고 있음을 명시('~기침을 해요/기침에 가래 껴요'); 동일 fixture의 마른기침 항목과 일관 -> E_201 POSITIVE"
+  }
+ ],
+ "side_note": "Not adjudicated (out of scope): under v1 rules E_77 POSITIVE on plain '가래 낀/껴요' (S163,S186) is questionable since E_77 asks colored/abundant sputum; v2 R3 makes this explicit."
+}

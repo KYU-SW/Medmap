@@ -1,6 +1,6 @@
 # EXP-01b 35회차 수정 전/후 비교(DEV1–8, TRAIN16 합성 환자, 성능 평가 아님)
 
-- 이전 모듈: `/tmp/claude-1000/-home-<user>/a73172f3-dbf3-486c-934b-7ec1c0080609/scratchpad/pre35` · 이후 모듈: `/home/<user>/medmap-worktrees/main-ai/exp/exp01b_graph_engine` · 사례: `/home/<user>/medmap-worktrees/main-ai/exp/exp01b_graph_engine/outputs/dev_cases_20261029_1456/dev_cases.json` · 가상 WD 회전 ['Pericarditis', 'Pulmonary embolism', 'Myocarditis', 'Tuberculosis']
+- 이전 모듈: `<세션 임시 폴더>/pre35` · 이후 모듈: `~/medmap-worktrees/main-ai/exp/exp01b_graph_engine` · 사례: `~/medmap-worktrees/main-ai/exp/exp01b_graph_engine/outputs/dev_cases_20261029_1456/dev_cases.json` · 가상 WD 회전 ['Pericarditis', 'Pulmonary embolism', 'Myocarditis', 'Tuberculosis']
 - 간선 수 136 → 130 · 노드 {'DISEASE': 4, 'FINDING': 114, 'RISK_FACTOR': 9, 'TEST': 11} → {'DISEASE': 4, 'FINDING': 97, 'RISK_FACTOR': 9, 'TEST': 11}
 - 매핑이 바뀐 DDXPlus 근거 24개(아래 사례에 등장한 것만 사례별 표시)
 

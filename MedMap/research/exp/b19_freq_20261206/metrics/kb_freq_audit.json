@@ -1,0 +1,52 @@
+{
+ "phenotype_rows": 461890,
+ "with_freq": 319867,
+ "freq_kind_by_src": {
+  "DISMECH": {
+   "WORD": 16249
+  },
+  "HPO": {
+   "N_OF_M": 96928,
+   "HPO_CLASS": 119247,
+   "PERCENT": 102
+  },
+  "OPTIMUSKG": {
+   "N_OF_M": 87195,
+   "PERCENT": 146
+  }
+ },
+ "n_of_m_denominator": {
+  "m=2": 25231,
+  "m=1": 35209,
+  "m3-9": 79602,
+  "m10-99": 42965,
+  "m>=100": 1116
+ },
+ "origin_of_optimuskg_freq": {
+  "HPO,OPEN_TARGETS": 87341
+ },
+ "distinct_disease_finding_pairs_with_freq": 274966,
+ "pairs_in_multiple_sources": 34960,
+ "pairs_multi_same_value": 25392,
+ "pairs_multi_by_srcset": {
+  "HPO+OPTIMUSKG": 28147,
+  "DISMECH+HPO+OPTIMUSKG": 1670,
+  "DISMECH+HPO": 4198,
+  "DISMECH+OPTIMUSKG": 945
+ },
+ "diseases_with_freq": 12556,
+ "gold_cui_components": 842,
+ "gold_with_any_freq_profile": 194,
+ "gold_freq_by_MIMIC_record_bin(집계 구간)": {
+  "0|nofreq": 168,
+  "0|freq": 52,
+  "1-10|nofreq": 40,
+  "1-10|freq": 16,
+  "101-1000|nofreq": 148,
+  "101-1000|freq": 46,
+  "11-100|nofreq": 59,
+  "11-100|freq": 33,
+  ">1000|nofreq": 233,
+  ">1000|freq": 47
+ }
+}

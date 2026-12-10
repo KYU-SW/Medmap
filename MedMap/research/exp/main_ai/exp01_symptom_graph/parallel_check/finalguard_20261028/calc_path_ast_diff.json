@@ -1,0 +1,50 @@
+{
+ "modules": {
+  "aref.py": "SAME",
+  "artifacts.py": "SAME",
+  "checks.py": "SAME",
+  "confirm.py": "SAME",
+  "core.py": "SAME",
+  "data.py": "SAME",
+  "likelihood.py": "SAME",
+  "lockhash.py": "SAME",
+  "metrics.py": "SAME",
+  "par_bench.py": "SAME",
+  "par_mutation.py": "CHANGED",
+  "par_summary.py": "SAME",
+  "parallel.py": "SAME",
+  "report_run.py": "SAME",
+  "report_smoke.py": "SAME",
+  "repro.py": "SAME",
+  "run_exp01.py": "CHANGED",
+  "searchers.py": "SAME",
+  "severity_eval.py": "SAME",
+  "split_rules.py": "SAME",
+  "synth.py": "SAME"
+ },
+ "changed_defs": {
+  "par_mutation.py": [
+   "main"
+  ],
+  "run_exp01.py": [
+   "final_gate",
+   "main"
+  ]
+ },
+ "added_defs": {
+  "par_mutation.py": [
+   "=FINAL_MUTANTS"
+  ],
+  "run_exp01.py": [
+   "=FINAL_ATTEMPT_FILE",
+   "=FINAL_LEDGER",
+   "=FINAL_PRE_METRIC_FILES",
+   "=OUTPUTS",
+   "final_evidence"
+  ]
+ },
+ "removed_defs": {
+  "par_mutation.py": [],
+  "run_exp01.py": []
+ }
+}

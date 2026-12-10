@@ -1,0 +1,732 @@
+{
+ "1_SUPPORTED_근거0_최종불일치": {
+  "n": 42,
+  "examples": [
+   {
+    "id": "PMC11550596",
+    "state": "SUPPORTED",
+    "doctor": "Demyelinating Diseases",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 127,
+    "support": [],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Medical History",
+      1.0
+     ],
+     [
+      "Dizziness",
+      0.7335
+     ],
+     [
+      "Asthenia",
+      0.8924
+     ],
+     [
+      "Drooling",
+      0.6491
+     ],
+     [
+      "Symptoms",
+      0.4372
+     ],
+     [
+      "Abnormal",
+      1.0
+     ],
+     [
+      "IGG ELEVATED",
+      0.8213
+     ]
+    ],
+    "alts_top3": [
+     "Urticaria",
+     "Facial Paresis",
+     "Chronic Spontaneous Urticaria"
+    ],
+    "alt_explain": {},
+    "h_rank": 31,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   },
+   {
+    "id": "PMC11570398",
+    "state": "SUPPORTED",
+    "doctor": "Uterine Fibroids",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 56,
+    "support": [],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Difficulty passing urine",
+      1.0
+     ]
+    ],
+    "alts_top3": [
+     "Lyme Disease",
+     "Hyperlipidemia",
+     "Malignant neoplasm of lateral wall of bladder"
+    ],
+    "alt_explain": {},
+    "h_rank": 3,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   }
+  ]
+ },
+ "2_SUPPORTED_언급만": {
+  "n": 30,
+  "examples": [
+   {
+    "id": "PMC11558621",
+    "state": "SUPPORTED",
+    "doctor": "Hemorrhage",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 443,
+    "support": [
+     [
+      "Hematoma",
+      "MENTION",
+      6,
+      null
+     ],
+     [
+      "Hemorrhage",
+      "MENTION",
+      6,
+      null
+     ]
+    ],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Pain",
+      0.3728
+     ],
+     [
+      "Unmarried",
+      1.0
+     ],
+     [
+      "Swelling",
+      0.66
+     ],
+     [
+      "Vital signs",
+      1.0
+     ],
+     [
+      "right breast symptoms",
+      1.0
+     ],
+     [
+      "Blushing",
+      1.0
+     ]
+    ],
+    "alts_top3": [
+     "Major Depressive Disorder",
+     "Hematoma",
+     "Juvenile arthritis"
+    ],
+    "alt_explain": {
+     "Juvenile arthritis": [
+      "Pain"
+     ]
+    },
+    "h_rank": 1,
+    "alt_ranks": [
+     0,
+     2,
+     3
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   },
+   {
+    "id": "PMC11570903",
+    "state": "SUPPORTED",
+    "doctor": "anemia; profound",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 1,
+    "support": [
+     [
+      "anemia; profound",
+      "MENTION",
+      6,
+      null
+     ],
+     [
+      "anemia; profound",
+      "MENTION",
+      6,
+      null
+     ]
+    ],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Detected Finding",
+      1.0
+     ],
+     [
+      "Increased circulating IgA concentration",
+      0.62
+     ],
+     [
+      "No evidence of malignant neoplasm",
+      1.0
+     ]
+    ],
+    "alts_top3": [
+     "Anemia",
+     "IMMUNODEFICIENCY 133 WITH ECTODERMAL DYSPLASIA WITH OR WITHOUT PERIPHERAL NEUROPATHY",
+     "STING-ASSOCIATED VASCULOPATHY, INFANTILE-ONSET"
+    ],
+    "alt_explain": {
+     "IMMUNODEFICIENCY 133 WITH ECTODERMAL DYSPLASIA WITH OR WITHOUT PERIPHERAL NEUROPATHY": [
+      "Increased circulating IgA concentration"
+     ],
+     "STING-ASSOCIATED VASCULOPATHY, INFANTILE-ONSET": [
+      "Increased circulating IgA concentration"
+     ]
+    },
+    "h_rank": 0,
+    "alt_ranks": [
+     1,
+     2,
+     3
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   }
+  ]
+ },
+ "3_SUPPORTED_설명부족_대안없음": {
+  "n": 55,
+  "examples": [
+   {
+    "id": "PMC11522415",
+    "state": "SUPPORTED",
+    "doctor": "Conventional (Clear Cell) Renal Cell Carcinoma",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 20,
+    "support": [
+     [
+      "Neoplasm",
+      "EXACT",
+      3,
+      0.559
+     ],
+     [
+      "Hypertensive disease",
+      "EXACT",
+      4,
+      0.4839
+     ],
+     [
+      "Conventional (Clear Cell) Renal Cell Carcinoma",
+      "MENTION_SUSPECTED",
+      3,
+      null
+     ]
+    ],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Mass of left adrenal gland",
+      1.0
+     ],
+     [
+      "Medical History",
+      1.0
+     ],
+     [
+      "Asthma",
+      0.5764
+     ],
+     [
+      "No relatives",
+      1.0
+     ],
+     [
+      "Adrenal",
+      1.0
+     ],
+     [
+      "Lesion",
+      0.3209
+     ],
+     [
+      "No Evidence of Metastatic Disease",
+      0.6396
+     ]
+    ],
+    "alts_top3": [
+     "Benign Prostatic Hyperplasia",
+     "Ulcerative Colitis",
+     "Aortic Valve Stenosis"
+    ],
+    "alt_explain": {},
+    "h_rank": 4,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   },
+   {
+    "id": "PMC11550596",
+    "state": "SUPPORTED",
+    "doctor": "Demyelinating Diseases",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 127,
+    "support": [],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Medical History",
+      1.0
+     ],
+     [
+      "Dizziness",
+      0.7335
+     ],
+     [
+      "Asthenia",
+      0.8924
+     ],
+     [
+      "Drooling",
+      0.6491
+     ],
+     [
+      "Symptoms",
+      0.4372
+     ],
+     [
+      "Abnormal",
+      1.0
+     ],
+     [
+      "IGG ELEVATED",
+      0.8213
+     ]
+    ],
+    "alts_top3": [
+     "Urticaria",
+     "Facial Paresis",
+     "Chronic Spontaneous Urticaria"
+    ],
+    "alt_explain": {},
+    "h_rank": 31,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   }
+  ]
+ },
+ "4_INSUFFICIENT_소견개념연결": {
+  "n": 14,
+  "examples": [
+   {
+    "id": "PMC11609108",
+    "state": "INSUFFICIENT",
+    "doctor": "Urinary symptoms",
+    "h_kind": "finding",
+    "doctor_matches_final": false,
+    "n_prof": 0,
+    "support": [],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Urinary symptoms",
+      1.0
+     ],
+     [
+      "Dysuria",
+      0.66
+     ],
+     [
+      "Increased frequency of micturition",
+      0.6247
+     ],
+     [
+      "Low Back Pain",
+      0.616
+     ],
+     [
+      "Symptoms",
+      0.4372
+     ],
+     [
+      "White blood cell number - finding",
+      0.9462
+     ],
+     [
+      "Finding of red blood cell count",
+      1.0
+     ],
+     [
+      "Low-lying conus medullaris",
+      1.0
+     ]
+    ],
+    "alts_top3": [
+     "Lipoma",
+     "Hepatolenticular Degeneration",
+     "Diabetes Mellitus, Non-Insulin-Dependent"
+    ],
+    "alt_explain": {
+     "Hepatolenticular Degeneration": [
+      "Low Back Pain",
+      "Symptoms"
+     ],
+     "Diabetes Mellitus, Non-Insulin-Dependent": [
+      "Increased frequency of micturition"
+     ]
+    },
+    "h_rank": null,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   },
+   {
+    "id": "PMC11650144",
+    "state": "INSUFFICIENT",
+    "doctor": "Malignant lymphoma suspected",
+    "h_kind": "finding",
+    "doctor_matches_final": false,
+    "n_prof": 0,
+    "support": [],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Mass of neck",
+      0.5774
+     ],
+     [
+      "Abdominal Pain",
+      0.4646
+     ],
+     [
+      "Tachycardia",
+      0.5905
+     ],
+     [
+      "Heart murmur",
+      0.6419
+     ],
+     [
+      "Decrease in appetite",
+      0.9462
+     ],
+     [
+      "Weight Loss",
+      0.4452
+     ],
+     [
+      "Fatigue",
+      0.4813
+     ],
+     [
+      "Serum alkaline phosphatase raised",
+      0.5847
+     ]
+    ],
+    "alts_top3": [
+     "Crohn Disease",
+     "Moderate hydronephrosis",
+     "Firm mass"
+    ],
+    "alt_explain": {
+     "Crohn Disease": [
+      "Abdominal Pain",
+      "Fatigue",
+      "Hemoglobin below reference range",
+      "Weight Loss"
+     ]
+    },
+    "h_rank": null,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   }
+  ]
+ },
+ "5_INSUFFICIENT_반대근거가림": {
+  "n": 1,
+  "examples": [
+   {
+    "id": "PMC11721265",
+    "state": "INSUFFICIENT",
+    "doctor": "Traffic accidents",
+    "h_kind": "disease",
+    "doctor_matches_final": false,
+    "n_prof": 0,
+    "support": [
+     [
+      "Traffic accidents",
+      "MENTION",
+      6,
+      null
+     ],
+     [
+      "Traffic accidents",
+      "MENTION",
+      6,
+      null
+     ]
+    ],
+    "oppose": [
+     [
+      "Traffic accidents",
+      "MENTION_NEGATED_OR_RULED_OUT"
+     ]
+    ],
+    "unexplained": [
+     [
+      "Shoulder Pain",
+      0.5158
+     ]
+    ],
+    "alts_top3": [
+     "Neuralgic Amyotrophy",
+     "Systemic Scleroderma",
+     "Hemodialysis-associated amyloidosis"
+    ],
+    "alt_explain": {
+     "Neuralgic Amyotrophy": [
+      "Shoulder Pain"
+     ],
+     "Systemic Scleroderma": [
+      "Shoulder Pain"
+     ],
+     "Hemodialysis-associated amyloidosis": [
+      "Shoulder Pain"
+     ]
+    },
+    "h_rank": 0,
+    "alt_ranks": [
+     1,
+     2,
+     3
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   }
+  ]
+ },
+ "6_NEEDS_CHECK_직접근거_최종일치": {
+  "n": 8,
+  "examples": [
+   {
+    "id": "PMC11550647",
+    "state": "NEEDS_CHECK",
+    "doctor": "Adrenoleukodystrophy",
+    "h_kind": "disease",
+    "doctor_matches_final": true,
+    "n_prof": 151,
+    "support": [
+     [
+      "Hearing impairment",
+      "EXACT",
+      2,
+      0.3916
+     ],
+     [
+      "Pseudobulbar affect",
+      "HIER",
+      3,
+      0.5175
+     ],
+     [
+      "Frequent falls",
+      "HIER",
+      3,
+      0.5662
+     ],
+     [
+      "Adrenal gland hypofunction",
+      "EXACT",
+      3,
+      0.6057
+     ]
+    ],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Symptoms",
+      0.4372
+     ],
+     [
+      "Visual Acuity",
+      0.5051
+     ],
+     [
+      "Difficulty walking",
+      0.6029
+     ],
+     [
+      "White matter lesion",
+      0.861
+     ],
+     [
+      "Elevated ACTH",
+      0.9148
+     ],
+     [
+      "Normal serum lactate",
+      1.0
+     ]
+    ],
+    "alts_top3": [
+     "MITOCHONDRIAL COMPLEX I DEFICIENCY",
+     "MULTIPLE MITOCHONDRIAL DYSFUNCTIONS SYNDROME 9B",
+     "Adrenal gland hypofunction"
+    ],
+    "alt_explain": {
+     "MITOCHONDRIAL COMPLEX I DEFICIENCY": [
+      "Symptoms"
+     ],
+     "MULTIPLE MITOCHONDRIAL DYSFUNCTIONS SYNDROME 9B": [
+      "Visual Acuity",
+      "Symptoms"
+     ]
+    },
+    "h_rank": 17,
+    "alt_ranks": [
+     0,
+     1,
+     2
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   },
+   {
+    "id": "PMC11609111",
+    "state": "NEEDS_CHECK",
+    "doctor": "Hemorrhage",
+    "h_kind": "disease",
+    "doctor_matches_final": true,
+    "n_prof": 443,
+    "support": [
+     [
+      "FANCONI ANEMIA, COMPLEMENTATION GROUP E",
+      "EXACT",
+      2,
+      0.7602
+     ],
+     [
+      "Hemorrhage",
+      "MENTION",
+      6,
+      null
+     ]
+    ],
+    "oppose": [],
+    "unexplained": [
+     [
+      "Depressed Level of Consciousness",
+      0.7241
+     ],
+     [
+      "Headache",
+      0.4366
+     ],
+     [
+      "Pain",
+      0.3728
+     ],
+     [
+      "Symptoms",
+      0.4372
+     ],
+     [
+      "Vomiting",
+      0.4602
+     ],
+     [
+      "Blurred vision",
+      0.5569
+     ],
+     [
+      "Bitemporal hemianopia",
+      0.8295
+     ],
+     [
+      "Muscle weakness of limb",
+      0.4441
+     ]
+    ],
+    "alts_top3": [
+     "Fanconi Anemia",
+     "MULTIPLE MITOCHONDRIAL DYSFUNCTIONS SYNDROME 9B",
+     "Giant Cell Arteritis"
+    ],
+    "alt_explain": {
+     "Fanconi Anemia": [
+      "Blurred vision",
+      "Facial asymmetry",
+      "Symptoms"
+     ],
+     "MULTIPLE MITOCHONDRIAL DYSFUNCTIONS SYNDROME 9B": [
+      "Headache",
+      "Pain",
+      "Blurred vision",
+      "Muscle weakness of limb",
+      "Facial asymmetry",
+      "Symptoms"
+     ],
+     "Giant Cell Arteritis": [
+      "Headache",
+      "Pain",
+      "Blurred vision",
+      "Muscle weakness of limb",
+      "Symptoms"
+     ]
+    },
+    "h_rank": 1,
+    "alt_ranks": [
+     0,
+     2,
+     3
+    ],
+    "n_questions": 0,
+    "alert_new": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+[
+ {
+  "input_id": "wd1",
+  "label": "폐색전증",
+  "entered_at": "2150-03-01T09:30:00+00:00",
+  "status": "WORKING_DIAGNOSIS",
+  "certainty": "의심"
+ },
+ {
+  "input_id": "wd2",
+  "label": "급성 신손상",
+  "entered_at": "2150-03-01T09:31:00+00:00",
+  "status": "WORKING_DIAGNOSIS",
+  "certainty": "가능성"
+ },
+ {
+  "input_id": "wd3",
+  "label": "폐색전증",
+  "entered_at": "2150-03-01T10:30:00+00:00",
+  "status": "WORKING_DIAGNOSIS",
+  "action": "WITHDRAW",
+  "supersedes": "wd1"
+ }
+]

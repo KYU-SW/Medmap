@@ -1,6 +1,6 @@
 # MedMap — Product truth
 
-> 개정 2026-10-02(v5 정렬). 근거: 개인 기획 문서 `MedMap_최종방향_v5.md`(비공개, 이 저장소에 미포함) + 저장소 master 코드에서 확인된 사실.
+> 개정 2026-10-02(v5 정렬). 근거: `<WINDOWS_HOME>/Downloads/MedMap_최종방향_v5.md`(기획 정본) + 저장소 master 코드에서 확인된 사실.
 > 이전 판(2026-09-23, 환자용 IG 앱 기준)은 git 이력에 보존. 시각 방향은 여기 담지 않는다.
 
 ## Identity (최상위 목표)

@@ -1,0 +1,57 @@
+disease: MM:LUNG_CANCER
+module_id: b09_lca
+version: "0.1.0"
+label_ko: "폐암(원발성)"
+labels: ["폐암", "원발성 폐암", "비소세포폐암", "소세포폐암"]
+priority: P1
+organ_system: 호흡기(종양)
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "암의 존재는 조직검사로 확인 — 치료는 조직형·병기로 결정, 병리 재료는 폐암 병리 전문의 검토 필요. NSCLC = SCLC 가 아닌 모든 상피성 폐암"
+  source: {id: B09-NCIPDQ, location: "General Information — Diagnosis", quote: "Treatment options are determined by histology, stage, and general health and comorbidities of the patient."}
+applicability:
+  - "영상 이상(종괴·결절)만으로 암 존재를 확정하지 않음"
+  - "음성 조직검사는 표본 한계로 배제 근거가 아님 — '확인 필요'로 둠"
+  - "병기(TNM) 미구현"
+findings:
+  pathology_lung_cancer: {kind: OBS_CATEGORY, code: "OBS:LUNG_PATHOLOGY", match: [NSCLC_ADENOCARCINOMA, NSCLC_SQUAMOUS, NSCLC_LARGE_CELL, NSCLC_OTHER, SCLC],
+    known: [NSCLC_ADENOCARCINOMA, NSCLC_SQUAMOUS, NSCLC_LARGE_CELL, NSCLC_OTHER, SCLC, NO_MALIGNANCY_IN_SAMPLE, NON_DIAGNOSTIC], uncertain: [NO_MALIGNANCY_IN_SAMPLE, NON_DIAGNOSTIC],
+    label_ko: "조직·세포 병리 폐암 확인", source: {id: B09-NCIPDQ, location: "Diagnosis", quote: "The procedures used to determine the presence of cancer include: History. Physical examination. Routine laboratory evaluations. Chest x-ray. Chest CT scan with infusion of contrast material. Biopsy."}}
+  pathology_nsclc: {kind: OBS_CATEGORY, code: "OBS:LUNG_PATHOLOGY", match: [NSCLC_ADENOCARCINOMA, NSCLC_SQUAMOUS, NSCLC_LARGE_CELL, NSCLC_OTHER], known: [NSCLC_ADENOCARCINOMA, NSCLC_SQUAMOUS, NSCLC_LARGE_CELL, NSCLC_OTHER, SCLC],
+    label_ko: "NSCLC", source: {id: B09-NCIPDQ, location: "General Information", quote: "NSCLC is any type of epithelial lung cancer other than small cell lung cancer (SCLC)."}}
+  pathology_sclc: {kind: OBS_CATEGORY, code: "OBS:LUNG_PATHOLOGY", match: [SCLC], known: [NSCLC_ADENOCARCINOMA, NSCLC_SQUAMOUS, NSCLC_LARGE_CELL, NSCLC_OTHER, SCLC],
+    label_ko: "SCLC", source: {id: B09-NCIPDQ, location: "General Information", quote: "NSCLC is any type of epithelial lung cancer other than small cell lung cancer (SCLC)."}}
+observations:
+  "OBS:LUNG_PATHOLOGY": "폐 조직·세포 병리(NSCLC_ADENOCARCINOMA/NSCLC_SQUAMOUS/NSCLC_LARGE_CELL/NSCLC_OTHER/SCLC/NO_MALIGNANCY_IN_SAMPLE/NON_DIAGNOSTIC)"
+  "MM:LUNG_MASS_OR_NODULE_ON_IMAGING": "흉부 영상 폐 종괴·결절"
+  "MM:HX_RISK_EXPOSURE": "위험인자 노출 병력(흡연 등)"
+  "MM:CC_HEMOPTYSIS": "객혈"
+  "MM:WORSENING_COUGH": "기침 악화"
+  "MM:WEIGHT_LOSS": "체중 감소"
+criteria:
+  - {id: C1, label_ko: "조직·세포 병리로 폐암 확인", all_of: [pathology_lung_cancer],
+     source: {id: B09-NCIPDQ, location: "Diagnosis", quote: "Before a patient begins lung cancer treatment, an experienced lung cancer pathologist must review the pathological material."}}
+refuting: []
+weakening: []
+compatible:
+  - {literal: "MM:LUNG_MASS_OR_NODULE_ON_IMAGING", label_ko: "영상 종괴·결절(확정 아님)", source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "Lung cancer may present with symptoms or be found incidentally on chest imaging."}}
+  - {literal: "MM:CC_HEMOPTYSIS", label_ko: "객혈(비특이)", source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "The most common symptoms at presentation include: Worsening cough. Chest pain. Hemoptysis. Malaise. Weight loss. Dyspnea. Hoarseness."}}
+  - {literal: "MM:WORSENING_COUGH", label_ko: "기침 악화(비특이)", source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "The most common symptoms at presentation include: Worsening cough."}}
+  - {literal: "MM:WEIGHT_LOSS", label_ko: "체중 감소(비특이)", source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "Hemoptysis. Malaise. Weight loss."}}
+risk_factors:
+  - {literal: "MM:HX_RISK_EXPOSURE", label_ko: "흡연 노출", source: {id: B09-NCIPDQ, location: "General Information", quote: "Although NSCLCs are associated with cigarette smoke"}}
+severity:
+  - {id: S1, kind: SUBTYPE, label_ko: "비소세포폐암(NSCLC)", all_of: [pathology_nsclc], source: {id: B09-NCIPDQ, location: "General Information", quote: "NSCLC is any type of epithelial lung cancer other than small cell lung cancer (SCLC)."}}
+  - {id: S2, kind: SUBTYPE, label_ko: "소세포폐암(SCLC)", all_of: [pathology_sclc], source: {id: B09-NCIPDQ, location: "General Information", quote: "NSCLC is any type of epithelial lung cancer other than small cell lung cancer (SCLC)."}}
+differential:
+  - {candidate: MM:PNEUMONIA, when_any: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"], why_ko: "폐암의 소견으로 '해소되지 않는 폐렴'이 나타날 수 있음(지침 명시)", coexistence: true,
+     source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "pleural effusion or lobar collapse, unresolved pneumonia"}}
+coexistence:
+  - {with: MM:COPD, note_ko: "동반 질환으로 COPD 징후가 있을 수 있음(지침 명시)", source: {id: B09-NCIPDQ, location: "Clinical Presentation", quote: "signs of associated disease such as chronic obstructive pulmonary disease or pulmonary fibrosis"}}
+info_items:
+  - {id: I1, item_ko: "조직검사(병리 확인)", purpose: CRITERIA, resolves: [pathology_lung_cancer], source: {id: B09-NCIPDQ, location: "Diagnosis", quote: "Chest CT scan with infusion of contrast material. Biopsy."}}
+  - {id: I2, item_ko: "흉부 CT(조영)", purpose: CRITERIA, resolves: ["MM:LUNG_MASS_OR_NODULE_ON_IMAGING"], source: {id: B09-NCIPDQ, location: "Diagnosis", quote: "Chest CT scan with infusion of contrast material."}}
+safety: []
+not_implemented:
+  - "TNM 병기·분자 표지 — 미구현"

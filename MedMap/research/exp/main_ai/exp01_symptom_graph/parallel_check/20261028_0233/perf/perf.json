@@ -1,0 +1,144 @@
+{
+ "mode": "perf",
+ "n_cases": 240,
+ "runs": {
+  "serial": {
+   "wall_s": 152.48,
+   "cases_per_s": 1.574,
+   "s_per_case": 0.6353,
+   "records": 20640,
+   "mem_peak": {
+    "parent_rss_mb": 215.9,
+    "children_pss_mb": 0.0,
+    "children_rss_mb": 0.0,
+    "total_pss_mb": 159.0,
+    "system_used_delta_mb": 0.2
+   },
+   "speedup_vs_serial": 1.0
+  },
+  "w1": {
+   "wall_s": 151.14,
+   "cases_per_s": 1.588,
+   "s_per_case": 0.6298,
+   "records": 20640,
+   "mem_peak": {
+    "parent_rss_mb": 217.3,
+    "children_pss_mb": 83.6,
+    "children_rss_mb": 153.1,
+    "total_pss_mb": 207.1,
+    "system_used_delta_mb": 46.8
+   },
+   "worker_peak_rss_mb": [
+    152.9
+   ],
+   "worker_busy_s": [
+    151.1
+   ],
+   "speedup_vs_serial": 1.009,
+   "parallel_efficiency": 1.009
+  },
+  "w2": {
+   "wall_s": 83.52,
+   "cases_per_s": 2.873,
+   "s_per_case": 0.348,
+   "records": 20640,
+   "mem_peak": {
+    "parent_rss_mb": 218.1,
+    "children_pss_mb": 126.9,
+    "children_rss_mb": 309.0,
+    "total_pss_mb": 211.3,
+    "system_used_delta_mb": 58.7
+   },
+   "worker_peak_rss_mb": [
+    154.3,
+    154.3
+   ],
+   "worker_busy_s": [
+    83.2,
+    83.4
+   ],
+   "speedup_vs_serial": 1.826,
+   "parallel_efficiency": 0.913
+  },
+  "w4": {
+   "wall_s": 43.63,
+   "cases_per_s": 5.501,
+   "s_per_case": 0.1818,
+   "records": 20640,
+   "mem_peak": {
+    "parent_rss_mb": 219.1,
+    "children_pss_mb": 182.6,
+    "children_rss_mb": 620.6,
+    "total_pss_mb": 251.9,
+    "system_used_delta_mb": 112.1
+   },
+   "worker_peak_rss_mb": [
+    155.0,
+    155.0,
+    155.0,
+    155.0
+   ],
+   "worker_busy_s": [
+    42.5,
+    42.5,
+    43.4,
+    43.0
+   ],
+   "speedup_vs_serial": 3.495,
+   "parallel_efficiency": 0.874
+  },
+  "w6": {
+   "wall_s": 31.17,
+   "cases_per_s": 7.7,
+   "s_per_case": 0.1299,
+   "records": 20640,
+   "mem_peak": {
+    "parent_rss_mb": 220.5,
+    "children_pss_mb": 228.0,
+    "children_rss_mb": 936.2,
+    "total_pss_mb": 291.4,
+    "system_used_delta_mb": 132.9
+   },
+   "worker_peak_rss_mb": [
+    156.0,
+    156.0,
+    155.7,
+    155.7,
+    156.0,
+    156.0
+   ],
+   "worker_busy_s": [
+    30.7,
+    30.3,
+    31.0,
+    30.5,
+    30.6,
+    29.9
+   ],
+   "speedup_vs_serial": 4.892,
+   "parallel_efficiency": 0.815
+  }
+ },
+ "cpu_logical": 12,
+ "args": {
+  "mode": "perf",
+  "n": 240,
+  "chunk": 10,
+  "boot": 300,
+  "workers": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "target_cases": 102460,
+  "tmp": null,
+  "out": "parallel_check/20261028_0233/perf"
+ },
+ "elapsed_s": 463.4,
+ "env_threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ }
+}

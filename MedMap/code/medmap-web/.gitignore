@@ -1,2 +1,5 @@
 node_modules
 dist
+
+# 진료 대화 PC판 목소리 모델(sherpa-onnx 배포, 재배포하지 않음) — scripts/fetch_voice_model.sh 로 받기
+public/models/*.onnx

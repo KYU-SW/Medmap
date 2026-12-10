@@ -1,0 +1,31 @@
+{
+ "timestamp": "2026-09-21T20:47:43",
+ "git_commit": "4150c5876a5b269101158a0eab0f00e967bdbed5",
+ "input_source_list": [
+  "S01",
+  "S02",
+  "S03",
+  "S06",
+  "S07",
+  "S08",
+  "S11",
+  "S13",
+  "S15",
+  "S17",
+  "S19",
+  "S21",
+  "S24",
+  "S25",
+  "S29"
+ ],
+ "file_sha256": {
+  "00_source_registry.csv": "b4e1c8ec23ae7abb0418126983ba903c7ad07bb19e94405fefaf2becf68a8e6f",
+  "01_disease_profile_facts.csv": "70b7ddfdf71fd200fe8a0d4e567b74fad3feca18bc09fd5e7d04b8138782e994",
+  "02_disease_profile_concepts.csv": "ef7f92b6587f05f77e9354864038a9594fed5b9b15b1ef7b8b54ed5b133c4fd3",
+  "03_profile_quality_audit.csv": "5e841024115a39ab681cb80bb5573b64942f9267da13e7e708be82b389774439"
+ },
+ "disease_count": 10,
+ "fact_count": 150,
+ "raw_sha256sums": "data/disease_profiles/raw/SHA256SUMS.txt",
+ "note": "DDXPlus evidence/condition/train statistics were NOT opened during profile construction (facts built only from raw source texts). Freeze: no edits to 01-03 after this point; changes go to Step15_v2."
+}

@@ -6,7 +6,7 @@ import json, os, hashlib, collections
 import numpy as np, pandas as pd, scipy.sparse as sp
 from sklearn.linear_model import LogisticRegression
 
-ROOT = os.environ.get("MEDMAP_ROOT", os.path.expanduser("~/medmap")); D = f"{ROOT}/data/ddxplus/en"  # MEDMAP_ROOT=<MedMap/code 경로>로 바꿀 수 있음
+ROOT = os.environ.get("MEDMAP_ROOT", os.path.expanduser(__import__("os").path.expanduser("~/medmap"))); D = f"{ROOT}/data/ddxplus/en"  # MEDMAP_ROOT=<MedMap/code 경로>로 바꿀 수 있음
 O = f"{ROOT}/exp/step16b_next_information_validation"; A16 = f"{ROOT}/exp/step16a_next_information"
 TRAIN_PATH = f"{D}/release_train_patients"; VAL_PATH = f"{D}/release_validate_patients"; TEST_PATH = f"{D}/release_test_patients"
 EXCLUDED = ("E_134", "E_152")

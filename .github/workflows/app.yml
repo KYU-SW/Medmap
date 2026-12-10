@@ -1,0 +1,47 @@
+name: app-tests
+on:
+  push:
+    paths: ["MedMap/code/**", "MedMap/research/**", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["MedMap/code/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MedMap/code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 웹 설치·빌드·시험
+        working-directory: MedMap/code/medmap-web
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npx vitest run
+      - name: 백엔드 설치·시험(웹 빌드 결과 필요)
+        run: |
+          pip install -r requirements-api.txt
+          python -m unittest discover -s tests
+      - name: 통합 서버 시험(환자 연결·진료 기록·진단 검토 — 공개판 연구 엔진 MedMap/research/exp 사용)
+        working-directory: MedMap/code/integration
+        env:
+          PYTHONPATH: "..:."
+        run: python -m unittest discover -s tests
+      - name: 서버 기동 확인
+        run: |
+          python -m uvicorn medmap.api:app --port 8000 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/health && exit 0; sleep 1; done; exit 1
+      - name: 전체 시연 서버(run_full_demo.sh) 기동·화면·API 확인
+        working-directory: .
+        run: |
+          bash MedMap/code/scripts/run_full_demo.sh 8790 > /tmp/demo.log 2>&1 &
+          for i in $(seq 1 120); do curl -sf http://127.0.0.1:8790/health >/dev/null && break; sleep 1; done
+          curl -sf http://127.0.0.1:8790/ > /dev/null
+          curl -sf http://127.0.0.1:8790/v1/handoff/status | grep -q '"enabled":true'
+          curl -sf -X POST http://127.0.0.1:8790/v1/integration/jv/verify_utterance -H 'content-type: application/json' -d '{"text":"흉통 있고 디다이머 양성이라 폐색전증 의심합니다"}' | grep -q PUBLIC_CORE

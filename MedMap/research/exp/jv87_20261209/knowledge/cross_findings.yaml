@@ -1,0 +1,39 @@
+# 84회차 질환 간 공통 양성 소견(출처 원문 인용) — 원 지식 묶음(BASE-10B YAML)은 수정하지 않음.
+# 목적: 한 질환 진단 기준에 포함된 검사가 다른 질환에서도 양성일 수 있음을 표시(지시 4절 '두 질환 모두에서 양성 가능').
+# 확률·빈도 숫자는 쓰지 않는다(원문에 있는 범위만 인용 문장 안에 보존). 대상 = 평가에 필요한 주요 쌍만(전면 구축 아님).
+# key: LAB:<검사 개념(mds concept)> 또는 CODE:<관찰 코드>. positive_in: 이 결과가 '양성(이상)'일 수 있다고 출처가 명시한 질환.
+findings:
+  - key: "LAB:CTN"
+    match_keys: ["LAB:TROPONIN_I_HS|TROPONIN_T_HS", "LAB:TROPONIN_I_HS", "LAB:TROPONIN_T_HS", "CODE:OBS:CTN_RISE_FALL"]
+    label_ko: "심장 트로포닌 상승"
+    positive_in: ["MM:MYOCARDIAL_INFARCTION", "MM:PE", "MM:HEART_FAILURE", "MM:CKD"]
+    role: SHARED_POSITIVE
+    sources:
+      - {id: B09-ESC19, location: "§5 prognostic assessment — markers of myocardial injury", quote: "Of patients with acute PE, between 30 (using conventional assays) and 60% (using high-sensitivity assays) have elevated cardiac troponin I or T concentrations."}
+      - {id: B09-UDMI4, location: "Table — reasons for elevation of cardiac troponin values because of myocardial injury", quote: "Systemic conditions, e.g. ... Chronic kidney disease ... Pulmonary embolism, pulmonary hypertension"}
+  - key: "LAB:DDIMER"
+    match_keys: ["CODE:OBS:DDIMER_INTERPRETATION"]
+    positive_answers: ["POSITIVE"]
+    label_ko: "D-dimer 상승(양성)"
+    positive_in: ["MM:PE", "MM:PNEUMONIA", "MM:LUNG_CANCER"]
+    role: SHARED_POSITIVE
+    sources:
+      - {id: B09-ESC19, location: "§4.4 D-dimer testing", quote: "the positive predictive value of elevated D-dimer levels is low and D-dimer testing is not useful for confirmation of PE. D-dimer is also more frequently elevated in patients with cancer, in hospitalized patients, in severe infection or inflammatory disease, and during pregnancy."}
+  - key: "LAB:NATRIURETIC_PEPTIDE"
+    match_keys: ["LAB:BNP", "LAB:NTPROBNP"]
+    label_ko: "나트륨이뇨펩타이드(BNP·NT-proBNP) 상승"
+    positive_in: ["MM:HEART_FAILURE", "MM:PE", "MM:CKD", "MM:MYOCARDIAL_INFARCTION", "MM:COPD", "MM:COPD_EXACERBATION", "MM:PNEUMONIA"]
+    positive_in_conditions:   # 85회차: 출처가 붙인 적용 조건(조건 없는 질환은 출처 표에 그대로 나열)
+      MM:PNEUMONIA: "중증 감염(출처: 'Severe infections (including pneumonia and sepsis)') — 경증 폐렴에는 적용 근거 없음"
+      MM:MYOCARDIAL_INFARCTION: "출처 표기는 ACS(급성 관상동맥증후군)"
+      MM:COPD_EXACERBATION: "출처 표기는 COPD(악화 여부 구분 없음)"
+    role: SHARED_POSITIVE
+    sources:
+      - {id: HF-UNIVDEF-REVIEW2022, location: "NT-proBNP as rule-in marker", quote: "Increased NT-proBNP levels are also observed in chronic kidney disease, atrial fibrillation, pericardial disease, pulmonary embolism, and, broadly, within the context of the aging heart."}
+      - {id: ESC-HF-2021, location: "Table 7 Causes of elevated concentrations of natriuretic peptides", quote: "Cardiac Heart failure ACS Pulmonary embolism"}
+      - {id: ESC-HF-2021, location: "Table 7", quote: "COPD Severe infections (including pneumonia and sepsis)"}
+      - {id: ESC-HF-2021, location: "§4.2", quote: "These causes include AF, increasing age, and acute or chronic kidney disease."}
+differentials_outside_packs:   # 10개 지식 묶음 밖의 출처 있는 감별 대상(진단 기준 지식 없음 — 후보로만, 검사 경로 생성 안 함)
+  - {for: "MM:COPD_EXACERBATION", candidate: "MM:PNEUMOTHORAX", label_ko: "기흉", source: {id: GOLD-2026, location: "COPD exacerbation — differential", quote: "other conditions can mimic or worsen exacerbation-like symptoms. These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax."}}
+  - {for: "MM:PE", candidate: "MM:AORTIC_DISSECTION", label_ko: "대동맥 박리", source: {id: B09-ESC19, location: "§4.1", quote: "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"}}
+  - {for: "MM:MYOCARDIAL_INFARCTION", candidate: "MM:TAKOTSUBO", label_ko: "타코츠보 증후군", source: {id: B09-UDMI4, location: "Table — reasons for elevation of cardiac troponin", quote: "Takotsubo syndrome"}}

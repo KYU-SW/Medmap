@@ -1,0 +1,26 @@
+{
+ "prereg_sha_verified": {
+  "00_STEP16B_PREREGISTRATION.md": "b9a28c58a730f72730598bb1fa5d2f953938a1c6a4e4f3b1404294d9214a5ab3",
+  "00_STEP16B_RULES.json": "f49dded9d307fa7a5af4689b902274cc2891c1ea47796013d92c913114dee3c5",
+  "frozen_at": "2026-09-23"
+ },
+ "original_validation_reads": 0,
+ "test_reads": 0,
+ "read_log_unique": [
+  "~/medmap/data/ddxplus/en/release_evidences.json",
+  "~/medmap/data/ddxplus/en/release_train_patients"
+ ],
+ "unsafe_state_encounters": {},
+ "unsafe_question_access": 0,
+ "repeated_question": 0,
+ "q1_pool_identity_violations": 0,
+ "reveal_calls": 37222,
+ "hidden_read_before_selection": 0,
+ "hidden_read_rule": "reconstruct() called only after chosen[] fixed; counters persisted here",
+ "excluded_questions": [
+  "E_134",
+  "E_152"
+ ],
+ "sim_cohort": 200,
+ "finished": "2026-09-23T10:44:52"
+}

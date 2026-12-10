@@ -1,0 +1,10 @@
+{
+ "per_case_equal": true,
+ "rows": 16000,
+ "subgroups.csv": true,
+ "graph_stats.json": true,
+ "tau_selection.json": true,
+ "split_manifest.json": true,
+ "comparisons.csv": true,
+ "metrics_equal_except_ms": true
+}

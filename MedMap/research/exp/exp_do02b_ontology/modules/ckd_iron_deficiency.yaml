@@ -1,0 +1,76 @@
+# CKD + 철결핍 빈혈 구조 검증 모듈(사양 D, 통합 사례 5). 성능·의학 주장 아님.
+# 질병 ID·계층: 로컬 공식 원본 확인분만(official_ids_20261124.json). 검사 코드: LOINC(UMLS 2026AA LNC 2.82).
+# 단위: UCUM 표기 문자열 — UCUM 원본 미보유라 표기 검증 안 됨(승인 후 확보 대상).
+# 기준 범위·검사 해석 관계·질병 간 관계는 전부 합성(SYNTHETIC_SCHEMA_TEST) — 실제 기준값 아님.
+module: ckd_iron_deficiency
+version: "0.1.0"
+description: "CKD·빈혈·철결핍 빈혈 + 혈액·철 검사·단위·기준 범위 스키마 검증"
+sources:
+  - {source_id: SRC:SYNTHETIC_SCHEMA, citation: "합성 스키마 검증용(의학 출처 아님)", source_type: EvidenceSource, version: "0.1.0", url: "", license: "internal"}
+  - {source_id: SRC:UCUM_STRING, citation: "UCUM 코드 표기(원본 미보유, 미검증)", source_type: EvidenceSource, version: "-", url: "https://ucum.org", license: "UCUM license(무료·수정 금지) — 미다운로드"}
+assertion_defaults:
+  source_version: "-"
+  population_scope: "합성(실제 인구 아님)"
+  clinical_context: "CKD·빈혈 구조 검증"
+  limitations: "합성 스키마 검증용 — 의학 지식 아님"
+  validation_status: SYNTHETIC_TEST_ONLY
+  permitted_use: UNVALIDATED
+  created_at: "2026-11-24"
+  updated_at: "2026-11-24"
+  applicability_conditions: "합성"
+  evidence_type: SYNTHETIC_SCHEMA_TEST
+  source_id: SRC:SYNTHETIC_SCHEMA
+  source_location: "-"
+concepts:
+  - {concept_id: MM:CKD, concept_type: Disease, label: "Chronic kidney disease", definition_source: "SNOMEDCT 709044004", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C80078", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0012622", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}, {system: MONDO, code: "MONDO:0005300", match: EXACT_MATCH, provenance: "DisMech 인용(미검증)"}, {system: ICD10CM, code: "N18.9", match: RELATED_MATCH, provenance: "UMLS 2026AA — 분류 코드"}]}
+  - {concept_id: MM:ANEMIA, concept_type: Disease, label: "Anemia", definition_source: "SNOMEDCT 271737000", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C2869", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0001903", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}]}
+  - {concept_id: MM:NUTRITIONAL_ANEMIA, concept_type: Disease, label: "Nutritional anemia", definition_source: "SNOMEDCT 66612000", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}]}
+  - {concept_id: MM:HYPOCHROMIC_ANEMIA, concept_type: Disease, label: "Hypochromic anemia (HPO)", definition_source: "HPO HP:0001931", codes: [{system: HPO, code: "HP:0001931", match: EXACT_MATCH, provenance: "hp.obo 2026-09-01"}]}
+  - {concept_id: MM:IRON_DEFICIENCY_ANEMIA, concept_type: Disease, label: "Iron deficiency anemia", definition_source: "SNOMEDCT 87522002", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C84484", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0001891", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}, {system: ICD10CM, code: "D50.9", match: RELATED_MATCH, provenance: "UMLS 2026AA — 분류 코드"}]}
+  - {concept_id: MM:HEMOGLOBIN, concept_type: LaboratoryTest, label: "Hemoglobin [Mass/volume] in Blood", definition_source: "LOINC 718-7", codes: [{system: LOINC, code: "718-7", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:FERRITIN, concept_type: LaboratoryTest, label: "Ferritin [Mass/volume] in Serum or Plasma", definition_source: "LOINC 2276-4", codes: [{system: LOINC, code: "2276-4", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:SERUM_IRON, concept_type: LaboratoryTest, label: "Iron [Mass/volume] in Serum or Plasma", definition_source: "LOINC 2498-4", codes: [{system: LOINC, code: "2498-4", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:TRANSFERRIN_SATURATION, concept_type: LaboratoryTest, label: "Iron saturation in Serum or Plasma", definition_source: "LOINC 2502-3", codes: [{system: LOINC, code: "2502-3", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:CREATININE, concept_type: LaboratoryTest, label: "Creatinine [Mass/volume] in Serum or Plasma", definition_source: "LOINC 2160-0", codes: [{system: LOINC, code: "2160-0", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:GFR_ESTIMATED, concept_type: LaboratoryTest, label: "Glomerular filtration rate, creatinine-based", definition_source: "LOINC 98979-8", codes: [{system: LOINC, code: "98979-8", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:UNIT_G_DL, concept_type: MeasurementUnit, label: "g/dL", codes: [{system: UCUM, code: "g/dL", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - {concept_id: MM:UNIT_G_L, concept_type: MeasurementUnit, label: "g/L", codes: [{system: UCUM, code: "g/L", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - {concept_id: MM:UNIT_NG_ML, concept_type: MeasurementUnit, label: "ng/mL", codes: [{system: UCUM, code: "ng/mL", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - {concept_id: MM:UNIT_UG_DL, concept_type: MeasurementUnit, label: "ug/dL", codes: [{system: UCUM, code: "ug/dL", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - {concept_id: MM:UNIT_PERCENT, concept_type: MeasurementUnit, label: "%", codes: [{system: UCUM, code: "%", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - {concept_id: MM:UNIT_MG_DL, concept_type: MeasurementUnit, label: "mg/dL", codes: [{system: UCUM, code: "mg/dL", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - {concept_id: MM:UNIT_ML_MIN_173, concept_type: MeasurementUnit, label: "mL/min/{1.73_m2}", codes: [{system: UCUM, code: "mL/min/{1.73_m2}", match: EXACT_MATCH, provenance: "UCUM 표기(미검증)"}]}
+  - concept_id: MM:REFRANGE_FERRITIN_SYNTH
+    concept_type: ReferenceRange
+    label: "페리틴 합성 기준 범위(실제 값 아님)"
+    synthetic: true
+    attrs: {low: 10.0, high: 100.0, unit: MM:UNIT_NG_ML, population: "SYNTHETIC_ADULT", method: "SYNTHETIC"}
+  - concept_id: MM:REFRANGE_HGB_SYNTH
+    concept_type: ReferenceRange
+    label: "혈색소 합성 기준 범위(실제 값 아님)"
+    synthetic: true
+    attrs: {low: 10.0, high: 20.0, unit: MM:UNIT_G_DL, population: "SYNTHETIC_ADULT", method: "SYNTHETIC"}
+  - {concept_id: MM:COND_FERRITIN_INFLAMMATION_CONTEXT, concept_type: TestApplicabilityCondition, label: "페리틴 해석 적용 조건: 염증·CKD 맥락 확인(합성)", synthetic: true}
+  - {concept_id: MM:FERRITIN_RESULT_LOW, concept_type: TestResult, label: "페리틴 낮음(원천 범주)", synthetic: true}
+  - {concept_id: MM:HGB_RESULT_LOW, concept_type: TestResult, label: "혈색소 낮음(원천 범주)", synthetic: true}
+assertions:
+  - {assertion_id: CKD-H-SCT-1, subject_id: MM:IRON_DEFICIENCY_ANEMIA, predicate: IS_A, object_id: MM:NUTRITIONAL_ANEMIA, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "87522002 IS_A 66612000", evidence_type: OFFICIAL_TERMINOLOGY_HIERARCHY, permitted_use: ACTIVE_FOR_REASONING, validation_status: UNVALIDATED, population_scope: "일반", limitations: "공식 용어 계층", applicability_conditions: "해당 없음(계층)"}
+  - {assertion_id: CKD-H-SCT-2, subject_id: MM:NUTRITIONAL_ANEMIA, predicate: IS_A, object_id: MM:ANEMIA, source_id: SRC:SNOMEDCT_INT, source_version: "20260901", source_location: "66612000 IS_A 271737000", evidence_type: OFFICIAL_TERMINOLOGY_HIERARCHY, permitted_use: ACTIVE_FOR_REASONING, validation_status: UNVALIDATED, population_scope: "일반", limitations: "공식 용어 계층", applicability_conditions: "해당 없음(계층)"}
+  - {assertion_id: CKD-H-HPO-1, subject_id: MM:IRON_DEFICIENCY_ANEMIA, predicate: IS_A, object_id: MM:HYPOCHROMIC_ANEMIA, source_id: SRC:HPO, source_version: "hp/releases/2026-09-01", source_location: "HP:0001891 is_a HP:0001931", evidence_type: OFFICIAL_TERMINOLOGY_HIERARCHY, permitted_use: ACTIVE_FOR_REASONING, validation_status: UNVALIDATED, population_scope: "일반", limitations: "공식 용어 계층", applicability_conditions: "해당 없음(계층)"}
+  - {assertion_id: CKD-SYN-1, subject_id: MM:CKD, predicate: HAS_COMPLICATION, object_id: MM:ANEMIA}
+  - {assertion_id: CKD-SYN-2, subject_id: MM:CKD, predicate: COEXISTENCE_PLAUSIBLE, object_id: MM:IRON_DEFICIENCY_ANEMIA}
+  - {assertion_id: CKD-SYN-3, subject_id: MM:IRON_DEFICIENCY_ANEMIA, predicate: EVALUATED_BY, object_id: MM:FERRITIN}
+  - {assertion_id: CKD-SYN-4, subject_id: MM:ANEMIA, predicate: EVALUATED_BY, object_id: MM:HEMOGLOBIN}
+  - {assertion_id: CKD-SYN-5, subject_id: MM:CKD, predicate: EVALUATED_BY, object_id: MM:GFR_ESTIMATED}
+  - {assertion_id: CKD-SYN-6, subject_id: MM:FERRITIN, predicate: HAS_UNIT, object_id: MM:UNIT_NG_ML}
+  - {assertion_id: CKD-SYN-7, subject_id: MM:HEMOGLOBIN, predicate: HAS_UNIT, object_id: MM:UNIT_G_DL}
+  - {assertion_id: CKD-SYN-8, subject_id: MM:SERUM_IRON, predicate: HAS_UNIT, object_id: MM:UNIT_UG_DL}
+  - {assertion_id: CKD-SYN-9, subject_id: MM:TRANSFERRIN_SATURATION, predicate: HAS_UNIT, object_id: MM:UNIT_PERCENT}
+  - {assertion_id: CKD-SYN-10, subject_id: MM:CREATININE, predicate: HAS_UNIT, object_id: MM:UNIT_MG_DL}
+  - {assertion_id: CKD-SYN-11, subject_id: MM:GFR_ESTIMATED, predicate: HAS_UNIT, object_id: MM:UNIT_ML_MIN_173}
+  - {assertion_id: CKD-SYN-12, subject_id: MM:FERRITIN, predicate: HAS_REFERENCE_RANGE, object_id: MM:REFRANGE_FERRITIN_SYNTH, population_scope: "SYNTHETIC_ADULT"}
+  - {assertion_id: CKD-SYN-13, subject_id: MM:HEMOGLOBIN, predicate: HAS_REFERENCE_RANGE, object_id: MM:REFRANGE_HGB_SYNTH, population_scope: "SYNTHETIC_ADULT"}
+  - {assertion_id: CKD-SYN-14, subject_id: MM:FERRITIN, predicate: HAS_APPLICABILITY_CONDITION, object_id: MM:COND_FERRITIN_INFLAMMATION_CONTEXT}
+  - {assertion_id: CKD-SYN-15, subject_id: MM:FERRITIN, predicate: HAS_RESULT, object_id: MM:FERRITIN_RESULT_LOW}
+  - {assertion_id: CKD-SYN-16, subject_id: MM:HEMOGLOBIN, predicate: HAS_RESULT, object_id: MM:HGB_RESULT_LOW}
+  - {assertion_id: CKD-SYN-17, subject_id: MM:FERRITIN_RESULT_LOW, predicate: SUPPORTS_HYPOTHESIS, object_id: MM:IRON_DEFICIENCY_ANEMIA, required_conditions: [MM:COND_FERRITIN_INFLAMMATION_CONTEXT], applicability_conditions: "합성 조건(실제 해석 규칙 아님)"}

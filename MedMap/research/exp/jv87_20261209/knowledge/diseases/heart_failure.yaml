@@ -1,0 +1,107 @@
+disease: MM:HEART_FAILURE
+module_id: b09_hf
+version: "0.1.0"
+label_ko: "심부전"
+labels: ["심부전", "급성 심부전", "울혈성 심부전"]
+priority: P1
+organ_system: 심혈관
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "구조적·기능적 심장 이상으로 인한 증상·징후 + 나트륨이뇨펩타이드 상승 또는 폐·전신 울혈의 객관적 증거(보편 정의 2021 — 리뷰 인용)"
+  source: {id: B09-HFUD, location: "§1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}
+applicability:
+  - "85회차: 나트륨이뇨펩타이드는 ESC 2021 수치 기준으로 판정 — 비급성(BNP 35·NT-proBNP 125 pg/mL)·급성(100·300 pg/mL) 맥락은 의료진 판정 코드(MM:HF_SETTING_*)로 받음, 맥락 미확인이면 해당 경로 미정"
+  - "심부전 증상·징후는 의사 기록(엔진이 개별 증상을 심부전 증상으로 확정하지 않음)"
+findings:
+  hf_symptoms_signs: {kind: ANY, of: ["MM:HF_SYMPTOMS_SIGNS_DOCUMENTED", "MM:HEART_FAILURE_SIGNS"], label_ko: "심부전 증상·징후(의사 기록)",
+    source: {id: B09-HFUD, location: "§1.3", quote: "a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality"}}
+  lvef_le_40: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: "<=", value: 40, valid: [1, 100], label_ko: "LVEF ≤ 40%", source: {id: B09-HFUD, location: "Figure 2 분류", quote: "HFrEF, LVEF ≤ 40%"}}
+  lvef_41_49: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: "range_incl", value: [41, 49], valid: [1, 100], label_ko: "LVEF 41–49%", source: {id: B09-HFUD, location: "Figure 2", quote: "LVEF of 41%–to 49%"}}
+  lvef_ge_50: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: ">=", value: 50, valid: [1, 100], label_ko: "LVEF ≥ 50%", source: {id: B09-HFUD, location: "Figure 2", quote: "HFpEF, LVEF ≥ 50%"}}
+  lvef_lt_50: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: "<", value: 50, valid: [1, 100], label_ko: "LVEF < 50%(감소·경도 감소)", source: {id: B09-HFUD, location: "Figure 2", quote: "HFrEF, LVEF ≤ 40%"}}
+  cardiac_abnormality: {kind: ANY, of: [lvef_lt_50, "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED"], label_ko: "심장 구조·기능 이상(LVEF<50% 또는 심초음파 등 구조 이상 기록)",
+    source: {id: B09-HFUD, location: "§1.3", quote: "caused by structural and/or functional cardiac abnormality"}}
+  # ---- 85회차: 나트륨이뇨펩타이드 기준(ESC 2021 원문) — 비급성·급성 맥락 분리, BNP·NT-proBNP 별도 검사, 지지(이상)·배제(정상) 기준 분리 ----
+  # 84회차 결함: np_elevated 가 정의 없는 bnp_above_lab_ref·ntprobnp_above_lab_ref 를 참조해 검사 결과로 충족될 수 없었음(85회차 실행 재현 확인).
+  bnp_ge_35: {kind: LAB_THRESHOLD, concept: BNP, op: ">=", value: 35, unit: "pg/mL", label_ko: "BNP ≥ 35 pg/mL(비급성 정상 상한 이상)",
+    source: {id: ESC-HF-2021, location: "§4.2.1 / Figure 1", quote: "The upper limits of normal in the non-acute setting are 35 pg/mL for BNP, and 125 pg/mL for NT-proBNP."}}
+  ntprobnp_ge_125: {kind: LAB_THRESHOLD, concept: NTPROBNP, op: ">=", value: 125, unit: "pg/mL", label_ko: "NT-proBNP ≥ 125 pg/mL(비급성 정상 상한 이상)",
+    source: {id: ESC-HF-2021, location: "Figure 1", quote: "NT-proBNP ≥ 125 pg/mL or BNP ≥ 35 pg/mL"}}
+  bnp_lt_35: {kind: LAB_THRESHOLD, concept: BNP, op: "<", value: 35, unit: "pg/mL", label_ko: "BNP < 35 pg/mL(비급성 — 심부전 가능성 낮음)",
+    source: {id: ESC-HF-2021, location: "§4.1 (2)", quote: "A plasma concentration of B-type natriuretic peptide (BNP) <35 pg/mL, N-terminal pro-B-type natriuretic peptide (NT-proBNP) <125 pg/"}}
+  ntprobnp_lt_125: {kind: LAB_THRESHOLD, concept: NTPROBNP, op: "<", value: 125, unit: "pg/mL", label_ko: "NT-proBNP < 125 pg/mL(비급성 — 심부전 가능성 낮음)",
+    source: {id: ESC-HF-2021, location: "§4.1 (2)", quote: "A plasma concentration of B-type natriuretic peptide (BNP) <35 pg/mL, N-terminal pro-B-type natriuretic peptide (NT-proBNP) <125 pg/"}}
+  bnp_ge_100: {kind: LAB_THRESHOLD, concept: BNP, op: ">=", value: 100, unit: "pg/mL", label_ko: "BNP ≥ 100 pg/mL(급성 심부전 맥락)",
+    source: {id: ESC-HF-2021, location: "Figure 6", quote: "BNP ≥ 100 pg/mL NT-proBNP ≥300 pg/mLc MR-proANP ≥120 pg/mL"}}
+  ntprobnp_ge_300: {kind: LAB_THRESHOLD, concept: NTPROBNP, op: ">=", value: 300, unit: "pg/mL", label_ko: "NT-proBNP ≥ 300 pg/mL(급성 심부전 맥락)",
+    source: {id: ESC-HF-2021, location: "Figure 6", quote: "BNP ≥ 100 pg/mL NT-proBNP ≥300 pg/mLc MR-proANP ≥120 pg/mL"}}
+  bnp_lt_100: {kind: LAB_THRESHOLD, concept: BNP, op: "<", value: 100, unit: "pg/mL", label_ko: "BNP < 100 pg/mL(급성 맥락 — 배제 기준)",
+    source: {id: ESC-HF-2021, location: "§11.2", quote: "Normal concentrations of NPs make the diagnosis of AHF unlikely. Cut-offs for acute HF are: BNP <100 pg/mL, NT-proBNP <300 pg/mL"}}
+  ntprobnp_lt_300: {kind: LAB_THRESHOLD, concept: NTPROBNP, op: "<", value: 300, unit: "pg/mL", label_ko: "NT-proBNP < 300 pg/mL(급성 맥락 — 배제 기준)",
+    source: {id: ESC-HF-2021, location: "§11.2", quote: "Normal concentrations of NPs make the diagnosis of AHF unlikely. Cut-offs for acute HF are: BNP <100 pg/mL, NT-proBNP <300 pg/mL"}}
+  np_elevated_nonacute: {kind: ANY, of: [bnp_ge_35, ntprobnp_ge_125], label_ko: "나트륨이뇨펩타이드 상승(비급성 기준)",
+    source: {id: ESC-HF-2021, location: "§4.2", quote: "Elevated concentrations support a diagnosis of HF"}}
+  np_elevated_acute: {kind: ANY, of: [bnp_ge_100, ntprobnp_ge_300], label_ko: "나트륨이뇨펩타이드 상승(급성 기준)",
+    source: {id: ESC-HF-2021, location: "Figure 6", quote: "BNP ≥ 100 pg/mL NT-proBNP ≥300 pg/mLc MR-proANP ≥120 pg/mL"}}
+  np_low_nonacute: {kind: ANY, of: [bnp_lt_35, ntprobnp_lt_125], label_ko: "나트륨이뇨펩타이드 정상(비급성 기준)",
+    source: {id: ESC-HF-2021, location: "§4.2", quote: "Plasma concentrations of NPs are recommended as initial diagnostic tests in patients with symptoms suggestive of HF to rule out the"}}
+  np_low_acute: {kind: ANY, of: [bnp_lt_100, ntprobnp_lt_300], label_ko: "나트륨이뇨펩타이드 정상(급성 기준)",
+    source: {id: ESC-HF-2021, location: "§11.2", quote: "Normal concentrations of NPs make the diagnosis of AHF unlikely."}}
+  hf_corroboration: {kind: ANY, of: ["MM:OBJECTIVE_CONGESTION"], label_ko: "객관적 울혈(나트륨이뇨펩타이드 경로는 맥락별 기준 C2·C3)",
+    source: {id: B09-HFUD, location: "§1.3", quote: "corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion"}}
+observations:
+  "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED": "심부전 증상·징후(의사 기록)"
+  "MM:HEART_FAILURE_SIGNS": "심부전 징후(기존 03A 개념)"
+  "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED": "심장 구조 이상(심초음파 등)"
+  "MM:OBJECTIVE_CONGESTION": "폐·전신 울혈 객관적 증거(영상·진찰·혈역학)"
+  "OBS:LVEF": "좌심실 박출률(%)"
+  "MM:CC_DYSPNEA": "호흡곤란"
+  "MM:DYSPNEA_WORSENING": "호흡곤란 악화(평소보다 증가)"
+  "MM:HF_SETTING_NONACUTE": "비급성(외래·만성) 심부전 의심 맥락 — 의료진 판정"
+  "MM:HF_SETTING_ACUTE": "급성 심부전 의심 맥락(신규 급성 발현·응급) — 의료진 판정"
+  "MM:OBESITY": "비만(기록) — 나트륨이뇨펩타이드가 불균형하게 낮을 수 있음"
+  "MM:ADVANCED_DECOMPENSATED_HF": "말기 비대상성 심부전(기록)"
+  "MM:FLASH_PULMONARY_OEDEMA": "급성 폐부종(flash pulmonary oedema)"
+  "MM:RIGHT_SIDED_AHF": "우심부전 양상 급성 심부전"
+criteria:
+  - {id: C1, label_ko: "증상·징후 + 심장 구조·기능 이상 + 객관적 울혈", all_of: [hf_symptoms_signs, cardiac_abnormality, hf_corroboration],
+     source: {id: B09-HFUD, location: "§1.3", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality"}}
+  - {id: C2, label_ko: "(비급성) 증상·징후 + 심장 구조·기능 이상 + 나트륨이뇨펩타이드 상승(BNP ≥35 또는 NT-proBNP ≥125 pg/mL)", all_of: [hf_symptoms_signs, cardiac_abnormality, "MM:HF_SETTING_NONACUTE", np_elevated_nonacute],
+     source: {id: ESC-HF-2021, location: "Figure 1", quote: "NT-proBNP ≥ 125 pg/mL or BNP ≥ 35 pg/mL"}}
+  - {id: C3, label_ko: "(급성) 증상·징후 + 심장 구조·기능 이상 + 나트륨이뇨펩타이드 상승(BNP ≥100 또는 NT-proBNP ≥300 pg/mL)", all_of: [hf_symptoms_signs, cardiac_abnormality, "MM:HF_SETTING_ACUTE", np_elevated_acute],
+     source: {id: ESC-HF-2021, location: "Figure 6", quote: "BNP ≥ 100 pg/mL NT-proBNP ≥300 pg/mLc MR-proANP ≥120 pg/mL"}}
+refuting:
+  # 나트륨이뇨펩타이드 정상 = 지침 알고리즘상 '가능성 낮음·다른 진단 고려'(확정 배제 아님 — 음성 예측도 0.94–0.98). 원문이 명시한 낮게 나오는 조건은 '없음' 확인이 있어야만 적용.
+  - {id: R1, label_ko: "(비급성) 나트륨이뇨펩타이드 정상 + 비만 아님 — 심부전 가능성 낮음(다른 진단 고려)", all_of: ["MM:HF_SETTING_NONACUTE", np_low_nonacute, "-MM:OBESITY"],
+     source: {id: ESC-HF-2021, location: "§4.2", quote: "Conversely, NP concentrations may be disproportionately low in obese patients."}}
+  - {id: R2, label_ko: "(급성) 나트륨이뇨펩타이드 정상 + 낮게 나올 수 있는 조건(말기 비대상성·비만·급성 폐부종·우심부전) 없음 — 급성 심부전 배제", all_of: ["MM:HF_SETTING_ACUTE", np_low_acute, "-MM:OBESITY", "-MM:ADVANCED_DECOMPENSATED_HF", "-MM:FLASH_PULMONARY_OEDEMA", "-MM:RIGHT_SIDED_AHF"],
+     source: {id: ESC-HF-2021, location: "§11.2", quote: "pensated end-stage HF, obesity, flash pulmonary oedema or right-"}}
+weakening: []
+compatible:
+  - {literal: "MM:CC_DYSPNEA", label_ko: "호흡곤란(비특이)", source: {id: B09-GOLD26, location: "pdf p.44 급성 심부전은 악화 유사 증상", quote: "other conditions can mimic or worsen exacerbation-like symptoms"}}
+risk_factors: []
+severity:
+  - {id: S1, kind: SUBTYPE, label_ko: "HFrEF(LVEF ≤ 40%)", all_of: ["state:MM:HEART_FAILURE_CRITERIA_MET", lvef_le_40], source: {id: B09-HFUD, location: "Figure 2", quote: "HFrEF, LVEF ≤ 40%"}}
+  - {id: S2, kind: SUBTYPE, label_ko: "HFmrEF(LVEF 41–49%)", all_of: ["state:MM:HEART_FAILURE_CRITERIA_MET", lvef_41_49], source: {id: B09-HFUD, location: "Figure 2", quote: "HF with mildly reduced ejection fraction (HFmrEF), LVEF of 41%–to 49%"}}
+  - {id: S3, kind: SUBTYPE, label_ko: "HFpEF(LVEF ≥ 50%)", all_of: ["state:MM:HEART_FAILURE_CRITERIA_MET", lvef_ge_50], source: {id: B09-HFUD, location: "Figure 2", quote: "HFpEF, LVEF ≥ 50%"}}
+differential:
+  - {candidate: MM:PE, when_any: ["MM:DYSPNEA_WORSENING"], why_ko: "기존 심부전 환자에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음(지침 명시)", coexistence: true,
+     source: {id: B09-ESC19, location: "§4.1", quote: "In patients with pre- existing heart failure or pulmonary disease, worsening dyspnoea may be the only symptom indicative of PE"}}
+  - {candidate: MM:COPD_EXACERBATION, when_any: ["MM:CC_DYSPNEA", "MM:DYSPNEA_WORSENING"], why_ko: "급성 심부전과 COPD 악화는 서로 증상을 흉내 내거나 악화시킴(지침 명시)", coexistence: true,
+     source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+coexistence:
+  - {with: MM:PNEUMONIA, note_ko: "상호 배타 아님(호흡기 증상 공유 — 공존 빈도 출처 없음, 복합질환 연구 대상 조합)", source: {id: B09-POLICY, location: "논리적 비배타", quote: ""}}
+  - {with: MM:COPD_EXACERBATION, note_ko: "급성 심부전은 COPD 악화 유사·악화 요인", source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+info_items:
+  - {id: I1, item_ko: "나트륨이뇨펩타이드(BNP 또는 NT-proBNP)", purpose: CRITERIA, resolves: [np_elevated_nonacute, np_elevated_acute, np_low_nonacute, np_low_acute],
+     source: {id: ESC-HF-2021, location: "§4.2", quote: "Plasma concentrations of NPs are recommended as initial diagnostic tests in patients with symptoms suggestive of HF to rule out the"}}
+  - {id: I2, item_ko: "심초음파(LVEF·구조 이상)", purpose: CRITERIA, resolves: [cardiac_abnormality, lvef_le_40], source: {id: B09-HFUD, location: "§1.3", quote: "caused by structural and/or functional cardiac abnormality"}}
+  - {id: I3, item_ko: "울혈의 객관적 증거(영상·진찰)", purpose: CRITERIA, resolves: ["MM:OBJECTIVE_CONGESTION"], source: {id: B09-HFUD, location: "§1.3", quote: "objective evidence of pulmonary or systemic congestion"}}
+safety: []
+safety_scope: {status: NA, reason_ko: "보편 정의(진단 정의)에 안전성 규칙 없음 — 치료 단계 범위 밖"}
+not_implemented:
+  - "HFimpEF(기저 LVEF ≤40% → 10%p 이상 상승·>40%) — 기저 LVEF 시계열 입력 미구현"
+  - "85회차: 나트륨이뇨펩타이드 수치 기준을 ESC 2021 원문으로 교체(검사실 참고범위 대체 폐기). MR-proANP 기준(<40 pmol/L 비급성, <120 급성)은 검사 개념 없음 — 미구현"
+  - "85회차: 급성 NT-proBNP 나이별 확진(rule-in) 수치(>450 <55세, >900 55–75세, >1800 >75세 — ESC 2021 Figure 6 각주)는 기준 경로에 쓰지 않음(나이 입력·경계 처리 미구현) — 지식 한계로 표시만"
+  - "85회차: 나트륨이뇨펩타이드를 높이는 요인(심방세동·고령·급성/만성 신장질환 — ESC 2021 §4.2)은 상승 해석의 특이도를 낮춤 — 상승을 '공통 양성 가능'(knowledge/cross_findings.yaml)으로 표시, 기준 자체는 원문 그대로"

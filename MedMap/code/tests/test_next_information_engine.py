@@ -3,6 +3,7 @@
 실행: ~/ai_env/bin/python -m unittest discover -s tests -v   (repo 루트에서)
 연구 산출물은 읽기만 하며, 학습·분할·VALIDATION/TEST 접근은 없다.
 """
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -174,6 +175,7 @@ class Step16BEquivalenceTests(unittest.TestCase):
 
     def test_14_same_pool_and_question_ranking_as_step16b(self):
         sys.path.insert(0, str(ROOT / "exp" / "step16b_next_information_validation"))
+        os.environ.setdefault("MEDMAP_ROOT", str(ROOT))   # 저장소 안 data/ddxplus 를 쓰게 함(기본값 ~/medmap 은 개발 PC 에만 있음)
         import s16b_core as research
 
         sem = research.Semantics()

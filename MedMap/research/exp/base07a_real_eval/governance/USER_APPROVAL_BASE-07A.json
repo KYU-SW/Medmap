@@ -1,0 +1,56 @@
+{
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "BASE-07A",
+ "approved_by": "user",
+ "user_statement": "나는 BASE-07A 실데이터 신기능 기준 적용 평가를 위 범위로 직접 승인한다",
+ "user_confirmed_at": "2026-11-30T10:00:20.134216+00:00",
+ "_user_statement_to_type": "나는 BASE-07A 실데이터 신기능 기준 적용 평가를 위 범위로 직접 승인한다",
+ "purpose": "MIMIC-IV ED 성인 첫 방문(Ext-PE TEST·RENAL07 보류 제외) 신기능 개발 코호트: 가용성 v3, 독립 KDIGO·기존 논문 기준선 재구현과 MedMap(K_B06) 규칙 판정 일치도, BASE-05 검토·BASE-06 선택 동작(연구용 가설). 진단 정확도 정답 없음(NOT_EVALUABLE). 신규 모집·임상 적용 없음.",
+ "allowed_datasets": [
+  "MIMIC-IV-Ext-PE 1.0.0 DEV (subject_id 열만 — DEV 판정·TEST 제외 집합, 다른 열·라벨 미사용)",
+  "MIMIC-IV-ED 2.2 edstays (subject_id·stay_id·hadm_id·intime·outtime)",
+  "MIMIC-IV 3.1 hosp labevents (카탈로그 itemid 만: 값·단위·참고범위·채취·저장 시각)",
+  "MIMIC-IV 3.1 hosp d_labitems (fluid — 사전)",
+  "MIMIC-IV 3.1 hosp admissions·diagnoses_icd (입원 종료 시각·투석 진단 코드·탐색용 AKI 코드)",
+  "MIMIC-IV 3.1 hosp patients (나이·성별)"
+ ],
+ "allowed_cohort": "MIMIC_ED_ADULT_FIRST_VISIT_EXCL_EXTPE_TEST_EXCL_RENAL07_HOLDOUT",
+ "allowed_timepoints": [
+  "ED_ARRIVAL_PLUS_24H",
+  "ED_ARRIVAL_PLUS_72H_OR_DISCHARGE_RETRO"
+ ],
+ "allowed_outputs": [
+  "SEALED_LOCAL_ONLY",
+  "AGGREGATE_COUNTS_AFTER_SMALL_CELL_AND_COMPLEMENTARY_CHECK"
+ ],
+ "not_allowed": [
+  "Ext-PE TEST",
+  "TEST_AGGREGATION",
+  "PE_LABEL_ACCESS",
+  "LABEL_BASED_RULE_CHANGE",
+  "NEW_DOWNLOAD",
+  "MEDICATION_TABLES",
+  "NOTE_TEXT",
+  "ICU_MODULE",
+  "EXTERNAL_AI_TRANSFER",
+  "PATIENT_LEVEL_DISCLOSURE",
+  "SEALED_HOLDOUT",
+  "RENAL07_HOLDOUT"
+ ],
+ "differences_from_BASE-04-AVAIL": [
+  "코호트: Ext-PE DEV 한정 → MIMIC-IV ED 성인 첫 방문 전체(Ext-PE TEST·RENAL07 보류 제외)",
+  "edstays stay_id 추가(같은 시각 방문 중복 제거)",
+  "diagnoses_icd: 투석 코드 + index 입원 AKI 코드(탐색용 일치도만)",
+  "환자 단위 계산 결과를 봉인 폴더에 저장(공개는 가림 집계만)"
+ ],
+ "data_use_conditions": {
+  "confirmed_by_user": true,
+  "doc_sha256": "a6b4e4bb2bf0d963a4cf8d047a0cb0d992372d85750282d911057ffc9a6b2767"
+ },
+ "institution_irb": {
+  "status": "PROJECT_RECORD",
+  "project_record_sha256": "a0ffcbd5875db0c696827e9349358b361195a2f2d84a1ce9b6cd0bdff3b7266a"
+ },
+ "frozen_sha256": "98308ff4e72e513fc70f480a5e63b8d8fe687d179d684c2feb36d40bd8b9cbe0",
+ "prereg_sha256": "5e753c06bb1e78bcdedde57938ce2f2782a7a3eb8fed0228e79387afe40f3f8f"
+}

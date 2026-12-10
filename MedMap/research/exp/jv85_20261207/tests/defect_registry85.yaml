@@ -1,0 +1,72 @@
+# 85회차 누적 결함 등록부(지시 3·21절). 각 결함 → 담당 공통 함수 · 실제 실행 경로 · 회귀 시험(파일::시험 ID 접두).
+# tests/run_regression85.py 가 모든 시험 묶음을 실행하고, 여기 적힌 시험 ID 가 로그에 PASS 로 있는지 대조한다(없으면 '시험 누락' 실패).
+# first_seen: 최초 발견 회차/모듈. fixed: 수정 여부(85회차 사본 기준). min_input: 최소 재현 입력(시험 사례 ID).
+defects:
+  # ---------- 85회차(지시 4절) ----------
+  - {id: D85-01, first_seen: "84회차 JV84 bidir", wrong: "진단 기준 NOT_MET 전이를 반박(ref=True)으로 처리 → STRONG 구별", correct: "기준 불충족은 transition 필드로만(반박·배제 아님)",
+     function: "jv/bidir.py effect·classify_pair", path: "pipeline.run2 → bidir.analyze → acquire.plan", min_input: "cases84 b01(PE·흉통) 트로포닌 vs MI", fixed: true,
+     tests: ["test_r85::D85-01", "test_r85::D85-01b", "test_r85::D85-01c"]}
+  - {id: D85-02, first_seen: "84회차 JV84 bidir", wrong: "A=의심 계기·B=관계 미확인 → STRONG/FAVORS_CURRENT", correct: "관계 미확인 쪽이 있으면 구별 효과 미확인(UNVERIFIED)",
+     function: "jv/bidir.py classify_pair·relation_known", path: "bidir.analyze → acquire 문제 연결", min_input: "합성 효과 사전(test_r85 t42a)", fixed: true,
+     tests: ["test_r85::D85-02", "test_r85::D85-02b", "test_r85::D85-02c"]}
+  - {id: D85-03, first_seen: "84회차 JV84 acquire", wrong: "질문+방법불명 경로와 질문+검사 경로 → '모든 경로 검사 필요(C)'", correct: "방법 불명은 검사 필수 아님 — C 는 모든 경로 검사 필수 증명 시만",
+     function: "jv/acquire.py path_resolvability·classify_path", path: "acquire.plan 상황 판정 → 검사 상태", min_input: "가짜 장부 2경로(test_r85 t43)", fixed: true,
+     tests: ["test_r85::D85-03", "test_r85::D85-03b", "test_r85::D85-03c"]}
+  - {id: D85-04, first_seen: "84회차 JV84 bidir.candidate_keys", wrong: "미시행(NOT_DONE)·주문됨 검사를 '이미 시행된 결과 대기'로 처리", correct: "검사 상태 10종 구분, 결과 대기만 결과 확인",
+     function: "vcore/record.py canonical_test_state · bidir.candidate_keys · pipeline.questions_and_tests · acquire", path: "record.build → evidence → bidir → acquire", min_input: "T2D 의심 + HbA1c NOT_DONE/ORDERED", fixed: true,
+     tests: ["test_r85::D85-04", "test_r85::D85-04b", "test_r85::D85-04c", "test_r85::D85-04d"]}
+  - {id: D85-05, first_seen: "84회차 보고서 남은 결함", wrong: "동반 질환 기준 이미 충족인데 해결 가능성 'E 결정 불가'", correct: "RESOLVED_MET(종료 · 기준 충족 ≠ 임상 확정)",
+     function: "jv/acquire.py plan(문제별 상황)", path: "acquire.plan", min_input: "cases84 동반 질환 기준 충족 사례", fixed: true, tests: ["test_r85::D85-05"]}
+  - {id: D85-06, first_seen: "84회차 JV84 bidir.answers_for·real84.bin_answer", wrong: "수치 경계값(=6.5) 응답 누락 · 참고범위+수치 결합 무시 · 중점 분류", correct: "공통 num_partition(경계점+구간) · NUMREF 결합 · 조건식 대응",
+     function: "vcore/mds.py num_cmp·num_partition · jv/bidir.py answers_for·truth · tools/real84.py bin_answer", path: "bidir.analyze 응답별 효과 · 실제 값 대응", min_input: "X>=6.5", fixed: true,
+     tests: ["test_r85::D85-06", "test_r85::D85-06b", "test_r85::D85-06c", "test_r85::D85-06d", "test_r85::D85-06e"]}
+  - {id: D85-07, first_seen: "84회차 보고(HF 지식 묶음)", wrong: "BNP·NT-proBNP 조건 정의 없음 → 검사 결과로 심부전 기준 충족 불가", correct: "ESC 2021 비급성·급성 수치 기준 + 배제 조합(예외 조건)",
+     function: "knowledge/diseases/heart_failure.yaml · vcore/b09_worker85.py(사본 지식 연결)", path: "core.verify → b10_adapter._review85 → BASE-10B 해석기", min_input: "HF 증상+LVEF35+BNP500(비급성)", fixed: true,
+     tests: ["test_r85::D85-07", "test_r85::D85-07b", "test_r85::D85-07c", "test_r85::D85-07d", "test_r85::D85-07e", "test_r85::D85-07f", "test_r85::D85-07g"]}
+  - {id: D85-08, first_seen: "84회차 변이 K05 생존", wrong: "검사 적용 조건을 무시해도 시험이 실패하지 않음(지식상 적용 조건이 결과에 영향 없음)", correct: "ADA 2026 권고 2.4 — A1C 해석 제한 상태면 A1C 적용 불가",
+     function: "knowledge/diseases/t2d.yaml(I4 requires_absent) · jv/acquire.py 적용 조건", path: "acquire.plan 검사 상태", min_input: "T2D 의심 + 혈당 250 + A1C 해석 제한 PRESENT", fixed: true,
+     tests: ["test_r85::D85-08", "test_r85::D85-08b"]}
+  # ---------- 지시 21절 누적 항목 → 기존·신규 시험 ----------
+  - {id: R21-01, first_seen: "JV v0.2 3-1", wrong: "시간대 문자열과 날짜 객체 비교 결과 불일치", function: "vcore/timepolicy.py cmp", fixed: true, tests: ["test_p0_defects::3-1a", "test_p0_defects::3-1c", "test_p0_defects::3-1d"]}
+  - {id: R21-02, first_seen: "JV v0.2 3-1e", wrong: "시간대 미확인 비교를 확정 비교", function: "vcore/timepolicy.py", fixed: true, tests: ["test_p0_defects::3-1e", "test_followup_v2::N4", "test_followup_v2::E4"]}
+  - {id: R21-03, first_seen: "JV v0.2 3-2", wrong: "관측·결과 시각 순서 오류를 유효 근거로", function: "vcore/timepolicy.py ORDER_INVALID·UNVERIFIABLE", fixed: true, tests: ["test_p0_defects::3-2a", "test_p0_defects::3-2c", "test_integration::16", "test_followup_v2::N2"]}
+  - {id: R21-04, first_seen: "vcore v0.1", wrong: "미래 정보 유입", function: "vcore/evidence.py after_judgment", fixed: true, tests: ["test_v02::A4", "test_acquire84::K12", "test_followup_v2::O4"]}
+  - {id: R21-05, first_seen: "vcore v0.1", wrong: "판단 시점 이후 검사 결과를 당시 근거로", function: "vcore/factcheck.py", fixed: true, tests: ["test_v02::A5", "test_v03::X2"]}
+  - {id: R21-06, first_seen: "vcore v0.2", wrong: "가족·환자 관측 혼동", function: "vcore/record.py FAMILY", fixed: true, tests: ["test_v02::A1", "test_v02::A3", "test_v02::A3.1", "test_p0_defects::3-3c"]}
+  - {id: R21-07, first_seen: "vcore v0.2", wrong: "검사 단위 변환 오류", function: "vcore/instances.py to_unit", fixed: true, tests: ["test_v02::A12", "test_v02::A13", "test_integration::19", "test_catalog::단위"]}
+  - {id: R21-08, first_seen: "JV v0.2 3-3e", wrong: "동일 검체 중복을 독립 결과로", function: "vcore/instances.py", fixed: true, tests: ["test_p0_defects::3-3e", "test_followup_v2::O2", "test_followup_v2::E2"]}
+  - {id: R21-09, first_seen: "vcore v0.2", wrong: "검사 결과 정정을 독립 결과로", function: "vcore/instances.py", fixed: true, tests: ["test_v02::A10", "test_p0_defects::3-3f", "test_followup_v2::O1"]}
+  - {id: R21-10, first_seen: "JV v0.2", wrong: "독립 반복 검사 판정 오류", function: "jv/followup.py find_followup_v2", fixed: true, tests: ["test_p0_defects::3-3g", "test_followup_v2::O6"]}
+  - {id: R21-11, first_seen: "JV v0.2 3-3", wrong: "이전 유효 검사 부재를 반복 검사로", function: "jv/followup.py", fixed: true, tests: ["test_followup_v2::N3", "test_p0_defects::3-3a", "test_p0_defects::3-3b"]}
+  - {id: R21-12, first_seen: "84회차 K18·85회차 4-4", wrong: "검사 대기와 미시행 혼동", function: "vcore/record.py canonical_test_state", fixed: true, tests: ["test_acquire84::K18", "test_r85::D85-04", "test_r85::D85-04b", "test_v03::Q10"]}
+  - {id: R21-13, first_seen: "vcore v0.1", wrong: "의료진 가설을 환자 관측으로", function: "vcore/b10_adapter.py build_request", fixed: true, tests: ["test_v02::B1", "test_v02::A21"]}
+  - {id: R21-14, first_seen: "vcore v0.1", wrong: "의료진 인용 근거가 자기 근거를 지지(순환)", function: "vcore/factcheck.py·argumentation", fixed: true, tests: ["test_argumentation::H1", "test_v03::Q19"]}
+  - {id: R21-15, first_seen: "vcore v0.1", wrong: "미확인을 음성으로", function: "vcore/record.py·criteria_logic", fixed: true, tests: ["test_v02::A14", "test_v03::Q9", "test_v02::D3"]}
+  - {id: R21-16, first_seen: "vcore v0.2", wrong: "진단 기준과 배제 기준 혼동", function: "vcore/criteria_logic.py criteria·refuting", fixed: true, tests: ["test_integration::10", "test_v03::Q4", "test_r85::D85-07d"]}
+  - {id: R21-17, first_seen: "JV v0.1 roles", wrong: "필수조건과 최단 경로 혼동", function: "vcore/mds.py 필수 조건", fixed: true, tests: ["test_roles::H1", "test_roles::H2", "test_roles::R"]}
+  - {id: R21-18, first_seen: "JV v0.2 D3", wrong: "비특이 소견 과대평가", function: "jv/validity.py evidence_values", fixed: true, tests: ["test_integration::2", "test_integration::17", "test_r85::D85-02"]}
+  - {id: R21-19, first_seen: "84·85회차", wrong: "지식 부재를 반박·구별 근거로", function: "jv/bidir.py relation_known·classify_pair", fixed: true, tests: ["test_r85::D85-02", "test_r85::D85-02b", "test_acquire84::K19"]}
+  - {id: R21-20, first_seen: "85회차 4-1", wrong: "기준 불충족을 질환 구별·배제로", function: "jv/bidir.py effect", fixed: true, tests: ["test_r85::D85-01", "test_r85::D85-01b"]}
+  - {id: R21-21, first_seen: "84회차", wrong: "양쪽 질환 독립 근거 비교 누락(한쪽 지지 = 다른 쪽 반박)", function: "jv/bidir.py classify_pair", fixed: true, tests: ["test_acquire84::K4", "test_acquire84::K16", "test_r85::D85-02c"]}
+  - {id: R21-22, first_seen: "84회차 K5", wrong: "공존 가능한 질환을 대체로", function: "jv/differential.py compare role", fixed: true, tests: ["test_acquire84::K5", "test_integration::18"]}
+  - {id: R21-23, first_seen: "85회차 4-6", wrong: "수치 조건 경계값 누락", function: "vcore/mds.py num_partition", fixed: true, tests: ["test_r85::D85-06", "test_r85::D85-06c", "test_mds::C13"]}
+  - {id: R21-24, first_seen: "85회차 4-3", wrong: "질문으로 해결 가능한 경로를 검사 필요로", function: "jv/acquire.py", fixed: true, tests: ["test_r85::D85-03c", "test_acquire84::K6"]}
+  - {id: R21-25, first_seen: "85회차 4-3", wrong: "확인 방법 불명 경로를 검사 필수로", function: "jv/acquire.py classify_path", fixed: true, tests: ["test_r85::D85-03"]}
+  - {id: R21-26, first_seen: "vcore v0.3", wrong: "이미 충족된 경로 재질문", function: "vcore/qvalue.py·acquire", fixed: true, tests: ["test_v03::Q7", "test_r85::D85-05"]}
+  - {id: R21-27, first_seen: "84회차 K05·85회차 4-8", wrong: "검사 적용 조건 무시", function: "jv/acquire.py 적용 조건", fixed: true, tests: ["test_acquire84::K8b", "test_integration::12", "test_r85::D85-08"]}
+  - {id: R21-28, first_seen: "84회차", wrong: "불필요한 검사 추천", function: "jv/acquire.py 검사 상태", fixed: true, tests: ["test_acquire84::K9", "test_acquire84::K14", "test_evaluator::C5"]}
+  - {id: R21-29, first_seen: "vcore v0.2", wrong: "실제 응답과 가상 응답 혼동", function: "vcore/core.py reevaluate_conditions", fixed: true, tests: ["test_v02::D6", "test_v03::Q20"]}
+  - {id: R21-30, first_seen: "JV v0.1", wrong: "원본 판단 기록 변경", function: "jv/pipeline.py update2", fixed: true, tests: ["test_integration::8", "test_integration::11", "test_acquire84::K13", "test_v02::D4"]}
+  - {id: R21-31, first_seen: "84회차 평가 코드", wrong: "전체 평가 잘못된 성공 판정(필수+금지 동시)", function: "tools/eval84.py·evaluator", fixed: true, tests: ["test_evaluator::S3", "test_evaluator::C5", "test_acquire84::K14b", "test_scoring85::", "test_contract85::"]}
+  - {id: D85-09, first_seen: "85회차 회귀 실행(test_v03 X4 실패)", wrong: "기존 시험 X4 의 고장 주입 위치(criteria_b09_bridge._review)가 85회차 호출 경로(b10_adapter._review85)와 달라 시험이 동작을 검사하지 못함(기능 퇴행 아님 — 현재 경로 주입 시 3조건 모두 참)",
+     correct: "현재 호출 경로에 주입하는 시험 추가, 기존 X4 는 수정하지 않고 실패 기록 보존", function: "vcore/b10_adapter.py _review85", path: "core.verify → b10_adapter.run", fixed: true, tests: ["test_r85::D85-09"]}
+  - {id: D85-10, first_seen: "85회차 변이 시험 mut2(M08 생존·M01 결함 시험 미검출)", wrong: "BNP 비급성 기준값을 틀리게 바꿔도(35→350) 시험 통과 · 기준 불충족을 배제로 바꾸면 결함 시험이 못 잡음(통합 시험만 검출)",
+     correct: "BNP 35/34.9 경계 시험(D85-07g) · 배제 표시는 출처 기각 조합 있는 질환만(D85-01c, 지식 묶음 직접 대조)", function: "tests/test_r85.py", path: "시험 공백", fixed: true,
+     tests: ["test_r85::D85-07g", "test_r85::D85-01c"]}
+  - {id: D85-11, first_seen: "85회차 변이 시험 mut1(무효)", wrong: "로그 폴더 없는 사본에서 기준 실행기 시작 실패 → 기준 평가 전체 실패(변이 결과 14/14 를 허위 검출로 만듦)",
+     correct: "로그 폴더 자동 생성 + 변이 도구에 변이 없는 대조 사본 필수(대조 실패 시 결과 무효)", function: "vcore/b10_adapter.py _review85 · tools/mutation85.py", path: "core.verify", fixed: true,
+     tests: ["test_r85::D85-09"]}
+  - {id: D85-12, first_seen: "85회차 제품 화면 점검(판 2 설명 'PE clinical probability → DIRECT_DIAGNOSTIC')", wrong: "PE 임상 확률·심부전 급성/비급성 맥락 조건을 질환 근거(직접 진단 근거)로 분류 — 83회차 leaf_roles 누락 + 85회차 4-7 새 코드 역할 누락",
+     correct: "knowledge/leaf_roles.yaml 에 해석 맥락으로 추가(ESC PE 2019·ESC HF 2021 원문)", function: "knowledge/leaf_roles.yaml · jv/validity.py evidence_values", path: "run2 → validity.evidence_values → axis_support", fixed: true,
+     tests: ["test_r85::D85-12"]}
+

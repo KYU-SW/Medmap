@@ -1,0 +1,18 @@
+{
+ "_note": "서식 견본. 에이전트가 만든 파일이며 승인이 아니다. 사용자가 직접 복사해 USER_APPROVAL_EXP-DO-04-R1_v5.json 으로 저장하고 값을 채운다. 이 견본 그대로는 관문이 거부한다.",
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "EXP-DO-04-R1",
+ "approved_by": "<user 라고 직접 입력>",
+ "user_statement": "<governance_v5.STATEMENT 문구를 직접 입력>",
+ "user_confirmed_at": "<ISO 시각>",
+ "allowed_datasets": ["MIMIC-IV 3.1 hosp", "MIMIC-IV-ED 2.2", "MIMIC-IV-Ext-PE 1.0.0 DEV", "MIMIC-IV-Note 2.2 radiology (charttime·storetime only — 01A cohort·T1)"],
+ "allowed_cohort": "01A_03A-R1_COPD_DEV",
+ "allowed_timepoints": ["T0", "T1"],
+ "allowed_outputs": ["SEALED_LOCAL_ONLY", "AGGREGATE_LABELS_AFTER_SMALL_CELL_CHECK"],
+ "not_allowed": ["Ext-PE TEST", "MC-MED VALIDATION", "MC-MED TEST", "SEALED_HOLDOUT", "NEW_COHORT", "LABEL_BASED_THRESHOLD_TUNING",
+                 "LABEL_BASED_RULE_CHANGE", "DIAGNOSTIC_ACCURACY_EVALUATION", "NEW_DOWNLOAD", "EXTERNAL_AI_TRANSFER", "PATIENT_LEVEL_DISCLOSURE"],
+ "data_use_conditions": {"confirmed_by_user": "<true/false — 사용자가 판단>", "doc_sha256": "<sha256sum governance/DATA_USE_CONDITIONS_V5.md>"},
+ "institution_irb": {"status": "<CONFIRMED_APPROVED | CONFIRMED_EXEMPT | CONFIRMED_NOT_REQUIRED_IN_WRITING | UNCONFIRMED>", "evidence_ref": "<증빙 위치(문서·메일 제목 등)>"},
+ "frozen_sha256": "<sha256sum governance/FROZEN_V5.json>",
+ "prereg_sha256": "<sha256sum PREREG_04R1_v5.md>"
+}

@@ -1,0 +1,92 @@
+# BASE-05 진단 검토 보고 층 지식(새 추론 엔진 아님 — 기존 엔진 결과를 의사 잠정 진단 기준으로 분류할 때 쓰는 선언 자료).
+# 실행 판단(기준 충족·병기·권고)은 기존 질병 모듈(K_B05 = K_B04 + 가설 차단 강화)이 한다. 이 파일은 다음 네 가지만 담는다.
+#   1) compatible: 질환과 '양립 가능한 비특이 소견'(원문 인용) — 양립 ≠ 인과(이 소견을 그 질환이 설명한다고 확정하지 않음)
+#   2) contradiction: 의사 진단이 '주장한 속성'(병기·범주)과 관측이 모두 결정된 경우에만 모순(D). 존재 자체를 반박하는 KDIGO 배제 기준은 없음 → 존재 수준 모순은 만들지 않음
+#   3) differential: 감별·공존 관계(기존 지식 v2 항목 id 재사용)
+#   4) label_claims: 의사 입력 문구 → (개념, 주장 속성)
+# 출처 id = BASE-03 sources_b03.yaml. quote 는 base03 guidelines_text_local 원문에서 확인(verify_quotes_b05.py).
+version: "b05-review-0.1.0"
+compatible:
+  MM:AKI:
+    - id: RVK-AKI-C01
+      finding: {concept: BUN, direction: HIGH}
+      label: "BUN 상승(질소혈증)"
+      source: {id: KDIGO-AKI-2012, location: "Chapter 5.1 rationale(RRT 시작 시기)", quote: "biochemical features of solute imbalance"}
+      note: "원문은 신대체요법 판단 맥락의 용질 불균형(azotemia) 예시 — AKI 에 동반될 수 있음(진단 기준 아님, AKI 특이적 아님)"
+    - id: RVK-AKI-C02
+      finding: {concept: POTASSIUM, direction: HIGH}
+      label: "칼륨 상승"
+      source: {id: KDIGO-AKI-2012, location: "Chapter 5.1 rationale", quote: "(azotemia, hyperkalemia, severe acidosis)"}
+      note: "비특이(검체 용혈 등 다른 원인 가능 — 원인 판단 안 함)"
+    - id: RVK-AKI-C03
+      finding: {concept: BICARBONATE, direction: LOW}
+      label: "중탄산 감소(산증 단서)"
+      source: {id: KDIGO-AKI-2012, location: "Chapter 5.1 rationale", quote: "(azotemia, hyperkalemia, severe acidosis)"}
+      note: "산염기 판정 미구현 — 화학 검사 중탄산의 참고범위 이탈만"
+  MM:CKD:
+    - id: RVK-CKD-C01
+      finding: {concept: HEMOGLOBIN, direction: LOW}
+      label: "헤모글로빈 감소(빈혈 단서)"
+      condition: "G4–G5 에서 더 흔함(원문) — G 범주 미확정이면 제한 표시"
+      source: {id: KDIGO-CKD-2024, location: "Chapter 4 eGFR-based care(G4–G5 합병증)", quote: "concurrent complications of CKD including anemia"}
+    - id: RVK-CKD-C02
+      finding: {concept: POTASSIUM, direction: HIGH}
+      label: "칼륨 상승"
+      condition: "G4–G5 에서 더 흔함(원문)"
+      source: {id: KDIGO-CKD-2024, location: "Chapter 4 eGFR-based care", quote: "kalemia, bone mineral disorders, and/or metabolic acidosis"}
+    - id: RVK-CKD-C03
+      finding: {concept: BICARBONATE, direction: LOW}
+      label: "중탄산 감소(대사성 산증 단서)"
+      condition: "G4–G5 에서 더 흔함(원문)"
+      source: {id: KDIGO-CKD-2024, location: "Chapter 4 eGFR-based care", quote: "kalemia, bone mineral disorders, and/or metabolic acidosis"}
+# 다른 질환의 등록 설명·단서 관계(기존 모듈 규칙 expl:/cue: 에서 자동 수집 — 여기에는 검사 개념 ↔ 엔진 literal 대응만)
+finding_literals:
+  TROPONIN_I_HS: ["LAB:TROPONIN_ABOVE_ASSAY_REFERENCE"]
+  TROPONIN_T_HS: ["LAB:TROPONIN_ABOVE_ASSAY_REFERENCE"]
+  BNP: ["LAB:BNP_ABOVE_LAB_REFERENCE"]
+contradiction:
+  - id: RVK-D01
+    applies_to: MM:AKI
+    claim: stage
+    rule: "의사가 주장한 AKI 병기 n 에 대해, 관측으로 결정된 최대 병기 < n 이고 n 단계 기준(크레아티닌·소변량·신대체요법)이 모두 ABSENT(UNCERTAIN 없음)일 때만 모순"
+    source: {id: KDIGO-AKI-2012, location: "Table 2 p.8(pdf 11) — 병기 = 충족한 가장 높은 기준"}
+  - id: RVK-D02
+    applies_to: MM:CKD
+    claim: g_category
+    rule: "의사가 주장한 G 범주와 엔진이 안정 상태에서 결정한 G 범주(C10–C15 발화)가 다를 때만 모순. G 보류(비정상 상태·eGFR 없음)면 모순 아님(미확인)"
+    source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; non–steady-state 제한 pdf 61"}
+differential:
+  MM:AKI:
+    - candidate: MM:CKD
+      trigger: "CKD 만성성 기준 충족 또는 7일보다 오래된 기저치만 있음(기저 신기능 이상 가능)"
+      coexistence: true
+      source: {id: KDIGO-AKI-2012, location: "p.30(pdf 33) AKI·CKD 공존"}
+    - candidate: MM:AKD
+      trigger: "기저치가 7일보다 오래돼 AKI 정의(7일) 적용 불가인 크레아티닌 상승"
+      coexistence: true
+      executable: false
+      source: {id: KDIGO-AKI-2012, location: "p.28(pdf 31) AKD"}
+  MM:CKD:
+    - candidate: MM:AKI
+      trigger: "AKI 크레아티닌 기준 충족(급성 변화) 또는 만성성 미입증 이상(C30 발화)"
+      coexistence: true
+      source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.2 pdf 34(S149)"}
+    - candidate: MM:AKD
+      trigger: "만성성 미입증 이상(C30 발화 — 최근 AKI·AKD 고려)"
+      coexistence: true
+      executable: false
+      source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.2 pdf 34"}
+label_claims:
+  "급성 신손상": {concept: MM:AKI}
+  "aki": {concept: MM:AKI}
+  "급성 신손상 1단계": {concept: MM:AKI, stage: 1}
+  "급성 신손상 2단계": {concept: MM:AKI, stage: 2}
+  "급성 신손상 3단계": {concept: MM:AKI, stage: 3}
+  "만성 신장병": {concept: MM:CKD}
+  "ckd": {concept: MM:CKD}
+  "만성 신장병 G3a": {concept: MM:CKD, g_category: G3a}
+  "만성 신장병 G3b": {concept: MM:CKD, g_category: G3b}
+  "만성 신장병 G4": {concept: MM:CKD, g_category: G4}
+  "폐색전증": {concept: MM:PE}
+  "copd 악화": {concept: MM:COPD_EXACERBATION}
+  "횡문근융해증": {concept: MM:RHABDOMYOLYSIS}

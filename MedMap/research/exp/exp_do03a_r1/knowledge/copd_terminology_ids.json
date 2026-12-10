@@ -1,0 +1,649 @@
+{
+ "copd_snomed": {
+  "active": true,
+  "cuis": [
+   "CUI_REDACTED",
+   "CUI_REDACTED",
+   "CUI_REDACTED"
+  ],
+  "id": "13645005"
+ },
+ "elapsed_s": 6.2,
+ "generated_at": "2026-11-24T21:03:44+0900",
+ "hpo_HP_0006510": {
+  "cuis": [
+   "CUI_REDACTED"
+  ],
+  "same_cui_as_copd_snomed": true
+ },
+ "icd_codes": {
+  "ICD10CM:J44": {
+   "code": "J44",
+   "code_nodot": "J44",
+   "cuis": [
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": null,
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "ET",
+    "HT"
+   ]
+  },
+  "ICD10CM:J44.0": {
+   "code": "J44.0",
+   "code_nodot": "J440",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": [
+      "196001008",
+      "195951007",
+      "13645005"
+     ],
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "PT"
+   ]
+  },
+  "ICD10CM:J44.1": {
+   "code": "J44.1",
+   "code_nodot": "J441",
+   "cuis": [
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": [
+      "195951007",
+      "13645005"
+     ],
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "ET",
+    "PT"
+   ]
+  },
+  "ICD10CM:J44.8": {
+   "code": "J44.8",
+   "code_nodot": "J448",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "HT"
+   ]
+  },
+  "ICD10CM:J44.81": {
+   "code": "J44.81",
+   "code_nodot": "J4481",
+   "cuis": [
+    "CUI_REDACTED",
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": null,
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "ET",
+    "PT"
+   ]
+  },
+  "ICD10CM:J44.89": {
+   "code": "J44.89",
+   "code_nodot": "J4489",
+   "cuis": [
+    "CUI_REDACTED",
+    "CUI_REDACTED",
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": null,
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "ET",
+    "PT"
+   ]
+  },
+  "ICD10CM:J44.9": {
+   "code": "J44.9",
+   "code_nodot": "J449",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": true,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": [
+      "13645005"
+     ],
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD10CM",
+   "ttys": [
+    "AB",
+    "ET",
+    "PT"
+   ]
+  },
+  "ICD9CM:491.2": {
+   "code": "491.2",
+   "code_nodot": "4912",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": null,
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N"
+   ],
+   "system": "ICD9CM",
+   "ttys": [
+    "HT"
+   ]
+  },
+  "ICD9CM:491.20": {
+   "code": "491.20",
+   "code_nodot": "49120",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD9CM",
+   "ttys": [
+    "AB",
+    "PT"
+   ]
+  },
+  "ICD9CM:491.21": {
+   "code": "491.21",
+   "code_nodot": "49121",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [
+    {
+     "cui": "CUI_REDACTED",
+     "path_to_copd": null,
+     "snomed": "SNOMED_REDACTED",
+     "snomed_active": true,
+     "snomed_is_ancestor_of_copd": false
+    }
+   ],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD9CM",
+   "ttys": [
+    "AB",
+    "PT"
+   ]
+  },
+  "ICD9CM:491.22": {
+   "code": "491.22",
+   "code_nodot": "49122",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD9CM",
+   "ttys": [
+    "AB",
+    "PT"
+   ]
+  },
+  "ICD9CM:496": {
+   "code": "496",
+   "code_nodot": "496",
+   "cuis": [
+    "CUI_REDACTED"
+   ],
+   "same_cui_as_copd_snomed": false,
+   "snomed_links": [],
+   "suppress": [
+    "N",
+    "Y"
+   ],
+   "system": "ICD9CM",
+   "ttys": [
+    "AB",
+    "PT"
+   ]
+  }
+ },
+ "license_note": "ID·존재·활성·CUI·IS_A 경로·맵 대상 코드만 기록. 용어 문자열·정의·맵 규칙 문자열 미기록.",
+ "mondo": {
+  "cited_id": "MONDO:0005002(02B 모듈의 DisMech 인용, 원본 미보유 — 미검증)",
+  "local_source": "NOT_AVAILABLE_LOCALLY",
+  "umls_has_mondo_sab": false
+ },
+ "snomed_icd10_who_maps": [
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "313297008",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "1388296002",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.1",
+   "map_group": "2",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "2",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.1",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "195951007",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.1",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "285381006",
+    "196001008",
+    "195951007",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "10692761000119107",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "1177120001",
+    "47938003",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "762618008",
+    "47938003",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "47938003",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "313299006",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.1",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "1751000119100",
+    "195951007",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.1",
+   "map_group": "2",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "106001000119101",
+    "195951007",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "135836000",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.8",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.0",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "196001008",
+    "195951007",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": null
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "1396400008",
+    "13645005"
+   ]
+  },
+  {
+   "icd10_who_target": "J44.9",
+   "map_group": "1",
+   "map_priority": "1",
+   "rule_unconditional": true,
+   "snomed": "SNOMED_REDACTED",
+   "snomed_path_to_copd": [
+    "313296004",
+    "13645005"
+   ]
+  }
+ ],
+ "sources": {
+  "SNOMEDCT": "INT RF2 20260901 Snapshot",
+  "SNOMED_ICD10_MAP": "ExtendedMap refset 447562003 (ICD-10 WHO 대상)",
+  "UMLS": "2026AA mrconso_eng.parquet (CUI,SAB,TTY,CODE,SUPPRESS)"
+ },
+ "tool": "tools/extract_copd_terminology_ids.py",
+ "tool_sha256": "90f10c231e96b1ba4cbbd64ba56b9755eaa03c7aa03f8c2fa62320deaaab15ca"
+}

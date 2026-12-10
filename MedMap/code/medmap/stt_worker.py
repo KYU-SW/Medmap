@@ -325,7 +325,7 @@ def load_ct2_decoder(model_dir: str, compute_type: str):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="MedMap local STT worker (faster-whisper/CT2, Unix socket only)")
-    ap.add_argument("--model-dir", default=os.path.expanduser("~/models/faster-whisper-large-v3-turbo"))
+    ap.add_argument("--model-dir", default=os.path.expanduser(__import__("os").path.expanduser("~/models/faster-whisper-large-v3-turbo")))
     ap.add_argument("--compute", default="int8_float16")
     ap.add_argument("--socket", default=default_socket_path())
     args = ap.parse_args()

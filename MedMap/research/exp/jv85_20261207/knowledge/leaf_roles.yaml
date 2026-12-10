@@ -1,0 +1,25 @@
+# JV v0.2 기준 조건 역할 주석(원 지식 묶음 BASE-10B YAML 은 수정하지 않음).
+# 목적: 진단 기준 논리식에서 '질환 표지' 조건과 '다른 조건의 해석 맥락' 조건을 구분(논리식만으로는 구별 불가 — 단조 조건이라 같은 모양).
+# 범위 검토: 10개 질환 기준 조건 전부(2026-12-07, 82→83회차 세션) — 해석 맥락 조건은 아래 1개 질환뿐.
+# 경위: 판단 타당성 1차 비교(validity_eval_r1)의 v15 실패에서 발견 → 개발 중 추가(이후 결과는 개발 평가).
+MM:IRON_DEFICIENCY:
+  INTERPRETATION_CONTEXT:
+    - leaf: inflammation_present
+    - leaf: crp_gt_5
+    - leaf: "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED"
+  why_ko: "감염·염증은 페리틴 기준(<70 μg/L)을 적용할 맥락 조건 — 그 자체는 철결핍의 근거가 아님"
+  source: {id: B09-WHOFER, location: "Recommendation 1.2", quote: "In individuals with infection or inflammation, a ferritin concentration below 30 μg/L in children and 70 μg/L in adults may be used to indicate iron deficiency"}
+# 85회차 추가(D85-12): 83회차 '해석 맥락 조건은 1개 질환뿐' 결론의 누락 — 제품 화면 점검에서 'PE 임상 확률 → 직접 진단 근거' 설명으로 발견.
+MM:PE:
+  INTERPRETATION_CONTEXT:
+    - leaf: pe_prob_intermediate_or_high
+    - leaf: pe_prob_not_high
+    - leaf: pe_prob_high
+  why_ko: "임상 확률은 진단 전략(CTPA·D-dimer 해석)을 정하는 맥락 조건 — 그 자체는 PE 의 진단 근거가 아님"
+  source: {id: B09-ESC19, location: "Recommendations — clinical evaluation", quote: "It is recommended that the diagnostic strategy be based on clinical probability, assessed either by clinical judgement or by a validated prediction rule."}
+MM:HEART_FAILURE:
+  INTERPRETATION_CONTEXT:
+    - leaf: "MM:HF_SETTING_NONACUTE"
+    - leaf: "MM:HF_SETTING_ACUTE"
+  why_ko: "급성·비급성 맥락은 나트륨이뇨펩타이드 기준값을 고르는 조건 — 그 자체는 심부전 근거가 아님(85회차 4-7 에서 넣은 코드의 역할 표시 누락)"
+  source: {id: ESC-HF-2021, location: "§4.2.1", quote: "The upper limits of normal in the non-acute setting are 35 pg/mL for BNP, and 125 pg/mL for NT-proBNP."}

@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=390, viewport-fit=cover">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="common.css"><title>A 오늘 시간표</title>
+<style>
+:root{--bg:#f6f7f4;--ink:#17211c;--muted:#5b6660;--line:#dfe3dc;--acc:#1f6b46;--acc-soft:#e3efe6;--warn:#9a3412}
+body{background:var(--bg);color:var(--ink);padding:0 20px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:52px 0 18px}
+.date{font-size:15px;color:var(--muted);font-weight:600}
+.hello{font-size:28px;font-weight:750;letter-spacing:-.02em;line-height:1.25;margin-top:4px}
+.linked{font-size:13px;font-weight:600;color:var(--acc);background:var(--acc-soft);padding:6px 10px;border-radius:999px}
+.rings{display:flex;align-items:center;gap:14px;margin:6px 0 22px}
+.ring{width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--acc) 0 50%, var(--line) 0);display:grid;place-items:center}
+.ring span{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:18px;font-weight:750}
+.rings p{font-size:17px;font-weight:650;line-height:1.35}.rings small{display:block;font-size:14px;color:var(--muted);font-weight:500}
+.line{position:relative;padding-left:26px}
+.line:before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.slot{position:relative;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.slot:last-child{border-bottom:0}
+.slot:before{content:"";position:absolute;left:-24px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.slot.done:before{background:var(--acc);border-color:var(--acc)}
+.slot.now:before{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.t{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.w b{display:block;font-size:17px;font-weight:650}.w span{font-size:14px;color:var(--muted)}
+.chip{min-height:40px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:650;border:1.5px solid var(--acc);color:var(--acc)}
+.chip.ok{background:var(--acc);color:#fff}
+.slot.done .w b{color:var(--muted)}
+.next{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.next i{font-size:28px;color:var(--acc)}.next b{font-size:17px}.next span{display:block;font-size:14px;color:var(--muted)}
+.rec{margin-top:14px;width:100%;min-height:56px;border-radius:16px;background:var(--ink);color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+.demo{font-size:12px;font-weight:700;color:var(--warn);border:1px solid #f1c9a8;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px}
+</style></head><body>
+<header class="top"><div><p class="date">12월 4일 금요일</p><h1 class="hello">오늘 할 일 4개 중<br>2개를 했어요</h1></div><span class="linked">병원 연결됨</span></header>
+<section class="rings" aria-label="오늘 약"><div class="ring"><span>1/2</span></div><p>오늘 약 2번 중 1번 먹었어요<small>저녁 8시 약이 남았어요</small></p></section>
+<section class="line" aria-label="오늘 시간표">
+ <div class="slot done"><span class="t">08:00</span><div class="w"><b>항응고제 A 1정<span class="demo">시연</span></b><span>먹었다고 표시함</span></div><button class="chip ok">먹었어요</button></div>
+ <div class="slot done"><span class="t">오전</span><div class="w"><b>몸 상태 기록</b><span>숨참 조금 나아짐</span></div><i class="ph-fill ph-check-circle" style="font-size:26px;color:var(--acc)"></i></div>
+ <div class="slot now"><span class="t">종일</span><div class="w"><b>오래 앉아 있지 않기</b><span>1시간마다 일어나 걷기</span></div><button class="chip">했어요</button></div>
+ <div class="slot"><span class="t">20:00</span><div class="w"><b>항응고제 A 1정</b><span>2시간 50분 남음</span></div><button class="chip">먹었어요</button></div>
+</section>
+<div class="next"><i class="ph ph-calendar-check"></i><div><b>다음 진료 12월 18일 금요일</b><span>약이 잘 맞는지 확인해요 · 14일 남음</span></div></div>
+<button class="rec"><i class="ph ph-microphone"></i>지금 몸 상태 말하기</button>
+<nav class="tabbar"><a class="on"><i class="ph-fill ph-sun"></i>오늘</a><a><i class="ph ph-calendar-blank"></i>달력</a><a><i class="ph ph-notebook"></i>내 기록</a><a><i class="ph ph-first-aid-kit"></i>병원</a></nav>
+</body></html>

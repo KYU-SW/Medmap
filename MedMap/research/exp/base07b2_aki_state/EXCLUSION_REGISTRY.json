@@ -1,0 +1,29 @@
+{
+ "note": "독립 평가 영구 제외 기록(덧붙이기만 — 삭제·수정 금지)",
+ "entries": [
+  {
+   "dataset": "pyAKI public_data.xlsx(MIMIC-IV Demo 2.2)",
+   "subject_hash": "40bf78a5e5b7c9ff",
+   "reason": "RENAL07 보류 해시 소속(BASE-07 독립 평가 보류 집합) + Demo 공개·lab-gap 개발 사용으로 검사값 노출 — 독립 평가 영구 제외",
+   "first_recorded": "BASE-07B 2026-11-30(채점 단계 제외)",
+   "this_record": "2026-11-30T16:05:14.300023+00:00",
+   "scope": "입력 생성부터 제외(추론·전처리·집계·방법 선택 미사용)"
+  },
+  {
+   "dataset": "pyAKI public_data.xlsx(MIMIC-IV Demo 2.2)",
+   "subject_hash": "8762598794c9b4e6",
+   "reason": "RENAL07 보류 해시 소속(BASE-07 독립 평가 보류 집합) + Demo 공개·lab-gap 개발 사용으로 검사값 노출 — 독립 평가 영구 제외",
+   "first_recorded": "BASE-07B 2026-11-30(채점 단계 제외)",
+   "this_record": "2026-11-30T16:05:14.300023+00:00",
+   "scope": "입력 생성부터 제외(추론·전처리·집계·방법 선택 미사용)"
+  },
+  {
+   "dataset": "pyAKI public_data.xlsx(MIMIC-IV Demo 2.2)",
+   "subject_hash": "ae59e4a00b535e2a",
+   "reason": "RENAL07 보류 해시 소속(BASE-07 독립 평가 보류 집합) + Demo 공개·lab-gap 개발 사용으로 검사값 노출 — 독립 평가 영구 제외",
+   "first_recorded": "BASE-07B 2026-11-30(채점 단계 제외)",
+   "this_record": "2026-11-30T16:05:14.300023+00:00",
+   "scope": "입력 생성부터 제외(추론·전처리·집계·방법 선택 미사용)"
+  }
+ ]
+}

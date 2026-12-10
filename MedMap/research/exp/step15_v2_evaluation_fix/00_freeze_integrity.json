@@ -1,0 +1,95 @@
+{
+  "files": {
+    "00_source_registry.csv": {
+      "actual_sha256": "7c451cc0dae2f92d821e1af4f048bea7788d9ea5c93905d83a43c3383a6a9d4d",
+      "expected_sha256": "7c451cc0dae2f92d821e1af4f048bea7788d9ea5c93905d83a43c3383a6a9d4d",
+      "match": true,
+      "mtime_ns": 1789999788992343297
+    },
+    "01_disease_profile_facts.csv": {
+      "actual_sha256": "146c5cbf47efb94d2493bcf06e7b4016e304492259d58302782a76da4928935d",
+      "expected_sha256": "146c5cbf47efb94d2493bcf06e7b4016e304492259d58302782a76da4928935d",
+      "match": true,
+      "mtime_ns": 1789999788988953171
+    },
+    "02_disease_profile_concepts.csv": {
+      "actual_sha256": "896f2140c927ff140d422e1888c8e97d65ff228c82ade2b3172251518b050fc6",
+      "expected_sha256": "896f2140c927ff140d422e1888c8e97d65ff228c82ade2b3172251518b050fc6",
+      "match": true,
+      "mtime_ns": 1789999931408201993
+    },
+    "03_profile_quality_audit.csv": {
+      "actual_sha256": "5abf454656392219f6bec6dce1082bf85036924dea30a8fb1142c259959b58da",
+      "expected_sha256": "5abf454656392219f6bec6dce1082bf85036924dea30a8fb1142c259959b58da",
+      "match": true,
+      "mtime_ns": 1790000011964442540
+    },
+    "04_external_pair_differences.csv": {
+      "actual_sha256": "de5c46cebd7a295d9b9e2a01bd99ee7d856a301b737b89df6dcbeb2e22a7174e",
+      "expected_sha256": "de5c46cebd7a295d9b9e2a01bd99ee7d856a301b737b89df6dcbeb2e22a7174e",
+      "match": true,
+      "mtime_ns": 1790000011990359668
+    },
+    "05_manual_review_queue.csv": {
+      "actual_sha256": "352cb48262165c3b70147272c7a3028e810afdf50205f0b07d53272d1694b27f",
+      "expected_sha256": "352cb48262165c3b70147272c7a3028e810afdf50205f0b07d53272d1694b27f",
+      "match": true,
+      "mtime_ns": 1790000012001993764
+    },
+    "06_HUMAN_REVIEW_SHEET.csv": {
+      "actual_sha256": "f2217c94bcfb004b61fc607767b68db18b549405e89db45170258632293ee95b",
+      "expected_sha256": "f2217c94bcfb004b61fc607767b68db18b549405e89db45170258632293ee95b",
+      "match": true,
+      "mtime_ns": 1790000012021761767
+    }
+  },
+  "modified_files": [],
+  "phase": "complete",
+  "post_files": {
+    "00_source_registry.csv": {
+      "actual_sha256": "7c451cc0dae2f92d821e1af4f048bea7788d9ea5c93905d83a43c3383a6a9d4d",
+      "expected_sha256": "7c451cc0dae2f92d821e1af4f048bea7788d9ea5c93905d83a43c3383a6a9d4d",
+      "match": true,
+      "mtime_ns": 1789999788992343297
+    },
+    "01_disease_profile_facts.csv": {
+      "actual_sha256": "146c5cbf47efb94d2493bcf06e7b4016e304492259d58302782a76da4928935d",
+      "expected_sha256": "146c5cbf47efb94d2493bcf06e7b4016e304492259d58302782a76da4928935d",
+      "match": true,
+      "mtime_ns": 1789999788988953171
+    },
+    "02_disease_profile_concepts.csv": {
+      "actual_sha256": "896f2140c927ff140d422e1888c8e97d65ff228c82ade2b3172251518b050fc6",
+      "expected_sha256": "896f2140c927ff140d422e1888c8e97d65ff228c82ade2b3172251518b050fc6",
+      "match": true,
+      "mtime_ns": 1789999931408201993
+    },
+    "03_profile_quality_audit.csv": {
+      "actual_sha256": "5abf454656392219f6bec6dce1082bf85036924dea30a8fb1142c259959b58da",
+      "expected_sha256": "5abf454656392219f6bec6dce1082bf85036924dea30a8fb1142c259959b58da",
+      "match": true,
+      "mtime_ns": 1790000011964442540
+    },
+    "04_external_pair_differences.csv": {
+      "actual_sha256": "de5c46cebd7a295d9b9e2a01bd99ee7d856a301b737b89df6dcbeb2e22a7174e",
+      "expected_sha256": "de5c46cebd7a295d9b9e2a01bd99ee7d856a301b737b89df6dcbeb2e22a7174e",
+      "match": true,
+      "mtime_ns": 1790000011990359668
+    },
+    "05_manual_review_queue.csv": {
+      "actual_sha256": "352cb48262165c3b70147272c7a3028e810afdf50205f0b07d53272d1694b27f",
+      "expected_sha256": "352cb48262165c3b70147272c7a3028e810afdf50205f0b07d53272d1694b27f",
+      "match": true,
+      "mtime_ns": 1790000012001993764
+    },
+    "06_HUMAN_REVIEW_SHEET.csv": {
+      "actual_sha256": "f2217c94bcfb004b61fc607767b68db18b549405e89db45170258632293ee95b",
+      "expected_sha256": "f2217c94bcfb004b61fc607767b68db18b549405e89db45170258632293ee95b",
+      "match": true,
+      "mtime_ns": 1790000012021761767
+    }
+  },
+  "profile_freeze_sha256": "aa0be8c29cb9773ad4220825fe468442d158bbea85ac807b61e8d9a1a5118766",
+  "status": "VALID",
+  "unchanged_pre_post": true
+}

@@ -1,0 +1,1915 @@
+{
+ "c7a": {
+  "name": "T2D 확정·A1C 일치 + FPG 140 인용(기록 130)",
+  "input": {
+   "case_id": "c7a",
+   "judgment": {
+    "disease_text": "type 2 diabetes mellitus",
+    "stage": "CONFIRMED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons": [
+     {
+      "text": "HbA1c",
+      "value": 7.0,
+      "unit": "%",
+      "b09_test": "HBA1C"
+     },
+     {
+      "text": "fasting glucose",
+      "value": 140,
+      "unit": "mg/dL",
+      "b09_test": "FPG"
+     }
+    ]
+   },
+   "observations": [
+    {
+     "obs_type": "lab",
+     "name": "HbA1c",
+     "b09_test": "HBA1C",
+     "value": 7.0,
+     "unit": "%",
+     "observed_at": "2026-01-01T08:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    },
+    {
+     "obs_type": "lab",
+     "name": "fasting glucose",
+     "b09_test": "FPG",
+     "value": 130,
+     "unit": "mg/dL",
+     "observed_at": "2026-01-01T08:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    }
+   ]
+  },
+  "output": {
+   "version": "jv-0.1.0",
+   "variant": "JV",
+   "judgment": {
+    "disease_text": "type 2 diabetes mellitus",
+    "disease_cid": "CUI_REDACTED",
+    "stage": "CONFIRMED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons_status": "GIVEN"
+   },
+   "cited_fact_checks": [
+    {
+     "raw": "HbA1c",
+     "status": "MATCH",
+     "record_comparison": null,
+     "why": "인용 7.0 % ↔ 기록 7.0 %"
+    },
+    {
+     "raw": "fasting glucose",
+     "status": "MISMATCH",
+     "record_comparison": null,
+     "why": "인용 140 mg/dL ↔ 기록 130 mg/dL"
+    }
+   ],
+   "support": [],
+   "oppose": [],
+   "indirect_and_risk": [],
+   "states": [
+    "CITED_CONFLICT",
+    "SUPPORTED"
+   ],
+   "sufficiency": {
+    "criteria_state": "MET",
+    "refuted": false,
+    "leaf_states": {
+     "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS": "U",
+     "fpg_ge_126": "T",
+     "random_pg_ge_200": "U",
+     "MM:HYPERGLYCEMIC_CRISIS": "U",
+     "hba1c_ge_6_5": "T",
+     "ogtt2h_ge_200": "U"
+    }
+   },
+   "reasons": [
+    {
+     "code": "D2",
+     "what": "fasting glucose",
+     "why": "인용 140 mg/dL ↔ 기록 130 mg/dL",
+     "source": "기록 대조(vcore factcheck)"
+    }
+   ],
+   "missing_conditions": null,
+   "knowledge_gaps": [],
+   "alternatives": [
+    {
+     "disease": "MM:CKD",
+     "role": "LISTED_NOT_SUPPORTED_BY_ENGINE",
+     "from": "LIST_COEXISTENCE",
+     "why": "당뇨병과 CKD 공존(KDIGO 2022 당뇨-CKD 지침 대상 — 메트포르민 안전성 규칙 t2d04a)",
+     "source": {
+      "id": "B09-POLICY",
+      "location": "04A t2d04a·KD22 재사용",
+      "quote": ""
+     },
+     "independent_support": [],
+     "criteria_state": null
+    }
+   ],
+   "comorbidity": [
+    {
+     "disease": "MM:MYOCARDIAL_INFARCTION",
+     "label": "급성 심근경색",
+     "role": "COEXISTENCE_POSSIBLE_UNSUPPORTED",
+     "from": "LIST_COEXISTENCE",
+     "why": "상호 배타 아님(공존 빈도·인과 출처 없음 — 복합질환 연구 대상 조합)",
+     "source": {
+      "id": "B09-POLICY",
+      "location": "논리적 비배타",
+      "quote": ""
+     },
+     "criteria_state": "UNDETERMINED",
+     "criteria_true_leaves": [],
+     "independent_support": [],
+     "shared_with_current": [],
+     "candidate_specific": [],
+     "current_specific": [],
+     "contrary_for_candidate": []
+    }
+   ],
+   "shared_evidence": {
+    "MM:CKD": null,
+    "MM:MYOCARDIAL_INFARCTION": []
+   },
+   "differential_evidence": {
+    "MM:CKD": {
+     "candidate": null,
+     "current": null
+    },
+    "MM:MYOCARDIAL_INFARCTION": {
+     "candidate": [],
+     "current": []
+    }
+   },
+   "questions": [],
+   "record_checks": [],
+   "tests": [
+    {
+     "id": "I1",
+     "name": "확인 검사(다른 검사 또는 같은 검사 다른 시점)",
+     "resolves": [
+      "dm_two_abnormal_results"
+     ],
+     "unresolved": [
+      "dm_two_abnormal_results"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "dm_two_abnormal_results": null
+     },
+     "limits": [
+      "dm_two_abnormal_results: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Rec 2.1b",
+      "quote": "diagnosis requires confirmatory testing"
+     },
+     "status": "NEW_TEST_REVIEW"
+    },
+    {
+     "id": "I2",
+     "name": "A1C·공복 혈당·OGTT 중 하나 이상 검사",
+     "resolves": [
+      "hba1c_ge_6_5",
+      "fpg_ge_126",
+      "ogtt2h_ge_200"
+     ],
+     "unresolved": [
+      "ogtt2h_ge_200"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "ogtt2h_ge_200": null
+     },
+     "limits": [
+      "ogtt2h_ge_200: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Screening and Diagnosis",
+      "quote": "FPG, 2-h PG during 75-g OGTT, and A1C are appropriate for screening and diagnosis"
+     },
+     "status": "NEW_TEST_REVIEW"
+    }
+   ],
+   "test_candidates_from_value": [],
+   "urgent": [],
+   "sources": {
+    "criteria": {
+     "id": "B09-ADA26",
+     "location": "Table 2.1 footnote",
+     "quote": "In the absence of unequivocal hyperglycemia, diagnosis requires two abnormal results from different tests, which may be obtained at the same time (e.g., A1C and FPG), or the same test at two different time points."
+    },
+    "knowledge": "B19 지식 관계(vcore evidence) · BASE-10B 지식 묶음"
+   },
+   "limits": [
+    "확률·민감도·비용을 쓰지 않음(출처 없음)",
+    "임상 전문가 검증 아님"
+   ],
+   "explanation": {
+    "A_verdict": [
+     "인용한 사실이 기록과 상충함",
+     "현재 근거로 판단 단계가 뒷받침됨"
+    ],
+    "B_cited_facts": [
+     "HbA1c: MATCH — 인용 7.0 % ↔ 기록 7.0 %",
+     "fasting glucose: MISMATCH — 인용 140 mg/dL ↔ 기록 130 mg/dL"
+    ],
+    "C_evidence": {
+     "지지": [],
+     "상충": []
+    },
+    "D_missing": [
+     "D2 인용한 사실이 실제 기록과 상충함: fasting glucose"
+    ],
+    "E_alternatives": [
+     "MM:CKD (LISTED_NOT_SUPPORTED_BY_ENGINE)"
+    ],
+    "F_questions": [],
+    "G_remaining": [
+     "dm_two_abnormal_results: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "ogtt2h_ge_200: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)"
+    ],
+    "H_tests": [
+     "확인 검사(다른 검사 또는 같은 검사 다른 시점): ['dm_two_abnormal_results'] 해결 · 적용 충족",
+     "A1C·공복 혈당·OGTT 중 하나 이상 검사: ['ogtt2h_ge_200'] 해결 · 적용 충족"
+    ],
+    "I_test_meaning": {
+     "I1": {
+      "dm_two_abnormal_results": null
+     },
+     "I2": {
+      "ogtt2h_ge_200": null
+     }
+    },
+    "J_cannot_judge": []
+   }
+  }
+ },
+ "c9a": {
+  "name": "PE 의심·흉통+호흡곤란만",
+  "input": {
+   "case_id": "c9a",
+   "judgment": {
+    "disease_text": "pulmonary embolism",
+    "stage": "SUSPECTED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons": [
+     {
+      "text": "chest pain"
+     }
+    ]
+   },
+   "observations": [
+    {
+     "obs_type": "symptom_finding",
+     "b09_code": "MM:CC_CHEST_PAIN",
+     "cid": "CUI_REDACTED",
+     "name": "chest pain",
+     "polarity": "PRESENT",
+     "value": null,
+     "observed_at": "2026-01-01T09:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    },
+    {
+     "obs_type": "symptom_finding",
+     "b09_code": "MM:DYSPNEA",
+     "cid": "CUI_REDACTED",
+     "name": "dyspnea",
+     "polarity": "PRESENT",
+     "value": null,
+     "observed_at": "2026-01-01T09:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    }
+   ]
+  },
+  "output": {
+   "version": "jv-0.1.0",
+   "variant": "JV",
+   "judgment": {
+    "disease_text": "pulmonary embolism",
+    "disease_cid": "CUI_REDACTED",
+    "stage": "SUSPECTED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons_status": "GIVEN"
+   },
+   "cited_fact_checks": [
+    {
+     "raw": "chest pain",
+     "status": "MATCH",
+     "record_comparison": null,
+     "why": "기록 S000 PRESENT"
+    }
+   ],
+   "support": [],
+   "oppose": [],
+   "indirect_and_risk": [
+    {
+     "eid": "E001",
+     "category": "INDIRECT_SUPPORT",
+     "why": "표현형 관계이나 상·하위 또는 불확실 개념 연결",
+     "concept": "CUI_REDACTED",
+     "name": "chest pain",
+     "obs_type": "symptom_finding",
+     "polarity": "PRESENT",
+     "result_state": null,
+     "value": null,
+     "unit": null,
+     "representative_oid": "S000",
+     "time_status": "AVAILABLE_AT_JUDGMENT",
+     "record_conflict": false,
+     "conflict_values": null,
+     "resolution": null,
+     "changed_over_time": false,
+     "time_unknown_disagreement": false,
+     "nonclinical_candidate": false,
+     "hypothetical": false,
+     "observation_ids": [
+      "S000"
+     ],
+     "n_mentions": 1,
+     "n_instances": 1,
+     "observed_at": [
+      "2026-01-01T09:00:00+00:00"
+     ],
+     "sources": [
+      {
+       "record_id": null,
+       "span": null,
+       "text": null
+      }
+     ],
+     "relations_basis": [
+      {
+       "match": "HIER",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "CUI_REDACTED",
+       "x_name": "Pleuritic pain",
+       "band": null
+      }
+     ],
+     "relations_all": [
+      {
+       "match": "EXACT",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Chest Pain",
+       "band": null
+      },
+      {
+       "match": "HIER",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Angina Pectoris",
+       "band": null
+      },
+      {
+       "match": "HIER",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "CUI_REDACTED",
+       "x_name": "Pleuritic pain",
+       "band": null
+      },
+      {
+       "match": "HIER",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Pain",
+       "band": null
+      }
+     ],
+     "relation_origins": [
+      "DISMECH",
+      "HSDN"
+     ],
+     "n_relations": 4
+    },
+    {
+     "eid": "E002",
+     "category": "INDIRECT_SUPPORT",
+     "why": "표현형 관계이나 상·하위 또는 불확실 개념 연결",
+     "concept": "CUI_REDACTED",
+     "name": "dyspnea",
+     "obs_type": "symptom_finding",
+     "polarity": "PRESENT",
+     "result_state": null,
+     "value": null,
+     "unit": null,
+     "representative_oid": "S001",
+     "time_status": "AVAILABLE_AT_JUDGMENT",
+     "record_conflict": false,
+     "conflict_values": null,
+     "resolution": null,
+     "changed_over_time": false,
+     "time_unknown_disagreement": false,
+     "nonclinical_candidate": false,
+     "hypothetical": false,
+     "observation_ids": [
+      "S001"
+     ],
+     "n_mentions": 1,
+     "n_instances": 1,
+     "observed_at": [
+      "2026-01-01T09:00:00+00:00"
+     ],
+     "sources": [
+      {
+       "record_id": null,
+       "span": null,
+       "text": null
+      }
+     ],
+     "relations_basis": [
+      {
+       "match": "UNCERTAIN_LINK",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "HP:0002094",
+       "x_name": "Dyspnea",
+       "band": null
+      }
+     ],
+     "relations_all": [
+      {
+       "match": "EXACT",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Dyspnea",
+       "band": null
+      },
+      {
+       "match": "UNCERTAIN_LINK",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "HP:0002094",
+       "x_name": "Dyspnea",
+       "band": null
+      }
+     ],
+     "relation_origins": [
+      "DISMECH",
+      "HSDN"
+     ],
+     "n_relations": 2
+    }
+   ],
+   "states": [
+    "PARTIAL"
+   ],
+   "sufficiency": {
+    "criteria_state": "UNDETERMINED",
+    "refuted": false,
+    "leaf_states": {
+     "ctpa_segmental_or_proximal_defect": "U",
+     "pe_prob_intermediate_or_high": "U",
+     "vq_high_probability": "U",
+     "ctpa_normal": "U",
+     "pe_prob_high": "U",
+     "ddimer_negative_reported": "U",
+     "perfusion_scan_normal": "U",
+     "pe_prob_not_high": "U"
+    }
+   },
+   "reasons": [
+    {
+     "code": "D3",
+     "what": [
+      "chest pain",
+      "dyspnea"
+     ],
+     "why": "지지가 상·하위 개념·위험인자·검사 관계뿐(직접 표현형 관계 없음)",
+     "source": "B19 지식 관계"
+    },
+    {
+     "code": "D4",
+     "what": [
+      "vq_high_probability"
+     ],
+     "necessary": [
+      "vq_high_probability"
+     ],
+     "alternative_path": [],
+     "why": "진단 기준 충족 경로의 미확인 조건",
+     "source": "B09-ESC19"
+    },
+    {
+     "code": "D6",
+     "what": null,
+     "why": "검사·영상 등 객관적 근거 없음",
+     "source": null
+    }
+   ],
+   "missing_conditions": {
+    "code": "D4",
+    "what": [
+     "vq_high_probability"
+    ],
+    "necessary": [
+     "vq_high_probability"
+    ],
+    "alternative_path": [],
+    "why": "진단 기준 충족 경로의 미확인 조건",
+    "source": "B09-ESC19"
+   },
+   "knowledge_gaps": [],
+   "alternatives": [
+    {
+     "disease": "MM:MYOCARDIAL_INFARCTION",
+     "label": "급성 심근경색",
+     "role": "DIFFERENTIAL_TO_CONSIDER",
+     "from": "LIST_DIFFERENTIAL",
+     "why": "중심성 PE 의 흉통은 협심증 양상 — 급성 관상동맥 증후군 감별 필요(지침 명시)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.1",
+      "quote": "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"
+     },
+     "criteria_state": "UNDETERMINED",
+     "criteria_true_leaves": [],
+     "independent_support": [],
+     "shared_with_current": [],
+     "candidate_specific": [],
+     "current_specific": [
+      "chest pain",
+      "dyspnea"
+     ],
+     "contrary_for_candidate": []
+    },
+    {
+     "disease": "MM:AORTIC_DISSECTION",
+     "role": "LISTED_NOT_SUPPORTED_BY_ENGINE",
+     "from": "LIST_DIFFERENTIAL",
+     "why": "대동맥 박리 감별(지침 명시, 이 엔진 미지원)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.1",
+      "quote": "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"
+     },
+     "independent_support": [],
+     "criteria_state": null
+    }
+   ],
+   "comorbidity": [
+    {
+     "disease": "MM:COPD_EXACERBATION",
+     "label": "COPD 급성 악화",
+     "role": "COEXISTENCE_POSSIBLE_UNSUPPORTED",
+     "from": "LIST_COEXISTENCE",
+     "why": "기존 폐질환 환자에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음 — 상호 배타 아님",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.1",
+      "quote": "worsening dyspnoea may be the only symptom indicative of PE"
+     },
+     "criteria_state": "UNDETERMINED",
+     "criteria_true_leaves": [],
+     "independent_support": [],
+     "shared_with_current": [],
+     "candidate_specific": [],
+     "current_specific": [
+      "chest pain",
+      "dyspnea"
+     ],
+     "contrary_for_candidate": []
+    }
+   ],
+   "shared_evidence": {
+    "MM:MYOCARDIAL_INFARCTION": [],
+    "MM:AORTIC_DISSECTION": null,
+    "MM:COPD_EXACERBATION": []
+   },
+   "differential_evidence": {
+    "MM:MYOCARDIAL_INFARCTION": {
+     "candidate": [],
+     "current": [
+      "chest pain",
+      "dyspnea"
+     ]
+    },
+    "MM:AORTIC_DISSECTION": {
+     "candidate": null,
+     "current": null
+    },
+    "MM:COPD_EXACERBATION": {
+     "candidate": [],
+     "current": [
+      "chest pain",
+      "dyspnea"
+     ]
+    }
+   },
+   "questions": [
+    {
+     "key": "SAFETY:폐색전증:MM:HAEMODYNAMIC_INSTABILITY",
+     "label": "고위험 의심(혈역학 불안정) — 응급 영상 경로",
+     "leaf": "MM:HAEMODYNAMIC_INSTABILITY",
+     "method": "PATIENT_QUESTION",
+     "how": "안전·중증도 조건 확인(기준 정의 severity)",
+     "roles": null,
+     "reason": "기준 정의의 안전·중증도 조건",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "T": "UNDETERMINED",
+      "F": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "In suspected high-risk PE, as indicated by the presence of haemodynamic instability"
+     },
+     "tied_with": []
+    }
+   ],
+   "record_checks": [
+    {
+     "key": "폐색전증:OBS:OBS:VQ_SCAN_RESULT",
+     "label": "V/Q 스캔 고확률 / 관류 스캔 정상",
+     "leaf": null,
+     "method": "RECORD_CHECK",
+     "how": "판정·측정 기록 확인(OBS:VQ_SCAN_RESULT)",
+     "roles": [
+      "CRITERION",
+      "REFUTING"
+     ],
+     "reason": "응답 VAL:HIGH_PROBABILITY일 때 진단 기준 판정 결정(다른 응답이면 추가 확인 남음: {'VAL:HIGH_PROBABILITY': 0, 'VAL:NORMAL_PERFUSION': 1, 'VAL:NON_DIAGNOSTIC': 1}) · 지침 기각 조합 판정 결정 가능",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "VAL:HIGH_PROBABILITY": "MET",
+      "VAL:NORMAL_PERFUSION": "UNDETERMINED",
+      "VAL:NON_DIAGNOSTIC": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "if the V/Q scan yields high probability for PE"
+     },
+     "tied_with": []
+    },
+    {
+     "key": "폐색전증:OBS:OBS:CTPA_RESULT",
+     "label": "CTPA 분절 이상 근위부 충전 결손 / CTPA 정상",
+     "leaf": null,
+     "method": "RECORD_CHECK",
+     "how": "판정·측정 기록 확인(OBS:CTPA_RESULT)",
+     "roles": [
+      "CRITERION",
+      "REFUTING"
+     ],
+     "reason": "남은 최소 확인 수 변화 1→{'VAL:SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT': 1, 'VAL:NORMAL': 1, 'VAL:ISOLATED_SUBSEGMENTAL_DEFECT': 1, 'VAL:NON_DIAGNOSTIC': 1}",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "VAL:SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT": "UNDETERMINED",
+      "VAL:NORMAL": "UNDETERMINED",
+      "VAL:ISOLATED_SUBSEGMENTAL_DEFECT": "UNDETERMINED",
+      "VAL:NON_DIAGNOSTIC": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "if CTPA shows a segmental or more proximal ﬁlling defect"
+     },
+     "tied_with": [
+      "폐색전증:OBS:OBS:PE_CLINICAL_PROBABILITY"
+     ]
+    },
+    {
+     "key": "폐색전증:OBS:OBS:PE_CLINICAL_PROBABILITY",
+     "label": "임상 확률 중간 또는 높음 / 임상 확률 낮음·중간 또는 PE-unlikely / 임상 확률 높음 또는 PE-likely",
+     "leaf": null,
+     "method": "RECORD_CHECK",
+     "how": "판정·측정 기록 확인(OBS:PE_CLINICAL_PROBABILITY)",
+     "roles": [
+      "CRITERION",
+      "REFUTING"
+     ],
+     "reason": "남은 최소 확인 수 변화 1→{'VAL:LOW': 1, 'VAL:INTERMEDIATE': 1, 'VAL:HIGH': 1, 'VAL:UNLIKELY': 1, 'VAL:LIKELY': 1}",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "VAL:LOW": "UNDETERMINED",
+      "VAL:INTERMEDIATE": "UNDETERMINED",
+      "VAL:HIGH": "UNDETERMINED",
+      "VAL:UNLIKELY": "UNDETERMINED",
+      "VAL:LIKELY": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "in a patient with intermediate or high clinical probability"
+     },
+     "tied_with": [
+      "폐색전증:OBS:OBS:CTPA_RESULT"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "I1",
+     "name": "임상 확률 평가(의사 판단 또는 검증된 예측 규칙)",
+     "resolves": [
+      "pe_prob_intermediate_or_high",
+      "pe_prob_not_high"
+     ],
+     "unresolved": [
+      "pe_prob_intermediate_or_high",
+      "pe_prob_not_high"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "pe_prob_intermediate_or_high": {
+       "T": "UNDETERMINED",
+       "F": "UNDETERMINED"
+      },
+      "pe_prob_not_high": null
+     },
+     "limits": [
+      "pe_prob_intermediate_or_high: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+      "pe_prob_intermediate_or_high=T: 단독으로 기준을 결정하지 못함",
+      "pe_prob_intermediate_or_high=F: 단독으로 기준을 결정하지 못함"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "It is recommended that the diagnostic strategy be based on clinical probability"
+     },
+     "status": "NEW_TEST_REVIEW"
+    },
+    {
+     "id": "I2",
+     "name": "D-dimer(임상 확률 낮음·중간일 때)",
+     "resolves": [
+      "ddimer_negative_reported"
+     ],
+     "unresolved": [
+      "ddimer_negative_reported"
+     ],
+     "applicability": "적용 조건 미확인 — 판단 보류",
+     "requires_state": {
+      "pe_prob_not_high": "U"
+     },
+     "expected_by_result": {
+      "ddimer_negative_reported": null
+     },
+     "limits": [],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "Plasma D-dimer measurement, preferably using a highly sensitive assay, is recommended in outpatients"
+     },
+     "status": "NEW_TEST_REVIEW"
+    },
+    {
+     "id": "I3",
+     "name": "CTPA(분절 이상 결손 여부)",
+     "resolves": [
+      "ctpa_segmental_or_proximal_defect",
+      "ctpa_normal"
+     ],
+     "unresolved": [
+      "ctpa_segmental_or_proximal_defect",
+      "ctpa_normal"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "ctpa_segmental_or_proximal_defect": {
+       "T": "UNDETERMINED",
+       "F": "UNDETERMINED"
+      },
+      "ctpa_normal": null
+     },
+     "limits": [
+      "ctpa_segmental_or_proximal_defect: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+      "ctpa_segmental_or_proximal_defect=T: 단독으로 기준을 결정하지 못함",
+      "ctpa_segmental_or_proximal_defect=F: 단독으로 기준을 결정하지 못함"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "It is recommended to accept the diagnosis of PE (without further testing) if CTPA shows a segmental or more proximal ﬁlling defect"
+     },
+     "status": "NEW_TEST_REVIEW"
+    },
+    {
+     "id": "I4",
+     "name": "단독 아분절 결손 — 추가 영상 고려",
+     "resolves": [],
+     "unresolved": [],
+     "applicability": "적용 조건 미확인 — 판단 보류",
+     "requires_state": {
+      "ctpa_isolated_subsegmental": "U"
+     },
+     "expected_by_result": {},
+     "limits": [],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "Further imaging tests to conﬁrm PE may be considered in cases of isolated subsegmental ﬁlling defects"
+     },
+     "status": "NEW_TEST_REVIEW"
+    }
+   ],
+   "test_candidates_from_value": [],
+   "urgent": [],
+   "sources": {
+    "criteria": {
+     "id": "B09-ESC19",
+     "location": "§4.11 Recommendations for diagnosis p.559",
+     "quote": "It is recommended that the diagnostic strategy be based on clinical probability"
+    },
+    "knowledge": "B19 지식 관계(vcore evidence) · BASE-10B 지식 묶음"
+   },
+   "limits": [
+    "확률·민감도·비용을 쓰지 않음(출처 없음)",
+    "임상 전문가 검증 아님"
+   ],
+   "explanation": {
+    "A_verdict": [
+     "일부 근거가 있으나 충분하지 않음"
+    ],
+    "B_cited_facts": [
+     "chest pain: MATCH — 기록 S000 PRESENT"
+    ],
+    "C_evidence": {
+     "지지": [],
+     "상충": []
+    },
+    "D_missing": [
+     "D3 현재 소견의 질환 특이성이 부족함: ['chest pain', 'dyspnea']",
+     "D4 진단 기준의 중요한 조건이 미확인임: ['vq_high_probability']",
+     "D6 독립적인 객관적 근거가 부족함: None"
+    ],
+    "E_alternatives": [
+     "급성 심근경색 (DIFFERENTIAL_TO_CONSIDER)",
+     "MM:AORTIC_DISSECTION (LISTED_NOT_SUPPORTED_BY_ENGINE)"
+    ],
+    "F_questions": [
+     "고위험 의심(혈역학 불안정) — 응급 영상 경로: 기준 정의의 안전·중증도 조건"
+    ],
+    "G_remaining": [
+     "pe_prob_intermediate_or_high: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "pe_prob_intermediate_or_high=T: 단독으로 기준을 결정하지 못함",
+     "pe_prob_intermediate_or_high=F: 단독으로 기준을 결정하지 못함",
+     "ctpa_segmental_or_proximal_defect: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "ctpa_segmental_or_proximal_defect=T: 단독으로 기준을 결정하지 못함",
+     "ctpa_segmental_or_proximal_defect=F: 단독으로 기준을 결정하지 못함"
+    ],
+    "H_tests": [
+     "임상 확률 평가(의사 판단 또는 검증된 예측 규칙): ['pe_prob_intermediate_or_high', 'pe_prob_not_high'] 해결 · 적용 충족",
+     "D-dimer(임상 확률 낮음·중간일 때): ['ddimer_negative_reported'] 해결 · 적용 적용 조건 미확인 — 판단 보류",
+     "CTPA(분절 이상 결손 여부): ['ctpa_segmental_or_proximal_defect', 'ctpa_normal'] 해결 · 적용 충족",
+     "단독 아분절 결손 — 추가 영상 고려: [] 해결 · 적용 적용 조건 미확인 — 판단 보류"
+    ],
+    "I_test_meaning": {
+     "I1": {
+      "pe_prob_intermediate_or_high": {
+       "T": "UNDETERMINED",
+       "F": "UNDETERMINED"
+      },
+      "pe_prob_not_high": null
+     },
+     "I2": {
+      "ddimer_negative_reported": null
+     },
+     "I3": {
+      "ctpa_segmental_or_proximal_defect": {
+       "T": "UNDETERMINED",
+       "F": "UNDETERMINED"
+      },
+      "ctpa_normal": null
+     },
+     "I4": {}
+    },
+    "J_cannot_judge": []
+   }
+  }
+ },
+ "c13a": {
+  "name": "PE 의심·임상확률 높음 — CTPA 필요",
+  "input": {
+   "case_id": "c13a",
+   "judgment": {
+    "disease_text": "pulmonary embolism",
+    "stage": "SUSPECTED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons": [
+     {
+      "text": "chest pain"
+     }
+    ]
+   },
+   "observations": [
+    {
+     "obs_type": "symptom_finding",
+     "b09_code": "MM:CC_CHEST_PAIN",
+     "cid": "CUI_REDACTED",
+     "name": "chest pain",
+     "polarity": "PRESENT",
+     "value": null,
+     "observed_at": "2026-01-01T09:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    },
+    {
+     "obs_type": "symptom_finding",
+     "b09_code": "MM:DYSPNEA",
+     "cid": "CUI_REDACTED",
+     "name": "dyspnea",
+     "polarity": "PRESENT",
+     "value": null,
+     "observed_at": "2026-01-01T09:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    },
+    {
+     "obs_type": "symptom_finding",
+     "b09_code": "OBS:PE_CLINICAL_PROBABILITY",
+     "cid": null,
+     "name": "PE clinical probability",
+     "polarity": "PRESENT",
+     "value": "HIGH",
+     "observed_at": "2026-01-01T09:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    }
+   ]
+  },
+  "output": {
+   "version": "jv-0.1.0",
+   "variant": "JV",
+   "judgment": {
+    "disease_text": "pulmonary embolism",
+    "disease_cid": "CUI_REDACTED",
+    "stage": "SUSPECTED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons_status": "GIVEN"
+   },
+   "cited_fact_checks": [
+    {
+     "raw": "chest pain",
+     "status": "MATCH",
+     "record_comparison": null,
+     "why": "기록 S000 PRESENT"
+    }
+   ],
+   "support": [],
+   "oppose": [],
+   "indirect_and_risk": [
+    {
+     "eid": "E001",
+     "category": "INDIRECT_SUPPORT",
+     "why": "표현형 관계이나 상·하위 또는 불확실 개념 연결",
+     "concept": "CUI_REDACTED",
+     "name": "chest pain",
+     "obs_type": "symptom_finding",
+     "polarity": "PRESENT",
+     "result_state": null,
+     "value": null,
+     "unit": null,
+     "representative_oid": "S000",
+     "time_status": "AVAILABLE_AT_JUDGMENT",
+     "record_conflict": false,
+     "conflict_values": null,
+     "resolution": null,
+     "changed_over_time": false,
+     "time_unknown_disagreement": false,
+     "nonclinical_candidate": false,
+     "hypothetical": false,
+     "observation_ids": [
+      "S000"
+     ],
+     "n_mentions": 1,
+     "n_instances": 1,
+     "observed_at": [
+      "2026-01-01T09:00:00+00:00"
+     ],
+     "sources": [
+      {
+       "record_id": null,
+       "span": null,
+       "text": null
+      }
+     ],
+     "relations_basis": [
+      {
+       "match": "HIER",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "CUI_REDACTED",
+       "x_name": "Pleuritic pain",
+       "band": null
+      }
+     ],
+     "relations_all": [
+      {
+       "match": "EXACT",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Chest Pain",
+       "band": null
+      },
+      {
+       "match": "HIER",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Angina Pectoris",
+       "band": null
+      },
+      {
+       "match": "HIER",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "CUI_REDACTED",
+       "x_name": "Pleuritic pain",
+       "band": null
+      },
+      {
+       "match": "HIER",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Pain",
+       "band": null
+      }
+     ],
+     "relation_origins": [
+      "DISMECH",
+      "HSDN"
+     ],
+     "n_relations": 4
+    },
+    {
+     "eid": "E002",
+     "category": "INDIRECT_SUPPORT",
+     "why": "표현형 관계이나 상·하위 또는 불확실 개념 연결",
+     "concept": "CUI_REDACTED",
+     "name": "dyspnea",
+     "obs_type": "symptom_finding",
+     "polarity": "PRESENT",
+     "result_state": null,
+     "value": null,
+     "unit": null,
+     "representative_oid": "S001",
+     "time_status": "AVAILABLE_AT_JUDGMENT",
+     "record_conflict": false,
+     "conflict_values": null,
+     "resolution": null,
+     "changed_over_time": false,
+     "time_unknown_disagreement": false,
+     "nonclinical_candidate": false,
+     "hypothetical": false,
+     "observation_ids": [
+      "S001"
+     ],
+     "n_mentions": 1,
+     "n_instances": 1,
+     "observed_at": [
+      "2026-01-01T09:00:00+00:00"
+     ],
+     "sources": [
+      {
+       "record_id": null,
+       "span": null,
+       "text": null
+      }
+     ],
+     "relations_basis": [
+      {
+       "match": "UNCERTAIN_LINK",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "HP:0002094",
+       "x_name": "Dyspnea",
+       "band": null
+      }
+     ],
+     "relations_all": [
+      {
+       "match": "EXACT",
+       "kind": "LIT",
+       "origin": "HSDN",
+       "src": "HSDN",
+       "x": "CUI_REDACTED",
+       "x_name": "Dyspnea",
+       "band": null
+      },
+      {
+       "match": "UNCERTAIN_LINK",
+       "kind": "PHENO",
+       "origin": "DISMECH",
+       "src": "DISMECH",
+       "x": "HP:0002094",
+       "x_name": "Dyspnea",
+       "band": null
+      }
+     ],
+     "relation_origins": [
+      "DISMECH",
+      "HSDN"
+     ],
+     "n_relations": 2
+    }
+   ],
+   "states": [
+    "SUPPORTED"
+   ],
+   "sufficiency": {
+    "criteria_state": "UNDETERMINED",
+    "refuted": false,
+    "leaf_states": {
+     "ctpa_segmental_or_proximal_defect": "U",
+     "pe_prob_intermediate_or_high": "T",
+     "vq_high_probability": "U",
+     "ctpa_normal": "U",
+     "pe_prob_high": "T",
+     "ddimer_negative_reported": "U",
+     "perfusion_scan_normal": "U",
+     "pe_prob_not_high": "F"
+    }
+   },
+   "reasons": [
+    {
+     "code": "D3",
+     "what": [
+      "chest pain",
+      "dyspnea"
+     ],
+     "why": "지지가 상·하위 개념·위험인자·검사 관계뿐(직접 표현형 관계 없음)",
+     "source": "B19 지식 관계"
+    },
+    {
+     "code": "D4",
+     "what": [
+      "ctpa_segmental_or_proximal_defect",
+      "vq_high_probability"
+     ],
+     "necessary": [],
+     "alternative_path": [
+      "ctpa_segmental_or_proximal_defect",
+      "vq_high_probability"
+     ],
+     "why": "진단 기준 충족 경로의 미확인 조건",
+     "source": "B09-ESC19"
+    }
+   ],
+   "missing_conditions": {
+    "code": "D4",
+    "what": [
+     "ctpa_segmental_or_proximal_defect",
+     "vq_high_probability"
+    ],
+    "necessary": [],
+    "alternative_path": [
+     "ctpa_segmental_or_proximal_defect",
+     "vq_high_probability"
+    ],
+    "why": "진단 기준 충족 경로의 미확인 조건",
+    "source": "B09-ESC19"
+   },
+   "knowledge_gaps": [],
+   "alternatives": [
+    {
+     "disease": "MM:MYOCARDIAL_INFARCTION",
+     "label": "급성 심근경색",
+     "role": "DIFFERENTIAL_TO_CONSIDER",
+     "from": "LIST_DIFFERENTIAL",
+     "why": "중심성 PE 의 흉통은 협심증 양상 — 급성 관상동맥 증후군 감별 필요(지침 명시)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.1",
+      "quote": "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"
+     },
+     "criteria_state": "UNDETERMINED",
+     "criteria_true_leaves": [],
+     "independent_support": [],
+     "shared_with_current": [],
+     "candidate_specific": [],
+     "current_specific": [
+      "chest pain",
+      "dyspnea"
+     ],
+     "contrary_for_candidate": []
+    },
+    {
+     "disease": "MM:AORTIC_DISSECTION",
+     "role": "LISTED_NOT_SUPPORTED_BY_ENGINE",
+     "from": "LIST_DIFFERENTIAL",
+     "why": "대동맥 박리 감별(지침 명시, 이 엔진 미지원)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.1",
+      "quote": "requiring differential diagnosis from an acute coronary syndrome or aortic dissection"
+     },
+     "independent_support": [],
+     "criteria_state": null
+    }
+   ],
+   "comorbidity": [
+    {
+     "disease": "MM:COPD_EXACERBATION",
+     "label": "COPD 급성 악화",
+     "role": "COEXISTENCE_POSSIBLE_UNSUPPORTED",
+     "from": "LIST_COEXISTENCE",
+     "why": "기존 폐질환 환자에서 호흡곤란 악화가 PE 의 유일한 증상일 수 있음 — 상호 배타 아님",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.1",
+      "quote": "worsening dyspnoea may be the only symptom indicative of PE"
+     },
+     "criteria_state": "UNDETERMINED",
+     "criteria_true_leaves": [],
+     "independent_support": [],
+     "shared_with_current": [],
+     "candidate_specific": [],
+     "current_specific": [
+      "chest pain",
+      "dyspnea"
+     ],
+     "contrary_for_candidate": []
+    }
+   ],
+   "shared_evidence": {
+    "MM:MYOCARDIAL_INFARCTION": [],
+    "MM:AORTIC_DISSECTION": null,
+    "MM:COPD_EXACERBATION": []
+   },
+   "differential_evidence": {
+    "MM:MYOCARDIAL_INFARCTION": {
+     "candidate": [],
+     "current": [
+      "chest pain",
+      "dyspnea"
+     ]
+    },
+    "MM:AORTIC_DISSECTION": {
+     "candidate": null,
+     "current": null
+    },
+    "MM:COPD_EXACERBATION": {
+     "candidate": [],
+     "current": [
+      "chest pain",
+      "dyspnea"
+     ]
+    }
+   },
+   "questions": [
+    {
+     "key": "SAFETY:폐색전증:MM:HAEMODYNAMIC_INSTABILITY",
+     "label": "고위험 의심(혈역학 불안정) — 응급 영상 경로",
+     "leaf": "MM:HAEMODYNAMIC_INSTABILITY",
+     "method": "PATIENT_QUESTION",
+     "how": "안전·중증도 조건 확인(기준 정의 severity)",
+     "roles": null,
+     "reason": "기준 정의의 안전·중증도 조건",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "T": "UNDETERMINED",
+      "F": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "In suspected high-risk PE, as indicated by the presence of haemodynamic instability"
+     },
+     "tied_with": []
+    }
+   ],
+   "record_checks": [
+    {
+     "key": "폐색전증:OBS:OBS:CTPA_RESULT",
+     "label": "CTPA 분절 이상 근위부 충전 결손 / CTPA 정상",
+     "leaf": null,
+     "method": "RECORD_CHECK",
+     "how": "판정·측정 기록 확인(OBS:CTPA_RESULT)",
+     "roles": [
+      "CRITERION",
+      "REFUTING"
+     ],
+     "reason": "응답 VAL:SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT일 때 진단 기준 판정 결정(다른 응답이면 추가 확인 남음: {'VAL:SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT': 0, 'VAL:NORMAL': 1, 'VAL:ISOLATED_SUBSEGMENTAL_DEFECT': 1, 'VAL:NON_DIAGNOSTIC': 1}) · 지침 기각 조합 판정 결정 가능",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "VAL:SEGMENTAL_OR_PROXIMAL_FILLING_DEFECT": "MET",
+      "VAL:NORMAL": "UNDETERMINED",
+      "VAL:ISOLATED_SUBSEGMENTAL_DEFECT": "UNDETERMINED",
+      "VAL:NON_DIAGNOSTIC": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "if CTPA shows a segmental or more proximal ﬁlling defect"
+     },
+     "tied_with": [
+      "폐색전증:OBS:OBS:VQ_SCAN_RESULT"
+     ]
+    },
+    {
+     "key": "폐색전증:OBS:OBS:VQ_SCAN_RESULT",
+     "label": "V/Q 스캔 고확률 / 관류 스캔 정상",
+     "leaf": null,
+     "method": "RECORD_CHECK",
+     "how": "판정·측정 기록 확인(OBS:VQ_SCAN_RESULT)",
+     "roles": [
+      "CRITERION",
+      "REFUTING"
+     ],
+     "reason": "응답 VAL:HIGH_PROBABILITY일 때 진단 기준 판정 결정(다른 응답이면 추가 확인 남음: {'VAL:HIGH_PROBABILITY': 0, 'VAL:NORMAL_PERFUSION': 1, 'VAL:NON_DIAGNOSTIC': 1}) · 지침 기각 조합 판정 결정 가능",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "VAL:HIGH_PROBABILITY": "MET",
+      "VAL:NORMAL_PERFUSION": "UNDETERMINED",
+      "VAL:NON_DIAGNOSTIC": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "if the V/Q scan yields high probability for PE"
+     },
+     "tied_with": [
+      "폐색전증:OBS:OBS:CTPA_RESULT"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "id": "I3",
+     "name": "CTPA(분절 이상 결손 여부)",
+     "resolves": [
+      "ctpa_segmental_or_proximal_defect",
+      "ctpa_normal"
+     ],
+     "unresolved": [
+      "ctpa_segmental_or_proximal_defect",
+      "ctpa_normal"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "ctpa_segmental_or_proximal_defect": {
+       "T": "MET",
+       "F": "UNDETERMINED"
+      },
+      "ctpa_normal": null
+     },
+     "limits": [
+      "ctpa_segmental_or_proximal_defect: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+      "ctpa_segmental_or_proximal_defect=F: 단독으로 기준을 결정하지 못함"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "It is recommended to accept the diagnosis of PE (without further testing) if CTPA shows a segmental or more proximal ﬁlling defect"
+     },
+     "status": "NEW_TEST_REVIEW"
+    },
+    {
+     "id": "I4",
+     "name": "단독 아분절 결손 — 추가 영상 고려",
+     "resolves": [],
+     "unresolved": [],
+     "applicability": "적용 조건 미확인 — 판단 보류",
+     "requires_state": {
+      "ctpa_isolated_subsegmental": "U"
+     },
+     "expected_by_result": {},
+     "limits": [],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ESC19",
+      "location": "§4.11",
+      "quote": "Further imaging tests to conﬁrm PE may be considered in cases of isolated subsegmental ﬁlling defects"
+     },
+     "status": "NEW_TEST_REVIEW"
+    }
+   ],
+   "test_candidates_from_value": [],
+   "urgent": [],
+   "sources": {
+    "criteria": {
+     "id": "B09-ESC19",
+     "location": "§4.11 Recommendations for diagnosis p.559",
+     "quote": "It is recommended that the diagnostic strategy be based on clinical probability"
+    },
+    "knowledge": "B19 지식 관계(vcore evidence) · BASE-10B 지식 묶음"
+   },
+   "limits": [
+    "확률·민감도·비용을 쓰지 않음(출처 없음)",
+    "임상 전문가 검증 아님"
+   ],
+   "explanation": {
+    "A_verdict": [
+     "현재 근거로 판단 단계가 뒷받침됨"
+    ],
+    "B_cited_facts": [
+     "chest pain: MATCH — 기록 S000 PRESENT"
+    ],
+    "C_evidence": {
+     "지지": [],
+     "상충": []
+    },
+    "D_missing": [
+     "D3 현재 소견의 질환 특이성이 부족함: ['chest pain', 'dyspnea']",
+     "D4 진단 기준의 중요한 조건이 미확인임: ['ctpa_segmental_or_proximal_defect', 'vq_high_probability']"
+    ],
+    "E_alternatives": [
+     "급성 심근경색 (DIFFERENTIAL_TO_CONSIDER)",
+     "MM:AORTIC_DISSECTION (LISTED_NOT_SUPPORTED_BY_ENGINE)"
+    ],
+    "F_questions": [
+     "고위험 의심(혈역학 불안정) — 응급 영상 경로: 기준 정의의 안전·중증도 조건"
+    ],
+    "G_remaining": [
+     "ctpa_segmental_or_proximal_defect: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "ctpa_segmental_or_proximal_defect=F: 단독으로 기준을 결정하지 못함"
+    ],
+    "H_tests": [
+     "CTPA(분절 이상 결손 여부): ['ctpa_segmental_or_proximal_defect', 'ctpa_normal'] 해결 · 적용 충족",
+     "단독 아분절 결손 — 추가 영상 고려: [] 해결 · 적용 적용 조건 미확인 — 판단 보류"
+    ],
+    "I_test_meaning": {
+     "I3": {
+      "ctpa_segmental_or_proximal_defect": {
+       "T": "MET",
+       "F": "UNDETERMINED"
+      },
+      "ctpa_normal": null
+     },
+     "I4": {}
+    },
+    "J_cannot_judge": []
+   }
+  }
+ },
+ "u1": {
+  "name": "T2D 의심 A1C 7.0 → 실제 FPG 130 결과",
+  "input": {
+   "case_id": "u1",
+   "judgment": {
+    "disease_text": "type 2 diabetes mellitus",
+    "stage": "SUSPECTED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons": [
+     {
+      "text": "HbA1c",
+      "value": 7.0,
+      "unit": "%",
+      "b09_test": "HBA1C"
+     }
+    ]
+   },
+   "observations": [
+    {
+     "obs_type": "lab",
+     "name": "HbA1c",
+     "b09_test": "HBA1C",
+     "value": 7.0,
+     "unit": "%",
+     "observed_at": "2026-01-01T08:00:00+00:00",
+     "available_at": "2026-01-01T09:00:00+00:00"
+    }
+   ]
+  },
+  "output": {
+   "version": "jv-0.1.0",
+   "variant": "JV",
+   "judgment": {
+    "disease_text": "type 2 diabetes mellitus",
+    "disease_cid": "CUI_REDACTED",
+    "stage": "SUSPECTED",
+    "at": "2026-01-01T10:00:00+00:00",
+    "reasons_status": "GIVEN"
+   },
+   "cited_fact_checks": [
+    {
+     "raw": "HbA1c",
+     "status": "MATCH",
+     "record_comparison": null,
+     "why": "인용 7.0 % ↔ 기록 7.0 %"
+    }
+   ],
+   "support": [],
+   "oppose": [],
+   "indirect_and_risk": [],
+   "states": [
+    "SUPPORTED"
+   ],
+   "sufficiency": {
+    "criteria_state": "UNDETERMINED",
+    "refuted": false,
+    "leaf_states": {
+     "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS": "U",
+     "fpg_ge_126": "U",
+     "random_pg_ge_200": "U",
+     "MM:HYPERGLYCEMIC_CRISIS": "U",
+     "hba1c_ge_6_5": "T",
+     "ogtt2h_ge_200": "U"
+    }
+   },
+   "reasons": [
+    {
+     "code": "D4",
+     "what": [
+      "fpg_ge_126",
+      "ogtt2h_ge_200"
+     ],
+     "necessary": [],
+     "alternative_path": [
+      "fpg_ge_126",
+      "ogtt2h_ge_200"
+     ],
+     "why": "진단 기준 충족 경로의 미확인 조건",
+     "source": "B09-ADA26"
+    }
+   ],
+   "missing_conditions": {
+    "code": "D4",
+    "what": [
+     "fpg_ge_126",
+     "ogtt2h_ge_200"
+    ],
+    "necessary": [],
+    "alternative_path": [
+     "fpg_ge_126",
+     "ogtt2h_ge_200"
+    ],
+    "why": "진단 기준 충족 경로의 미확인 조건",
+    "source": "B09-ADA26"
+   },
+   "knowledge_gaps": [],
+   "alternatives": [
+    {
+     "disease": "MM:CKD",
+     "role": "LISTED_NOT_SUPPORTED_BY_ENGINE",
+     "from": "LIST_COEXISTENCE",
+     "why": "당뇨병과 CKD 공존(KDIGO 2022 당뇨-CKD 지침 대상 — 메트포르민 안전성 규칙 t2d04a)",
+     "source": {
+      "id": "B09-POLICY",
+      "location": "04A t2d04a·KD22 재사용",
+      "quote": ""
+     },
+     "independent_support": [],
+     "criteria_state": null
+    }
+   ],
+   "comorbidity": [
+    {
+     "disease": "MM:MYOCARDIAL_INFARCTION",
+     "label": "급성 심근경색",
+     "role": "COEXISTENCE_POSSIBLE_UNSUPPORTED",
+     "from": "LIST_COEXISTENCE",
+     "why": "상호 배타 아님(공존 빈도·인과 출처 없음 — 복합질환 연구 대상 조합)",
+     "source": {
+      "id": "B09-POLICY",
+      "location": "논리적 비배타",
+      "quote": ""
+     },
+     "criteria_state": "UNDETERMINED",
+     "criteria_true_leaves": [],
+     "independent_support": [],
+     "shared_with_current": [],
+     "candidate_specific": [],
+     "current_specific": [],
+     "contrary_for_candidate": []
+    }
+   ],
+   "shared_evidence": {
+    "MM:CKD": null,
+    "MM:MYOCARDIAL_INFARCTION": []
+   },
+   "differential_evidence": {
+    "MM:CKD": {
+     "candidate": null,
+     "current": null
+    },
+    "MM:MYOCARDIAL_INFARCTION": {
+     "candidate": [],
+     "current": []
+    }
+   },
+   "questions": [
+    {
+     "key": "제2형 당뇨병:MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+     "label": "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+     "leaf": "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS",
+     "method": "PATIENT_QUESTION",
+     "how": "증상·징후 질문·진찰",
+     "roles": [
+      "CRITERION"
+     ],
+     "reason": "남은 최소 확인 수 변화 1→{'T': 1, 'F': 1}",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "T": "UNDETERMINED",
+      "F": "UNDETERMINED"
+     },
+     "source": null,
+     "tied_with": [
+      "제2형 당뇨병:MM:HYPERGLYCEMIC_CRISIS"
+     ]
+    },
+    {
+     "key": "제2형 당뇨병:MM:HYPERGLYCEMIC_CRISIS",
+     "label": "MM:HYPERGLYCEMIC_CRISIS",
+     "leaf": "MM:HYPERGLYCEMIC_CRISIS",
+     "method": "PATIENT_QUESTION",
+     "how": "증상·징후 질문·진찰",
+     "roles": [
+      "CRITERION"
+     ],
+     "reason": "남은 최소 확인 수 변화 1→{'T': 1, 'F': 1}",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "T": "UNDETERMINED",
+      "F": "UNDETERMINED"
+     },
+     "source": null,
+     "tied_with": [
+      "제2형 당뇨병:MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS"
+     ]
+    }
+   ],
+   "record_checks": [],
+   "tests": [
+    {
+     "id": "I1",
+     "name": "확인 검사(다른 검사 또는 같은 검사 다른 시점)",
+     "resolves": [
+      "dm_two_abnormal_results"
+     ],
+     "unresolved": [
+      "dm_two_abnormal_results"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "dm_two_abnormal_results": null
+     },
+     "limits": [
+      "dm_two_abnormal_results: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Rec 2.1b",
+      "quote": "diagnosis requires confirmatory testing"
+     },
+     "status": "NEW_TEST_REVIEW"
+    },
+    {
+     "id": "I2",
+     "name": "A1C·공복 혈당·OGTT 중 하나 이상 검사",
+     "resolves": [
+      "hba1c_ge_6_5",
+      "fpg_ge_126",
+      "ogtt2h_ge_200"
+     ],
+     "unresolved": [
+      "fpg_ge_126",
+      "ogtt2h_ge_200"
+     ],
+     "applicability": "충족",
+     "requires_state": {},
+     "expected_by_result": {
+      "fpg_ge_126": {
+       "T": "MET",
+       "F": "UNDETERMINED"
+      },
+      "ogtt2h_ge_200": {
+       "T": "MET",
+       "F": "UNDETERMINED"
+      }
+     },
+     "limits": [
+      "fpg_ge_126: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+      "fpg_ge_126=F: 단독으로 기준을 결정하지 못함",
+      "ogtt2h_ge_200: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+      "ogtt2h_ge_200=F: 단독으로 기준을 결정하지 못함"
+     ],
+     "burden": "출처 지식에 부담·위험 정보 없음(미기재)",
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Screening and Diagnosis",
+      "quote": "FPG, 2-h PG during 75-g OGTT, and A1C are appropriate for screening and diagnosis"
+     },
+     "status": "NEW_TEST_REVIEW"
+    }
+   ],
+   "test_candidates_from_value": [
+    {
+     "key": "제2형 당뇨병:LAB:GLUCOSE_FASTING",
+     "label": "공복 혈당 ≥ 126 mg/dL",
+     "leaf": "fpg_ge_126",
+     "method": "TEST_ORDER",
+     "how": "검사 시행·결과 확인(GLUCOSE_FASTING)",
+     "roles": [
+      "CRITERION"
+     ],
+     "reason": "응답 RANGE:fpg_ge_126=T일 때 진단 기준 판정 결정(다른 응답이면 추가 확인 남음: {'RANGE:fpg_ge_126=T': 0, 'RANGE:fpg_ge_126=F': 1})",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "RANGE:fpg_ge_126=T": "MET",
+      "RANGE:fpg_ge_126=F": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Table 2.1",
+      "quote": "FPG ≥126 mg/dL (≥7.0 mmol/L). Fasting is defined as no caloric intake for at least 8 h."
+     },
+     "tied_with": [
+      "제2형 당뇨병:LAB:GLUCOSE_2H_OGTT"
+     ]
+    },
+    {
+     "key": "제2형 당뇨병:LAB:GLUCOSE_2H_OGTT",
+     "label": "75 g OGTT 2시간 혈당 ≥ 200 mg/dL",
+     "leaf": "ogtt2h_ge_200",
+     "method": "TEST_ORDER",
+     "how": "검사 시행·결과 확인(GLUCOSE_2H_OGTT)",
+     "roles": [
+      "CRITERION"
+     ],
+     "reason": "응답 RANGE:ogtt2h_ge_200=T일 때 진단 기준 판정 결정(다른 응답이면 추가 확인 남음: {'RANGE:ogtt2h_ge_200=T': 0, 'RANGE:ogtt2h_ge_200=F': 1})",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "RANGE:ogtt2h_ge_200=T": "MET",
+      "RANGE:ogtt2h_ge_200=F": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Table 2.1",
+      "quote": "2-h PG ≥200 mg/dL (≥11.1 mmol/L) during OGTT"
+     },
+     "tied_with": [
+      "제2형 당뇨병:LAB:GLUCOSE_FASTING"
+     ]
+    },
+    {
+     "key": "제2형 당뇨병:REPEAT:hba1c_ge_6_5",
+     "label": "A1C ≥ 6.5% — 다른 시점 재검",
+     "leaf": "hba1c_ge_6_5",
+     "method": "TEST_ORDER",
+     "how": "같은 검사 다른 시점 재검(HBA1C) — 기준 정의 dm_two_abnormal_results 가 허용",
+     "roles": [
+      "CRITERION"
+     ],
+     "reason": "응답 T일 때 진단 기준 판정 결정(다른 응답이면 추가 확인 남음: {'T': 0, 'F': 1})",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "T": "MET",
+      "F": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Table 2.1 footnote",
+      "quote": "diagnosis requires two abnormal results from different tests, which may be obtained at the same time (e.g., A1C and FPG), or the same test at two different time points"
+     },
+     "tied_with": []
+    },
+    {
+     "key": "제2형 당뇨병:LAB:GLUCOSE",
+     "label": "무작위 혈당 ≥ 200 mg/dL",
+     "leaf": "random_pg_ge_200",
+     "method": "TEST_ORDER",
+     "how": "검사 시행·결과 확인(GLUCOSE)",
+     "roles": [
+      "CRITERION"
+     ],
+     "reason": "남은 최소 확인 수 변화 1→{'RANGE:random_pg_ge_200=T': 1, 'RANGE:random_pg_ge_200=F': 1}",
+     "by_answer": {
+      "U": "UNDETERMINED",
+      "RANGE:random_pg_ge_200=T": "UNDETERMINED",
+      "RANGE:random_pg_ge_200=F": "UNDETERMINED"
+     },
+     "source": {
+      "id": "B09-ADA26",
+      "location": "Table 2.1",
+      "quote": "a random plasma glucose ≥200 mg/dL (≥11.1 mmol/L)"
+     },
+     "tied_with": []
+    }
+   ],
+   "urgent": [],
+   "sources": {
+    "criteria": {
+     "id": "B09-ADA26",
+     "location": "Table 2.1 footnote",
+     "quote": "In the absence of unequivocal hyperglycemia, diagnosis requires two abnormal results from different tests, which may be obtained at the same time (e.g., A1C and FPG), or the same test at two different time points."
+    },
+    "knowledge": "B19 지식 관계(vcore evidence) · BASE-10B 지식 묶음"
+   },
+   "limits": [
+    "확률·민감도·비용을 쓰지 않음(출처 없음)",
+    "임상 전문가 검증 아님"
+   ],
+   "explanation": {
+    "A_verdict": [
+     "현재 근거로 판단 단계가 뒷받침됨"
+    ],
+    "B_cited_facts": [
+     "HbA1c: MATCH — 인용 7.0 % ↔ 기록 7.0 %"
+    ],
+    "C_evidence": {
+     "지지": [],
+     "상충": []
+    },
+    "D_missing": [
+     "D4 진단 기준의 중요한 조건이 미확인임: ['fpg_ge_126', 'ogtt2h_ge_200']"
+    ],
+    "E_alternatives": [
+     "MM:CKD (LISTED_NOT_SUPPORTED_BY_ENGINE)"
+    ],
+    "F_questions": [
+     "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS: 남은 최소 확인 수 변화 1→{'T': 1, 'F': 1}",
+     "MM:HYPERGLYCEMIC_CRISIS: 남은 최소 확인 수 변화 1→{'T': 1, 'F': 1}"
+    ],
+    "G_remaining": [
+     "dm_two_abnormal_results: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "fpg_ge_126: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "fpg_ge_126=F: 단독으로 기준을 결정하지 못함",
+     "ogtt2h_ge_200: 음성·불충족이어도 그것만으로 배제 근거 아님(출처 기각 조합에 없음)",
+     "ogtt2h_ge_200=F: 단독으로 기준을 결정하지 못함"
+    ],
+    "H_tests": [
+     "확인 검사(다른 검사 또는 같은 검사 다른 시점): ['dm_two_abnormal_results'] 해결 · 적용 충족",
+     "A1C·공복 혈당·OGTT 중 하나 이상 검사: ['fpg_ge_126', 'ogtt2h_ge_200'] 해결 · 적용 충족"
+    ],
+    "I_test_meaning": {
+     "I1": {
+      "dm_two_abnormal_results": null
+     },
+     "I2": {
+      "fpg_ge_126": {
+       "T": "MET",
+       "F": "UNDETERMINED"
+      },
+      "ogtt2h_ge_200": {
+       "T": "MET",
+       "F": "UNDETERMINED"
+      }
+     }
+    },
+    "J_cannot_judge": []
+   }
+  },
+  "update_changes": {
+   "states": {
+    "before": [
+     "SUPPORTED"
+    ],
+    "after": [
+     "SUPPORTED"
+    ]
+   },
+   "criteria": {
+    "before": "UNDETERMINED",
+    "after": "MET"
+   },
+   "leaf_changes": {
+    "fpg_ge_126": {
+     "before": "U",
+     "after": "T"
+    }
+   },
+   "caused_by": [
+    "fasting glucose"
+   ]
+  },
+  "updated_states": [
+   "SUPPORTED"
+  ]
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "protocol": "docs/PREREG_SAME_BUDGET90.md",
+ "n_feat_rows": 7079,
+ "feat_errors": 0,
+ "eval_input_code_mismatch": 0,
+ "eval_rows_missing_in_mm": 0,
+ "eval_label_mismatch_vs_87": 0,
+ "per_disease": {
+  "MM:PNEUMONIA": {
+   "dev_n": 1547,
+   "dev_not": 585,
+   "n_features": 134,
+   "budget_k": 434,
+   "eval_n": 722,
+   "medmap": {
+    "n_not": 282,
+    "n_conf": 440,
+    "alerts": 434,
+    "detect": 194,
+    "unnecessary": 240,
+    "detect_rate": 0.688,
+    "unnecessary_rate": 0.545
+   },
+   "lr": {
+    "n_not": 282,
+    "n_conf": 440,
+    "alerts": 434,
+    "detect": 205,
+    "unnecessary": 229,
+    "detect_rate": 0.727,
+    "unnecessary_rate": 0.52
+   },
+   "random_expected_detect_rate": 0.601,
+   "diff_detect_medmap_minus_lr_95ci": [
+    -0.1,
+    0.025
+   ],
+   "lr_curve": {
+    "10%": 0.167,
+    "20%": 0.316,
+    "30%": 0.426,
+    "40%": 0.543,
+    "50%": 0.642,
+    "60%": 0.723,
+    "70%": 0.819,
+    "80%": 0.872,
+    "90%": 0.936
+   }
+  },
+  "MM:HEART_FAILURE": {
+   "dev_n": 1071,
+   "dev_not": 48,
+   "n_features": 125,
+   "budget_k": 15,
+   "eval_n": 586,
+   "medmap": {
+    "n_not": 36,
+    "n_conf": 550,
+    "alerts": 15,
+    "detect": 1,
+    "unnecessary": 14,
+    "detect_rate": 0.028,
+    "unnecessary_rate": 0.025
+   },
+   "lr": {
+    "n_not": 36,
+    "n_conf": 550,
+    "alerts": 15,
+    "detect": 6,
+    "unnecessary": 9,
+    "detect_rate": 0.167,
+    "unnecessary_rate": 0.016
+   },
+   "random_expected_detect_rate": 0.026,
+   "diff_detect_medmap_minus_lr_95ci": [
+    -0.289,
+    0.0
+   ],
+   "lr_curve": {
+    "10%": 0.417,
+    "20%": 0.556,
+    "30%": 0.639,
+    "40%": 0.833,
+    "50%": 0.889,
+    "60%": 0.917,
+    "70%": 0.944,
+    "80%": 0.944,
+    "90%": 0.972
+   }
+  },
+  "MM:MYOCARDIAL_INFARCTION": {
+   "dev_n": 916,
+   "dev_not": 161,
+   "n_features": 114,
+   "budget_k": 106,
+   "eval_n": 418,
+   "medmap": {
+    "n_not": 68,
+    "n_conf": 350,
+    "alerts": 106,
+    "detect": 25,
+    "unnecessary": 81,
+    "detect_rate": 0.368,
+    "unnecessary_rate": 0.231
+   },
+   "lr": {
+    "n_not": 68,
+    "n_conf": 350,
+    "alerts": 106,
+    "detect": 32,
+    "unnecessary": 74,
+    "detect_rate": 0.471,
+    "unnecessary_rate": 0.211
+   },
+   "random_expected_detect_rate": 0.254,
+   "diff_detect_medmap_minus_lr_95ci": [
+    -0.262,
+    0.045
+   ],
+   "lr_curve": {
+    "10%": 0.176,
+    "20%": 0.368,
+    "30%": 0.529,
+    "40%": 0.647,
+    "50%": 0.721,
+    "60%": 0.868,
+    "70%": 0.882,
+    "80%": 0.941,
+    "90%": 0.971
+   }
+  },
+  "MM:COPD_EXACERBATION": {
+   "dev_n": 386,
+   "dev_not": 126,
+   "n_features": 111,
+   "budget_k": 45,
+   "eval_n": 171,
+   "medmap": {
+    "n_not": 52,
+    "n_conf": 119,
+    "alerts": 45,
+    "detect": 16,
+    "unnecessary": 29,
+    "detect_rate": 0.308,
+    "unnecessary_rate": 0.244
+   },
+   "lr": {
+    "n_not": 52,
+    "n_conf": 119,
+    "alerts": 45,
+    "detect": 16,
+    "unnecessary": 29,
+    "detect_rate": 0.308,
+    "unnecessary_rate": 0.244
+   },
+   "random_expected_detect_rate": 0.263,
+   "diff_detect_medmap_minus_lr_95ci": [
+    -0.161,
+    0.167
+   ],
+   "lr_curve": {
+    "10%": 0.115,
+    "20%": 0.269,
+    "30%": 0.365,
+    "40%": 0.442,
+    "50%": 0.558,
+    "60%": 0.654,
+    "70%": 0.731,
+    "80%": 0.827,
+    "90%": 0.942
+   }
+  },
+  "MM:PE": {
+   "dev_n": 401,
+   "dev_not": 15,
+   "n_features": 108,
+   "budget_k": 77,
+   "eval_n": 195,
+   "medmap": {
+    "n_not": 6,
+    "n_conf": 189,
+    "alerts": 77,
+    "detect": 3,
+    "unnecessary": 74,
+    "detect_rate": 0.5,
+    "unnecessary_rate": 0.392
+   },
+   "lr": {
+    "n_not": 6,
+    "n_conf": 189,
+    "alerts": 77,
+    "detect": 2,
+    "unnecessary": 75,
+    "detect_rate": 0.333,
+    "unnecessary_rate": 0.397
+   },
+   "random_expected_detect_rate": 0.395,
+   "diff_detect_medmap_minus_lr_95ci": [
+    -0.75,
+    1.0
+   ],
+   "lr_curve": {
+    "10%": 0.167,
+    "20%": 0.167,
+    "30%": 0.167,
+    "40%": 0.333,
+    "50%": 0.333,
+    "60%": 0.5,
+    "70%": 0.5,
+    "80%": 0.667,
+    "90%": 1.0
+   }
+  }
+ },
+ "all_stratified_budget": {
+  "medmap": {
+   "n_not": 444,
+   "n_conf": 1648,
+   "alerts": 677,
+   "detect": 239,
+   "unnecessary": 438,
+   "detect_rate": 0.538,
+   "unnecessary_rate": 0.266
+  },
+  "lr": {
+   "n_not": 444,
+   "n_conf": 1648,
+   "alerts": 677,
+   "detect": 261,
+   "unnecessary": 416,
+   "detect_rate": 0.588,
+   "unnecessary_rate": 0.252
+  },
+  "diff_detect_medmap_minus_lr_95ci": [
+   -0.102,
+   0.002
+  ]
+ },
+ "all_single_budget": {
+  "budget_K": 677,
+  "medmap": {
+   "n_not": 444,
+   "n_conf": 1648,
+   "alerts": 677,
+   "detect": 239,
+   "unnecessary": 438,
+   "detect_rate": 0.538,
+   "unnecessary_rate": 0.266
+  },
+  "lr_pooled": {
+   "n_not": 444,
+   "n_conf": 1648,
+   "alerts": 677,
+   "detect": 292,
+   "unnecessary": 385,
+   "detect_rate": 0.658,
+   "unnecessary_rate": 0.234
+  },
+  "diff_detect_medmap_minus_lr_pooled_95ci": [
+   -0.171,
+   -0.07
+  ],
+  "disease_only_rule": {
+   "order_by_dev_not_rate": {
+    "MM:PNEUMONIA": 0.378,
+    "MM:COPD_EXACERBATION": 0.326,
+    "MM:MYOCARDIAL_INFARCTION": 0.176,
+    "MM:HEART_FAILURE": 0.045,
+    "MM:PE": 0.037
+   },
+   "expected_detect_rate": 0.596,
+   "expected_unnecessary_rate": 0.25
+  },
+  "random_expected_detect_rate": 0.324
+ }
+}

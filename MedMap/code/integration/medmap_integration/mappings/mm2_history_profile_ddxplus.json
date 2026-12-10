@@ -1,0 +1,26 @@
+{
+ "schema": "medmap.integration.mm2_history_profile_ddxplus/1",
+ "note": "팀 추출기 KNOWN_CONDITION 이름(환자 자기보고) → DDXPlus 과거력 binary evidence. 과거력은 '있음'만 전송되므로(부정 표현은 팀 추출기가 버림) POSITIVE 로만 매핑한다. 의미가 DDXPlus 질문과 정확히 같지 않으면 매핑하지 않고 사유를 남긴다. 수작업 표 — 임상 검토 전.",
+ "history": {
+  "만성 폐쇄성 폐질환": {"evidence_id": "E_123", "question_en": "Do you have a chronic obstructive pulmonary disease (COPD)?"},
+  "천식": {"evidence_id": "E_124", "question_en": "Do you have asthma or have you ever had to use a bronchodilator in the past?"},
+  "당뇨": {"evidence_id": "E_69", "question_en": "Do you have diabetes?"},
+  "당뇨병": {"evidence_id": "E_69", "question_en": "Do you have diabetes?"},
+  "심부전": {"evidence_id": "E_106", "question_en": "Do you have heart failure?"},
+  "뇌졸중": {"evidence_id": "E_107", "question_en": "Have you ever had a stroke?"},
+  "뇌경색": {"evidence_id": "E_107", "question_en": "Have you ever had a stroke?"},
+  "간경화": {"evidence_id": "E_126", "question_en": "Do you have liver cirrhosis?"},
+  "빈혈": {"evidence_id": "E_24", "question_en": "Have you ever had a diagnosis of anemia?"},
+  "축농증": {"evidence_id": "E_119", "question_en": "Have you been diagnosed with chronic sinusitis?"},
+  "신부전": {"evidence_id": null, "reason": "급성·만성 구분 없음(E_113 은 chronic kidney failure)"},
+  "만성 신장 질환": {"evidence_id": null, "reason": "CKD 전체 ≠ chronic kidney failure(E_113)"},
+  "암": {"evidence_id": null, "reason": "과거 암 ≠ active cancer(E_34)"},
+  "고혈압": {"evidence_id": null, "reason": "DDXPlus 질문 없음"}
+ },
+ "profile": {
+  "smoking": {"current": {"E_79": "POSITIVE"}, "former": {"E_191": "POSITIVE", "E_79": "NEGATIVE"}, "never": {"E_79": "NEGATIVE", "E_191": "NEGATIVE"}},
+  "pregnancy": {"yes": {"E_167": "POSITIVE"}, "no": {"E_167": "NEGATIVE"}, "unknown": {"E_167": "UNKNOWN"}},
+  "drinking": {"no": {"E_78": "NEGATIVE"}, "yes": {}}
+ },
+ "profile_note": "drinking=yes 는 '과음·중독'(E_78)과 같지 않아 매핑하지 않는다. pregnancy 는 sex=female 일 때만 팀 앱이 받는다."
+}

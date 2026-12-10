@@ -1,0 +1,10 @@
+{
+ "n": 223,
+ "auto_grade": {
+  "fail": 100,
+  "partial_candidate": 85,
+  "exact_candidate": 38
+ },
+ "has_hpo_code_top1": 37,
+ "has_snomed_top1": 118
+}

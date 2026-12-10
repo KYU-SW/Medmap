@@ -1,0 +1,639 @@
+{
+ "note": "현재 추출기(extractor_b19 15:29판)·kb.sqlite 7404aa98… 기준 탐색. R0 실행값과 섞지 않음.",
+ "n_evidence": {
+  "n": 535,
+  "mean": 21.6,
+  "median": 20.0,
+  "min": 5,
+  "max": 58,
+  "p90": 34.0
+ },
+ "n_present": {
+  "n": 535,
+  "mean": 11.8,
+  "median": 11.0,
+  "min": 1,
+  "max": 37,
+  "p90": 19.0
+ },
+ "n_findings_used": {
+  "n": 535,
+  "mean": 7.7,
+  "median": 7.0,
+  "min": 0,
+  "max": 24,
+  "p90": 13.0
+ },
+ "n_absent": {
+  "n": 535,
+  "mean": 2.3,
+  "median": 1.0,
+  "min": 0,
+  "max": 18,
+  "p90": 6.0
+ },
+ "n_labs": {
+  "n": 535,
+  "mean": 1.4,
+  "median": 0.0,
+  "min": 0,
+  "max": 15,
+  "p90": 5.0
+ },
+ "n_history": {
+  "n": 535,
+  "mean": 0.6,
+  "median": 0.0,
+  "min": 0,
+  "max": 8,
+  "p90": 2.0
+ },
+ "n_drugs": {
+  "n": 535,
+  "mean": 1.0,
+  "median": 0.0,
+  "min": 0,
+  "max": 9,
+  "p90": 3.0
+ },
+ "n_cand_cui": {
+  "n": 535,
+  "mean": 4735.5,
+  "median": 4747.0,
+  "min": 0,
+  "max": 14699,
+  "p90": 7837.8
+ },
+ "n_disease_cui": {
+  "n": 535,
+  "mean": 4593.8,
+  "median": 4588.0,
+  "min": 0,
+  "max": 14466,
+  "p90": 7640.400000000002
+ },
+ "n_disease_groups_exact": {
+  "n": 535,
+  "mean": 4593.8,
+  "median": 4588.0,
+  "min": 0,
+  "max": 14466,
+  "p90": 7640.400000000002
+ },
+ "n_disease_groups_equiv": {
+  "n": 535,
+  "mean": 4417.3,
+  "median": 4432.0,
+  "min": 0,
+  "max": 13456,
+  "p90": 7236.600000000001
+ },
+ "n_disease_groups_name": {
+  "n": 535,
+  "mean": 4478.8,
+  "median": 4489.0,
+  "min": 0,
+  "max": 13818,
+  "p90": 7323.8
+ },
+ "hier_only_cands": {
+  "n": 535,
+  "mean": 2613.3,
+  "median": 2320.0,
+  "min": 0,
+  "max": 12233,
+  "p90": 5240.800000000001
+ },
+ "lit_only_cands": {
+  "n": 535,
+  "mean": 2079.9,
+  "median": 2610.0,
+  "min": 0,
+  "max": 3244,
+  "p90": 3060.6
+ },
+ "cc_only_cands": {
+  "n": 535,
+  "mean": 51.6,
+  "median": 49.0,
+  "min": 0,
+  "max": 205,
+  "p90": 101.0
+ },
+ "pairwise_jaccard_mean": {
+  "n": 454,
+  "mean": 0.1,
+  "median": 0.09755,
+  "min": 0.0,
+  "max": 0.9901,
+  "p90": 0.3238099999999999
+ },
+ "kinds_total": {
+  "disease": 2457703,
+  "finding": 75676,
+  "test": 113
+ },
+ "kinds_share_mean": {
+  "disease": 0.9629,
+  "finding": 0.037,
+  "test": 0.0001
+ },
+ "route_has_mean": {
+  "A_MENTIONED_DISEASE": 4.2,
+  "A_FINDING": 2560.2,
+  "C_LAB": 6.3,
+  "K_LIT": 2279.7,
+  "H_DATA_CC": 60.8,
+  "H_DATA_LAB": 0.0,
+  "D_HISTORY": 0.6,
+  "D_DRUG_INDICATION": 27.9,
+  "E_DOCTOR": 0.9,
+  "E_DIFFERENTIAL": 0.1
+ },
+ "route_only_mean": {
+  "A_MENTIONED_DISEASE": 1.9,
+  "A_FINDING": 2376.7,
+  "C_LAB": 5.1,
+  "K_LIT": 2079.9,
+  "H_DATA_CC": 51.6,
+  "H_DATA_LAB": 0.0,
+  "D_HISTORY": 0.2,
+  "D_DRUG_INDICATION": 17.5,
+  "E_DOCTOR": 0.4,
+  "E_DIFFERENTIAL": 0.0
+ },
+ "routes_per_cand_share": {
+  "1": 0.9573,
+  "2": 0.042,
+  "3": 0.0006,
+  "4": 0.0
+ },
+ "findings_per_cand_share": {
+  "0": 0.0152,
+  "1": 0.6454,
+  "2": 0.1944,
+  "3": 0.0858,
+  "4": 0.0345,
+  "5": 0.0247
+ },
+ "spearman_findings_vs_cands": 0.422,
+ "largest_single_finding_share_of_pool": {
+  "n": 529,
+  "mean": 0.8,
+  "median": 0.786,
+  "min": 0.0,
+  "max": 1.0,
+  "p90": 0.988
+ },
+ "whatif_pool": {
+  "all": {
+   "n": 535,
+   "mean": 4735.5,
+   "median": 4747.0,
+   "min": 0,
+   "max": 14699,
+   "p90": 7837.8
+  },
+  "drop_lit_only": {
+   "n": 535,
+   "mean": 2655.6,
+   "median": 2112.0,
+   "min": 0,
+   "max": 12101,
+   "p90": 5306.0
+  },
+  "drop_hier_only": {
+   "n": 535,
+   "mean": 2122.2,
+   "median": 2155.0,
+   "min": 0,
+   "max": 7482,
+   "p90": 4373.8
+  },
+  "drop_lit_or_hier_only": {
+   "n": 535,
+   "mean": 885.5,
+   "median": 709.0,
+   "min": 0,
+   "max": 5091,
+   "p90": 2089.8
+  },
+  "need2_findings_or_strong_route": {
+   "n": 535,
+   "mean": 1631.5,
+   "median": 1348.0,
+   "min": 0,
+   "max": 6383,
+   "p90": 3897.2000000000007
+  },
+  "disease_kind_only": {
+   "n": 535,
+   "mean": 4593.8,
+   "median": 4588.0,
+   "min": 0,
+   "max": 14466,
+   "p90": 7640.400000000002
+  }
+ },
+ "n_distinct_findings": 1113,
+ "top20_by_mean_candidates(n_occ>=5)": [
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Lesion",
+   "kind": "finding",
+   "n_occ": 46,
+   "cand_total_mean": 6324,
+   "cand_exact_mean": 0,
+   "cand_hier_extra_mean": 6324
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Pain",
+   "kind": "finding",
+   "n_occ": 96,
+   "cand_total_mean": 6292,
+   "cand_exact_mean": 3003,
+   "cand_hier_extra_mean": 3289
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Seizures",
+   "kind": "finding",
+   "n_occ": 7,
+   "cand_total_mean": 6149,
+   "cand_exact_mean": 5463,
+   "cand_hier_extra_mean": 686
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Headache",
+   "kind": "finding",
+   "n_occ": 45,
+   "cand_total_mean": 4155,
+   "cand_exact_mean": 2478,
+   "cand_hier_extra_mean": 1677
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Symptoms",
+   "kind": "finding",
+   "n_occ": 128,
+   "cand_total_mean": 3934,
+   "cand_exact_mean": 0,
+   "cand_hier_extra_mean": 3934
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Abdominal Pain",
+   "kind": "finding",
+   "n_occ": 34,
+   "cand_total_mean": 3862,
+   "cand_exact_mean": 2115,
+   "cand_hier_extra_mean": 1747
+  },
+  {
+   "cid": "HP:0002027",
+   "name": "Abdominal pain",
+   "kind": "finding",
+   "n_occ": 5,
+   "cand_total_mean": 3630,
+   "cand_exact_mean": 464,
+   "cand_hier_extra_mean": 3166
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Myalgia",
+   "kind": "finding",
+   "n_occ": 8,
+   "cand_total_mean": 3605,
+   "cand_exact_mean": 336,
+   "cand_hier_extra_mean": 3269
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Fever",
+   "kind": "finding",
+   "n_occ": 46,
+   "cand_total_mean": 3527,
+   "cand_exact_mean": 3073,
+   "cand_hier_extra_mean": 454
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Back Pain",
+   "kind": "finding",
+   "n_occ": 14,
+   "cand_total_mean": 3359,
+   "cand_exact_mean": 1201,
+   "cand_hier_extra_mean": 2158
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Chest Pain",
+   "kind": "finding",
+   "n_occ": 25,
+   "cand_total_mean": 3334,
+   "cand_exact_mean": 1109,
+   "cand_hier_extra_mean": 2225
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Arthralgia",
+   "kind": "finding",
+   "n_occ": 8,
+   "cand_total_mean": 3220,
+   "cand_exact_mean": 868,
+   "cand_hier_extra_mean": 2352
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Neck Pain",
+   "kind": "finding",
+   "n_occ": 7,
+   "cand_total_mean": 3214,
+   "cand_exact_mean": 620,
+   "cand_hier_extra_mean": 2594
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Recurrent fevers",
+   "kind": "finding",
+   "n_occ": 8,
+   "cand_total_mean": 3201,
+   "cand_exact_mean": 185,
+   "cand_hier_extra_mean": 3016
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Pelvic Pain",
+   "kind": "finding",
+   "n_occ": 5,
+   "cand_total_mean": 3106,
+   "cand_exact_mean": 501,
+   "cand_hier_extra_mean": 2605
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Low grade fever",
+   "kind": "finding",
+   "n_occ": 11,
+   "cand_total_mean": 3079,
+   "cand_exact_mean": 11,
+   "cand_hier_extra_mean": 3068
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Epigastric pain",
+   "kind": "finding",
+   "n_occ": 13,
+   "cand_total_mean": 3018,
+   "cand_exact_mean": 18,
+   "cand_hier_extra_mean": 3000
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Sore to touch",
+   "kind": "finding",
+   "n_occ": 8,
+   "cand_total_mean": 3007,
+   "cand_exact_mean": 0,
+   "cand_hier_extra_mean": 3007
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Muscle weakness of limb",
+   "kind": "finding",
+   "n_occ": 6,
+   "cand_total_mean": 2801,
+   "cand_exact_mean": 133,
+   "cand_hier_extra_mean": 2668
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Nausea and vomiting",
+   "kind": "finding",
+   "n_occ": 14,
+   "cand_total_mean": 2778,
+   "cand_exact_mean": 177,
+   "cand_hier_extra_mean": 2601
+  }
+ ],
+ "top20_by_frequency": [
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Medical History",
+   "kind": "finding",
+   "n_occ": 148,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Symptoms",
+   "kind": "finding",
+   "n_occ": 128,
+   "cand_total_mean": 3934
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Pain",
+   "kind": "finding",
+   "n_occ": 96,
+   "cand_total_mean": 6292
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Magnetic Resonance Imaging",
+   "kind": "test",
+   "n_occ": 70,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Vomiting",
+   "kind": "finding",
+   "n_occ": 53,
+   "cand_total_mean": 2747
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Dyspnea",
+   "kind": "finding",
+   "n_occ": 52,
+   "cand_total_mean": 2209
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Lesion",
+   "kind": "finding",
+   "n_occ": 46,
+   "cand_total_mean": 6324
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Fever",
+   "kind": "finding",
+   "n_occ": 46,
+   "cand_total_mean": 3527
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Nausea",
+   "kind": "finding",
+   "n_occ": 46,
+   "cand_total_mean": 1801
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Headache",
+   "kind": "finding",
+   "n_occ": 45,
+   "cand_total_mean": 4155
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Abnormal",
+   "kind": "finding",
+   "n_occ": 45,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Positive",
+   "kind": "finding",
+   "n_occ": 42,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Hematocrit Measurement",
+   "kind": "test",
+   "n_occ": 42,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Hemoglobin measurement",
+   "kind": "test",
+   "n_occ": 38,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Asthenia",
+   "kind": "finding",
+   "n_occ": 36,
+   "cand_total_mean": 565
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Abdominal Pain",
+   "kind": "finding",
+   "n_occ": 34,
+   "cand_total_mean": 3862
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Finding of platelet count",
+   "kind": "finding",
+   "n_occ": 34,
+   "cand_total_mean": 19
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "No relatives",
+   "kind": "finding",
+   "n_occ": 33,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Negative",
+   "kind": "finding",
+   "n_occ": 32,
+   "cand_total_mean": 0
+  },
+  {
+   "cid": "CUI_REDACTED",
+   "name": "Fatigue",
+   "kind": "finding",
+   "n_occ": 32,
+   "cand_total_mean": 2106
+  }
+ ],
+ "relation_rows_by_kind_match(전 소견·전 발생 합)": {
+  "LIT|HIER": 3303239,
+  "UMLS_FINDING|HIER": 1719253,
+  "LIT|EXACT": 1093326,
+  "PHENO_FREQ|HIER": 662473,
+  "UMLS_FINDING|EXACT": 419120,
+  "PHENO|HIER": 229204,
+  "PHENO_FREQ|EXACT": 220692,
+  "PHENO|EXACT": 81309
+ },
+ "finding_kind_counts": {
+  "finding": 839,
+  "test": 271,
+  "drug": 3
+ },
+ "gold": {
+  "n_cui_components": 842,
+  "in_pool_rate": 0.7458,
+  "via_finding_direct_rate": 0.4786,
+  "matches_doctor_rate": 0.2352,
+  "routes_reaching(count)": {
+   "A_FINDING": 129,
+   "A_MENTIONED_DISEASE": 200,
+   "E_DOCTOR": 198,
+   "C_LAB": 1,
+   "K_LIT": 461,
+   "D_DRUG_INDICATION": 36,
+   "H_DATA_CC": 49,
+   "D_HISTORY": 28
+  },
+  "only_one_route": {
+   "K_LIT": 177,
+   "E_DOCTOR": 47,
+   "A_FINDING": 18,
+   "A_MENTIONED_DISEASE": 35,
+   "H_DATA_CC": 8,
+   "D_DRUG_INDICATION": 3,
+   "D_HISTORY": 3
+  },
+  "n_findings_link_dist": {
+   "2": 125,
+   "1": 148,
+   "0": 129,
+   "3": 105,
+   "5": 68,
+   "4": 53
+  },
+  "kept_rate_by_whatif": {
+   "all": 0.7458,
+   "drop_lit_only": 0.5356,
+   "drop_hier_only": 0.6888,
+   "drop_lit_or_hier_only": 0.5119,
+   "need2_findings_or_strong_route": 0.652,
+   "disease_kind_only": 0.7162
+  }
+ },
+ "gold_additional(복합 사례·의사 판단과 다른 성분)": {
+  "n": 453,
+  "in_pool_rate": 0.6645,
+  "kept_rate_by_whatif": {
+   "all": 0.6645,
+   "drop_lit_only": 0.3841,
+   "drop_hier_only": 0.6093,
+   "drop_lit_or_hier_only": 0.3642,
+   "need2_findings_or_strong_route": 0.5629,
+   "disease_kind_only": 0.6203
+  },
+  "routes_reaching(count)": {
+   "K_LIT": 250,
+   "A_FINDING": 46,
+   "A_MENTIONED_DISEASE": 101,
+   "H_DATA_CC": 30,
+   "D_DRUG_INDICATION": 22,
+   "D_HISTORY": 13
+  }
+ }
+}

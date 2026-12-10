@@ -1,0 +1,39 @@
+{
+ "ran_at": "2026-11-28T12:53:50.891692+00:00",
+ "tests": {
+  "exp_do06_utilization/test_06.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 13 tests in 1.548s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_phase_a.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 25 tests in 13.089s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_governance_v5.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 21 tests in 0.521s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_v4.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 3 tests in 2.231s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "passed": true,
+ "frozen_sha256": "7524425ef4c7ac8ff1e1c921a9b5c6f759ec614468cc54444d9006a3c2c3fd3d"
+}

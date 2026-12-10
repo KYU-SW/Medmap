@@ -1,0 +1,102 @@
+"""제품 판단 검토 요청(cdss-integration api_cdss.ReviewBody, POST /v1/integration/cdss/review) → 검증 코어 case 변환.
+제품 파일은 수정하지 않는다(이 모듈은 같은 JSON 형식을 읽기만). 대응표는 기존 criteria_b09_bridge 의 PACK_EN·OBS_EN·LAB_EN 재사용.
+
+제품 계약에 없는 것(코어에서 '미기재'로 처리): 판단 단계(의심·확정) · 판단 이유 · 관측 원문.
+"""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+
+from . import ENG  # noqa: F401
+from . import kbx
+from .judgment import link_text
+
+HIST_CODES = {"MM:HX_VTE", "MM:HX_COPD_DIAGNOSED", "MM:HX_LOWER_LIMB_FRACTURE"}
+
+
+@lru_cache(maxsize=None)
+def _lab_group_by_short(short):
+    import criteria_b09_bridge as CB
+    import labs_b19 as LB
+    rx = CB.LAB_EN.get(short)
+    if not rx:
+        return None
+    g, _fl, names = LB.groups()
+    hits = sorted({g.get(lid, lid) for lid, nm in names.items() if re.search(rx, (nm or "").lower())})
+    return hits[0] if hits else None
+
+
+@lru_cache(maxsize=None)
+def _obs_cid(code):
+    import criteria_b09_bridge as CB
+    for en in CB.OBS_EN.get(code, ()):
+        cid, st, _ = link_text(en, kinds=("finding", "disease"))
+        if cid:
+            return cid
+    return None
+
+
+def _wd_current(wds):
+    """SET/REVISE/WITHDRAW 이력 → 현재 유효 판단(마지막 비철회, supersedes 반영)."""
+    live = {}
+    for w in wds:
+        if w.get("action") == "WITHDRAW":
+            live.pop(w.get("supersedes") or w.get("id"), None)
+            continue
+        if w.get("supersedes"):
+            live.pop(w["supersedes"], None)
+        live[w.get("id") or w["label"]] = w
+    return list(live.values())
+
+
+def to_case(body: dict) -> dict:
+    import criteria_b09_bridge as CB
+    wds = _wd_current(body.get("working_diagnoses") or [])
+    w = wds[-1] if wds else None
+    judgment = {"jid": (w or {}).get("id") or "WD", "disease_text": (w or {}).get("label"), "stage": "UNSPECIFIED", "at": (w or {}).get("entered_at") or body.get("as_of"),
+                "raw": (w or {}).get("label"), "reasons": None}
+    if w:
+        en = CB.PACK_EN.get(w["label"]) or [w["label"]]
+        for t in en:
+            cid, st, _ = link_text(t, kinds=("disease",))
+            if cid:
+                judgment["disease_cid"] = cid
+                break
+    obs = []
+    for i, o in enumerate(body.get("observations") or []):
+        cid = _obs_cid(o["code"])
+        obs.append({"oid": f"P{i:03d}", "cid": cid, "name": kbx.name(cid) if cid else o["code"], "obs_type": "disease" if (cid and kbx.kind(cid) == "disease") else "symptom_finding",
+                    "polarity": o.get("status", "PRESENT"), "value": o.get("value"), "observed_at": o.get("at"), "available_at": o.get("available_at") or o.get("at"),
+                    "subject": "PATIENT" if not o.get("patient_id") or o.get("patient_id") == body.get("patient_id") else "OTHER",
+                    "temporality": "PAST" if o["code"] in HIST_CODES else "CURRENT", "origin": "STRUCTURED",
+                    "source": {"record_id": "product.observations", "span": None, "text": o["code"]},
+                    "excluded": None if cid else "PRODUCT_CODE_UNMAPPED(제품 관찰 코드 → 의료 개념 대응 없음)"})
+    for i, lb in enumerate(body.get("labs") or []):
+        lg = _lab_group_by_short(lb["test"])
+        val = lb.get("value")
+        obs.append({"oid": f"L{i:03d}", "cid": lg, "name": lb["test"], "obs_type": "lab", "lab_group": lg, "value": val if isinstance(val, (int, float)) else None,
+                    "unit": lb.get("unit"), "ref": lb.get("ref"), "test_status": "RESULTED" if val is not None else "PENDING",
+                    "observed_at": lb.get("collected_at"), "available_at": lb.get("available_at") or lb.get("collected_at"),
+                    "subject": "PATIENT" if not lb.get("patient_id") or lb.get("patient_id") == body.get("patient_id") else "OTHER",
+                    "origin": "STRUCTURED", "source": {"record_id": "product.labs", "span": None, "text": lb["test"]},
+                    "excluded": None if lg else "PRODUCT_LAB_UNMAPPED(검사 약어 → 검사 그룹 대응 없음)"})
+    for i, k in enumerate(body.get("known_conditions") or []):
+        cid = k.get("concept")
+        if not cid and k.get("label"):
+            en = CB.PACK_EN.get(k["label"]) or [k["label"]]
+            cid = next((c for c in (link_text(t, kinds=("disease",))[0] for t in en) if c), None)
+        obs.append({"oid": f"K{i:03d}", "cid": cid, "name": kbx.name(cid) if cid else k.get("label"), "obs_type": "disease", "polarity": "PRESENT",
+                    "temporality": "PAST", "dx_status": "CONFIRMED", "observed_at": k.get("since"), "available_at": k.get("since"), "subject": "PATIENT",
+                    "origin": "STRUCTURED", "source": {"record_id": "product.known_conditions", "span": None, "text": k.get("label")},
+                    "excluded": None if cid else "PRODUCT_CODE_UNMAPPED"})
+    return {"case_id": body.get("patient_id"), "judgment": judgment, "observations": obs, "records": [],
+            "product_contract_gaps": ["판단 단계(의심·확정) 없음", "판단 이유 없음", "관측 원문 없음"]}
+
+
+def review_product_body(body: dict, use_criteria=True) -> dict:
+    """제품 요청 JSON 1개 → 근거 장부. 제품 서버에서 부를 최소 호출 경로(이 함수 하나)."""
+    from .core import verify
+    led = verify(to_case(body), use_criteria=use_criteria)
+    led["product_contract_gaps"] = ["판단 단계(의심·확정) 없음", "판단 이유 없음", "관측 원문 없음"]
+    return led

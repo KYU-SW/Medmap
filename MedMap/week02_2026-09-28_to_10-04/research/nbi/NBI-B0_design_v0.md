@@ -33,7 +33,7 @@
 
 | 데이터셋 | 상태 | 위치 | 크기 |
 |---|---|---|---|
-| MIMIC-IV-ED 2.2 | 완료 | `C:\Users\<user>\Downloads\mimic-iv-ed-2.2.zip` | 121.9 MB |
+| MIMIC-IV-ED 2.2 | 완료 | `<다운로드 폴더>\mimic-iv-ed-2.2.zip` | 121.9 MB |
 | MIMIC-IV-Ext Cardiac Disease 1.0.0 | 완료 | 같은 폴더 | 27.2 MB |
 | MIMIC-IV-ECG-Ext-ICD 1.0.1 | 완료 | 같은 폴더 | 37.4 MB (CSV 해제 시 338.9 MB) |
 | MIMIC-IV-ECG 1.0 | **진행 중 4.62 / 33.80 GB (13 %)**, 평균 약 73 KB/s, curl.exe 실행 중 | `mimic-iv-ecg-1.0.zip.part` | — |

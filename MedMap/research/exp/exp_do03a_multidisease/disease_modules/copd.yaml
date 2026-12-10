@@ -1,0 +1,15 @@
+# EXP-DO-03A 질병 모듈(데이터 전용). 엔진 코드는 이 파일 형식만 안다 — 질병 이름·관계 id 를 엔진 코드에 쓰지 않는다.
+# 관계 내용은 여기 없다: 01B knowledge/relations.yaml(FREEZE SHA a1a45f8f…)을 02B 가 마이그레이션한 단언을 relation_id 로 참조한다.
+# relation_ids 는 tools/split_modules.py 의 기계적 분할(원본 disease 필드)과 같아야 한다(tests 가 확인).
+module_id: copd
+disease_concept: MM:COPD
+version: "0.1.0"
+description: "COPD(보유·악화 가설 상태). 현재 지식은 설명 범위(CAN_EXPLAIN)·공유 비특이·공존 가능성뿐 — COPD 를 새로 진단하는 규칙 없음"
+knowledge_basis: "01B relations.yaml disease 필드 = COPD 또는 [COPD, PE]"
+relation_ids: [R001, R002, R003, R004, R010, R011, R012, R013, R014, R015, R016, R020, R021, R022, R023, R024, R072, R073, R062]
+from_02b_modules: []
+exclusion_rules: []      # 출처 있는 검증된 배제 규칙 없음
+# 상태 활성 조건(데이터). 원 근거: 01B 관계의 applicability_conditions 와 01B ChronicContext 계약(새 규칙 아님).
+state_activation:
+  MM:COPD_PRESENT: {by: [DIAGNOSIS_RECORD, STATE_OBSERVATION], basis: "R001 적용 조건 'COPD 진단이 있는 환자(보유 상태)' / 01B ChronicContext.present(보유 근거 필수)"}
+  MM:COPD_EXACERBATION: {by: [HYPOTHESIS], basis: "R010 적용 조건 'ECOPD 가설(의사 기록 또는 실험 부여)' / 01B ChronicContext.exacerbation_origin"}

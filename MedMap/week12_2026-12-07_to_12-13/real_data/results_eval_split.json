@@ -1,0 +1,201 @@
+{
+ "note": "MIMIC-IV-ED 2.2 응급실 체류, 평가 분할(환자 단위 1/3). 11 미만 칸은 가림(재식별 위험 최소화). 정답 = 같은 입원 퇴원 진단. 사전 고정: PREREG_REAL87.md",
+ "configs": {
+  "FULL(전체 입력)": {
+   "MM:PNEUMONIA": {
+    "stays": 854,
+    "confirmed": 440,
+    "not_at_discharge": 282,
+    "concern_rate_not_at_discharge": 0.688,
+    "concern_rate_confirmed": 0.545,
+    "concern_diff_95ci": [
+     0.068,
+     0.213
+    ],
+    "criteria_UNDETERMINED_all": 0.85,
+    "alt_hit": "81/125",
+    "ms_median": 627,
+    "ms_p95": 1027
+   },
+   "MM:HEART_FAILURE": {
+    "stays": 603,
+    "confirmed": 550,
+    "not_at_discharge": 36,
+    "concern_rate_not_at_discharge": 0.028,
+    "concern_rate_confirmed": 0.025,
+    "concern_diff_95ci": [
+     -0.036,
+     0.075
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "<11 칸 포함(가림)",
+    "ms_median": 740,
+    "ms_p95": 1083
+   },
+   "MM:MYOCARDIAL_INFARCTION": {
+    "stays": 426,
+    "confirmed": 350,
+    "not_at_discharge": 68,
+    "concern_rate_not_at_discharge": 0.368,
+    "concern_rate_confirmed": 0.231,
+    "concern_diff_95ci": [
+     0.015,
+     0.267
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "19/30",
+    "ms_median": 681,
+    "ms_p95": 1252
+   },
+   "MM:COPD_EXACERBATION": {
+    "stays": 219,
+    "confirmed": 119,
+    "not_at_discharge": 52,
+    "concern_rate_not_at_discharge": 0.308,
+    "concern_rate_confirmed": 0.244,
+    "concern_diff_95ci": [
+     -0.084,
+     0.204
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "<11 칸 포함(가림)",
+    "ms_median": 1029,
+    "ms_p95": 1372
+   },
+   "MM:PE": {
+    "stays": "가림(작은 칸 역산 방지)",
+    "confirmed": "가림(작은 칸 역산 방지)",
+    "not_at_discharge": "<11",
+    "concern_rate_not_at_discharge": "가림(분모 <11)",
+    "concern_rate_confirmed": 0.392,
+    "concern_diff_95ci": "가림(분모 <11)",
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "<11 칸 포함(가림)",
+    "ms_median": 881,
+    "ms_p95": 1221
+   },
+   "ALL": {
+    "stays": 2301,
+    "confirmed": 1648,
+    "not_at_discharge": 444,
+    "concern_rate_not_at_discharge": 0.538,
+    "concern_rate_confirmed": 0.266,
+    "concern_diff_95ci": [
+     0.221,
+     0.323
+    ],
+    "criteria_UNDETERMINED_all": 0.944,
+    "alt_hit": "122/187",
+    "ms_median": 721,
+    "ms_p95": 1184
+   }
+  },
+  "LIMITED(제한 입력)": {
+   "MM:PNEUMONIA": {
+    "stays": 854,
+    "confirmed": 440,
+    "not_at_discharge": 282,
+    "concern_rate_not_at_discharge": 1.0,
+    "concern_rate_confirmed": 1.0,
+    "concern_diff_95ci": [
+     0.0,
+     0.0
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "42/125",
+    "ms_median": 203,
+    "ms_p95": 569
+   },
+   "MM:HEART_FAILURE": {
+    "stays": 603,
+    "confirmed": 550,
+    "not_at_discharge": 36,
+    "concern_rate_not_at_discharge": 0.306,
+    "concern_rate_confirmed": 0.131,
+    "concern_diff_95ci": [
+     0.032,
+     0.329
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "<11 칸 포함(가림)",
+    "ms_median": 488,
+    "ms_p95": 600
+   },
+   "MM:MYOCARDIAL_INFARCTION": {
+    "stays": 426,
+    "confirmed": 350,
+    "not_at_discharge": 68,
+    "concern_rate_not_at_discharge": 1.0,
+    "concern_rate_confirmed": 1.0,
+    "concern_diff_95ci": [
+     0.0,
+     0.0
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "<11 칸 포함(가림)",
+    "ms_median": 272,
+    "ms_p95": 641
+   },
+   "MM:COPD_EXACERBATION": {
+    "stays": 219,
+    "confirmed": 119,
+    "not_at_discharge": 52,
+    "concern_rate_not_at_discharge": 1.0,
+    "concern_rate_confirmed": 1.0,
+    "concern_diff_95ci": [
+     0.0,
+     0.0
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "11/27",
+    "ms_median": 225,
+    "ms_p95": 592
+   },
+   "MM:PE": {
+    "stays": "가림(작은 칸 역산 방지)",
+    "confirmed": "가림(작은 칸 역산 방지)",
+    "not_at_discharge": "<11",
+    "concern_rate_not_at_discharge": "가림(분모 <11)",
+    "concern_rate_confirmed": 0.693,
+    "concern_diff_95ci": "가림(분모 <11)",
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "<11 칸 포함(가림)",
+    "ms_median": 365,
+    "ms_p95": 747
+   },
+   "ALL": {
+    "stays": 2301,
+    "confirmed": 1648,
+    "not_at_discharge": 444,
+    "concern_rate_not_at_discharge": 0.944,
+    "concern_rate_confirmed": 0.675,
+    "concern_diff_95ci": [
+     0.231,
+     0.304
+    ],
+    "criteria_UNDETERMINED_all": 1.0,
+    "alt_hit": "61/187",
+    "ms_median": 277,
+    "ms_p95": 652
+   }
+  }
+ },
+ "paired_full_minus_limited": {
+  "NOT_AT_DISCHARGE": {
+   "n": 444,
+   "delta_concern": -0.405,
+   "ci95": [
+    -0.451,
+    -0.363
+   ]
+  },
+  "CONFIRMED": {
+   "n": 1648,
+   "delta_concern": -0.409,
+   "ci95": [
+    -0.436,
+    -0.382
+   ]
+  }
+ }
+}

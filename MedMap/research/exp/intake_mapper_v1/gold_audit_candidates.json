@@ -1,0 +1,312 @@
+{
+ "schema": "medmap.intake_gold_audit/1",
+ "note": "v1 fixture gold 누락 의심 후보. 매퍼 작성자는 판정하지 않음. 기존 metric(01_eval_result.json)은 원래 gold 기준 그대로 보존. decision: CONFIRMED_MISSING | REJECTED 는 사용자 또는 독립 reviewer가 기입.",
+ "candidates": [
+  {
+   "item": "S012",
+   "category": "single_positive",
+   "sentence": "누런 가래가 섞인 기침을 해요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_77",
+     "status": "POSITIVE",
+     "span": "누런 가래가 섞인 기침을 해요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_77",
+     "status": "POSITIVE",
+     "matched_text": "누런 가래",
+     "source": "ALIAS"
+    },
+    {
+     "evidence_id": "E_201",
+     "status": "POSITIVE",
+     "matched_text": "기침",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "reason": "문장에 기침이 명시됨(fixture 규칙 1). 같은 fixture의 '가래 없는 마른기침을 해요'에는 E_201 POSITIVE가 붙어 있어 라벨이 서로 다름",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S034",
+   "category": "single_positive",
+   "sentence": "움직이면 통증이 더 심해져요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 더 심해져요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "matched_text": "움직이면 통증",
+     "source": "ALIAS_IMPLIED"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "matched_text": "움직이면 통증",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "reason": "통증이 명시됨(fixture 규칙 5: 어느 부위든 통증을 명시하면 E_53 POSITIVE). 수식 evidence(E_216/E_220/E_221)만 라벨됨",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S035",
+   "category": "single_positive",
+   "sentence": "숨을 깊게 쉬면 아파요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊게 쉬면 아파요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "matched_text": "숨을 깊게 쉬면 아파",
+     "source": "ALIAS_IMPLIED"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "matched_text": "숨을 깊게 쉬면 아파",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "reason": "통증이 명시됨(fixture 규칙 5: 어느 부위든 통증을 명시하면 E_53 POSITIVE). 수식 evidence(E_216/E_220/E_221)만 라벨됨",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S036",
+   "category": "single_positive",
+   "sentence": "기침하면 통증이 심해져요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침하면 통증이 심해져요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "matched_text": "기침하면 통증",
+     "source": "ALIAS_IMPLIED"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "matched_text": "기침하면 통증",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "reason": "통증이 명시됨(fixture 규칙 5: 어느 부위든 통증을 명시하면 E_53 POSITIVE). 수식 evidence(E_216/E_220/E_221)만 라벨됨",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S095",
+   "category": "mixed_pos_neg",
+   "sentence": "움직이면 아픈데 숨을 깊이 쉬어도 아프지는 않아요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 아픈데"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "NEGATIVE",
+     "span": "숨을 깊이 쉬어도 아프지는 않아요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "matched_text": "움직이면 아픈",
+     "source": "ALIAS_IMPLIED"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "matched_text": "움직이면 아픈",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "reason": "통증이 명시됨(fixture 규칙 5: 어느 부위든 통증을 명시하면 E_53 POSITIVE). 수식 evidence(E_216/E_220/E_221)만 라벨됨",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S096",
+   "category": "mixed_pos_neg",
+   "sentence": "기침하면 아픈데 쉬면 나아지지는 않아요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침하면 아픈데"
+    },
+    {
+     "evidence_id": "E_218",
+     "status": "NEGATIVE",
+     "span": "쉬면 나아지지는 않아요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "matched_text": "기침하면 아픈",
+     "source": "ALIAS_IMPLIED"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "matched_text": "기침하면 아픈",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_53",
+    "status": "POSITIVE"
+   },
+   "reason": "통증이 명시됨(fixture 규칙 5: 어느 부위든 통증을 명시하면 E_53 POSITIVE). 수식 evidence(E_216/E_220/E_221)만 라벨됨",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S110",
+   "category": "mixed_pos_neg",
+   "sentence": "가래 없는 기침을 하는데 열은 있어요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_77",
+     "status": "NEGATIVE",
+     "span": "가래 없는 기침을 하는데"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열은 있어요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_77",
+     "status": "NEGATIVE",
+     "matched_text": "가래 없는",
+     "source": "ALIAS_NEGATION"
+    },
+    {
+     "evidence_id": "E_201",
+     "status": "POSITIVE",
+     "matched_text": "기침",
+     "source": "ALIAS"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "matched_text": "열",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "reason": "문장에 기침이 명시됨(fixture 규칙 1). 같은 fixture의 '가래 없는 마른기침을 해요'에는 E_201 POSITIVE가 붙어 있어 라벨이 서로 다름",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S163",
+   "category": "colloquial",
+   "sentence": "가래 낀 기침을 콜록거려요.",
+   "current_gold": [
+    {
+     "evidence_id": "E_77",
+     "status": "POSITIVE",
+     "span": "가래 낀 기침을 콜록거려요"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_201",
+     "status": "POSITIVE",
+     "matched_text": "기침",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "reason": "문장에 기침이 명시됨(fixture 규칙 1). 같은 fixture의 '가래 없는 마른기침을 해요'에는 E_201 POSITIVE가 붙어 있어 라벨이 서로 다름",
+   "decision": null,
+   "decided_by": null
+  },
+  {
+   "item": "S186",
+   "category": "reorder_particle",
+   "sentence": "가래 껴요 기침에.",
+   "current_gold": [
+    {
+     "evidence_id": "E_77",
+     "status": "POSITIVE",
+     "span": "가래 껴요 기침에"
+    }
+   ],
+   "mapper_output": [
+    {
+     "evidence_id": "E_201",
+     "status": "POSITIVE",
+     "matched_text": "기침",
+     "source": "ALIAS"
+    }
+   ],
+   "suspected_missing_gold": {
+    "evidence_id": "E_201",
+    "status": "POSITIVE"
+   },
+   "reason": "문장에 기침이 명시됨(fixture 규칙 1). 같은 fixture의 '가래 없는 마른기침을 해요'에는 E_201 POSITIVE가 붙어 있어 라벨이 서로 다름",
+   "decision": null,
+   "decided_by": null
+  }
+ ]
+}

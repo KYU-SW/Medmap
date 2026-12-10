@@ -7,5 +7,9 @@ numpy==2.1.2
 scipy==1.17.1
 pandas==3.0.3
 scikit-learn==1.9.0
+av==18.1.1          # 음성 업로드 디코드(medmap/speech.py, 서버 시작 시 import)
+kiwipiepy==0.23.2   # 음성 발화 끝 판정(medmap/stt_turn.py), 모델 패키지 kiwipiepy_model 자동 설치
+cryptography==50.0.0  # 환자 앱 인계 암호화(integration/medmap_integration/mm_crypto.py)
 # 테스트용
 httpx==0.28.1
+jsonschema==4.25.1   # 시험: FHIR R4 공식 스키마 검증(integration/tests/test_fhir_export.py)

@@ -1,299 +1,186 @@
-# MedMap — 의사용 진단 안전망 (Doctor-facing Diagnostic Safety Net)
+# MedMap — 의사 판단 검증 보조 (연구용 시연)
 
-> **환자가 말한 증상과 시간에 따른 변화를 모아 진료 전·중·후를 연결하고,
-> 의사가 세운 현재 진단(Working Diagnosis)이 환자 소견을 계속 충분히 설명하는지 확인해,
-> 설명되지 않는 소견이나 충돌이 있을 때에만 재검토를 돕는 의사용 진단 안전망.**
+[![demo-tests](https://github.com/KYU-SW/Medmap/actions/workflows/demo.yml/badge.svg)](https://github.com/KYU-SW/Medmap/actions/workflows/demo.yml) [![app-tests](https://github.com/KYU-SW/Medmap/actions/workflows/app.yml/badge.svg)](https://github.com/KYU-SW/Medmap/actions/workflows/app.yml) [![repo-checks](https://github.com/KYU-SW/Medmap/actions/workflows/repo-checks.yml/badge.svg)](https://github.com/KYU-SW/Medmap/actions/workflows/repo-checks.yml) [![license: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 
-> ⚠️ **연구용 프로토타입입니다.** 합성 데이터(DDXPlus)로 학습했고 실제 환자 데이터로 검증하지 않았습니다. 진단 결과가 아니며 오진 감소나 임상 성능을 주장하지 않습니다.
+> 의사가 진료 중 말한 판단(예: "흉통이랑 호흡곤란 있고 디다이머 양성이라 폐색전증 의심합니다")을 받아, **진료 지침 기준으로 근거가 충분한지 · 무엇이 빠졌는지 · 무엇과 감별해야 하는지 · 위험한 판단은 아닌지**를 1초 안팎에 보여 주고, 환자 앱과 진료 전·중·후를 연결합니다.
 
-**목차**: [문제 정의](#1-문제-정의와-동기) · [접근과 기여](#2-접근-방식과-기여) · [시스템 구조](#3-시스템-구조) · [화면](#4-화면) · [주차별 기록](#5-주차별-기록) · [연구 결과](#6-연구-결과) · [검증](#7-검증) · [한계와 향후 계획](#8-한계와-향후-계획) · [실행 방법](#9-실행-방법) · [용어](#10-용어) · [출처·라이선스](#11-참고-자료데이터-출처라이선스)
+> 연구용 시연입니다(의료기기 아님). 시연은 합성 환자(`SYN-0000`)만 받습니다.
 
----
-
-## 1. 문제 정의와 동기
-
-### 1.1 배경과 필요성
-- 진단 오류는 환자의 건강 문제를 정확하고 제때 설명하지 못하거나, 그 설명을 환자에게 전달하지 못하는 것으로 정의됩니다. 대부분의 사람이 일생에 한 번 이상 겪을 가능성이 높다고 보고됩니다[1].
-- 규모:
-  - 미국 외래 진료의 진단 오류율은 약 5.08 %로 추정되며, 매년 성인 약 1,200만 명에 해당합니다[2].
-  - 진단 오류로 영구 장애를 입거나 사망하는 사람은 미국에서 연간 약 79만 5천 명으로 추정됩니다[3].
-- 원인: 내과 진단 오류 100건을 분석한 연구에서 인지 요인이 74 %의 사례에 기여했습니다. 가장 흔한 단일 원인은 **초기 진단에 도달한 뒤 합리적인 대안을 계속 고려하지 않는 '조기 종결(premature closure)'**이었습니다[4].
-- 기존 도구: 감별진단 생성 도구를 다룬 체계적 문헌고찰에서는 정확한 진단을 찾는 비율이 0.70이었지만, 임상의보다 나아지지는 않았습니다. 다만 도구를 본 뒤 **자신의 진단을 다시 검토할 기회**가 있었던 연구에서는 작은 개선이 관찰되었습니다. 연구 간 이질성이 커서 신중한 해석이 필요합니다[5].
-- 따라서 MedMap은 질환 목록을 더 많이 보여 주기보다, **의사가 세운 현재 진단을 환자 소견과 대조해 다시 검토하도록 돕는 방향**이 필요하다고 봅니다. 이 문장은 [4][5]에서 도출한 이 프로젝트의 관점이며, 효과는 아직 검증하지 않았습니다.
-
-### 1.2 무엇을 해결하려는가
-| 시점 | 해결하려는 질문 | 현재 |
+| 의사: 판단 검증(상충 설명·판정 취약성) | 의사: 증상 설명 조합 | 환자 앱: 증상 상태 답 · 내 건강 지도 |
 |---|---|---|
-| **진료 중** | 의사가 지금 생각하는 진단으로 환자의 중요한 소견이 충분히 설명되는가? 설명되지 않거나 충돌하는 소견이 있으면 재검토를 돕는다 | 핵심 연구 과제(실험 설계 단계) |
-| **진료 후** | 실제 회복 과정이 진료 당시 예상한 경과와 맞는가? | 계획(2차 연구) |
+| ![판단 검증](docs/screens/verify_conflict.png) | ![증상 설명 조합](docs/screens/consult_explain.png) | ![증상 답](docs/screens/app_symptom_choice.png) ![건강 지도](docs/screens/app_health_map.png) |
 
-### 1.3 처음 아이디어에서 바뀐 이유
-처음 구상은 "환자가 증상을 기록하면 AI가 관련 질환 후보와 질문을 보여 주는" 진단 보조였습니다. 이 방향은 제품으로는 의미가 있지만, 기존의 증상 기반 질환 추천·감별진단·질문 추천 시스템과 겹치는 부분이 많았습니다. 그래서 중심을 **"질병을 많이 알려 주는 시스템"에서 "현재 진단이 환자 정보와 계속 맞는지 확인하는 시스템"**으로 바꿨습니다.
+## 1. 왜 필요한가
+- 미국 외래 진단 오류율은 약 5%(성인 연 1,200만 명)로 추정되고[2], 내과 진단 오류의 가장 흔한 단일 원인은 첫 진단 뒤 대안을 더 보지 않는 **조기 종결**이었습니다[4].
+- 국내에서도 한국의료분쟁조정중재원 의료사고 감정 처리(2015–2019년, 의과) 중 **진단** 행위 관련이 12.5%였고, 감정 결과 상위 유형에 **진단 지연** 8.9%가 있었습니다[6](통계연보 보도 기준).
+- 감별진단 생성 도구는 정답 포함률이 0.70이었지만 임상의보다 낫지는 않았고, **자기 진단을 다시 검토할 기회**가 있을 때 작은 개선이 보였습니다[5].
+- 그래서 MedMap 은 질환 목록을 더 보여 주는 대신, **의사가 이미 세운 판단을 지침 근거와 대조해 빈틈만 알려 주는** 쪽을 택했습니다.
 
-### 1.4 사용 장면 (기획 문서의 가상 예시)
-```text
-환자(진료 전):  "배가 너무 아파요."  →  MedMap이 빠진 기본 정보를 질문 (언제부터? 어느 부위? 열·구토?)
-의사(진료 중):  현재 진단 "장염" 입력
-MedMap:        현재 진단으로 설명이 부족한 소견 → 반발통, 오른쪽 아랫배 국소 압통
-               이 소견을 더 잘 설명하는 대안 1~3개, 진단과 대안을 가르는 다음 확인 정보 1개
-맞는 진단이면:   조용히 있음
-```
-- 의사 화면이 목표로 하는 기능:
-  - ① 확인된 정보
-  - ② 아직 확인하지 않은 정보
-  - ③ 현재 진단과 잘 맞지 않는 정보
-  - ④ 필요할 때만 대안 1~3개
-  - ⑤ 다음 확인 정보 추천(질문·진찰·검사)
-- **현재 구현된 것은 ①과 ⑤의 질문 부분입니다.** ②는 "잘 모르겠다고 답한 질문"을 표시하는 데 그치고, ③④는 연구 중입니다.
-
-### 1.5 연구 질문
-- **RQ1**: 부분적으로 확인된 환자 정보로 세운 현재 진단이 틀렸을 때, 독립적인 의학 지식으로 이를 재검토 대상으로 구별할 수 있는가? 동시에 맞는 진단에는 불필요한 경고를 최소화하는가?
-  - 첫 시도(STEP13B)는 NO_GO였습니다. 범위를 흉통 감별 부분집합으로 좁힌 재설계 실험(EXP-SN-001)을 사전등록하는 중입니다.
-- **RQ2**: 재검토가 필요한 경우, 제한된 수(1~3개)의 추가 정보로 정답 진단을 얼마나 회복할 수 있는가?
-  - 합성 데이터 내부 검증에서 GO였습니다(STEP16B).
-
-### 1.6 평가 원칙
-**"틀린 진단에는 경고하고, 맞는 진단에는 가능하면 조용히 있는다."** 그래서 정확도 하나로 평가하지 않습니다.
-- 틀린 진단을 재검토 대상으로 잡는 비율
-- 맞는 진단에서 괜히 경고하는 비율(오경보율)
-- 고정한 낮은 오경보율(예: 10 %)에서의 탐지율
-- AUROC
-- 추가 정보 1개·3개 뒤의 정답 회복률
-- 경고가 잦으면 실제 사용에서 무시되기 쉬우므로, 오경보율을 특히 중요하게 봅니다.
-
-### 1.7 범위와 주장 한계
-- 다루지 않는 것: 응급도 예측, 의료기관 추천, 실제 의사의 행동 변화, 실제 오진 감소. 한국어 STT 성능은 제품 기반 기능일 뿐 연구 주장이 아닙니다.
-- **주장하지 않는 것**: 실제 의사의 오진을 줄였다, 환자 안전을 개선했다, 임상에서 효과가 있다. 이런 주장에는 실제 의사 대상 평가나 임상 연구가 필요합니다.
-
-## 2. 접근 방식과 기여
-
-| # | 기여 | 근거 |
+## 2. 누가 · 언제 쓰는가
+| 시점 | 사용자 | 하는 일 |
 |---|---|---|
-| 1 | 외부 의학 지식으로 진단 오류를 잡는 방법을 사전등록 실험으로 검증. **잡히지 않는다(NO_GO)**는 부정 결과와 그 원인(지식 coverage, 정보 부족)을 공개 | 1주차 STEP13B |
-| 2 | "다음에 무엇을 물을지"를 고르는 정보이득(IG) 질문 엔진 검증: 무작위 대비 크게 우세(GO, 합성 데이터) | 1주차 STEP16B |
-| 3 | 환자 intake(자연어·음성) → 기기 간 인계 → 의사 화면을 오프라인·개인정보 비저장으로 구현하고 테스트 | `MedMap/code/`, 2주차 |
-| 4 | 다음 핵심 실험(진단 재검토 신호)의 사전등록 rev2: 진료지침 기반 범위, 판정 보류(abstention), 출처 라이선스 감사 | `MedMap/week02_2026-09-28_to_10-04/research/` |
+| 진료 전 | 환자(휴대폰 `#/app`) | 몸 상태 기록(말·글 → 증상) → 1회용 코드로 병원 연결 → 진료 전 기록 보내기 |
+| 진료 중 | 의사(`#/consult`, `#/verify`) | 대화에서 판단·소견 추출 → 지침 기준 검토(충족·불충족·판정 불가, 빠진 조건, 감별, 안전 경고, 다음 확인) → 검사 설명을 환자 앱으로 → 환자가 증상마다 '요즘 있음·평소에도 있음·없음' 답 → 판단 다시 계산 |
+| 진료 후 | 의사 → 환자 | 의사가 승인한 기록(진단·관리 지침·내 건강 지도)을 환자 앱으로, **HL7 FHIR R4** 로 내보내기 · 재진 때 복약 체크·증상 경과 대조 |
 
-## 3. 시스템 구조
-
-```mermaid
-flowchart LR
-  subgraph WEB["웹 (React 19 + Vite)"]
-    P["환자 화면 #/<br/>증상 입력·음성"]
-    H["인계 #/handoff<br/>8자리 번호"]
-    D["의사 화면 #/doctor"]
-  end
-  subgraph API["FastAPI 서버"]
-    I["/v1/intake/extract<br/>한국어 증상 매퍼"]
-    S["/v1/session/*<br/>시작·답변·요약"]
-    DR["/v1/doctor/*<br/>감별 후보·질문"]
-    HO["/v1/handoff/*<br/>메모리 전용 번호"]
-    T["/v1/stt/*<br/>음성 인식"]
-  end
-  subgraph ENG["엔진 (로컬)"]
-    M["49질환 진단 모델<br/>(DDXPlus 학습)"]
-    G["정보이득(IG)<br/>다음 질문 선택"]
-    W["Whisper / CT2 worker<br/>+ Silero VAD"]
-  end
-  P --> I & S & T
-  H --> HO
-  D --> DR & HO
-  S & DR --> M & G
-  T --> W
-```
-
-### 제품 흐름 (기획)
-
-```mermaid
-flowchart LR
-  subgraph PRE["진료 전 · 환자"]
-    A["증상 기록<br/>텍스트·음성"] --> B["부족한 정보<br/>추가 질문"]
-    B --> C["의사에게 인계<br/>8자리 번호"]
-  end
-  subgraph DURING["진료 중 · 의사"]
-    E["현재 진단 먼저 입력<br/>(blind)"] --> F["독립 모델<br/>감별 후보"]
-    F --> G2["후보를 가르는<br/>다음 질문 최대 3개"]
-    G2 --> Q{{"현재 진단이 소견을<br/>충분히 설명하나?<br/>(연구 중)"}}
-  end
-  subgraph POST["진료 후"]
-    R["회복 경과가<br/>예상과 맞나?<br/>(계획)"]
-  end
-  C --> E
-  Q -->|"맞으면"| J["조용히 있음"]
-  Q -->|"설명 안 되는 소견"| K["재검토 신호 + 대안 1–3"]
-  Q --> R
-```
-
-### 단계(로드맵)
-| 단계 | 내용 | 상태 |
-|---|---|---|
-| Foundation | 의사 화면 · blind 진단 입력 · 확률 없는 감별 후보 · 의사가 답하는 질문 루프 | ✅ 구현 |
-| A. 인계 | 환자 기기 → 진료실 기기 인계(8자리·15분·1회용·메모리만) | ✅ 일부(영속 저장은 보류) |
-| D. 질환 지식층 | 질환별 소견을 출처·사람 검수와 함께 정리 | 📝 설계만(검수자·출처 허가 필요) |
-| E–I. 진단 검증 | 진단 검증 · 설명 범위 · 미설명 소견 · 놓친 대안 | 🔬 작은 범위 실험 사전등록 중(EXP-SN-001) |
-| B·K·L–N | 증상 타임라인 · 진단 전환점 · 회복 경과 | ⏸ 보류(환자 정보 저장 금지 원칙) |
-
-## 4. 화면
-
-| 환자: 인계 번호 | 의사: 감별 후보와 다음 질문 | 의사: 환자 확인 소견 전체 표시 |
-|---|---|---|
-| ![인계 번호](MedMap/week02_2026-09-28_to_10-04/qa_screenshots/16_handoff_code_390.png) | ![의사 화면](MedMap/week02_2026-09-28_to_10-04/qa_screenshots/39_doctor_after3_390.png) | ![확인 소견](MedMap/week02_2026-09-28_to_10-04/qa_screenshots/doctor_confirmed_findings_1280.png) |
-
-**데모 시나리오**: ① 휴대폰에서 증상 입력·확인 → ② "다른 기기(진료실)로 보내기"로 8자리 번호 받기 → ③ PC 의사 화면에서 번호 입력 → ④ 현재 진단을 먼저 입력(또는 건너뛰기) → ⑤ 감별 후보와 다음 질문 확인 → ⑥ 환자가 확인한 소견 전체 확인
-
-> 참고: `MedMap/week02_2026-09-28_to_10-04/qa_screenshots/06_patient_end_390.png`은 **수정 전** 환자 화면입니다(질환명·확률이 보이던 상태). 이후 환자 화면에서는 진단 후보와 확률을 모두 숨겼습니다.
-
-## 5. 주차별 기록
-
-| 주차 | 기간 | 핵심 | 폴더 |
-|---|---|---|---|
-| 1주차 | 2026-09-21 ~ 09-27 | 연구(외부 지식 검증 → 다음 질문 엔진) → 엔진·API·웹 → 자연어 intake · 음성 · 요약 · 한국어화 | [`MedMap/week01_2026-09-21_to_09-27/`](MedMap/week01_2026-09-21_to_09-27/) |
-| 2주차 | 2026-09-28 ~ 10-04 | 제품 방향 재정의(의사용) → 의사 화면 · 실시간 음성 · 인계 · 통합 QA → v5 재정렬 · 핵심 실험 설계 · (추가) 로컬 RAG 설계 · 흉통 핵심 지식(CORE) · MIMIC 정합성 검사 | [`MedMap/week02_2026-09-28_to_10-04/`](MedMap/week02_2026-09-28_to_10-04/) |
-| 3주차 | 2026-10-05 ~ 10-11 | MIMIC-IV 가용성·Troponin 신호 검증(NBI-B0~B1S) · 증상 개념 연결·한국어 표현 정규화(STEP20~29.1) · 화면 디자인 | [`MedMap/week03_2026-10-05_to_10-11/`](MedMap/week03_2026-10-05_to_10-11/) |
-| 4주차 | 2026-10-12 ~ 10-18 | 한국어 임상 NLU 회복(STEP29.2·29.3) · NLU ↔ 의사 화면 통합(STEP30) · 의사 화면 디자인 병합 · 판넬 디자인 적용(브랜치) | [`MedMap/week04_2026-10-12_to_10-18/`](MedMap/week04_2026-10-12_to_10-18/) |
-| 5주차 | 2026-10-19 ~ 10-25 | 정리 주간(새 실험 없음) | [`MedMap/week05_2026-10-19_to_10-25/`](MedMap/week05_2026-10-19_to_10-25/) |
-| 6주차 | 2026-10-26 ~ 11-01 | 메인 AI 연구: 질문 선택 사전등록 실험 EXP-01(FINAL 1회) · 의료 관계 그래프 추론 엔진 EXP-01b(실제 지식 연결 · 탐색 실험 2회 · 판별 지식) · (추가) EXP-02 실제 기록 연결 · 판독문 PE 추출 외부 라벨 평가 | [`MedMap/week06_2026-10-26_to_11-01/`](MedMap/week06_2026-10-26_to_11-01/) |
-| 7주차 | 2026-11-02 ~ 11-08 | 시간 정보 정책(EXP-03) · 재검토 평가 자료 탐색(EXP-04) · 하이브리드 재평가 엔진 v1 ~ v5-2A.2(다질환 비교 · 근거 묶기 · 정정 귀속) | [`MedMap/week07_2026-11-02_to_11-08/`](MedMap/week07_2026-11-02_to_11-08/) |
-| 8주차 | 2026-11-09 ~ 11-15 | PE 규칙 문헌 대조(v5-2B) · 연구 방향 재설계 · 실제 기록 실측(MIMIC-IV 정보 시점, ER-REASON 전문의 근거 갱신 점수) | [`MedMap/week08_2026-11-09_to_11-15/`](MedMap/week08_2026-11-09_to_11-15/) |
-| 9주차 | 2026-11-16 ~ 11-22 | 최종 시연 엔진(EXP-MAI-009·010) · 연구 방향 검증 9회(R1 ~ R9: 기존 강한 방법과 직접 비교 · 실제 문서·검사 기록·공개 증례) | [`MedMap/week09_2026-11-16_to_11-22/`](MedMap/week09_2026-11-16_to_11-22/) |
-
-## 6. 연구 결과
-
-| 실험 | 결과 | 의미 | 의미가 **아닌** 것 |
-|---|---|---|---|
-| STEP13B 외부 지식 verifier | **NO_GO** (AUROC 0.478, 판정 가능 오답 23.3 %) | 외부 지식 + 단순 점수로 모델 오답을 잡는 신호 없음 | "외부 지식은 쓸모없다"(coverage·표현 문제로 미검증) |
-| STEP16B 다음 질문 엔진(IG) | **GO** (1문항 회복률 0.459 vs 무작위 0.053) | 합성 환자 내부 holdout에서 모델 1위 오답이 IG 질문 1개로 정답 회복 | 의사 오진 탐지 · 임상 검증 · 무작위 외 다른 방법과의 비교(IG 표와 평가가 같은 시뮬레이터) |
-| STEP17A 시작 상태 | **GO** | 자연어 intake 방식을 모사한 시작 상태(합성 환자)에서도 레시피 유지 | 실제 사용자 자연어 정확도 |
-| 증상 매퍼 v1.2 (blind v3) | **제품 후보** (정밀도 0.963 기준 통과) | 한국어 증상 문장 → 질문 후보 | 재현율은 0.61로 기준 미달 |
-| EXP-SN-001 흉통 Safety Net | 사전등록 rev2 · **실행 전** | 진단 재검토 신호의 최소 검증 설계 | — |
-| EXP-SN-CORE-001 흉통 핵심 지식 | **NOT_EVALUABLE**(사전 집계, 실험 종료) | 병력 질문만으로 ACS–폐색전증을 구별할 지식 관계가 부족 | 지식 자체가 틀렸다는 뜻 |
-| NBI-B1/B1S (MIMIC-IV 후향) | Troponin ΔAUROC **+0.08 (0.06–0.11)**, MI형 +0.10 · UA형 +0.02 → **SIGNAL_MOSTLY_REFERENCE_DEPENDENT** | 측정된 환자에서 ACS–폐색전증 분리 신호가 있으나 상당 부분 MI 진단 기준과 얽힘 | 임상 성능 · 측정 안 된 환자로의 일반화(측정 선택 AUROC 0.64) |
-| STEP20~30 증상 개념 연결·한국어 NLU | 매핑 CONDITIONAL(93/110) → 정규화·NLU 다수 회귀 → STEP29.2 **RECOVERY_PASS**, STEP30 공식 REGRESSION | 합성 한국어 문장에서 증상 추출·개념 연결의 실패 원인과 회복 경로 | 실제 환자 발화 성능 |
-| EXP-01 질문 선택(사전등록, FINAL 1회) | 음성 답 반영 Top-5 **+12.1 %p**(Holm p 0.0006) · 폐색전증 누락 증가 → **SAFETY_HOLD, 채택 C** | 합성 시뮬레이션에서 음성 답 반영의 이득과 특정 중증 질환 위험이 함께 나타남 | 그래프 추론 효과 · 기존 엔진 대비 우월 · 임상 성능 |
-| EXP-01b 그래프 추론 탐색(explore1·2) | 4질환 정답 1위 20~23 %(무작위 25 %), 새 정렬 효과 없음 | 근거 추적·판단 보류·지식 부족 구분은 동작, 질환 판별은 판별 근거 부족으로 실패 | 진단 성능 · 확인적 결론(탐색, 질환당 25명) |
-| EXP-02 판독문 PE 추출(MIMIC-IV-Ext-PE, TEST 1회) | v3b 특이도 0.9672 · PPV 0.7788 · F1 0.8750(거짓 양성 614 → 309) | 판독문 텍스트에서 급성 PE 언급을 추출하는 규칙의 외부 라벨 대비 정확도 | 영상 진단 · 임상 성능 |
-| 하이브리드 재평가 v1 ~ v5-2B | 그래프 = 평면표 일치, v5-2B 차이 25/61(성급 5 · 과잉 보류 8) | 출처·시점·정정을 분리하는 엔진이 합성 사례에서 동작 | 새 의학 방향 관계(활성 0) · 임상 정답 |
-| ER-REASON 근거 갱신 점수(EXP-MAI-005~008) | 후보+근거 0.41 vs 후보만 0.32(+0.09, 95% 0.06~0.12), 순서형 개선 없음 | 전문가 점수를 단순 모델이 일부 예측 | 진단 정확도 · 오진 감소 |
-| 최종 시연(EXP-MAI-009·010) | 합성 기대값 3,188/3,188, 시점 오염 0 · 정정 후 등급 불변은 1·2위 차 0.078 때문 | 과거 시점 재생·정정·보류 사유가 합성 사례에서 동작 | 강한 임상 기준선 대비 우월 |
-| 연구 방향 검증 R1 ~ R9 | 모든 새 알고리즘 후보가 기존 강한 방법과 정답 일치 → **NO-GO** · 실제 사례에서 독립 임상 정답 0 | 정의한 계산 문제는 기존 방법으로 풀림. 남은 문제는 데이터·지침 해석·정답 | 의료 문제 전체가 해결됐다는 뜻 · 연구 영구 불가 |
-
-## 7. 검증
-
-| 항목 | 결과 | 기준 |
-|---|---|---|
-| 백엔드 테스트 | 404개 통과(6개 건너뜀: 실제 Whisper·GPU 필요) | 이 저장소 그대로, `npm run build` 후 실행 |
-| 프런트 테스트 | 293/293 통과 · 빌드 성공 | 이 저장소 그대로 |
-| 실서버 e2e | 텍스트 intake · 흐름 · 요약 · 화면 영어 노출 0 · 의사 화면 · 인계 번호 | 개발 환경(원본 저장소 커밋 `fb2d7f0`) |
-| 음성·실시간 STT | 음성 e2e 통과 · 실시간 자막 p95 465 ms(목표 ≤ 600) · 성능 회귀 없음 | 개발 환경 GPU, 합성 한국어 음성(`08cbbd3`) |
-| 오프라인 | 네트워크 차단 상태에서 외부 연결 시도 0 | 개발 환경 |
-
-> 커밋 해시(`fb2d7f0`, `08cbbd3`)는 원본 개발 저장소의 커밋이며, 이 공개 저장소에는 그 이력이 포함되어 있지 않습니다.
-
-> **2026-10-30 갱신**: `MedMap/code`를 원본 커밋 `977877f`(의사 화면 디자인 병합)로 갱신했습니다. 바뀐 것은 프런트 파일뿐이며, 이 저장소 그대로 프런트 테스트 **293/293 통과 · 빌드 성공**을 다시 확인했습니다. 백엔드 테스트(404)는 코드 변경이 없어 다시 실행하지 않았습니다. 연구 코드(`MedMap/week0N_*/experiments`)는 원자료·라이선스 자료가 필요해 클론만으로는 실행되지 않습니다.
-
-## 8. 한계와 향후 계획
-
-**한계**
-- 합성 데이터만 사용했습니다. 실제 환자, 실제 의사의 진단, 임상의 검수가 모두 없습니다.
-- 진단 검증·설명 범위·미설명 소견·놓친 대안 기능은 미구현·미검증입니다.
-- 진료지침상 **병력만으로 완전히 구별되는 흉통 감별쌍이 없습니다.** 대부분 심전도·트로포닌·영상 검사가 필요합니다.
-- 말 끝 자동 감지 지연(p95 약 625 ms)이 목표 500 ms에 미달합니다. 실제 사람 녹음으로 기준값을 정해야 합니다.
-- 확인한 진료지침 출처 중 소프트웨어·AI 사용을 명시적으로 허락한 곳이 없어, 질환 지식 작성 전에 허가가 필요합니다.
-
-**한계 추가(2026-10-30)**
-- MIMIC-IV 결과(NBI)는 후향 자료의 측정된 환자만 본 조건부 분리도이며, PhysioNet 사용 조건 때문에 원자료·파생 출력은 공개하지 않습니다.
-- 메인 AI 그래프 추론(EXP-01b)은 질환 판별 근거가 부족해 4질환에서도 판별력이 거의 없었습니다. 반박 관계·진단 규칙의 출처 확인도 부족합니다.
-- 한국어 NLU 평가는 모두 합성 문장 기준입니다.
-
-**한계 추가(2026-11-23)**
-- 7~9주차의 자격 인증 데이터 작업(MIMIC-IV 정식본, MIMIC-IV-Ext-PE, ER-REASON)은 코드·출력을 공개하지 않고 큰 집계 수치만 적었습니다.
-- 연구 방향 검증(R1 ~ R9)에서 독립 임상의 정답을 확보하지 못해, 의료적 정확도나 임상 효과는 평가하지 않았습니다.
-- 문헌 원문 발췌 모음, 라이선스가 없는 외부 코드 사본, 원자료는 올리지 않아 일부 연구 코드는 클론만으로 실행되지 않습니다.
-
-**향후 계획**
-0. (2026-10-30 갱신) 진료지침 원문 대조로 질환별 판별 근거 보강 → 새 사례·사전 고정으로 소규모 재평가
-1. 출처 허가와 지식 작성 주체를 정한 뒤 EXP-SN-001 재심사
-2. 흉통 감별 부분집합에서 "재검토 신호 대 모델 확신도 기준선" 1회 평가
-3. 성공할 때에만 의사 화면 경고 기능과 다음 정보 추천 확장
-
-## 9. 실행 방법
-
-필요 환경: Python 3.12, Node.js 22 이상(개발 환경 v24). 서버 실행에 필요한 질문 사전과 모델 파일은 저장소에 들어 있습니다.
-
+## 3. 바로 실행 (외부 다운로드·자격 자료·GPU 없음)
 ```bash
-cd MedMap/code
+pip install -r demo/requirements.txt
+python demo/run_demo.py          # 예시 발화 7개: 판정·빠진 조건·감별·안전 경고·상충 설명·판정 취약성
+pytest -q demo/tests             # 데모 시험
 
-# 1) 백엔드
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-api.txt
-python -m uvicorn medmap.api:app --port 8000        # http://127.0.0.1:8000/health → engine_ready: true
+# 전체 시연(웹 + 서버 + 판단 엔진 + 환자 앱) — 이 저장소만으로, 127.0.0.1 에서만
+pip install -r MedMap/code/requirements-api.txt
+bash MedMap/code/scripts/run_full_demo.sh    # http://127.0.0.1:8790/#/consult (의사) · /#/verify · /#/app (환자, 휴대폰 폭)
+```
+입력 → 출력 예(`python demo/run_demo.py`의 한 사례):
+```text
+발화: 호흡수 26회, 맥박 102, 산소포화도 89%, CRP 15, COPD 급성 악화 같습니다
+  - (지침 표 기반 파생) → rome_moderate_criteria_met = MODERATE_OR_SEVERE (PRESENT)
+  ⚠ 안전: 중등도 이상(Rome 5항목 중 3개 이상) [GOLD26]        ← GOLD 2026 Figure 4.2(Rome 기준) 인용
+```
+**시연 순서(전체 시연)**: ① `#/app` 몸 상태 기록 → ② `#/consult` '연결 코드 만들기' → 앱에 입력 → '진료 전 기록 보내기' → ③ 의사 화면 '이 기록으로 진료 준비'(증상 설명 조합 확인) → ④ '초진' → '자동 진행'(진료 대화 재생, 판단 검토·검사 제안) → ⑤ 검사 설명이 환자 앱으로 → 환자가 증상 상태 답 → 의사 화면 '환자 자기보고'에 반영 → ⑥ '진료 마무리' → 지침 승인 → 환자 앱에 기록·내 건강 지도 → ⑦ 방문 기록의 'FHIR 내보내기'. 자세한 설명: [`demo/README.md`](demo/README.md)
 
-# 2) 프런트 (다른 터미널, 개발 서버가 /v1 을 8000번으로 프록시)
-cd MedMap/code/medmap-web
-npm install
-npm run dev                                          # http://127.0.0.1:5173
+**실제 대화 입력(PC 마이크, 선택)**: 진료 화면 `PC 마이크(실제 대화)` → `환자 목소리 등록`(환자가 4초 말하기) → `듣기 시작`. 쉼에서 발화를 나누고, 환자 목소리 샘플과 비교해 의사·환자를 정한 뒤(1초 미만 발화는 화자 미정), 발화마다 서버에서 받아쓰기 → 시연 대본과 같은 경로로 판단에 반영합니다. 화자 분리 코드는 팀원 작성([`consult/pctalk/`](MedMap/code/medmap-web/src/consult/pctalk/)). 필요한 것: 목소리 모델(`bash MedMap/code/medmap-web/scripts/fetch_voice_model.sh`, SHA-256 확인)과 음성 인식 모델(Whisper, 위 '전체 시연' 스크립트에는 없음 — 없으면 화면에 '받아쓰기 서버 응답 실패'). 확인: 합성 음성 두 음색 6발화에서 화자 6/6.
 
-# 3) 테스트
-npm run build && npx vitest run                      # 프런트
-cd .. && python -m unittest discover -s tests        # 백엔드 (dist 가 있어야 데모 스크립트 테스트 통과)
+## 4. 구조
+```mermaid
+flowchart LR
+  subgraph APP["환자 앱 #/app (React)"]
+    A1["몸 상태 기록<br/>말·글 → 증상"] --> A2["진료 전 기록<br/>SHA-256"]
+    A3["검사 설명 · 증상 상태 답"]
+    A4["승인 기록 · 내 건강 지도"]
+  end
+  subgraph SRV["통합 서버 (FastAPI, 127.0.0.1)"]
+    L["연결·중계<br/>1회용 코드 · 합성 환자만"]
+    V["방문 기록<br/>판 이력 · FHIR R4 내보내기"]
+    J["판단 검증 코어<br/>발화 해석 → 3값 논리"]
+  end
+  subgraph DOC["의사 화면 #/consult · #/verify"]
+    D1["진료 대화 → 판단·소견"]
+    D2["지침 기준 검토 · 감별 · 안전 경고<br/>상충 설명 · 판정 취약성 · 다음 확인"]
+    D3["증상 설명 조합 · 승인 기록"]
+  end
+  subgraph KB["지식 (출처 붙은 YAML)"]
+    K1["질환 10개 진단 기준·기각·감별·안전<br/>(ESC·GOLD·UDMI·ATS/IDSA·ADA 인용)"]
+    K2["파생 규칙: 2단계 Wells · Rome"]
+    K3["통합 증상 어휘<br/>HPO · DDXPlus · 환자 앱"]
+  end
+  A2 --> L --> D1
+  D1 --> J --> D2
+  J --- K1 & K2
+  D3 --- K3
+  D2 --> A3 --> L
+  D3 --> V --> A4
 ```
 
-- 의사 화면: `http://127.0.0.1:5173/#/doctor`. 인계 번호를 쓰려면 서버를 `MEDMAP_HANDOFF_CODES=1`로 켭니다.
-- 음성 입력에는 로컬 Whisper 모델이 필요합니다(오프라인). 실시간 STT worker는 별도 환경이 필요해 기본으로는 꺼져 있습니다.
-- e2e 스크립트(`medmap-web/e2e/`)는 Playwright가 필요합니다(`npm i -D playwright && npx playwright install chromium`).
-- **모델 다시 만들기(선택)**:
-  1. `MedMap/code/scripts/download_public.sh`로 DDXPlus를 `MedMap/code/data/`에 받습니다.
-  2. `MedMap/week01_.../experiments/step16b_next_information_validation/`에서 `MEDMAP_ROOT=<MedMap/code 경로> python s16b_prepare.py`를 실행합니다.
-  3. 생성된 `model_k*.pkl`과 `ig_table_step16b_train.npz`를 `MedMap/code/exp/step16b_next_information_validation/`로 옮깁니다.
+## 5. 무엇이 다른가 — 기능과 근거
+기존 감별 도구(DXplain·Isabel·Ada 류)는 **증상 → 질환 후보**를, EHR 규칙 경보는 **2값 조건 경보**를 냅니다. MedMap 은 **의사가 세운 판단을 입력으로 받아 지침 근거까지 추적**합니다. 아래 알고리즘은 모두 기존 이론의 적용이며 새 알고리즘이라고 주장하지 않습니다(같은 자료 비교에서 새 알고리즘 후보 9개 모두 기존 방법과 같은 답 — NO-GO).
 
-## 10. 용어
+| 기능 | 하는 일 | 확인한 것 | 코드 |
+|---|---|---|---|
+| 판단 검증 | 판단·단계(의심/확정/배제)의 근거를 지침 기준(3값: 있음·없음·**모름**)으로 판정, '충족하려면 최소 무엇이 필요한가' | 발화 해석 시험·종단 시험 | [`vcore/mds.py`](demo/medmap_demo/vcore/mds.py) · [`public_demo87.py`](demo/medmap_demo/speech/public_demo87.py) |
+| 다음 확인 | 어떤 결과든 판정이 확정되는 최소 확인 집합 + 평균 확인 수 최소 순서(정확 계산) | 정해진 순서 대비 −16%(단독)·−51%(합동), 보장 독립 검증 87/87·36/36 | [`decisive.py`](demo/medmap_demo/vcore/decisive.py) · [결과](docs/DECISIVE_CHECKS.md) |
+| 상충 설명 | 진단 기준과 지침상 기각이 함께 충족되면, 둘을 가르는 관찰(값을 바꿔 재계산)과 확인 검사를 표시 | 예: PE 임상 확률 '중간'이 양쪽을 동시에 만족 | [`conflict.py`](demo/medmap_demo/vcore/conflict.py) |
+| 판정 취약성 | 판정이 바뀌려면 기록된 사실이 최소 몇 개 틀려야 하는지와 그 사실 | 전 상태 독립 재계산 3,505건 불일치 0 | [`fragility.py`](demo/medmap_demo/vcore/fragility.py) |
+| 지식 자동 검증기 | 지식 전체를 조건 배정 전수로 검사(충족 불가·진단/기각 동시 충족·입력 출처 없는 조건·발동 불가 안전 규칙) | 검토 필요 10건 발견, 발동 안 되던 안전 규칙 1건 → GOLD 원문 그림 대조 후 연결, 결함 주입 시험 11개 | [`kb_verify89.py`](MedMap/research/exp/jv89_20261210/tools/kb_verify89.py) |
+| 점수 규칙 | 2단계 Wells(PE)·Rome(COPD 악화 중증도)을 파생 규칙(YAML)으로 — 모르는 항목이 있으면 구간이 확정될 때만 | 항목 참·거짓·모름 시험 | [`derived_documentation.yaml`](demo/medmap_demo/knowledge/derived_documentation.yaml) |
+| 통합 증상 어휘 | 환자 앱·DDXPlus·발화 해석기 어휘 → 개념 하나 → HPO 코드·엔진 코드(의미가 같은 것만) | 환자 앱 105/105 · DDXPlus 증상 83/110(나머지는 통증 위치 같은 속성) · 해석기 25/64(나머지는 검사·영상 소견) | [`symptomVocab.js`](MedMap/code/medmap-web/src/consult/symptomVocab.js) |
+| 증상 설명 조합 | 관찰 증상을 가장 적은 질환 조합으로 설명(최소 피복 전수, Reggia 파시모니 이론), 범위 밖 증상 따로 알림 | 아래 결과 표 | [`explain89.js`](MedMap/code/medmap-web/src/consult/explain89.js) |
+| 환자 증상 답 → 판단 | 검사 설명에서 환자가 고른 '요즘 있음·평소에도 있음·없음'을 소견으로 넣어 엔진 재계산(대화 확인 소견 우선) | 브라우저 왕복 확인 · 시험 | [`session.js`](MedMap/code/medmap-web/src/consult/session.js) |
+| 내 건강 지도 | 승인 기록 안에 '내 증상·검사 → 의사가 확인한 병 → 관리 방법'(지식상 관련만, 원인 아님 명시) | 시험 · 환자 앱 표시 | [`healthMap.js`](MedMap/code/medmap-web/src/consult/healthMap.js) |
+| **FHIR R4 내보내기** | 승인 기록 → Bundle(Patient·Encounter·Condition[ICD-10]·Observation[HPO]·CarePlan) | **HL7 공식 R4 JSON 스키마 검증 오류 0**, 결함 주입 거부 확인 | [`fhir_export.py`](MedMap/code/integration/medmap_integration/fhir_export.py) |
+| 진료 전·중·후 연결 | 1회용 코드 연결 · 진료 전 기록 형식·SHA-256 재검사 · 검사 설명·응답 중계 · 승인 기록 판 이력 | 통합 서버 시험 | [`api_link.py`](MedMap/code/integration/medmap_integration/api_link.py) |
+| 진료 중 음성 | 로컬 음성 인식(LocalAgreement-2·한국어 환각 가드·발화 끝 판정) → 판단·검사값·부정·시점 해석 | 실시간 자막 p95 465ms(합성 음성) | [`parse87.py`](demo/medmap_demo/speech/parse87.py) · [`stt_stream.py`](MedMap/code/medmap/stt_stream.py) |
 
-| 용어 | 뜻 |
+## 6. 결과 (분모 · 분할 · 95% 구간 · 결과 파일)
+**실제 환자 기록 — 봉인 시험 분할 최종 1회(가장 중요한 결과)**
+
+MIMIC-IV 응급실, 개발 분할에서 모델·조건을 고정한 뒤 처음 연 시험 분할 2,549 체류(환자 1,974명, 판단이 퇴원 때 달라짐 570). 같은 경고 수(886 = MedMap 규칙 경고 수). [조건](MedMap/research/exp/jv90_20261210/docs/PREREG_TEST90.md) · [해제 기록](MedMap/research/exp/jv90_20261210/docs/UNSEAL_TEST_90.md) · [결과](MedMap/research/exp/jv90_20261210/outputs/final90_test.json)
+
+| 기능 | MedMap(판단 검증 학습판) | 비교 | 차이 95% 구간 |
+|---|---|---|---|
+| 재검토 필요 판단 잡기 | **63.0%**(359/570) · AUROC 0.757 | MedMap 규칙 55.1% · 독립 2차 의견 59.1% · 판단 모름 51.2% | 규칙 대비 [0.034, 0.122] **우위** · 2차 의견 대비 [−0.009, 0.084] 확인 안 됨 · 판단 정보 효과 [0.073, 0.161] |
+| 대안 질환 제시 | **57.2%**(123/215) | 규칙 대안 목록 35.3% | [0.137, 0.296] **우위** |
+| 확인할 검사 추천(정보가치) | 추천 검사를 실제로 한 110건 중 결과가 정답 쪽 69.1% | 무작위 23.4% · 가장 흔한 검사 36.9% | — |
+| 경고에 지침 이유 | 90.1%(798/886) | — | — |
+
+
+**실제 환자 기록 — 후향(개발·이전 평가 분할)**
+| 평가 | 자료 | 분모 | 결과 | 출처 |
+|---|---|---|---|---|
+| 판단 검증 | MIMIC-IV 응급실, 환자 단위 평가 분할, 사전 고정 | 2,301 체류(정답 있음 2,092) | 퇴원 진단과 달라진 판단 경고 53.8% vs 같은 판단 26.6%, 차이 0.27 [0.22, 0.32] · 대안 질환 적중 122/187 — **이 차이의 상당 부분은 질환 구성 효과**(아래 행) | [12주차](MedMap/week12_2026-12-07_to_12-13/) |
+| 같은 경고량 비교(사후) | 같은 평가 분할, 기준선 경고 수를 MedMap 과 같게(677건) · 기준선은 개발 분할로만 학습 | 2,092 체류(달라짐 444) | 질환별: 5질환 모두 로지스틱 회귀와 **차이 확인 안 됨**(질환별 합 53.8% vs 58.8%, 차이 [−0.102, 0.002]) · 질환 구분 없이: 통합 회귀 65.8% · '응급실 진단 종류만' 규칙 59.6% > MedMap 53.8% — **MedMap 열세** [−0.171, −0.070] | [jv90](MedMap/research/exp/jv90_20261210/REPORT.md) |
+| 결합(사후) | 같은 경고량, 통계 모델 + MedMap 판정 입력 · 개발 분할 4,778 체류에 MedMap 실행 후 학습 | 2,092 체류(달라짐 444) | 결합 258 vs 통계 모델 단독 261, 차이 [−0.024, 0.011] — **MedMap 판정이 더하는 정보 확인 안 됨** | [jv90](MedMap/research/exp/jv90_20261210/REPORT.md) |
+| **판단 검증형 학습**(개발 분할 교차검증만) | 4,321 체류 · 5겹 · 참고: Safer Dx e-trigger·CoDoC·2차 의견 시험·근시적 정보가치 | 달라짐 935 | ① 의사 판단을 아는 검증 모델 594 vs **독립 2차 의견 방식 535(5겹 모두 검증 모델 우세)** vs 판단 모름 467 vs MedMap 규칙 471(AUROC 0.774·0.740·0.662·0.615) ② 대안 질환(396): 검증 경고+학습 대안 245 vs MedMap 규칙 141 ③ 확인 검사 추천(정보가치): 나중에 실제 그 검사를 한 272건에서 결과가 정답 쪽으로 움직임 60.7% vs 무작위 42.6%·가장 흔한 검사 37.5% | [judge92](MedMap/research/exp/jv90_20261210/outputs/judge92_cv.json) · [voi93](MedMap/research/exp/jv90_20261210/outputs/voi93_cv.json) |
+| MedMap 학습판 2차(자료 추가: 응급실 진단 목록·응급실 투약·집 약 분류·나이·이전 입원·영상 판독문 본문) | 개발 분할 교차검증으로만 후보 9개 비교 → 그래디언트 부스팅 선택(판독문 추가는 0.774→0.778 로 작아 단순한 쪽) · 평가 분할 1회 | 2,092 체류(달라짐 444), 경고 677 | 탐지 **67.6%(300)** vs MedMap 규칙 53.8% [0.089, 0.188] · 불필요 경고 377 vs 438 · AUROC 0.803 · 경고 92.6%에 지침 이유 · 질환별 예산으로 맞추면 60.8% [0.018, 0.121](심부전 5 vs 1, 심근경색 37 vs 25, 폐색전증 2 vs 3) | [train91](MedMap/research/exp/jv90_20261210/outputs/train91_final_pooled.json) |
+| MedMap 학습판(보유 MIMIC 자료 전부로 학습) | 개발 분할 4,321 체류 학습 · 후보 4개를 개발 분할 5겹 교차검증으로 선택(회귀+부스팅 앙상블, MedMap 판정 입력 포함) · 평가 분할 1회(다른 방법 결과를 이미 본 분할) | 2,092 체류(달라짐 444), 경고 677 | 탐지 65.5%(291) vs MedMap 규칙 53.8% — **차이 [0.069, 0.163], 우위** · 단순 회귀 65.8%와는 차이 없음 [−0.036, 0.031] · AUROC 0.799 vs 0.779 · 경고의 93.6%(634/677)에 MedMap 지침 이유 부착 · 심부전·폐색전증은 경고 0(질환 구분 없는 예산이 폐렴·COPD 로 몰림) | [train90](MedMap/research/exp/jv90_20261210/outputs/train90.json) |
+| 지식 결합 개발 | 개발 분할만, 환자 단위 5겹 교차검증 | 4,321 체류(대안 필요 396) | 통계 모델에 MedMap 대안·판정을 더해도 대안 적중 239 → 238·236(개선 겹 0) — **효과 없음** · 통계 모델 경고의 89.9%(1,263/1,405)에 MedMap 지침 이유를 붙일 수 있음 | [cv90](MedMap/research/exp/jv90_20261210/outputs/cv90.json) |
+| 대안 질환 제시(사후) | 같은 경고량, 경고 + 실제 퇴원 질환을 대안으로 제시 | 187 체류 | MedMap 38.5% vs 통계 모델(대안 1개) 63.6% — **MedMap 열세** [−0.333, −0.166] | 같은 곳 |
+| 입력 범위 효과 | 같은 체류, 전체 입력 − 제한 입력 | 1,648 · 444 | 불필요 경고 −40.9%p [−43.6, −38.2] · 달라진 판단 경고 −40.5%p [−45.1, −36.3] | 같은 곳 |
+| 응답 시간 | 실제 기록 · 합성 발화 | 2,301 체류 · 8문장 | 중앙값 0.72초(95% 1.18초) · 0.16–0.71초 | 같은 곳 |
+| 판독문 → PE | MIMIC-IV-Ext-PE, 시험 분할 1회 | 시험 분할 | F1 0.875 · 특이도 0.967 | [EXP-02](MedMap/research/exp/exp02_mimic_graph/) |
+
+
+**합성 자료 — 개발 평가(실제 성능 아님)**
+| 평가 | 자료·분모 | 결과 |
+|---|---|---|
+| 발화 해석 | 직접 작성한 의사 발화 45문장(개발 20·보류 10·결함 재현 15) | 판단·관측 45/45 · 보류 세트 첫 채점 관측 18/21 |
+| 증상 설명 조합 | DDXPlus 검증 분할, 두 질환 혼합 315건 · 범위 밖 단일 294건 | 정답 쌍을 하나로 맞힘 71.7% vs 같은 범위 모델 상위 2 70.8% · 범위 밖 질환 오경고 15.3% → 범위 규칙 후 2.7% · 다른 분할 재확인 72.7% vs 71.4%, 17.7% → 4.4% |
+| 외부 진단 모델 비교 | DDXPlus 보류 표본 1,800명(대상 질환 1,400 · 그 밖 400), 외부 모델 BASD(NeurIPS 2022) 공식 코드로 재현 학습 | 정답 질환 상위 3 포함: MedMap(증상 의심 규칙 포함) 0.80 vs BASD 0.90 · 그 밖 질환 환자 오경고(k=3): 0.29 vs 0.51 · 둘 결합 0.97(오경고 0.55) |
+| 판정 취약성 | 10질환 진단 기준 전 상태 1,442개 | 충족 판정 583/627이 사실 1개에 기댐 · 독립 재계산 3,505건 불일치 0 |
+| FHIR 내보내기 | 합성 승인 기록 · 개발 서버 저장 기록 | 공식 R4 스키마 오류 0 · 끊긴 참조 0 |
+
+세부: [`jv89 보고서`](MedMap/research/exp/jv89_20261210/REPORT.md) · 이전 실험 전체(NO-GO 포함): [`docs/PROJECT_DETAILS.md`](docs/PROJECT_DETAILS.md)
+
+## 7. 공개 범위
+| 항목 | 이 저장소 | 이유 |
+|---|---|---|
+| 판단 검증 코어·지침 지식 10질환·파생 규칙 | 있음(연구용 전체판과 같은 파일) | — |
+| UMLS 기반 지식 DB·개념 번호 | 없음 | UMLS 라이선스(파생물 재배포 금지) |
+| 실제 환자 자료(MIMIC-IV 등) | 집계 수치·스크립트·사전 고정 문서만 | PhysioNet 자격 약정 |
+| 지침 원문 | 위치·짧은 인용만 | 저작권 |
+
+그래서 실제 자료 결과는 이 저장소만으로 다시 계산할 수 없고, 데모·시험은 이 저장소만으로 실행됩니다. 자료별 라이선스: [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)
+
+## 8. 시험 · 재현
+| 시험 | 개수 | 명령 |
+|---|---|---|
+| 공개 데모(발화 해석·지침 판정·다음 확인·상충·취약성·Rome) | 76 | `pytest -q demo/tests` |
+| 웹(의사 화면·환자 앱·어휘·설명 조합·건강 지도·PC 진료 대화) | 413 | `cd MedMap/code/medmap-web && npm ci && npm run build && npx vitest run` |
+| 통합 서버(연결·중계·방문 기록·FHIR·진단 검토 엔진) | 124 | `cd MedMap/code/integration && PYTHONPATH=..:. python -m unittest discover -s tests` |
+| 백엔드(문진·음성·인계) | 410(건너뜀 6: 실제 음성 모델·GPU 필요) | `cd MedMap/code && python -m unittest discover -s tests` |
+| 저장소 검사(개인·절대 경로 0건 · 문서 상대 링크) | 2단계 | `bash scripts/check_no_personal_paths.sh` · `python3 scripts/check_doc_links.py` |
+
+모두 GitHub Actions(위 배지)에서 매 커밋 실행합니다. 의존성 버전은 `requirements*.txt`·`package-lock.json` 에 고정했습니다.
+
+## 9. 저장소 지도 — 어디가 현재 코드인가
+| 경로 | 내용 |
 |---|---|
-| WD(Working Diagnosis) | 의사가 현재 세운 진단 |
-| blind 입력 | 의사가 진단을 먼저 입력(또는 건너뛰기)해야 모델 후보가 보이는 방식. 모델에 판단이 끌려가지 않게 함 |
-| IG(정보이득) | 어떤 질문의 답이 후보 질환 분포를 얼마나 바꾸는지의 기대값. 다음 질문 선택에 씀 |
-| exact-k3 시작 | 초기 증상 1개 + 추가 관측 정확히 3개로 상담을 시작하는 규칙(검증된 모델 입력 형태) |
-| intake / companion | 환자 쪽 기능. 의사에게 정보를 공급하는 역할 |
-| holdout / 사전등록 | 평가 전용으로 떼어 둔 데이터 / 결과를 보기 전에 가설·지표·판정 기준을 고정하는 것 |
-| AUROC | 두 집단(예: 맞음·틀림)을 점수로 구별하는 능력(0.5 = 우연) |
-| reachable | 지식으로 판정이 가능한 사례 |
-| abstention(판정 보류) | "검사가 필요함", "현재 범위 밖"처럼 판정하지 않는 정상 출력 |
-| p95 / T_partial | 95번째 백분위 지연 / 말하는 중 자막이 화면에 뜨기까지 걸린 시간 |
-| VAD / CT2 | 음성 구간 감지 / CTranslate2 기반 Whisper 실행 엔진 |
-| e2e | 실제 서버와 브라우저로 처음부터 끝까지 확인하는 테스트 |
-| PHI | 개인 건강 정보 |
-| M1–M6 | 실시간 음성 단계(M1 자막 지연, M2 말 끝 감지, M4 후보 미리 준비, M5 의사 화면 응답, M6 성능 회귀 검사) |
-| 판정어 | GO = 기준 충족 · NO_GO = 미충족 · PASS = 검사 통과 · BLOCK = 실행 전 심사에서 보류 |
-| G0–G4 / Δ_safe | EXP-SN-001의 사전 판정 기준 / 고위험 층에서 허용하는 성능 저하 폭 |
+| `demo/` | 공개 데모(판단 검증 코어·지침 지식·파생 규칙·시험) — **가장 먼저 볼 곳** |
+| `MedMap/code/medmap-web/src/consult/` · `src/app/` · `src/verify/` | 의사 화면 · 환자 앱 · 판단 검증 화면 |
+| `MedMap/code/integration/` | 통합 서버(연결·중계·방문 기록·FHIR·엔진 연결) |
+| `MedMap/research/exp/jv87_20261209/` | 판단 검증 전체판 코어(UMLS DB 가 있을 때) |
+| `MedMap/research/exp/jv89_20261210/` | 통합 어휘·증상 관계·설명 조합 평가·지식 검증기 |
+| `Medmap_minwoo/` | 팀원 김민우: 환자용 '진료 전 기록' 앱(증상 말하기 → 정리 → 환자 확인 → 진료 전 요약, 폰 안 음성 인식·진료 대화 화자 분리) — [minu2246/MedMap](https://github.com/minu2246/MedMap) 동기화본, 자체 README |
+| `MedMap_산출물/` | 팀 공식 산출물(제안·계획·분석·설계·시험·완료·회의록) |
+| `MedMap/research/exp/base*` · `MedMap/week*/` | 이전 실험·주차별 기록(보존용, [진행 기록](docs/PROJECT_DETAILS.md)) |
 
-## 11. 참고 자료·데이터 출처·라이선스
+## 10. 팀 구성과 기여
+| 구성원 | 담당 | 위치 |
+|---|---|---|
+| 박진형 | 의사 화면·판단 검증 코어·발화 해석기·지침 지식 10질환·지식 검증기·통합 어휘·FHIR 내보내기·환자 앱 웹판(`#/app`)·실제 자료(MIMIC-IV) 판단 검증 학습과 평가·PC 진료 대화 의사 화면 연결(`pcTalkSource.js`, `/v1/stt/utterance`) | `MedMap/` · `demo/` |
+| 김민우 | 환자용 진료 전 기록 앱(Capacitor, 폰 안 음성 인식·증상 정리·암호화 QR 전달) · 진료 대화 화자 분리(발화 나누기·목소리 모델·환자 목소리 비교) | `Medmap_minwoo/` · `MedMap/code/medmap-web/src/consult/pctalk/` |
+| 팀 | 제안·계획·분석·설계·시험·완료 산출물, 회의록 | `MedMap_산출물/` |
 
-**배경 문헌**(§1.1, 수치는 초록 또는 보고서 원문에서 확인)
-1. National Academies of Sciences, Engineering, and Medicine. *Improving Diagnosis in Health Care.* National Academies Press; 2015. https://nap.nationalacademies.org/catalog/21794
-2. Singh H, Meyer AND, Thomas EJ. The frequency of diagnostic errors in outpatient care: estimations from three large observational studies involving US adult populations. *BMJ Qual Saf.* 2014;23(9):727-31. doi:10.1136/bmjqs-2013-002627
-3. Newman-Toker DE, Nassery N, Schaffer AC, et al. Burden of serious harms from diagnostic error in the USA. *BMJ Qual Saf.* 2024;33(2):109-120. doi:10.1136/bmjqs-2021-014130
-4. Graber ML, Franklin N, Gordon R. Diagnostic error in internal medicine. *Arch Intern Med.* 2005;165(13):1493-9. doi:10.1001/archinte.165.13.1493
-5. Riches N, Panagioti M, Alam R, et al. The Effectiveness of Electronic Differential Diagnoses (DDX) Generators: A Systematic Review and Meta-Analysis. *PLoS One.* 2016;11(3):e0148991. doi:10.1371/journal.pone.0148991
+지난 평가 지적에 대한 대응: [`docs/EVAL_RESPONSE.md`](docs/EVAL_RESPONSE.md)
 
-**데이터·도구**
+## 11. 참고 문헌 · 라이선스
+1. National Academies. *Improving Diagnosis in Health Care.* 2015.
+2. Singh H, et al. The frequency of diagnostic errors in outpatient care. *BMJ Qual Saf.* 2014;23(9):727-31.
+3. Newman-Toker DE, et al. Burden of serious harms from diagnostic error in the USA. *BMJ Qual Saf.* 2024;33(2):109-120.
+4. Graber ML, et al. Diagnostic error in internal medicine. *Arch Intern Med.* 2005;165(13):1493-9.
+5. Riches N, et al. The Effectiveness of Electronic Differential Diagnoses (DDX) Generators. *PLoS One.* 2016;11(3):e0148991.
+6. 한국의료분쟁조정중재원. *2019년도 의료분쟁 조정중재 통계연보.* 2020 — [메디칼타임즈 보도(2020-04-23)](https://medicaltimes.com/Main/News/NewsView.html?ID=1133342).
 
-- **DDXPlus**: Fansi Tchango A., Goel R., Wen Z., Martel J., Ghosn J. *DDXPlus: A New Dataset for Automatic Medical Diagnosis.* NeurIPS 2022 Datasets and Benchmarks Track. 데이터: figshare, doi:10.6084/m9.figshare.20043374, **CC BY 4.0**.
-  - 이 저장소는 DDXPlus의 질문 사전(`MedMap/code/data/ddxplus/en/release_evidences.json`, 원본 그대로)을 포함합니다.
-  - 질문·질환명은 **한국어로 번역·변형**해 사용했습니다(`MedMap/code/medmap/data/`, `MedMap/code/medmap/intake/`). 학습 모델(`MedMap/code/exp/step16b_*`)은 DDXPlus 학습 데이터로 만들었습니다.
-- **음성**: OpenAI Whisper(Radford et al., 2022, *Robust Speech Recognition via Large-Scale Weak Supervision*, MIT) · faster-whisper / CTranslate2(MIT) · Silero VAD(MIT). 모델 가중치는 포함하지 않았습니다.
-- **연구 단계에서 사용한 외부 자료**(가공 결과는 포함하지 않고 수집·분석 스크립트만 포함):
-  - Human Phenotype Ontology(hpo.jax.org)
-  - HSDN(Zhou X. et al., *Human symptoms–disease network*, Nat Commun 2014)
-  - OptimusKG(Harvard Dataverse doi:10.7910/DVN/IYNGEV, MIT)
-  - Hetionet(MEDLINE 동시출현)
-  - Wikidata
-  - UMLS / SNOMED CT: 라이선스상 원자료·파생 데이터를 포함하지 않습니다.
-- **진료지침**: 2021 AHA/ACC 흉통 평가·진단 지침(Gulati et al., Circulation 2021;144:e368), NICE CG95, 2023 ESC ACS 지침 등. 서지 정보·위치와 짧은 인용만 있고 원문은 포함하지 않습니다(`MedMap/week02_2026-09-28_to_10-04/research/EXP-SN-001-literature-review.md`).
-- 저작권이 있는 출처의 원문 인용을 모은 질환 프로필 스크립트 2개는 제외했습니다(1주차 README).
-- 주차 폴더의 `design/` 문서는 `MedMap/code/docs/` 원본을 작성 주차별로 모은 사본입니다.
-- 이 저장소의 코드 라이선스는 아직 정하지 않았습니다.
-
----
-
-작성: [jammi123852](https://github.com/jammi123852)
+코드: [MIT](LICENSE) · 자료: DDXPlus(CC BY 4.0) · HPO · 진료 지침(인용만) — [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md). 작성: [jammi123852](https://github.com/jammi123852)

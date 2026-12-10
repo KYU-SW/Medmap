@@ -1,0 +1,58 @@
+{
+ "SUPPORTED": {
+  "n": 185,
+  "unexpl_ic1_ge1": 139,
+  "unexpl_ic05_1_ge1": 141,
+  "unexpl_ic05_1_ge2": 82,
+  "unexpl_ic05_1_ge1_no_alt_explaining": 109,
+  "h_below_all_top3": 120,
+  "h_not_in_ranked60": 45,
+  "mention_eid_none": 0,
+  "mention_dup_same_concept": 23,
+  "mention_of_other_concept(child/equiv)": 12,
+  "clin_support_disease_kind": 29
+ },
+ "NEEDS_CHECK": {
+  "n": 177,
+  "unexpl_ic1_ge1": 131,
+  "unexpl_ic05_1_ge1": 171,
+  "unexpl_ic05_1_ge2": 126,
+  "unexpl_ic05_1_ge1_no_alt_explaining": 0,
+  "h_below_all_top3": 166,
+  "h_not_in_ranked60": 113,
+  "mention_eid_none": 0,
+  "mention_dup_same_concept": 8,
+  "mention_of_other_concept(child/equiv)": 6,
+  "clin_support_disease_kind": 11
+ },
+ "INSUFFICIENT": {
+  "n": 126,
+  "unexpl_ic1_ge1": 93,
+  "unexpl_ic05_1_ge1": 113,
+  "unexpl_ic05_1_ge2": 69,
+  "unexpl_ic05_1_ge1_no_alt_explaining": 31,
+  "h_below_all_top3": 117,
+  "h_not_in_ranked60": 82,
+  "mention_eid_none": 0,
+  "mention_dup_same_concept": 6,
+  "mention_of_other_concept(child/equiv)": 1,
+  "clin_support_disease_kind": 0
+ },
+ "OPPOSE": {
+  "n": 17,
+  "unexpl_ic1_ge1": 13,
+  "unexpl_ic05_1_ge1": 15,
+  "unexpl_ic05_1_ge2": 9,
+  "unexpl_ic05_1_ge1_no_alt_explaining": 5,
+  "h_below_all_top3": 15,
+  "h_not_in_ranked60": 10,
+  "mention_eid_none": 0,
+  "mention_dup_same_concept": 1,
+  "mention_of_other_concept(child/equiv)": 0,
+  "clin_support_disease_kind": 4
+ },
+ "SUPPORTED_path": {
+  "no_alt_explains_any_unexplained": 147,
+  "alt_explains_but_h_ranked_above": 38
+ }
+}

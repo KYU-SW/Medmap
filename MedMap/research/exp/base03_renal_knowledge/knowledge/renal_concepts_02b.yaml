@@ -1,0 +1,24 @@
+# BASE-03 신기능 개념 — 02B 온톨로지 모듈 형식(exp_do02b_ontology/ontology/store.load_module). 02B 파일은 수정하지 않고 실행 시 기존 저장소에 추가한다.
+# 코드: SNOMED CT International RF2 20260901 로컬 원본(sct2_Concept/Description Snapshot)에서 active=1·FSN 확인. 병기 개념은 MedMap 상태 개념(KDIGO 표 기준).
+module: base03_renal
+version: "0.1.0"
+description: "AKI·AKI 병기·CKD G/A 범주 개념(기존 02B 저장소 확장). 관계 단언 없음 — 판단 지식은 질병 모듈 v2(renal_modules_v2.yaml)"
+sources:
+  - {source_id: SRC:KDIGO_AKI_2012, citation: "KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl 2012;2(1)", source_type: Guideline, version: "2012", url: "https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf", license: "저작권(무료 공개)"}
+  - {source_id: SRC:KDIGO_CKD_2024, citation: "KDIGO 2024 CKD Guideline. Kidney Int 2024;105(4S)", source_type: Guideline, version: "2024", url: "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf", license: "저작권(무료 공개)"}
+concepts:
+  - {concept_id: MM:AKI, concept_type: Disease, label: "Acute kidney injury", definition_source: "SNOMEDCT 14669001 FSN 'Acute kidney injury (disorder)' / KDIGO AKI 2012 Rec 2.1.1", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1, FSN 확인(로컬)"}, {system: ICD10CM, code: "N17.9", match: RELATED_MATCH, provenance: "분류 코드 — RELATED 로 보수 표기(로컬 대조 안 함)"}]}
+  - {concept_id: MM:AKI_CRITERIA_MET, concept_type: DiseaseState, label: "KDIGO 2012 AKI 정의 기준 충족(관측 자료 기준)", definition_source: "KDIGO AKI 2012 Rec 2.1.1 p.8(pdf p.11)"}
+  - {concept_id: MM:AKI_STAGE_1, concept_type: DiseaseStage, label: "AKI 1단계(KDIGO 2012 Table 2)", definition_source: "KDIGO AKI 2012 Table 2 p.8(pdf p.11)"}
+  - {concept_id: MM:AKI_STAGE_2, concept_type: DiseaseStage, label: "AKI 2단계(KDIGO 2012 Table 2)", definition_source: "KDIGO AKI 2012 Table 2"}
+  - {concept_id: MM:AKI_STAGE_3, concept_type: DiseaseStage, label: "AKI 3단계(KDIGO 2012 Table 2)", definition_source: "KDIGO AKI 2012 Table 2"}
+  - {concept_id: MM:CKD, concept_type: Disease, label: "Chronic kidney disease", definition_source: "SNOMEDCT 709044004 / KDIGO CKD 2024 정의(pdf p.11)", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1, FSN 확인(로컬)"}]}
+  - {concept_id: MM:CKD_G1, concept_type: DiseaseStage, label: "CKD GFR 범주 G1(≥90)", definition_source: "KDIGO CKD 2024 GFR categories(pdf p.11)"}
+  - {concept_id: MM:CKD_G2, concept_type: DiseaseStage, label: "CKD GFR 범주 G2(60–89)", definition_source: "KDIGO CKD 2024"}
+  - {concept_id: MM:CKD_G3a, concept_type: DiseaseStage, label: "CKD GFR 범주 G3a(45–59)", definition_source: "KDIGO CKD 2024", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: RELATED_MATCH, provenance: "SNOMED 'Chronic kidney disease stage 3A' active=1 — 병기 체계 정의 차이 가능, RELATED 로 보수 표기"}]}
+  - {concept_id: MM:CKD_G3b, concept_type: DiseaseStage, label: "CKD GFR 범주 G3b(30–44)", definition_source: "KDIGO CKD 2024", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: RELATED_MATCH, provenance: "SNOMED 'Chronic kidney disease stage 3B' active=1"}]}
+  - {concept_id: MM:CKD_G4, concept_type: DiseaseStage, label: "CKD GFR 범주 G4(15–29)", definition_source: "KDIGO CKD 2024"}
+  - {concept_id: MM:CKD_G5, concept_type: DiseaseStage, label: "CKD GFR 범주 G5(<15)", definition_source: "KDIGO CKD 2024"}
+  - {concept_id: MM:CKD_A1, concept_type: DiseaseStage, label: "알부민뇨 범주 A1(<30 mg/g)", definition_source: "KDIGO CKD 2024"}
+  - {concept_id: MM:CKD_A2, concept_type: DiseaseStage, label: "알부민뇨 범주 A2(30–300 mg/g)", definition_source: "KDIGO CKD 2024"}
+  - {concept_id: MM:CKD_A3, concept_type: DiseaseStage, label: "알부민뇨 범주 A3(>300 mg/g)", definition_source: "KDIGO CKD 2024"}

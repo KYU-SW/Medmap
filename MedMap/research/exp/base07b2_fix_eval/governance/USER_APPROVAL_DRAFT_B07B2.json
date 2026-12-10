@@ -1,0 +1,56 @@
+{
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "BASE-07B2",
+ "approved_by": "",
+ "user_statement": "",
+ "user_confirmed_at": "",
+ "_user_statement_to_type": "나는 BASE-07B2 실데이터 결함 수정 전후 재검증을 위 범위로 직접 승인한다",
+ "purpose": "BASE-07A 개발 표본(2,000명·150명, 같은 선정 규칙) 재사용 — BASE-07B 결함 수정 전후 비교(CKD 기준 분리·보고 eGFR 분류·원인 분류 12종·해석 불가 근거·근거 추적·안전성 평가 가능 여부·소변량 후보). 규칙 구현 일치도·동작 비교(진단 정확도 아님). 신규 모집·임상 적용 없음.",
+ "allowed_datasets": [
+  "MIMIC-IV-Ext-PE 1.0.0 DEV (subject_id 열만 — DEV 판정·TEST 제외 집합, 다른 열·라벨 미사용)",
+  "MIMIC-IV-ED 2.2 edstays (subject_id·stay_id·hadm_id·intime·outtime)",
+  "MIMIC-IV 3.1 hosp labevents (카탈로그 itemid 만: 값·단위·참고범위·채취·저장 시각)",
+  "MIMIC-IV 3.1 hosp d_labitems (fluid — 사전)",
+  "MIMIC-IV 3.1 hosp admissions (입원 종료 시각 — 추가 정보 후향 공개 시점)",
+  "MIMIC-IV 3.1 hosp patients (나이·성별)"
+ ],
+ "allowed_cohort": "BASE-07A_SAMPLE_REUSE(MIMIC_ED_ADULT_FIRST_VISIT_EXCL_EXTPE_TEST_EXCL_RENAL07_HOLDOUT, f_key 상위 8,000 중 ED24 크레아티닌 2,000·그중 150)",
+ "allowed_timepoints": [
+  "ED_ARRIVAL_PLUS_24H",
+  "ED_ARRIVAL_PLUS_72H_OR_DISCHARGE_RETRO(150명 추가 정보 후향 공개만)"
+ ],
+ "allowed_outputs": [
+  "SEALED_LOCAL_ONLY",
+  "AGGREGATE_COUNTS_AFTER_SMALL_CELL_AND_COMPLEMENTARY_CHECK"
+ ],
+ "not_allowed": [
+  "Ext-PE TEST",
+  "TEST_AGGREGATION",
+  "PE_LABEL_ACCESS",
+  "LABEL_BASED_RULE_CHANGE",
+  "NEW_DOWNLOAD",
+  "MEDICATION_TABLES",
+  "NOTE_TEXT",
+  "ICU_MODULE",
+  "EXTERNAL_AI_TRANSFER",
+  "PATIENT_LEVEL_DISCLOSURE",
+  "SEALED_HOLDOUT",
+  "RENAL07_HOLDOUT"
+ ],
+ "differences_from_BASE-07A": [
+  "새 코호트 없음 — BASE-07A 표본 재사용(검사 원자료는 표본 후보 8,000명만 메모리에)",
+  "diagnoses_icd 읽지 않음",
+  "가용성 v3 코호트 집계 없음",
+  "BASE-07B 수정 모듈(보고 층) 추가 계산 — 엔진 무변경"
+ ],
+ "data_use_conditions": {
+  "confirmed_by_user": null,
+  "doc_sha256": "a6b4e4bb2bf0d963a4cf8d047a0cb0d992372d85750282d911057ffc9a6b2767"
+ },
+ "institution_irb": {
+  "status": "PROJECT_RECORD",
+  "project_record_sha256": "a0ffcbd5875db0c696827e9349358b361195a2f2d84a1ce9b6cd0bdff3b7266a"
+ },
+ "frozen_sha256": "5191fc7f30212d861ecb073b81292674c69326469a91639c96915230fe189a2a",
+ "prereg_sha256": "e8baf6e597b90ed7bee492de55f1117125251f0907001205debaea1136ee3185"
+}

@@ -30,7 +30,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-SAMPLES = Path(os.path.expanduser("~/stt_bench/ko_symptoms"))
+SAMPLES = Path(os.path.expanduser(__import__("os").path.expanduser("~/stt_bench/ko_symptoms")))
 SR = 16000
 
 
@@ -159,7 +159,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--engine", choices=["a", "b"], required=True)
     ap.add_argument("--compute", default="int8_float16")
-    ap.add_argument("--model-dir", default="~/models/faster-whisper-large-v3-turbo")
+    ap.add_argument("--model-dir", default=__import__("os").path.expanduser("~/models/faster-whisper-large-v3-turbo"))
     ap.add_argument("--ticks", default="150,200,250,300,400")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()

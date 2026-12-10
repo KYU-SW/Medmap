@@ -1,0 +1,63 @@
+{
+  "status": "done10",
+  "n_expected": 10,
+  "n_records": 10,
+  "n_valid": 0,
+  "n_failures": 10,
+  "diagagent_correct_failure_inclusive": 0,
+  "medmap_correct": 9,
+  "basd": "matched-information replay not run",
+  "identity": {
+    "source_prepared_sha256": "acb3c074d61a53b10cb7c1f927d7b723613fd6cb4f13250ad352c57c78d209c5",
+    "official_instruction_sha256": "773b5b8be6bcdb163d7443ae6883494730ce5c6bb98b809c0334813ec3e2fba3",
+    "native_code_sha256": "b62f4de07ba7dcfbcf0b13f6a0ccd8f5d2ded7e74e39023591d604c5a345e912",
+    "base_code_sha256": "00fbffce992020ad33bf324f4c8f617c07463dbb58e3fbaec44df8c9f636bf38",
+    "input_sha256": {
+      "~/medmap-worktrees/main-ai/exp/base16_eval/outputs/b16/pred_DEV_P1.jsonl": "8e7c3e698cdab4a1be66ca5f51e47196b3fff6ca1845250a0ec3773df97353d5",
+      "~/medmap-worktrees/main-ai/exp/base16_eval/outputs/b16/set_DEV.csv": "437d797a04463e486f7babee4045c0bf20fa62551374f5487ebd813a5b272134",
+      "~/medmap_b11_external/data/release_evidences.json": "281c78b044ae60514e28ecc9052d08a8225dd3e2db3f00f8788b99c47b05e0c0",
+      "~/medmap/exp/step16b_next_information_validation/ig_table_step16b_train.npz": "34069a83148cdeea70add1f3f770ee1e6dfb69cd189e8f8d9761e27725873f08"
+    },
+    "model": {
+      "metadata_sha256": {
+        "config.json": "c10b35d48319d02617f103eaf08200239fc378fe973490e4a2b69c570e6a1396",
+        "generation_config.json": "a52b5c482438cc48a8bd0ded9b282f6bb5990be8071e944e9cd57e60921b8550",
+        "model.safetensors.index.json": "37203a09a859da62f362c3589ccf1e744fd45543e4ca0dbbd7fb0c5757b7f9c1",
+        "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "tokenizer_config.json": "da7cad3f3ef185265d045bf384ae33ae598999a49328de1001f1e70ff5e4d92b",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "shards_stat_only": {
+        "model-00001-of-00004.safetensors": {
+          "size": 4928978296,
+          "mtime_ns": 1796370210744526643
+        },
+        "model-00002-of-00004.safetensors": {
+          "size": 4910738160,
+          "mtime_ns": 1796370076433994537
+        },
+        "model-00003-of-00004.safetensors": {
+          "size": 4892409608,
+          "mtime_ns": 1796370125363275161
+        },
+        "model-00004-of-00004.safetensors": {
+          "size": 499145816,
+          "mtime_ns": 1796370074399746499
+        }
+      },
+      "note": "Shard bytes are not hashed; size and mtime do not prove contents."
+    },
+    "decoding": {
+      "prompt_version": "native_final_q3_v1",
+      "max_new_tokens": 512,
+      "do_sample": false,
+      "batch_size": 1,
+      "quantization": "nf4_double_bfloat16",
+      "gpu_memory_fraction": 0.78
+    },
+    "scope": "DEV10 fixed-information replay; H withheld; BASD matched replay not run"
+  },
+  "runtime_identity_sha256": "b66c0bccafbbabaa77cab5b3d2ad8e075edb403d036eaaf0741bc54f1b9c1dd8"
+}

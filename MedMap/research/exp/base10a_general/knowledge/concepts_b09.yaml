@@ -1,0 +1,18 @@
+# BASE-09 질병 개념(02B 온톨로지 모듈 형식 — store.load_module 로 실행 시 기존 저장소에 추가, 02B 파일 무수정).
+# SNOMED CT 코드: 로컬 RF2 20260901 Description Snapshot 에서 FSN active=1 확인(코드만 기록). COPD·COPD 악화·PE 는 03A 기존 개념 재사용(여기 없음).
+# 관계 단언 없음 — 판단 지식은 질병 지식 묶음(knowledge/diseases/*.yaml).
+module: base09_general
+version: "0.1.0"
+description: "BASE-09 범용 CDSS 추가 질병 개념"
+sources:
+  - {source_id: SRC:SNOMED_RF2_20260901, citation: "SNOMED CT International RF2 20260901(로컬)", source_type: Terminology, version: "20260901", url: "", license: "SNOMED 회원국 라이선스(코드만 기록)"}
+concepts:
+  - {concept_id: MM:T2D, concept_type: Disease, label: "Type 2 diabetes mellitus", definition_source: "ADA 2026 Section 2", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 20260901 active=1 FSN 확인(로컬)"}]}
+  - {concept_id: MM:HEART_FAILURE, concept_type: Disease, label: "Heart failure", definition_source: "Universal definition of HF 2021(리뷰 인용)", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 20260901 active=1 FSN 확인(로컬)"}]}
+  - {concept_id: MM:PNEUMONIA, concept_type: Disease, label: "Pneumonia (community-acquired)", definition_source: "ATS/IDSA CAP 2019", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: BROAD_MATCH, provenance: "RF2 active=1 — 지역사회 획득 여부는 코드에 없음"}]}
+  - {concept_id: MM:IRON_DEFICIENCY, concept_type: Disease, label: "Iron deficiency", definition_source: "WHO 2020 ferritin guideline", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 20260901 active=1 FSN 확인(로컬)"}]}
+  - {concept_id: MM:IRON_DEFICIENCY_ANEMIA, concept_type: Disease, label: "Iron deficiency anemia", definition_source: "WHO 2020 ferritin + 검사실 헤모글로빈 참고범위", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 20260901 active=1 FSN 확인(로컬)"}]}
+  - {concept_id: MM:MYOCARDIAL_INFARCTION, concept_type: Disease, label: "Acute myocardial infarction", definition_source: "Fourth UDMI 2018", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: BROAD_MATCH, provenance: "RF2 active=1 — '급성' 구분 없음"}]}
+  - {concept_id: MM:LUNG_CANCER, concept_type: Disease, label: "Primary lung cancer", definition_source: "NCI PDQ NSCLC", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 20260901 active=1 FSN 확인(로컬)"}]}
+  - {concept_id: MM:NSCLC, concept_type: DiseaseSubtype, label: "Non-small cell lung carcinoma", definition_source: "NCI PDQ NSCLC", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 active=1"}]}
+  - {concept_id: MM:SCLC, concept_type: DiseaseSubtype, label: "Small cell lung carcinoma", definition_source: "NCI PDQ NSCLC(정의 문장)", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "RF2 active=1"}]}

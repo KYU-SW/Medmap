@@ -1,0 +1,25 @@
+{
+ "cohort": "MIMIC4_INPT",
+ "lambda": 0.25,
+ "n_components": 873,
+ "gold_prior_zero_rate": 0.2613,
+ "n_gold_with_cui": 842,
+ "top10_prior_zero_rate": 0.2963,
+ "n_top10_slots": 5231,
+ "prior_term_vs_top1": {
+  "n": 840,
+  "median": -0.36,
+  "q1": -1.277,
+  "q3": 0.178,
+  "share_below_-1": 0.325,
+  "share_below_-2": 0.144
+ },
+ "gold_bin_counts": {
+  "NO_CUI": 31,
+  "0": 220,
+  "1-10": 56,
+  "11-100": 92,
+  "101-1000": 194,
+  ">1000": 280
+ }
+}

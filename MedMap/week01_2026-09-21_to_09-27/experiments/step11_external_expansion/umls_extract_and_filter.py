@@ -1,6 +1,6 @@
 """UMLS 2026AA full zip → MRREL/MRSTY/MRSAB만 추출(전체 해제 금지) + 49질환 CUI·evidence CUI 주변 MRREL 스트리밍 필터"""
 import zipfile, hashlib, os, io, time, collections, pandas as pd
-zp = "/mnt/c/Users/<user>/Desktop/umls-2026AA-metathesaurus-full.zip"; OUT = "data/umls/2026AA/relations"; O = "exp/step11_external_expansion"
+zp = os.environ.get("MEDMAP_UMLS_ZIP", "umls-2026AA-metathesaurus-full.zip")   # UMLS 배포 ZIP 위치(환경변수로 지정); OUT = "data/umls/2026AA/relations"; O = "exp/step11_external_expansion"
 t0 = time.time(); log = lambda *a: print(f"[{time.time()-t0:6.0f}s]", *a, flush=True)
 zf = zipfile.ZipFile(zp)
 for s in ["MRSAB.RRF", "MRSTY.RRF", "MRREL.RRF"]:

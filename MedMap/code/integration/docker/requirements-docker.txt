@@ -1,0 +1,14 @@
+# 이 PC 의 ~/ai_env 와 같은 판(모델 pickle 이 scikit-learn 1.9.0 으로 저장됨 — 판이 다르면 불러오기 실패·결과 차이 가능)
+fastapi==0.141.1
+uvicorn[standard]==0.53.0
+pydantic==2.13.4
+starlette==1.6.0
+numpy==2.1.2
+scipy==1.17.1
+pandas==3.0.3
+scikit-learn==1.9.0
+PyYAML==6.0.3
+anyio==4.11.0
+# 서버 모듈이 시작할 때 불러오는 것(음성 파일 해독·QR 암호). 음성 받아쓰기 엔진(faster-whisper)은 넣지 않는다 → 컨테이너에서 받아쓰기 API 는 연결 대기.
+av==18.1.0
+cryptography==50.0.0

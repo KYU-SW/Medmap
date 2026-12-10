@@ -1,0 +1,952 @@
+{
+ "reviewer": "independent (opus), did not see mapper",
+ "structural_checks": {
+  "n_items": 368,
+  "ids_unique": true,
+  "gold_ids_subset_of_41": true,
+  "spans_literal_substring": true,
+  "no_duplicate_evidence_per_item": true,
+  "no_pos_neg_conflict_same_evidence": true,
+  "status_values_valid": true,
+  "result": "PASS (before and after corrections)"
+ },
+ "n_items_reviewed": 368,
+ "changes": [
+  {
+   "id": "V009",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목의 멍울이 만져지고 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목의 멍울이 만져지고 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V042",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "겨드랑이 멍울이 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "겨드랑이 멍울이 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V098",
+   "before": [
+    {
+     "evidence_id": "E_218",
+     "status": "NEGATIVE",
+     "span": "움직인다고 심해지진 않는데"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬면 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_218",
+     "status": "NEGATIVE",
+     "span": "움직인다고 심해지진 않는데"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬면 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V099",
+   "before": [
+    {
+     "evidence_id": "E_33",
+     "status": "NEGATIVE",
+     "span": "앞으로 숙이면 나아지진 않는데"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해져요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_33",
+     "status": "NEGATIVE",
+     "span": "앞으로 숙이면 나아지진 않는데"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해져요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "통증이"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V108",
+   "before": [
+    {
+     "evidence_id": "E_175",
+     "status": "NEGATIVE",
+     "span": "몸살 기운 같은 새로운 변화는 없는데"
+    },
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목의 멍울이 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_175",
+     "status": "NEGATIVE",
+     "span": "몸살 기운 같은 새로운 변화는 없는데"
+    },
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목의 멍울이 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V109",
+   "before": [
+    {
+     "evidence_id": "E_66",
+     "status": "NEGATIVE",
+     "span": "숨이 차진 않는데"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "배변하려고 힘주면 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_66",
+     "status": "NEGATIVE",
+     "span": "숨이 차진 않는데"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "배변하려고 힘주면 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V122",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목의 멍울이 아프고"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열도 나요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목의 멍울이 아프고"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열도 나요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아프고"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V124",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬어도 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 통증이 심해지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬어도 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V131",
+   "before": [
+    {
+     "evidence_id": "E_218",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고 쉬면 나아지고"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침할 때도 더 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_218",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고 쉬면 나아지고"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침할 때도 더 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V138",
+   "before": [
+    {
+     "evidence_id": "E_33",
+     "status": "POSITIVE",
+     "span": "앞으로 숙이면 나아지고"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊게 쉬면 더 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_33",
+     "status": "POSITIVE",
+     "span": "앞으로 숙이면 나아지고"
+    },
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊게 쉬면 더 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V145",
+   "before": [
+    {
+     "evidence_id": "E_218",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고 쉬면 나아지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊게 쉬면 아프고"
+    },
+    {
+     "evidence_id": "E_33",
+     "status": "POSITIVE",
+     "span": "앞으로 숙이면 나아져요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_218",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고 쉬면 나아지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊게 쉬면 아프고"
+    },
+    {
+     "evidence_id": "E_33",
+     "status": "POSITIVE",
+     "span": "앞으로 숙이면 나아져요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아프고"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V155",
+   "before": [
+    {
+     "evidence_id": "E_218",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고 쉬면 나아지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨 깊이 쉬면 더 아프고"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침해도 더 아프고"
+    },
+    {
+     "evidence_id": "E_33",
+     "status": "POSITIVE",
+     "span": "앞으로 숙이면 나아져요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_218",
+     "status": "POSITIVE",
+     "span": "움직이면 심해지고 쉬면 나아지고"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨 깊이 쉬면 더 아프고"
+    },
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침해도 더 아프고"
+    },
+    {
+     "evidence_id": "E_33",
+     "status": "POSITIVE",
+     "span": "앞으로 숙이면 나아져요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아프고"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V171",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목에 멍울 만져지고 아파"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_9",
+     "status": "POSITIVE",
+     "span": "목에 멍울 만져지고 아파"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V175",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 더 아파"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면 더 아파"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V177",
+   "before": [
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침하면 더 쑤셔"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_221",
+     "status": "POSITIVE",
+     "span": "기침하면 더 쑤셔"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "쑤셔"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V201",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "움직이면아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V202",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "아파요, 움직이면"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "POSITIVE",
+     "span": "아파요, 움직이면"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V264",
+   "before": [
+    {
+     "evidence_id": "E_216",
+     "status": "NEGATIVE",
+     "span": "움직여도 안 아픈데"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬면 아파요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_216",
+     "status": "NEGATIVE",
+     "span": "움직여도 안 아픈데"
+    },
+    {
+     "evidence_id": "E_220",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬면 아파요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "숨을 깊이 쉬면 아파요"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관"
+  },
+  {
+   "id": "V143",
+   "before": [
+    {
+     "evidence_id": "E_88",
+     "status": "POSITIVE",
+     "span": "너무 피곤해서 못 움직이고"
+    },
+    {
+     "evidence_id": "E_89",
+     "status": "POSITIVE",
+     "span": "잠도 개운치 않고"
+    },
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "몸살처럼 쑤시고"
+    },
+    {
+     "evidence_id": "E_50",
+     "status": "POSITIVE",
+     "span": "땀도 많이 나요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_88",
+     "status": "POSITIVE",
+     "span": "너무 피곤해서 못 움직이고"
+    },
+    {
+     "evidence_id": "E_89",
+     "status": "POSITIVE",
+     "span": "잠도 개운치 않고"
+    },
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "몸살처럼 쑤시고"
+    },
+    {
+     "evidence_id": "E_50",
+     "status": "POSITIVE",
+     "span": "땀도 많이 나요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "쑤시고"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관; '쑤시다'는 명시적 통증(V162/V177과 동일 기준), E_175와 동시 라벨"
+  },
+  {
+   "id": "V158",
+   "before": [
+    {
+     "evidence_id": "E_88",
+     "status": "POSITIVE",
+     "span": "너무 피곤해서 못 움직이고"
+    },
+    {
+     "evidence_id": "E_89",
+     "status": "POSITIVE",
+     "span": "잠도 개운치 않고"
+    },
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "몸살나듯 쑤시고"
+    },
+    {
+     "evidence_id": "E_50",
+     "status": "POSITIVE",
+     "span": "땀도 많이 나고"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열도 나요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_88",
+     "status": "POSITIVE",
+     "span": "너무 피곤해서 못 움직이고"
+    },
+    {
+     "evidence_id": "E_89",
+     "status": "POSITIVE",
+     "span": "잠도 개운치 않고"
+    },
+    {
+     "evidence_id": "E_175",
+     "status": "POSITIVE",
+     "span": "몸살나듯 쑤시고"
+    },
+    {
+     "evidence_id": "E_50",
+     "status": "POSITIVE",
+     "span": "땀도 많이 나고"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "열도 나요"
+    },
+    {
+     "evidence_id": "E_53",
+     "status": "POSITIVE",
+     "span": "쑤시고"
+    }
+   ],
+   "reason": "R4: 명시적 통증 서술 -> E_53 POSITIVE(수식어 evidence와 동시 가능); writer B 항목(T003/T037/T054/T105)과 일관; '쑤시다'는 명시적 통증(V162/V177과 동일 기준), E_175와 동시 라벨"
+  },
+  {
+   "id": "V221",
+   "before": [
+    {
+     "evidence_id": "E_77",
+     "status": "POSITIVE",
+     "span": "누런 가래 기침이 안 떨어져요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_77",
+     "status": "POSITIVE",
+     "span": "누런 가래 기침이 안 떨어져요"
+    },
+    {
+     "evidence_id": "E_201",
+     "status": "POSITIVE",
+     "span": "기침이 안 떨어져요"
+    }
+   ],
+   "reason": "R1+R5: '기침이 안 떨어져요' 기침 지속이 명시적 주어/술어로 진술됨 -> E_201 POSITIVE (E_77과 별개)"
+  },
+  {
+   "id": "V061",
+   "before": [
+    {
+     "evidence_id": "E_112",
+     "status": "NEGATIVE",
+     "span": "기침한 뒤에도 숨소리는 거칠어지지 않아요"
+    }
+   ],
+   "after": [],
+   "reason": "R2: E_112는 '들이쉴 때 쌕쌕' OR '기침 후 숨소리 거칠어짐'; 후자만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V097",
+   "before": [
+    {
+     "evidence_id": "E_112",
+     "status": "NEGATIVE",
+     "span": "기침한 뒤에 숨소리가 거칠어지진 않는데"
+    },
+    {
+     "evidence_id": "E_212",
+     "status": "POSITIVE",
+     "span": "목소리는 쉬었어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_212",
+     "status": "POSITIVE",
+     "span": "목소리는 쉬었어요"
+    }
+   ],
+   "reason": "R2: E_112 OR형 중 '기침 후 거칠어짐'만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V263",
+   "before": [
+    {
+     "evidence_id": "E_112",
+     "status": "NEGATIVE",
+     "span": "기침한 뒤 숨소리가 거칠어지지는 않고"
+    },
+    {
+     "evidence_id": "E_212",
+     "status": "POSITIVE",
+     "span": "그냥 목이 쉬어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_212",
+     "status": "POSITIVE",
+     "span": "그냥 목이 쉬어요"
+    }
+   ],
+   "reason": "R2: E_112 OR형 중 '기침 후 거칠어짐'만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V089",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "NEGATIVE",
+     "span": "림프절은 안 부었는데"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "몸에 열이 나요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "몸에 열이 나요"
+    }
+   ],
+   "reason": "R2: E_9는 '붓거나 아픈' OR형; 부음만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V274",
+   "before": [
+    {
+     "evidence_id": "E_9",
+     "status": "NEGATIVE",
+     "span": "목의 멍울이 부은 건 없고"
+    },
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "그냥 열만 나요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_91",
+     "status": "POSITIVE",
+     "span": "그냥 열만 나요"
+    }
+   ],
+   "reason": "R2: E_9 OR형 중 부음만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V258",
+   "before": [
+    {
+     "evidence_id": "E_105",
+     "status": "NEGATIVE",
+     "span": "심근경색은 없는데"
+    },
+    {
+     "evidence_id": "E_104",
+     "status": "POSITIVE",
+     "span": "고혈압은 있어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_104",
+     "status": "POSITIVE",
+     "span": "고혈압은 있어요"
+    }
+   ],
+   "reason": "R2(E_105 명시 열거): 심근경색만 부정, 협심증 미언급 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V102",
+   "before": [
+    {
+     "evidence_id": "E_175",
+     "status": "NEGATIVE",
+     "span": "새로 생긴 피로감은 없는데"
+    },
+    {
+     "evidence_id": "E_50",
+     "status": "POSITIVE",
+     "span": "땀은 평소보다 뚜렷하게 많이 나요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_50",
+     "status": "POSITIVE",
+     "span": "땀은 평소보다 뚜렷하게 많이 나요"
+    }
+   ],
+   "reason": "R2(E_175 명시 열거): '새로 생긴 피로감'만 부정, 근육통/불편감/컨디션 변화 미언급 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V080",
+   "before": [
+    {
+     "evidence_id": "E_124",
+     "status": "NEGATIVE",
+     "span": "천식은 없어요"
+    }
+   ],
+   "after": [],
+   "reason": "R2: E_124는 천식 OR 과거 기관지확장제 사용; 천식만 부정 -> 부분부정, 라벨 없음 (T031은 양쪽 부정이라 NEG 유지)"
+  },
+  {
+   "id": "V111",
+   "before": [
+    {
+     "evidence_id": "E_124",
+     "status": "NEGATIVE",
+     "span": "천식은 없는데"
+    },
+    {
+     "evidence_id": "E_79",
+     "status": "POSITIVE",
+     "span": "담배는 피워요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_79",
+     "status": "POSITIVE",
+     "span": "담배는 피워요"
+    }
+   ],
+   "reason": "R2: E_124 OR형 중 천식만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V257",
+   "before": [
+    {
+     "evidence_id": "E_124",
+     "status": "NEGATIVE",
+     "span": "천식은 없는데"
+    },
+    {
+     "evidence_id": "E_123",
+     "status": "POSITIVE",
+     "span": "COPD는 있어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_123",
+     "status": "POSITIVE",
+     "span": "COPD는 있어요"
+    }
+   ],
+   "reason": "R2: E_124 OR형 중 천식만 부정 -> 부분부정, 라벨 없음"
+  },
+  {
+   "id": "V275",
+   "before": [
+    {
+     "evidence_id": "E_124",
+     "status": "NEGATIVE",
+     "span": "천식은 없이"
+    },
+    {
+     "evidence_id": "E_123",
+     "status": "POSITIVE",
+     "span": "최근에 COPD 진단을 받았어요"
+    }
+   ],
+   "after": [
+    {
+     "evidence_id": "E_123",
+     "status": "POSITIVE",
+     "span": "최근에 COPD 진단을 받았어요"
+    }
+   ],
+   "reason": "R2: E_124 OR형 중 천식만 부정 -> 부분부정, 라벨 없음"
+  }
+ ],
+ "excluded": [],
+ "summary": "32 corrections (only gold fields changed; other fields identical). ADD_MISSING 21: E_53 POSITIVE added on 20 items with explicit pain co-occurring with a modifier/lymph-node evidence (R4; writer A omitted it while writer B labeled it, e.g. T003/T037/T054/T105) incl. V143/V158 '몸살처럼 쑤시고' (쑤시다=explicit pain, as V162/V177); E_201 POSITIVE added on V221 ('기침이 안 떨어져요'). REMOVE_R2_PARTIAL_DENIAL 11: NEGATIVE removed where only one distinct disjunct of an OR question was denied: E_112 (V061,V097,V263), E_9 (V089,V274), E_105 (V258), E_175 (V102), E_124 (V080,V111,V257,V275). Kept as-is (interpretation recorded): E_104 '고혈압은 없어요' NEG kept (HTN-med disjunct is entailed by HTN denial); E_155 '두근거림 없음', E_66 '숨찬 건 없음', E_148 '메스껍지 않음', E_129 '발적 같은 건/빨개지거나 하진' treated as umbrella/whole denials; E_88 '못 움직일 정도는 아닌데' NEG kept (mirror of V143 POS phrase); V065 '피로감이나 몸살은 없어요' E_175 NEG kept (covers construct). '기침에/기침할 때 피가 섞여' items labeled E_45 only (cough is presupposed, not asserted) left unchanged as a consistent writer convention. No exclusions needed."
+}

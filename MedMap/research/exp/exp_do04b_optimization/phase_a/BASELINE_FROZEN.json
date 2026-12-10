@@ -1,0 +1,13 @@
+{
+ "baseline_id": "04B-B0",
+ "engine": "md04 v3(무수정)",
+ "engine_sha256": "fbd8cfd406f09c760cb240f1732c844ee0f5c0b388fecd3790e22ea8cd2bd60b",
+ "knowledge": "04A K1(copd·pe+04A 확장, ckd04a, t2d04a, 행동 온톨로지 제약)",
+ "knowledge_sha256": "d0a6d0588908a5ce9079b94c24f403852ba481330ec8e425db97e2b50b5fef57",
+ "lab_layer": "phase_a/labs_v2.py",
+ "lab_layer_sha256": "c6b5d2986c15f8d757e68e06375f88bd5ecc4ea0773f9b46fb2970d2b7801143",
+ "action_categories": "phase_a/fix_eval.fixed_action_categories",
+ "fix_eval_sha256": "f56fa0185a71ab4e89193cd5b6b28570d4ba3c95995a548af9310ca3d2d8c5e2",
+ "semantics": "통합 전체 규칙: 단순 3값 규칙(run_simple) + 전체 논증(build_af, grounded)·제약(B6 의미). 판단 = decide(03A 정의)",
+ "frozen_at": "2026-11-25"
+}

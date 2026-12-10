@@ -4,7 +4,7 @@ import QuestionPanel from '../components/QuestionPanel.jsx'
 export default function ConsultScreen({ turn, onAnswer, pending = false }) {
   return (
     <main className="layout layout--single">
-      <QuestionPanel question={turn.next_question} onAnswer={onAnswer} pending={pending} />
+      <QuestionPanel question={turn.next_question} onAnswer={onAnswer} pending={pending} searchable />
     </main>
   )
 }

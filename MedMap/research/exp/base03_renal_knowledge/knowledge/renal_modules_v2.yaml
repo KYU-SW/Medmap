@@ -1,0 +1,207 @@
+# BASE-03 질병 지식 모듈 형식 v2 — 신기능 영역(첫 적용). 질병 전용 엔진 아님: 모든 질환이 같은 형식을 쓴다(MODULE_FORMAT_V2.md).
+# 구성: (1) knowledge — 등록 지식(실행 여부와 무관하게 표현). 항목마다 kind·relation·source·execution
+#       (2) rules     — 실행 규칙(md04 규칙 형식 + 04A review_status·source·k). 기존 엔진(04B-B0)이 그대로 실행
+#       (3) extends   — 기존 모듈에 규칙 추가(원 규칙 유지, id 충돌 거부 — 04A extend_03a 방식)
+# 인용(quote)은 원문 PDF 추출 텍스트와 자동 대조한다(verify_quotes.py). 기호 ≥·< 는 추출 글꼴 차이(X·o·$)를 허용해 대조.
+# 수치 조건은 검사 해석 확장(renal_interp.py)이 literal 로 만든다 — 임계값·기간은 아래 parameters 에만 있고, 각 값에 출처가 있다.
+format_version: disease-module-v2
+modules:
+  # ───────────────────────────────── AKI ─────────────────────────────────
+  - module_id: aki_b03
+    version: "0.1.0"
+    disease_concept: MM:AKI
+    applicability:
+      population: "성인. 소아(<18세) 3단계 eGFR 기준은 구현하지 않음 — 나이 <18 이면 적용 대상 밖으로 표시"
+      exceptions: ["KDIGO 2012 p.22: 매우 비만한 환자에서 소변량 기준이 정상 소변량 환자를 포함할 수 있음(소변량 기준 해석 제한으로 표시)",
+                   "대량 수액 소생에 의한 혈액 희석(KDIGO 2012 p.30 'excluding some cases of hemodilution') — 최저값 기저치 사용 제한, 입력 표지 없으면 확인 필요"]
+    status_axes: {existence: "state:MM:AKI_CRITERIA_MET(관측 자료 기준 충족 여부 — 미충족은 배제 아님)", activity: "보고 층: 최신 크레아티닌이 기준 충족 구간인지",
+                  severity: "state:MM:AKI_STAGE_GE_n(존재와 분리)", certainty: "기준별 UNKNOWN 사유", cause: "원인 후보는 평가 권고만(확정 없음)"}
+    parameters:   # 해석 확장이 읽는 값 — 모두 출처 있음. B03-OPDEF = 지침이 정하지 않은 구현 선택
+      scr_abs_rise_mg_dl: {value: 0.3, source: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)"}
+      scr_abs_rise_window_h: {value: 48, source: KDIGO-AKI-2012, location: "Rec 2.1.1 'within 48 hours'"}
+      scr_ratio_definition: {value: 1.5, source: KDIGO-AKI-2012, location: "Rec 2.1.1"}
+      scr_ratio_window_d: {value: 7, source: KDIGO-AKI-2012, location: "Rec 2.1.1 'within the prior 7 days'"}
+      scr_ratio_stage2: {value: 2.0, source: KDIGO-AKI-2012, location: "Table 2 p.8(pdf 11) '2.0–2.9 times baseline'"}
+      scr_ratio_stage3: {value: 3.0, source: KDIGO-AKI-2012, location: "Table 2 '3.0 times baseline'"}
+      scr_abs_stage3_mg_dl: {value: 4.0, source: KDIGO-AKI-2012, location: "Table 2 'Increase in serum creatinine to ≥4.0 mg/dl'; p.21(pdf 24) 'provided that they first satisfy the definition'"}
+      umol_per_mg_dl: {value: 88.4, source: KDIGO-AKI-2012, location: "Rec 2.1.1·Table 2 병기 수치(0.3 mg/dl = 26.5 μmol/l, 4.0 mg/dl = 353.6 μmol/l) — 비율 88.4 는 이 두 쌍에서 도출(B03-OPDEF)"}
+      uo_rate_ml_kg_h: {value: 0.5, source: KDIGO-AKI-2012, location: "Rec 2.1.1·Table 2"}
+      uo_hours_stage1: {value: 6, source: KDIGO-AKI-2012, location: "Rec 2.1.1 'for 6 hours'"}
+      uo_hours_stage2: {value: 12, source: KDIGO-AKI-2012, location: "Table 2 '≥12 hours'"}
+      uo_rate_stage3_ml_kg_h: {value: 0.3, source: KDIGO-AKI-2012, location: "Table 2 '<0.3 ml/kg/h for ≥24 hours'"}
+      uo_hours_stage3: {value: 24, source: KDIGO-AKI-2012, location: "Table 2"}
+      anuria_hours_stage3: {value: 12, source: KDIGO-AKI-2012, location: "Table 2 'Anuria for ≥12 hours'"}
+      baseline_rule: {value: "판단 시점에 가용한 측정 크레아티닌만. 비율 기준의 기저치 = 지표 측정 이전 7일 안 최저값(측정값). 7일보다 오래된 측정만 있으면 비율은 계산하되 '7일 안 발생' 미확인(UNCERTAIN). 측정 기저치 없음 → UNKNOWN. MDRD 역산 추정 기저치(KDIGO p.29 Table 9)는 쓰지 않는다(임의 정상값 금지)",
+                      source: B03-OPDEF, location: "KDIGO 2012 p.28–30(pdf 31–33) 기저치 논의 — 최저값 사용 서술 p.30, 추정 기저치 서술 p.29"}
+      boundary_rule: {value: "≥ 경계 포함(같으면 충족), 시간 창은 경계 포함(정확히 48시간·7일 포함). 비율 1.9~2.0 사이는 1단계(표의 '1.5–1.9' 를 [1.5, 2.0) 로 해석). 부동소수 오차 1e-9 허용",
+                      source: B03-OPDEF, location: "지침 표는 소수 한 자리 구간 — 연구자 해석"}
+      uo_rule: {value: "연속 기록 구간에서 모든 기록 간격의 시간당 체중당 소변량이 기준 미만이고 구간 길이 ≥ 기준 시간일 때 충족. 기록 공백(이전 간격 끝 ≠ 다음 간격 시작) 은 연속 아님. 체중 없음 → UNKNOWN. 기록이 6시간 미만이면 미충족이 아니라 UNKNOWN",
+                source: B03-OPDEF, location: "KDIGO 2012 p.22(pdf 25) 'it is currently not known how urine volume criteria should be applied (e.g., average vs. persistent reduction ...)' — 지속 감소(보수적) 선택"}
+    knowledge:
+      - {id: AKI-K01, kind: DEFINITION, relation: DIAGNOSTIC_CRITERION, content: "AKI 정의 3기준(크레아티닌 48시간 0.3 상승 / 7일 안 기저치 1.5배 / 소변량 <0.5 ml/kg/h 6시간) 중 하나",
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)", quote: "Increase in SCr by ≥0.3 mg/dl (≥26.5 lmol/l) within 48 hours; or"},
+         required_inputs: [serum_creatinine_series, urine_output_intervals, body_weight], execution: {status: EXECUTABLE, rules: [A01, A02, A03]}}
+      - {id: AKI-K02, kind: DIAGNOSTIC_CRITERION, relation: DIAGNOSTIC_CRITERION, content: "기저치 대비 1.5배, 7일 안 발생(알려졌거나 추정)",
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)", quote: "Increase in SCr to ≥1.5 times baseline, which is known or presumed to have occurred within the prior 7 days"},
+         execution: {status: EXECUTABLE, rules: [A02], note: "'추정(presumed)' 은 임상 판단 — 엔진은 측정 기저치 7일 안만 충족, 그보다 오래된 기저치는 UNCERTAIN"}}
+      - {id: AKI-K03, kind: DIAGNOSTIC_CRITERION, relation: DIAGNOSTIC_CRITERION, content: "소변량 <0.5 ml/kg/h 6시간",
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)", quote: "Urine volume <0.5 ml/kg/h for 6 hours"},
+         execution: {status: EXECUTABLE, rules: [A03], note: "소변량·체중 입력이 있을 때만. 소변량 미확인 = 정상 아님(UNKNOWN)"}}
+      - {id: AKI-K04, kind: SEVERITY_STAGE, relation: STAGING_ONLY, content: "병기 1~3(크레아티닌·소변량 기준 독립, 높은 단계 채택)",
+         source: {id: KDIGO-AKI-2012, location: "Table 2 p.8(pdf 11)", quote: "AKI is staged for severity according to the following criteria (Table 2)"},
+         execution: {status: EXECUTABLE, rules: [A10, A11, A12, A13, A14, A15, A16, A17]}}
+      - {id: AKI-K05, kind: SEVERITY_STAGE, relation: STAGING_ONLY, content: "크레아티닌과 소변량이 다른 단계면 높은 단계",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.1 p.20(pdf 23)", quote: "patients should be staged according to the criteria that give them the highest stage"},
+         execution: {status: EXECUTABLE, rules: [A10, A11, A12, A13, A14, A15, A16, A17], note: "엔진은 '최소 n단계' literal(STAGE_GE_n) — 최종 단계 = 성립한 최대 n, 미확인 기준이 남으면 '더 높을 수 있음' 표시"}}
+      - {id: AKI-K06, kind: SEVERITY_STAGE, relation: STAGING_ONLY, content: "SCr ≥4.0 은 AKI 정의를 먼저 충족할 때만 3단계",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.1 p.21(pdf 24)", quote: "provided that they ﬁrst satisfy the deﬁnition of AKI in Recommendation 2.1.1"},
+         execution: {status: EXECUTABLE, rules: [A14]}}
+      - {id: AKI-K07, kind: SEVERITY_STAGE, relation: STAGING_ONLY, content: "소아(<18세) eGFR <35 → 3단계",
+         source: {id: KDIGO-AKI-2012, location: "Table 2 pdf 11", quote: "In patients <18 years, decrease in eGFR to <35 ml/min per 1.73 m2"},
+         execution: {status: REGISTERED_ONLY, reason: "소아 eGFR 식 미구현(성인 CKD-EPI 2021 만) — 적용 대상 밖 표시"}}
+      - {id: AKI-K08, kind: TEST_INTERPRETATION, relation: BASELINE_SELECTION, content: "입원 중 최저 SCr 는 대개 기저치 이상 — 진단·병기에 사용",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.30(pdf 33)", quote: "the lowest SCr obtained during a hospitalization is usually equal to or greater than the baseline"},
+         execution: {status: EXECUTABLE, rules: [A02], note: "판단 시점 가용 측정값 중 7일 창 최저값으로 구현(B03-OPDEF baseline_rule)"}}
+      - {id: AKI-K09, kind: TEST_INTERPRETATION, relation: BASELINE_SELECTION, content: "기저치 미상 시 MDRD(eGFR 75 가정) 역산 추정 기저치",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.29(pdf 32)", quote: "Baseline SCr can be estimated using the Modiﬁcation of Diet in Renal Disease (MDRD) Study equation assuming that baseline eGFR is 75 ml/min per 1.73"},
+         execution: {status: REGISTERED_ONLY, reason: "사용자 지시: 과거 검사값이 없으면 임의 정상값을 만들어 쓰지 않음. 지침도 미확인 CKD 를 AKI 로 오분류할 위험을 서술(p.29)"}}
+      - {id: AKI-K10, kind: TEST_INTERPRETATION, relation: RETROSPECTIVE_INFERENCE, content: "이후 회복 최저값으로 이전 AKI 를 소급 추론(Case F)",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.28(pdf 31)", quote: "In Case F, baseline SCr can be inferred to be below the day 1 value because of the subsequent clinical course"},
+         execution: {status: REGISTERED_ONLY, reason: "이번 구현은 지표 측정 이전 값만 기저치로 사용(소급 추론 미구현) — BASE-04 후보"}}
+      - {id: AKI-K11, kind: CAUSE, relation: CAUSE_OF, content: "원인은 가능하면 규명(가역 원인 우선)",
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.3·2.3.1 p.8(pdf 11)", quote: "The cause of AKI should be determined whenever possible"},
+         execution: {status: EXECUTABLE, rules: [A20], note: "원인 평가 권고만 — 원인 확정 규칙 없음"}}
+      - {id: AKI-K12, kind: FOLLOWUP_TEST, relation: CAUSE_EVALUATION, content: "원인별 진단 검사: 신관류 저하 → 체액 상태·요 진단 지표 / 사구체신염·혈관염·간질성 신염·TMA → 요 침사·혈청·혈액 검사 / 요로 폐쇄 → 신장 초음파",
+         source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25)", quote: "Urinary tract obstruction"},
+         execution: {status: EXECUTABLE, rules: [A21, A22, A23], note: "신전성(관류 저하)·신성(사구체·간질·미세혈관)·신후성(폐쇄) 분류는 Table 5 항목 대응(연구자 정리). 입력으로 원인을 확정하지 않음. BASE-04 G5 수정: Table 5 는 '해당 원인을 검토할 때의' 진단 검사 — 원인 의심이 기록(cause_suspected_* 표지: 의사·차트 입력)됐을 때만 해당 검사 권고(적용 조건). 원인 의심이 없으면 A20(일반 원인 평가)만, 나머지는 보고 층 후보 목록"}}
+      - {id: AKI-K13, kind: RISK_FACTOR, relation: RISK_FACTOR_NOT_DIAGNOSTIC, content: "노출(패혈증·중환·쇼크·화상·외상·심장수술·비심장 대수술·신독성 약물·조영제·독성 동식물)과 감수성(탈수·고령·여성·CKD·만성질환·당뇨·암·빈혈)",
+         source: {id: KDIGO-AKI-2012, location: "Table 6 p.23(pdf 26)", quote: "Causes of AKI: exposures and susceptibilities for"},
+         execution: {status: EXECUTABLE, rules: [A30, A31, A32], note: "risk: 결론만 — 진단 지지(sup)로 쓰지 않음. 표의 나머지 항목은 입력 개념 없어 등록만"}}
+      - {id: AKI-K14, kind: TEMPORAL_REASSESSMENT, relation: REASSESSMENT, content: "SCr·소변량으로 감시·병기 / 3개월 후 회복·CKD 신규·악화 평가",
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.3.2·2.3.4 p.8(pdf 11)", quote: "Evaluate patients 3 months after AKI for resolution, new onset, or worsening of pre-existing CKD"},
+         execution: {status: EXECUTABLE, rules: [A24, A25]}}
+      - {id: AKI-K15, kind: DIFFERENTIAL, relation: COEXISTENCE_ALLOWED, content: "기저치 없는 SCr 상승은 CKD 또는 AKD 와도 합치, AKI·CKD 공존 가능",
+         source: {id: KDIGO-AKI-2012, location: "Ch 2.4 p.30(pdf 33)", quote: "CKD and AKI may coexist"},
+         execution: {status: EXECUTABLE, rules: [], note: "상호 배타 제약 없음(시험 G). 감별 목록은 보고 층 출력"}}
+      - {id: AKI-K16, kind: SAFETY, relation: CONTRAST, content: "조영제 투여 후 AKI 정의·병기는 2.1.1–2.1.2 그대로, 다른 원인도 평가",
+         source: {id: KDIGO-AKI-2012, location: "Rec 4.1·4.1.1 p.10(pdf 13)", quote: "evaluate for CI-AKI as well as for other possible causes of AKI"},
+         execution: {status: EXECUTABLE, rules: [A40]}}
+      - {id: AKI-K17, kind: UNKNOWN_INFORMATION, relation: ABSENCE_NOT_REFUTING, content: "소변량·기저치·반복 SCr 미확인은 기준 미충족이 아니라 판단 불가",
+         source: {id: B03-OPDEF, location: "사용자 지시 + 3값 논리(md04 FactState)"}, execution: {status: EXECUTABLE, rules: [], note: "해석 확장이 UNKNOWN 사유를 남김"}}
+      - {id: AKI-K18, kind: FOLLOWUP_QUESTION, relation: CAUSE_EVALUATION, content: "체액 소실·섭취 저하, 신독성 약물·조영 노출, 배뇨 장애 여부(Table 5·6 항목에서 도출한 질문)",
+         source: {id: KDIGO-AKI-2012, location: "Table 5·6"}, execution: {status: REGISTERED_ONLY, reason: "질문 문항·응답 개념 없음 — 제품 질문 IG 와 연결은 BASE-06"}}
+      - {id: AKI-K19, kind: SYMPTOM_SIGN, relation: NOT_DIAGNOSTIC, content: "증상·신체 소견은 KDIGO 2012 AKI 정의 기준에 없음", source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1"},
+         execution: {status: REGISTERED_ONLY, reason: "정의 기준이 SCr·소변량만 — 증상으로 지지하지 않음"}}
+    rules:
+      - {id: A01, kind: STRICT, premises: [aki_scr_rise_ge_0_3_48h], conclusion: "state:MM:AKI_CRITERIA_MET", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)", quote_or_paraphrase: "Increase in SCr by ≥0.3 mg/dl within 48 hours"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSIS_SUPPORT}}
+      - {id: A02, kind: STRICT, premises: [aki_scr_ge_1_5x_baseline_7d], conclusion: "state:MM:AKI_CRITERIA_MET", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSIS_SUPPORT}}
+      - {id: A03, kind: STRICT, premises: [aki_uo_lt_0_5_6h], conclusion: "state:MM:AKI_CRITERIA_MET", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1 p.8(pdf 11)"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSIS_SUPPORT}}
+      - {id: A04, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conclusion: "sup:MM:AKI", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Rec 2.1.1"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSIS_SUPPORT, note: "의사 가설(hyp:MM:AKI)은 전제에 없음 — 자기 지지 방지"}}
+      - {id: A10, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET"], conclusion: "state:MM:AKI_STAGE_GE_1", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 p.8(pdf 11)"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A11, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", aki_scr_stage_ge_2], conclusion: "state:MM:AKI_STAGE_GE_2", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 '2.0–2.9 times baseline'"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A12, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", aki_uo_lt_0_5_12h], conclusion: "state:MM:AKI_STAGE_GE_2", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 '<0.5 ml/kg/h for ≥12 hours'"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A13, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", aki_scr_stage_ge_3], conclusion: "state:MM:AKI_STAGE_GE_3", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 '3.0 times baseline'"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A14, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", aki_scr_ge_4_0], conclusion: "state:MM:AKI_STAGE_GE_3", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 '≥4.0 mg/dl'; p.21(pdf 24) 정의 선충족 조건"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A15, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", krt_initiated], conclusion: "state:MM:AKI_STAGE_GE_3", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 'Initiation of renal replacement therapy'"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A16, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", aki_uo_lt_0_3_24h], conclusion: "state:MM:AKI_STAGE_GE_3", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 '<0.3 ml/kg/h for ≥24 hours'"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A17, kind: STRICT, premises: ["state:MM:AKI_CRITERIA_MET", aki_uo_anuria_12h], conclusion: "state:MM:AKI_STAGE_GE_3", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 2 'Anuria for ≥12 hours'"}, k: {disease_id: MM:AKI, clinical_purpose: SEVERITY}}
+      - {id: A20, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conclusion: "do:CONSIDER:aki_cause_evaluation", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Rec 2.1.3·2.3.1 p.8(pdf 11)"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: A21, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conditions: ["cause_suspected_kidney_hypoperfusion"], conclusion: "do:CONSIDER:kidney_perfusion_evaluation_volume_status_urinary_indices", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25) Decreased kidney perfusion"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: A22, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conditions: ["cause_suspected_intrinsic_kidney_disease"], conclusion: "do:CONSIDER:urine_sediment_serologic_hematologic_testing", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25) GN·vasculitis·interstitial nephritis·TMA"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: A23, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conditions: ["cause_suspected_urinary_obstruction"], conclusion: "do:CONSIDER:kidney_ultrasound_for_obstruction", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 5 p.22(pdf 25) Urinary tract obstruction — Kidney ultrasound"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: A24, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conclusion: "do:MONITOR:scr_and_urine_output_for_staging", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Rec 2.3.2 p.8(pdf 11)"}, k: {disease_id: MM:AKI, clinical_purpose: MONITORING}}
+      - {id: A25, kind: DEFEASIBLE, premises: ["state:MM:AKI_CRITERIA_MET"], conclusion: "do:CONSIDER:kidney_reassessment_3_months_after_aki", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Rec 2.3.4 p.8(pdf 11)"}, k: {disease_id: MM:AKI, clinical_purpose: REASSESSMENT}}
+      - {id: A30, kind: DEFEASIBLE, premises: [iodinated_contrast_administered], conclusion: "risk:MM:AKI", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 6 p.23(pdf 26) Radiocontrast agents"}, k: {disease_id: MM:AKI, clinical_purpose: RISK_CONTEXT}}
+      - {id: A31, kind: DEFEASIBLE, premises: ["state:MM:CKD_PRESENT"], conclusion: "risk:MM:AKI", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 6 p.23(pdf 26) Susceptibilities: CKD"}, k: {disease_id: MM:AKI, clinical_purpose: RISK_CONTEXT}}
+      - {id: A32, kind: DEFEASIBLE, premises: [nephrotoxic_drug_exposure], conclusion: "risk:MM:AKI", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Table 6 p.23(pdf 26) Nephrotoxic drugs"}, k: {disease_id: MM:AKI, clinical_purpose: RISK_CONTEXT, note: "약물→신독성 분류 표 없음: 입력이 분류를 명시할 때만"}}
+      - {id: A40, kind: DEFEASIBLE, premises: [iodinated_contrast_administered, "state:MM:AKI_CRITERIA_MET"], conclusion: "do:CONSIDER:evaluate_ci_aki_and_other_causes", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-AKI-2012, location: "Rec 4.1.1 p.10(pdf 13)"}, k: {disease_id: MM:AKI, clinical_purpose: DIAGNOSTIC_WORKUP}}
+
+  # ─────────────────────────── 신기능 안전성(약물·조영) ───────────────────────────
+  - module_id: renal_safety_b03
+    version: "0.1.0"
+    disease_concept: MM:KIDNEY_SAFETY_CONTEXT
+    applicability: {population: "신기능 영향 약물·조영 검사 예정 환자", exceptions: ["약물별 용량 표 없음 — 용량 변경·중단 자동 권고 없음(검토 권고만)"]}
+    knowledge:
+      - {id: SAF-K01, kind: SAFETY, relation: CONTRAST, content: "요오드 조영 예정 시 CI-AKI 위험 평가, 특히 기존 신기능 저하 선별",
+         source: {id: KDIGO-AKI-2012, location: "Rec 4.2.1 p.10(pdf 13)", quote: "screen for pre-existing impairment of kidney function in all patients"}, execution: {status: EXECUTABLE, rules: [SF01, SF02]}}
+      - {id: SAF-K02, kind: SAFETY, relation: CONTRAST, content: "AKI 또는 GFR <60 에서 정맥 조영은 영상의학회 합의문에 따라",
+         source: {id: KDIGO-CKD-2024, location: "PP 4.4.1.2 pdf 50(S165)", quote: "The intravenous administration of radiocontrast media can be managed in accordance with"}, execution: {status: EXECUTABLE, rules: [SF03, SF04]}}
+      - {id: SAF-K03, kind: SAFETY, relation: CONTRAST, content: "GFR <30 에서 가돌리늄 필요 시 ACR group II·III 제제",
+         source: {id: KDIGO-CKD-2024, location: "PP 4.4.2.1 pdf 50(S165)", quote: "preferentially offer them American College of Radiology group II and III"}, execution: {status: EXECUTABLE, rules: [SF05]}}
+      - {id: SAF-K04, kind: SAFETY, relation: DOSING, content: "신배설 약물 용량은 GFR 고려 / 대부분 SCr 기반 eGFR 적절 / 정확도가 더 필요하면 cr-cys·mGFR / 비정상 상태면 조정 고려",
+         source: {id: KDIGO-CKD-2024, location: "PP 4.2.1–4.2.5 pdf 49–50", quote: "Consider GFR when dosing medications cleared by the kidneys"},
+         execution: {status: REGISTERED_ONLY, reason: "약물별 신배설 여부·용량 기준 표(공식 라벨) 미확보 — 약물 일반 규칙 없음. 메트포르민은 04A t2d04a 규칙(FDA 라벨 eGFR 기준) 그대로"}}
+      - {id: SAF-K05, kind: SAFETY, relation: EGFR_VS_CRCL, content: "eGFR 과 크레아티닌 청소율(CrCl)은 같은 값이 아님 — 라벨이 CrCl 을 요구하면 eGFR 로 대체하지 않음",
+         source: {id: KDIGO-CKD-2024, location: "PP 4.2.2 pdf 49", quote: "validated eGFR equations using SCr are appropriate for drug"},
+         execution: {status: EXECUTABLE, rules: [], note: "해석 확장이 CrCl literal 을 eGFR 에서 만들지 않음(시험 safety_crcl_not_substituted)"}}
+      - {id: SAF-K06, kind: SAFETY, relation: DOSING, content: "메트포르민 eGFR 기준(시작·지속·중단·조영 전 중지)", source: {id: FDA-MET, location: "§2.3·§2.4·§4(04A)"},
+         execution: {status: EXECUTABLE, rules: ["t2d04a:M01–M09(기존)"], note: "04A 기존 규칙 재사용 — BASE-03 수정 없음"}}
+    rules:
+      - {id: SF01, kind: DEFEASIBLE, premises: [iodinated_contrast_planned], conclusion: "do:REVIEW:ci_aki_risk_and_preexisting_kidney_function", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Rec 4.2.1 p.10(pdf 13)"}, k: {disease_id: MM:KIDNEY_SAFETY_CONTEXT, clinical_purpose: TREATMENT_CAUTION}}
+      - {id: SF02, kind: DEFEASIBLE, premises: [iodinated_contrast_planned], conditions: ["-scr_result_available"], conclusion: "do:ORDER_TEST:serum_creatinine_before_contrast", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-AKI-2012, location: "Rec 4.2.1 p.10(pdf 13) 'screen for pre-existing impairment'; Rec 2.2.3 'Test patients at increased risk ... with measurements of SCr'"}, k: {disease_id: MM:KIDNEY_SAFETY_CONTEXT, clinical_purpose: DIAGNOSTIC_WORKUP}}
+      - {id: SF03, kind: DEFEASIBLE, premises: [iodinated_contrast_planned_iv, egfr_latest_lt_60], conclusion: "do:REVIEW:iv_contrast_per_radiology_consensus", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-CKD-2024, location: "PP 4.4.1.2 pdf 50"}, k: {disease_id: MM:KIDNEY_SAFETY_CONTEXT, clinical_purpose: TREATMENT_CAUTION}}
+      - {id: SF04, kind: DEFEASIBLE, premises: [iodinated_contrast_planned_iv, "state:MM:AKI_CRITERIA_MET"], conclusion: "do:REVIEW:iv_contrast_per_radiology_consensus", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-CKD-2024, location: "PP 4.4.1.2 pdf 50 'in people with AKI'"}, k: {disease_id: MM:KIDNEY_SAFETY_CONTEXT, clinical_purpose: TREATMENT_CAUTION}}
+      - {id: SF05, kind: DEFEASIBLE, premises: [gadolinium_contrast_planned, egfr_lt_30], conclusion: "do:REVIEW:prefer_acr_group_ii_iii_gbca", review_status: ACTIVE_RESEARCH,
+         source: {id: KDIGO-CKD-2024, location: "PP 4.4.2.1 pdf 50"}, k: {disease_id: MM:KIDNEY_SAFETY_CONTEXT, clinical_purpose: TREATMENT_CAUTION}}
+
+# ─────────────────────── 기존 CKD 모듈(04A ckd04a 0.2.0) 확장 ───────────────────────
+extends:
+  - target_module: ckd04a
+    version_suffix: "+b03"
+    parameters:
+      gfr_categories: {value: {G1: [90, null], G2: [60, 90], G3a: [45, 60], G3b: [30, 45], G4: [15, 30], G5: [null, 15]}, source: KDIGO-CKD-2024, location: "GFR categories pdf 11 (G1 ≥90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 <15)", note: "구간 [하한, 상한) — 표의 정수 구간을 연속값으로(B03-OPDEF)"}
+      acr_categories_mg_g: {value: {A1: [null, 30], A2: [30, 300], A3: [300, null]}, source: KDIGO-CKD-2024, location: "Albuminuria categories pdf 11 (<30, 30–300, >300 mg/g)", note: "300 은 A2(표 '30–300' 포함, '>300' 은 A3) — 경계 처리 B03-OPDEF"}
+      acr_categories_mg_mmol: {value: {A1: [null, 3], A2: [3, 30], A3: [30, null]}, source: KDIGO-CKD-2024, location: "pdf 11 (<3, 3–30, >30 mg/mmol)"}
+      chronicity_days: {value: 90, source: KDIGO-CKD-2024, location: "정의 '≥3 months' — 90일은 04A 조작적 정의 그대로(CON22)"}
+    knowledge:
+      - {id: CKD-K01, kind: DEFINITION, relation: DIAGNOSTIC_CRITERION, content: "신장 구조·기능 이상이 최소 3개월, 건강 영향",
+         source: {id: KDIGO-CKD-2024, location: "Nomenclature pdf 11", quote: "CKD is deﬁned as abnormalities of kidney structure or function, present for a minimum of 3 months, with implications for health"},
+         execution: {status: EXECUTABLE, rules: ["ckd04a:K01", "ckd04a:K02"], note: "기존 K01(eGFR<60 지속)·K02(ACR≥30 지속)가 같은 기준 — 출처는 CON22(04A). KDIGO 2024 Table 1 과 대조 일치"}}
+      - {id: CKD-K02, kind: DIAGNOSTIC_CRITERION, relation: DIAGNOSTIC_CRITERION, content: "신손상 표지(알부민뇨·요 침사 이상·지속 혈뇨·세뇨관 장애 전해질 이상·조직 이상·영상 구조 이상·신이식 병력) 또는 GFR<60 — 3개월 이상",
+         source: {id: KDIGO-CKD-2024, location: "Table 1 pdf 22", quote: "Criteria for chronic kidney disease (either of the following present for a minimum of 3 months)"},
+         execution: {status: PARTIAL, rules: ["ckd04a:K01", "ckd04a:K02"], reason: "GFR·ACR 만 실행. 요 침사·혈뇨·세뇨관 이상·조직·영상·이식 병력은 입력 개념 없음(등록만)"}}
+      - {id: CKD-K03, kind: TEMPORAL_REASSESSMENT, relation: CHRONICITY, content: "만성성 입증 방법(과거 GFR·알부민뇨·영상·조직·병력·3개월 전후 반복 측정)",
+         source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.1 pdf 34(S149)", quote: "Proof of chronicity (duration of a minimum of 3 months) can be established by"},
+         execution: {status: PARTIAL, rules: ["ckd04a:K01", C31], reason: "반복 측정(i·vi)만 실행, 영상·조직·병력(iii–v)은 입력 없음"}}
+      - {id: CKD-K04, kind: EXCLUSION_CONDITION, relation: SINGLE_MEASUREMENT_NOT_CHRONIC, content: "단일 eGFR·ACR 이상으로 만성성 가정 금지(최근 AKI·AKD 가능)",
+         source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.2 pdf 34(S149)", quote: "Do not assume chronicity based upon a single abnormal level for eGFR and ACR"},
+         execution: {status: EXECUTABLE, rules: [C30, C31]}}
+      - {id: CKD-K05, kind: SEVERITY_STAGE, relation: STAGING_ONLY, content: "GFR 범주 G1–G5(CKD 존재가 먼저 성립할 때만 병기)",
+         source: {id: KDIGO-CKD-2024, location: "pdf 11", quote: "classiﬁed based on Cause, Glomerular ﬁltration rate (GFR) category (G1–G5), and Albuminuria category (A1–A3)"},
+         execution: {status: EXECUTABLE, rules: [C10, C11, C12, C13, C14, C15], note: "G1·G2 만으로 CKD 진단하지 않음(전제 state:MM:CKD_PRESENT)"}}
+      - {id: CKD-K06, kind: SEVERITY_STAGE, relation: STAGING_ONLY, content: "알부민뇨 범주 A1–A3", source: {id: KDIGO-CKD-2024, location: "pdf 11"},
+         execution: {status: EXECUTABLE, rules: [C20, C21, C22]}}
+      - {id: CKD-K07, kind: TEST_INTERPRETATION, relation: INTERPRETATION_LIMIT, content: "SCr 기반 eGFR 오차 원천: 비정상 상태(non-steady-state)",
+         source: {id: KDIGO-CKD-2024, location: "pdf 61(S176)", quote: "estimation from SCr concentration include non–steady-state"},
+         execution: {status: EXECUTABLE, rules: [C10, C11, C12, C13, C14, C15], note: "적용 조건 -scr_not_steady_state: 크레아티닌 비정상 상태가 PRESENT → 규칙 비적용, 미확인 → 보류(PENDING). 안정 상태가 확인될 때만 G 병기"}}
+      - {id: CKD-K08, kind: TEST_INTERPRETATION, relation: EGFR_EQUATION, content: "eGFR 은 검증된 식으로(인종 항 없이) — CKD-EPI 2021 계산 재사용, 보고값과 계산값 구분",
+         source: {id: KDIGO-CKD-2024, location: "Rec 1.2.4.1·PP 1.2.4.2 pdf 39", quote: "Use of race in the computation of eGFR should be avoided"},
+         execution: {status: EXECUTABLE, rules: [], note: "계산 = exp_do07 lib_07(NKF 계수), 보고값 출처 표시. 범주는 계산값 우선, 둘이 범주가 다르면 표시"}}
+      - {id: CKD-K09, kind: FOLLOWUP_TEST, relation: TESTING, content: "CKD 위험·보유자는 요 알부민과 GFR 둘 다 검사 / 우연 발견 이상은 반복 검사로 확인",
+         source: {id: KDIGO-CKD-2024, location: "PP 1.1.1.1·1.1.1.2 pdf 34", quote: "using both urine albumin measurement and assessment of glomerular ﬁltration rate (GFR)"},
+         execution: {status: EXECUTABLE, rules: [C32]}}
+      - {id: CKD-K10, kind: CAUSE, relation: CAUSE_OF, content: "원인(C) 분류 — 원인 평가", source: {id: KDIGO-CKD-2024, location: "pdf 11 'Cause'"},
+         execution: {status: REGISTERED_ONLY, reason: "원인 분류 입력 없음(진단 기록 경로는 04A dx_ckd 만)"}}
+      - {id: CKD-K11, kind: DIFFERENTIAL, relation: COEXISTENCE_ALLOWED, content: "AKI·AKD 와 감별, 공존 가능", source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.2"},
+         execution: {status: EXECUTABLE, rules: [C30]}}
+    rules:
+      - {id: C10, kind: STRICT, premises: ["state:MM:CKD_PRESENT", egfr_cat_G1], conditions: ["-scr_not_steady_state"], conclusion: "state:MM:CKD_G1", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; 예외 pdf 61 non–steady-state"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C11, kind: STRICT, premises: ["state:MM:CKD_PRESENT", egfr_cat_G2], conditions: ["-scr_not_steady_state"], conclusion: "state:MM:CKD_G2", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; 예외 pdf 61"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C12, kind: STRICT, premises: ["state:MM:CKD_PRESENT", egfr_cat_G3a], conditions: ["-scr_not_steady_state"], conclusion: "state:MM:CKD_G3a", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; 예외 pdf 61"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C13, kind: STRICT, premises: ["state:MM:CKD_PRESENT", egfr_cat_G3b], conditions: ["-scr_not_steady_state"], conclusion: "state:MM:CKD_G3b", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; 예외 pdf 61"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C14, kind: STRICT, premises: ["state:MM:CKD_PRESENT", egfr_cat_G4], conditions: ["-scr_not_steady_state"], conclusion: "state:MM:CKD_G4", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; 예외 pdf 61"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C15, kind: STRICT, premises: ["state:MM:CKD_PRESENT", egfr_cat_G5], conditions: ["-scr_not_steady_state"], conclusion: "state:MM:CKD_G5", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "GFR categories pdf 11; 예외 pdf 61"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C20, kind: STRICT, premises: ["state:MM:CKD_PRESENT", acr_cat_A1], conclusion: "state:MM:CKD_A1", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "Albuminuria categories pdf 11"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C21, kind: STRICT, premises: ["state:MM:CKD_PRESENT", acr_cat_A2], conclusion: "state:MM:CKD_A2", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "Albuminuria categories pdf 11"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C22, kind: STRICT, premises: ["state:MM:CKD_PRESENT", acr_cat_A3], conclusion: "state:MM:CKD_A3", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "Albuminuria categories pdf 11"}, k: {disease_id: MM:CKD, clinical_purpose: SEVERITY}}
+      - {id: C30, kind: DEFEASIBLE, premises: [kidney_marker_abnormal_chronicity_unproven], conclusion: "do:CONSIDER:recent_aki_or_akd", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.2 pdf 34(S149)"}, k: {disease_id: MM:CKD, clinical_purpose: DIFFERENTIAL}}
+      - {id: C31, kind: DEFEASIBLE, premises: [kidney_marker_abnormal_chronicity_unproven], conclusion: "do:ORDER_TEST:repeat_egfr_acr_beyond_3_months", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "PP 1.1.3.1(vi)·1.1.1.2 pdf 34"}, k: {disease_id: MM:CKD, clinical_purpose: REASSESSMENT}}
+      - {id: C32, kind: DEFEASIBLE, premises: ["state:MM:CKD_PRESENT"], conditions: ["-uacr_result_available"], conclusion: "do:ORDER_TEST:urine_albumin_creatinine_ratio", review_status: ACTIVE_RESEARCH, source: {id: KDIGO-CKD-2024, location: "PP 1.1.1.1 pdf 34"}, k: {disease_id: MM:CKD, clinical_purpose: DIAGNOSTIC_WORKUP}}

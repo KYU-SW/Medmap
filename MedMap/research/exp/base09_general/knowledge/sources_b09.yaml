@@ -1,0 +1,71 @@
+# BASE-09 출처 목록. 로컬 사본(sources_local/)은 원문 대조용 — 저작권 자료(GOLD·ESC·UDMI 등)는 ZIP·외부 반출 금지(파일 해시만 기록).
+# verification: ORIGINAL_LOCAL(원문 전문 로컬 확보, 인용 문자열 자동 대조) / ORIGINAL_RENDERED(웹 원문을 브라우저 렌더링 텍스트로 확보, 자동 대조)
+#   / SECONDARY_REVIEW(1차 문서 접근 불가 — 1차 정의를 그대로 인용한 동료심사 리뷰로 대조, 한계 명시)
+# 기존 출처(KDIGO AKI 2012·CKD 2024·GOLD26·ESC19 등 04A·BASE-03)는 해당 파일을 그대로 재사용(id 중복 금지 — 여기서는 BASE-09 원문 사본 id 만 새로 둔다).
+sources:
+  - id: B09-GOLD26
+    title: "GOLD Pocket Guide 2026 v1.1 (20 Nov 2025)"
+    reuses: GOLD26
+    local_text: GOLD2026_pocket.txt
+    local_original: GOLD2026_pocket.pdf
+    sha256_original: eeae84de8077c7f691ddea07eaf10b1b17d06fb29158391aa7b4c09765f3c579
+    verification: ORIGINAL_LOCAL
+    license: "저작권 자료 — 재배포 금지(04A 사본 복사, 반출 금지)"
+    page_note: "pdf 쪽 번호 = 인쇄 쪽 + 3"
+  - id: B09-ESC19
+    title: "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J 2020;41:543-603"
+    reuses: ESC19
+    doi: "10.1093/eurheartj/ehz405"
+    url: "https://archive-ouverte.unige.ch/unige:137278"
+    local_text: ESC_PE2019.txt
+    local_original: ESC_PE2019.pdf
+    sha256_original: 0a3370141953f3b5e47ef8643cfd2d3b40e78962efbd1d070457fc9d08617caf
+    verification: ORIGINAL_LOCAL
+    license: "저작권 자료(대학 기관 저장소 공개본) — 반출 금지"
+  - id: B09-ADA26
+    title: "2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2026. Diabetes Care 2026;49(Suppl 1):S27-S49"
+    doi: "10.2337/dc26-S002"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183/"
+    local_text: ADA2026_S2.txt
+    verification: ORIGINAL_RENDERED
+    license: "PMC 공개 열람(출판사 XML 다운로드 불허) — 반출 금지"
+  - id: B09-UDMI4
+    title: "Fourth universal definition of myocardial infarction (2018). Eur Heart J 2019;40:237-269"
+    doi: "10.1093/eurheartj/ehy462"
+    url: "https://www.sfmu.org/upload/definition_IDM2019.pdf"
+    local_text: UDMI4_2018.txt
+    local_original: UDMI4_2018.pdf
+    sha256_original: 13080bf86dda07793c9fd8ad602c5cbf0007f2cdafca2057d1ac77025ab48cb3
+    verification: ORIGINAL_LOCAL
+    license: "저작권 자료(학회 게시 사본) — 반출 금지"
+  - id: B09-CAP19
+    title: "Metlay JP et al. Diagnosis and Treatment of Adults with Community-acquired Pneumonia. An Official Clinical Practice Guideline of the ATS and IDSA. AJRCCM 2019;200:e45-e67"
+    doi: "10.1164/rccm.201908-1581ST"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6812437/"
+    local_text: ATSIDSA_CAP2019.txt
+    local_original: ATSIDSA_CAP2019.xml
+    sha256_original: cf6cf99dec6a4a5d3dc56b8ab0a8536f32fcf74cdf166cd71565e6669ed7369e
+    verification: ORIGINAL_LOCAL
+    license: "Europe PMC 전문 XML(공개 접근) — 반출 금지(해시만)"
+  - id: B09-HFUD
+    title: "Chandramouli C et al. Clinical implications of the universal definition for the prevention and treatment of heart failure. Clin Cardiol 2022;45(Suppl 1):S2-S12 (Bozkurt B et al. Universal definition and classification of HF, 2021 의 정의 인용)"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9254673/"
+    primary_not_accessed: "Bozkurt B, Coats AJS, Tsutsui H, et al. J Card Fail 2021 / Eur J Heart Fail 2021;23:352-380 — 출판사 차단(403)으로 1차 문서 미확보"
+    local_text: HF_UNIVDEF_REVIEW2022_PMC9254673.txt
+    verification: SECONDARY_REVIEW
+    license: "PMC 공개 열람 — 반출 금지"
+  - id: B09-WHOFER
+    title: "WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations. Geneva: WHO; 2020 (Executive summary)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK569877/"
+    local_text: WHO_FERRITIN2020_ExecSummary.txt
+    verification: ORIGINAL_RENDERED
+    license: "CC BY-NC-SA 3.0 IGO"
+  - id: B09-NCIPDQ
+    title: "PDQ Adult Treatment Editorial Board. Non-Small Cell Lung Cancer Treatment (PDQ) — Health Professional Version. NCI"
+    url: "https://www.cancer.gov/types/lung/hp/non-small-cell-lung-treatment-pdq"
+    local_text: NCI_PDQ_NSCLC.txt
+    verification: ORIGINAL_RENDERED
+    license: "미국 정부 공개 저작물(PDQ)"
+  - id: B09-POLICY
+    title: "MedMap BASE-09 연구 정책(의학 주장 아님 — 표현 범위·사용 금지 규칙)"
+    verification: PROJECT_POLICY

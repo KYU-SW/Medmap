@@ -1,0 +1,21 @@
+{
+ "structure_validation": {
+  "errors": [],
+  "status": "PASS",
+  "v5_0b_registry_sha_checked": true,
+  "v5_0b_engine_active": 0,
+  "v5_0b_candidates": 37
+ },
+ "preservation": {
+  "files_checked": 227,
+  "changed": [],
+  "missing": [],
+  "git_added": [],
+  "git_disappeared": []
+ },
+ "active_direction_relations": 0,
+ "v5_0b_engine_active": 0,
+ "v5_0b_candidates": 37,
+ "clinical_performance": "NOT_EVALUATED",
+ "clinician_review": "PENDING"
+}

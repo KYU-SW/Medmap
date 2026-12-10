@@ -1,0 +1,53 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=390, viewport-fit=cover">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="common.css"><title>C 치료 여정</title>
+<style>
+:root{--bg:#f4f4f2;--ink:#1c1f24;--muted:#5f646c;--line:#dedfdb;--acc:#b8441a;--acc-soft:#f8e7df;--ok:#2f6f4f}
+body{background:var(--bg);color:var(--ink);padding:0 20px 110px}
+.top{padding:52px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.top p{font-size:15px;font-weight:600;color:var(--muted)}
+.top .me{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:20px}
+.journey{margin-top:8px;padding:20px;border-radius:22px;background:var(--ink);color:#f3f3f1}
+.journey .k{font-size:15px;color:#b9bcc2;font-weight:600}
+.journey h1{font-size:30px;font-weight:780;letter-spacing:-.02em;margin:4px 0 18px}
+.journey h1 small{display:block;font-size:17px;font-weight:600;color:#d6d8dc;letter-spacing:0;margin-top:4px}
+.journey h1 em{font-style:normal;color:#f0a37f}
+.track{position:relative;height:44px}
+.track .bar{position:absolute;left:6px;right:6px;top:10px;height:6px;border-radius:3px;background:#3a3f47}
+.track .fill{position:absolute;left:6px;top:10px;height:6px;border-radius:3px;background:#f0a37f;width:22%}
+.track .pin{position:absolute;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid #f0a37f}
+.track .pin.today{left:calc(22% - 3px);background:#f0a37f}
+.track .pin.end{right:0;border-color:#7d828b}
+.track .pin.start{left:0}
+.track span{position:absolute;top:26px;font-size:13px;color:#b9bcc2;font-weight:600;white-space:nowrap}
+.labels{display:flex;justify-content:space-between;font-size:13px;color:#b9bcc2;font-weight:600;margin-top:-14px}
+.labels b{color:#f3f3f1}
+h2{font-size:19px;font-weight:750;margin:24px 0 8px}
+.task{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.task:last-of-type{border-bottom:0}
+.task .ic{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:22px;color:var(--acc)}
+.task b{font-size:17px;font-weight:650}.task span{display:block;font-size:14px;color:var(--muted)}
+.task button{min-height:40px;padding:0 14px;border-radius:12px;background:var(--acc);color:#fff;font-size:15px;font-weight:700}
+.task button.done{background:transparent;color:var(--ok);padding:0 4px}
+.change{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.change div{padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.change b{font-size:16px}.change p{font-size:14px;color:var(--muted);margin-top:2px}
+.change .good{color:var(--ok);font-weight:700}
+.demo{font-size:12px;font-weight:700;color:var(--acc);margin-left:4px}
+</style></head><body>
+<header class="top"><p>12월 4일 금요일</p><span class="me"><i class="ph ph-user"></i></span></header>
+<section class="journey" aria-label="치료 진행">
+ <p class="k">폐색전증 치료 <span class="demo" style="color:#f0a37f">시연</span></p>
+ <h1>치료 <em>4일째</em><small>다음 진료까지 14일 남았어요</small></h1>
+ <div class="track"><div class="bar"></div><div class="fill"></div><i class="pin start"></i><i class="pin today"></i><i class="pin end"></i></div>
+ <div class="labels"><span>12/1 첫 진료</span><b>오늘</b><span>12/18 다시 진료</span></div>
+</section>
+<h2>오늘 할 일</h2>
+<div class="task"><span class="ic"><i class="ph ph-pill"></i></span><div><b>아침 약 08:00</b><span>항응고제 A 1정</span></div><button class="done"><i class="ph-fill ph-check-circle"></i> 먹음</button></div>
+<div class="task"><span class="ic"><i class="ph ph-person-simple-walk"></i></span><div><b>1시간마다 걷기</b><span>오래 앉아 있지 않기</span></div><button>했어요</button></div>
+<div class="task"><span class="ic"><i class="ph ph-pill"></i></span><div><b>저녁 약 20:00</b><span>항응고제 A 1정</span></div><button>먹었어요</button></div>
+<h2>첫 진료 뒤 달라진 것</h2>
+<div class="change"><div><b>숨참</b><p>7점에서 4점 <span class="good">나아짐</span></p></div><div><b>흉통</b><p>5점 그대로</p></div></div>
+<nav class="tabbar"><a class="on"><i class="ph-fill ph-path"></i>치료</a><a><i class="ph ph-calendar-blank"></i>달력</a><a><i class="ph ph-microphone"></i>기록</a><a><i class="ph ph-first-aid-kit"></i>병원</a></nav>
+</body></html>

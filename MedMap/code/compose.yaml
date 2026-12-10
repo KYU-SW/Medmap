@@ -1,0 +1,25 @@
+# MedMap 제품 서버(의사 웹 + 통합 서버). 연구용 시연·합성 환자 전용. 자세한 안내: integration/docker/DOCKER.md
+# 시작:  bash integration/docker/stage_context.sh && docker compose up -d --build
+# 포트는 기본 이 PC 에서만(127.0.0.1). 같은 와이파이의 휴대폰 시험 때만 MEDMAP_BIND=0.0.0.0 으로 바꾼다(외부 인터넷 공개 금지).
+name: medmap
+services:
+  server:
+    build:
+      context: ./integration/docker/.context
+      dockerfile: Dockerfile
+    image: medmap-product-server:v9
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MEDMAP_RESEARCH_CDSS: ${MEDMAP_RESEARCH_CDSS:-0}
+      MEDMAP_TRACK_A_CDSS: ${MEDMAP_TRACK_A_CDSS:-/engine-exp/base11_combo}
+      MEDMAP_CORS_ORIGINS: ${MEDMAP_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080,http://127.0.0.1:8080,capacitor://localhost,http://localhost,https://localhost}
+    ports:
+      - "${MEDMAP_BIND:-127.0.0.1}:${MEDMAP_PORT:-8768}:8768"
+    volumes:
+      - medmap_data:/data          # SQLite DB(환자 기록·메시지) — 컨테이너를 지워도 남는다
+volumes:
+  medmap_data:
+    name: ${MEDMAP_VOLUME:-medmap_product_data}   # 시험은 다른 이름(시연 기록과 섞이지 않게)

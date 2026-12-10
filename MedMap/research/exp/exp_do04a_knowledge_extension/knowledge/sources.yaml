@@ -1,0 +1,70 @@
+# EXP-DO-04A 공식 출처 목록. verification: ORIGINAL_THIS_SESSION(이번 04A 에서 원문 직접 확인) / ORIGINAL_PRIOR(이전 실험에서 원문 확인, 이번 재열람 안 함)
+# / ABSTRACT_PRIOR / LOCAL_TERMINOLOGY(로컬 보유 용어 자료). 원문 전체를 지식 파일에 복제하지 않는다(짧은 인용·의역만).
+sources:
+  - id: GOLD26
+    title: "GOLD Pocket Guide to COPD Diagnosis, Management and Prevention, 2026 Edition v1.1"
+    publisher: "Global Initiative for Chronic Obstructive Lung Disease"
+    version: "2026 v1.1 (20 Nov 2025)"
+    url_original: "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf"
+    url_final: "https://goldcopd.org/wp-content/uploads/2025/11/GOLD-Pocket-Guide-2026-v1.1-20Nov2025_WMV.pdf"
+    downloaded: "2026-11-25T11:38:17+09:00"
+    sha256: "eeae84de8077c7f691ddea07eaf10b1b17d06fb29158391aa7b4c09765f3c579"
+    local_copy: "downloads/gold_pocket_2026_v1_1/gold.pdf (로컬 전용 — 쪽마다 'COPYRIGHT MATERIAL - DO NOT COPY OR DISTRIBUTE' 표기, 외부 반출·ZIP 포함 금지)"
+    license: "저작권 자료. 공개 다운로드(로그인·결제·동의 절차 없음). 재배포 금지 표기"
+    verification: ORIGINAL_THIS_SESSION
+    checked_locations: ["p.41 MANAGEMENT OF EXACERBATIONS KEY POINTS", "p.42 Figure 4.1", "p.43 Figure 4.2", "p.44 Figure 4.3"]
+  - id: ESC19
+    title: "2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism (Konstantinides SV et al.). Eur Heart J 2020;41:543-603"
+    publisher: "European Society of Cardiology / ERS"
+    version: "2019"
+    url_original: "https://academic.oup.com/eurheartj/article/41/4/543/5556136"
+    doi: "10.1093/eurheartj/ehz405"
+    verification: ORIGINAL_PRIOR
+    prior_check: "exp_do01b_coexistence/knowledge/KNOWLEDGE_AUDIT.md S02 [원문-발췌] §3.3·§4.1·Table 3. 04 담당 D 기록상 OUP 403 — 이번 재열람 안 함"
+  - id: ROME21
+    title: "Celli BR et al. An updated definition and severity classification of COPD exacerbations: the Rome proposal. AJRCCM 2021;204:1251-1258"
+    doi: "10.1164/rccm.202108-1819PP"
+    verification: ABSTRACT_PRIOR
+    note: "임계값은 GOLD26 Figure 4.2(Rome 각색)에서 직접 확인한 값만 사용"
+  - id: KD22
+    title: "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in CKD. Kidney Int 2022;102(5S):S1-S127"
+    publisher: "KDIGO"
+    url_original: "https://kdigo.org/wp-content/uploads/2022/10/KDIGO-2022-Clinical-Practice-Guideline-for-Diabetes-Management-in-CKD.pdf"
+    verification: ORIGINAL_PRIOR
+    prior_check: "exp_do04_patient_kg_reasoning/part_d/docs/GUIDELINE_CONFLICT_SURVEY.md(2026-11-25, Rec 1.3.1·4.1.1, PP 1.3.7·4.1.3, Figure 27, p.S80)"
+  - id: CON22
+    title: "de Boer IH et al. Diabetes management in CKD: a consensus report by the ADA and KDIGO. Kidney Int 2022;102:974-989"
+    doi: "10.1016/j.kint.2022.08.012"
+    url_original: "https://kdigo.org/wp-content/uploads/2023/04/Diabetes-Management-in-Chronic-Kidney-Disease-Consensus-Report-by-the-ADA-and-KDIGO.pdf"
+    verification: ORIGINAL_PRIOR
+    prior_check: "part_d 조사 p.975 SCREENING AND DIAGNOSIS(CKD 정의·3개월 지속)"
+  - id: FDA-MET
+    title: "Metformin hydrochloride tablets Prescribing Information (FDA SPL set id 4670d280-53c3-4c51-b3c5-26d71e47bddc, effectiveTime 2024-08-08, 재포장사 라벨)"
+    url_original: "https://nctr-crs.fda.gov/fdalabel/services/spl/set-ids/4670d280-53c3-4c51-b3c5-26d71e47bddc/spl-doc"
+    verification: ORIGINAL_PRIOR
+    prior_check: "part_d 조사 §2.3·§2.4·§4. 상표 원 라벨과 문구 동일 여부 확인 필요"
+  - id: ADA25-S9
+    title: "9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2025. Diabetes Care 2025;48(Suppl 1)"
+    doi: "10.2337/dc25-s009"
+    url_original: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635045/"
+    verification: ORIGINAL_PRIOR
+    prior_check: "part_d 조사 ORIGINAL-EXTRACT(본문 일부). ADA 2026 판 변경 여부 미확인"
+  - id: UMLS26
+    title: "UMLS Metathesaurus 2026AA (LNC·RXNORM·ICD9CM_2014·MTHICD9_2014·ICD10CM)"
+    local_copy: "~/medmap/data/umls/2026AA/META/MRCONSO.RRF (sha256 1bb9833e19a8d0f2…)"
+    verification: LOCAL_TERMINOLOGY
+    license: "UMLS 라이선스(기보유). 코드만 기록, 용어 문자열 재배포 안 함"
+  - id: ICD10CM26
+    title: "ICD-10-CM FY2026 Tabular List (NCHS)"
+    local_copy: "exp_do04_patient_kg_reasoning/part_a/downloads/nchs_icd10cm_fy2026_tabular/icd10cm-table_and_index-2026.zip (04 담당 A 다운로드, sha256 de80c60de23fef47…, 원 URL 미기록 — 04 MANIFEST 참조)"
+    verification: ORIGINAL_THIS_SESSION
+    checked_locations: ["J41 excludes2", "J42 excludes1", "J43 excludes2", "J44 includes", "J44.1 excludes2", "J44.9 inclusionTerm"]
+    license: "미국 정부 공개 저작물"
+  - id: ICD9CM12
+    title: "ICD-9-CM FY2012 Tabular·Index (NCHS) + CMS v32 descriptions"
+    verification: ORIGINAL_PRIOR
+    prior_check: "04 part_a/knowledge/copd_icd9_mapping.json(빌드 스크립트 문자열 일치 검증)"
+  - id: POLICY
+    title: "MedMap 연구 안전 정책(사양 EXP-DO-04A §8·§10·§12)"
+    verification: PROJECT_POLICY
+    note: "의학적 주장 아님 — '결과 존재 = 질병 지지 금지' 같은 사용 금지 규칙과 행동 정의상 선행조건에만 쓴다"

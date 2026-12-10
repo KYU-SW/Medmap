@@ -1,0 +1,59 @@
+disease: MM:HEART_FAILURE
+module_id: b09_hf
+version: "0.1.0"
+label_ko: "심부전"
+labels: ["심부전", "급성 심부전", "울혈성 심부전"]
+priority: P1
+organ_system: 심혈관
+target_level: L3
+activity_type: CHRONIC
+definition:
+  text_ko: "구조적·기능적 심장 이상으로 인한 증상·징후 + 나트륨이뇨펩타이드 상승 또는 폐·전신 울혈의 객관적 증거(보편 정의 2021 — 리뷰 인용)"
+  source: {id: B09-HFUD, location: "§1.3 New universal definition", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality and corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion."}
+applicability:
+  - "나트륨이뇨펩타이드 상승은 검사실 참고범위로 판정(보편 정의 수치 기준 원문 미확보 — 운영 정의)"
+  - "심부전 증상·징후는 의사 기록(엔진이 개별 증상을 심부전 증상으로 확정하지 않음)"
+findings:
+  hf_symptoms_signs: {kind: ANY, of: ["MM:HF_SYMPTOMS_SIGNS_DOCUMENTED", "MM:HEART_FAILURE_SIGNS"], label_ko: "심부전 증상·징후(의사 기록)",
+    source: {id: B09-HFUD, location: "§1.3", quote: "a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality"}}
+  lvef_le_40: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: "<=", value: 40, label_ko: "LVEF ≤ 40%", source: {id: B09-HFUD, location: "Figure 2 분류", quote: "HFrEF, LVEF ≤ 40%"}}
+  lvef_41_49: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: "range_incl", value: [41, 49], label_ko: "LVEF 41–49%", source: {id: B09-HFUD, location: "Figure 2", quote: "LVEF of 41%–to 49%"}}
+  lvef_ge_50: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: ">=", value: 50, label_ko: "LVEF ≥ 50%", source: {id: B09-HFUD, location: "Figure 2", quote: "HFpEF, LVEF ≥ 50%"}}
+  lvef_lt_50: {kind: OBS_THRESHOLD, code: "OBS:LVEF", op: "<", value: 50, label_ko: "LVEF < 50%(감소·경도 감소)", source: {id: B09-HFUD, location: "Figure 2", quote: "HFrEF, LVEF ≤ 40%"}}
+  cardiac_abnormality: {kind: ANY, of: [lvef_lt_50, "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED"], label_ko: "심장 구조·기능 이상(LVEF<50% 또는 심초음파 등 구조 이상 기록)",
+    source: {id: B09-HFUD, location: "§1.3", quote: "caused by structural and/or functional cardiac abnormality"}}
+  np_elevated: {kind: ANY, of: [bnp_above_lab_ref, ntprobnp_above_lab_ref], label_ko: "나트륨이뇨펩타이드 상승(검사실 기준)",
+    source: {id: B09-HFUD, location: "§1.3", quote: "corroborated by elevated natriuretic peptides"}}
+  hf_corroboration: {kind: ANY, of: [np_elevated, "MM:OBJECTIVE_CONGESTION"], label_ko: "나트륨이뇨펩타이드 상승 또는 객관적 울혈",
+    source: {id: B09-HFUD, location: "§1.3", quote: "corroborated by elevated natriuretic peptides and/or objective evidence of pulmonary or systemic congestion"}}
+observations:
+  "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED": "심부전 증상·징후(의사 기록)"
+  "MM:HEART_FAILURE_SIGNS": "심부전 징후(기존 03A 개념)"
+  "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED": "심장 구조 이상(심초음파 등)"
+  "MM:OBJECTIVE_CONGESTION": "폐·전신 울혈 객관적 증거(영상·진찰·혈역학)"
+  "OBS:LVEF": "좌심실 박출률(%)"
+  "MM:CC_DYSPNEA": "호흡곤란"
+criteria:
+  - {id: C1, label_ko: "증상·징후 + 심장 구조·기능 이상 + (나트륨이뇨펩타이드 상승 또는 울혈)", all_of: [hf_symptoms_signs, cardiac_abnormality, hf_corroboration],
+     source: {id: B09-HFUD, location: "§1.3", quote: "HF is defined as a clinical syndrome with symptoms and/or signs caused by structural and/or functional cardiac abnormality"}}
+refuting: []
+weakening: []
+compatible:
+  - {literal: "MM:CC_DYSPNEA", label_ko: "호흡곤란(비특이)", source: {id: B09-GOLD26, location: "pdf p.44 급성 심부전은 악화 유사 증상", quote: "other conditions can mimic or worsen exacerbation-like symptoms"}}
+risk_factors: []
+severity:
+  - {id: S1, kind: SUBTYPE, label_ko: "HFrEF(LVEF ≤ 40%)", all_of: ["state:MM:HEART_FAILURE_CRITERIA_MET", lvef_le_40], source: {id: B09-HFUD, location: "Figure 2", quote: "HFrEF, LVEF ≤ 40%"}}
+  - {id: S2, kind: SUBTYPE, label_ko: "HFmrEF(LVEF 41–49%)", all_of: ["state:MM:HEART_FAILURE_CRITERIA_MET", lvef_41_49], source: {id: B09-HFUD, location: "Figure 2", quote: "HF with mildly reduced ejection fraction (HFmrEF), LVEF of 41%–to 49%"}}
+  - {id: S3, kind: SUBTYPE, label_ko: "HFpEF(LVEF ≥ 50%)", all_of: ["state:MM:HEART_FAILURE_CRITERIA_MET", lvef_ge_50], source: {id: B09-HFUD, location: "Figure 2", quote: "HFpEF, LVEF ≥ 50%"}}
+differential: []
+coexistence:
+  - {with: MM:PNEUMONIA, note_ko: "상호 배타 아님(호흡기 증상 공유 — 공존 빈도 출처 없음, 복합질환 연구 대상 조합)", source: {id: B09-POLICY, location: "논리적 비배타", quote: ""}}
+  - {with: MM:COPD_EXACERBATION, note_ko: "급성 심부전은 COPD 악화 유사·악화 요인", source: {id: B09-GOLD26, location: "pdf p.44", quote: "These include pneumonia, pulmonary embolism, acute heart failure, and pneumothorax"}}
+info_items:
+  - {id: I1, item_ko: "나트륨이뇨펩타이드(BNP 또는 NT-proBNP)", purpose: CRITERIA, resolves: [np_elevated], source: {id: B09-HFUD, location: "§1.3", quote: "corroborated by elevated natriuretic peptides"}}
+  - {id: I2, item_ko: "심초음파(LVEF·구조 이상)", purpose: CRITERIA, resolves: [cardiac_abnormality, lvef_le_40], source: {id: B09-HFUD, location: "§1.3", quote: "caused by structural and/or functional cardiac abnormality"}}
+  - {id: I3, item_ko: "울혈의 객관적 증거(영상·진찰)", purpose: CRITERIA, resolves: ["MM:OBJECTIVE_CONGESTION"], source: {id: B09-HFUD, location: "§1.3", quote: "objective evidence of pulmonary or systemic congestion"}}
+safety: []
+not_implemented:
+  - "HFimpEF(기저 LVEF ≤40% → 10%p 이상 상승·>40%) — 기저 LVEF 시계열 입력 미구현"
+  - "보편 정의 나트륨이뇨펩타이드 수치 기준(외래·입원) — 1차 문서 미확보, 검사실 참고범위로 대체"

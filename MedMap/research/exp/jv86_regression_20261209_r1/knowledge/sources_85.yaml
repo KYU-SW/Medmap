@@ -1,0 +1,12 @@
+# 85회차 추가 출처(지식 묶음 사본 전용). 원문 사본은 저장소·ZIP 에 넣지 않는다(로컬 ~/medmap_ext_data/guidelines).
+# local_text_abs: 인용 대조용 텍스트(PDF 에서 PyMuPDF 로 추출, 줄바꿈만 다름 — registry_b09._norm 으로 공백 정규화 후 부분 문자열 대조).
+sources:
+  - id: ESC-HF-2021
+    title: "McDonagh TA et al. 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. Eur Heart J 2021;42:3599-3726 (EJHF 동시 게재 doi:10.1002/ejhf.2333)"
+    url: "https://www.heartfailurematters.org/wp-content/uploads/2022/05/ESC-Heart-Failure-Guidelines-2021.pdf"
+    access: "ESC Heart Failure Association 공개 PDF(EHJ 게재본 전문, 283쪽). OUP·Wiley 경로는 사용하지 않음(접근 제한 우회 없음)"
+    local_original_abs: "~/medmap_ext_data/guidelines/esc_hf_2021_dl/ESC-HF-2021.pdf"
+    sha256_original: "dc4b4014a379542aa7cec37171a109d6f755ef01f7a20a6bd1af2213a5066aba"
+    local_text_abs: "~/medmap_ext_data/guidelines/esc_hf_2021_dl/ESC-HF-2021.txt"
+    verification: PRIMARY_GUIDELINE
+    license: "ESC 저작물 — 반출 금지(인용 문장만 지식 묶음에 보존)"

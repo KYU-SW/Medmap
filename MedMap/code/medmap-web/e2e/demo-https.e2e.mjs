@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module'
 
 const require = createRequire(import.meta.url)
-const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? 'playwright')
+const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? '~/.npm/_npx/9833c18b2d85bc59/node_modules/playwright')
 const BASE = process.env.MEDMAP_DEMO ?? 'https://127.0.0.1:8443'
 const OUT = process.env.OUT_DIR ?? '../logs'
 

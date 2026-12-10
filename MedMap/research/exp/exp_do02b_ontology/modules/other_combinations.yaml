@@ -1,0 +1,42 @@
+# 별개 조합 구조 검증 모듈: 심부전+폐렴, 당뇨+심근경색(사양 D). 성능·의학 주장 아님.
+# 질병 ID: 로컬 공식 원본 확인분. 질병 간·질병-소견 관계는 전부 합성(SYNTHETIC_SCHEMA_TEST, permitted_use UNVALIDATED).
+module: other_combinations
+version: "0.1.0"
+description: "HF+폐렴, DM+MI — 새 질병을 데이터로만 추가하는 구조 검증"
+sources:
+  - {source_id: SRC:SYNTHETIC_SCHEMA, citation: "합성 스키마 검증용(의학 출처 아님)", source_type: EvidenceSource, version: "0.1.0", url: "", license: "internal"}
+assertion_defaults:
+  source_version: "-"
+  population_scope: "합성"
+  clinical_context: "구조 검증"
+  limitations: "합성 스키마 검증용 — 의학 지식 아님"
+  validation_status: SYNTHETIC_TEST_ONLY
+  permitted_use: UNVALIDATED
+  created_at: "2026-11-24"
+  updated_at: "2026-11-24"
+  applicability_conditions: "합성"
+  evidence_type: SYNTHETIC_SCHEMA_TEST
+  source_id: SRC:SYNTHETIC_SCHEMA
+  source_location: "-"
+concepts:
+  - {concept_id: MM:HEART_FAILURE, concept_type: Disease, label: "Heart failure", definition_source: "SNOMEDCT 84114007", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C50577", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0001635", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}, {system: MONDO, code: "MONDO:0005252", match: EXACT_MATCH, provenance: "DisMech 인용(미검증)"}]}
+  - {concept_id: MM:HEART_FAILURE_DECOMPENSATED, concept_type: DiseaseState, label: "심부전 악화(합성 상태)", synthetic: true}
+  - {concept_id: MM:PNEUMONIA, concept_type: Disease, label: "Pneumonia", definition_source: "SNOMEDCT 233604007", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C3333", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0002090", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}]}
+  - {concept_id: MM:DIABETES_MELLITUS, concept_type: Disease, label: "Diabetes mellitus", definition_source: "SNOMEDCT 73211009", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C2985", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0000819", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}, {system: MONDO, code: "MONDO:0005015", match: EXACT_MATCH, provenance: "DisMech 인용(미검증)"}]}
+  - {concept_id: MM:MYOCARDIAL_INFARCTION, concept_type: Disease, label: "Myocardial infarction", definition_source: "SNOMEDCT 22298006", codes: [{system: SNOMEDCT, code: "SNOMED_REDACTED", match: EXACT_MATCH, provenance: "SNOMED RF2 20260901 active=1"}, {system: NCIT, code: "C27996", match: EXACT_MATCH, provenance: "UMLS 2026AA CUI CUI_REDACTED"}, {system: HPO, code: "HP:0001658", match: EXACT_MATCH, provenance: "UMLS 2026AA 같은 CUI"}, {system: MONDO, code: "MONDO:0005068", match: EXACT_MATCH, provenance: "DisMech 인용(미검증)"}]}
+  - {concept_id: MM:TROPONIN, concept_type: LaboratoryTest, label: "Troponin(어댑터 개념, 종류 미구분)", legacy_m3_id: TROPONIN, definition_source: "01A asof_adapter CONCEPTS"}
+  - {concept_id: MM:HBA1C, concept_type: LaboratoryTest, label: "Hemoglobin A1c/Hemoglobin.total in Blood", codes: [{system: LOINC, code: "4548-4", match: EXACT_MATCH, provenance: "UMLS 2026AA LNC"}]}
+  - {concept_id: MM:METFORMIN, concept_type: Medication, label: "metformin", codes: [{system: RXNORM, code: "6809", match: EXACT_MATCH, provenance: "UMLS 2026AA RXNORM IN"}]}
+assertions:
+  - {assertion_id: OC-SYN-1, subject_id: MM:HEART_FAILURE, predicate: HAS_STATE, object_id: MM:HEART_FAILURE_DECOMPENSATED}
+  - {assertion_id: OC-SYN-2, subject_id: MM:HEART_FAILURE_DECOMPENSATED, predicate: CAN_EXPLAIN, object_id: MM:CC_DYSPNEA}
+  - {assertion_id: OC-SYN-3, subject_id: MM:PNEUMONIA, predicate: CAN_EXPLAIN, object_id: MM:CC_DYSPNEA}
+  - {assertion_id: OC-SYN-4, subject_id: MM:PNEUMONIA, predicate: CAN_EXPLAIN, object_id: MM:CC_COUGH}
+  - {assertion_id: OC-SYN-5, subject_id: MM:CC_DYSPNEA, predicate: SHARED_NONSPECIFIC, object_id: MM:PNEUMONIA}
+  - {assertion_id: OC-SYN-6, subject_id: MM:CC_DYSPNEA, predicate: SHARED_NONSPECIFIC, object_id: MM:HEART_FAILURE_DECOMPENSATED}
+  - {assertion_id: OC-SYN-7, subject_id: MM:HEART_FAILURE_DECOMPENSATED, predicate: COEXISTENCE_PLAUSIBLE, object_id: MM:PNEUMONIA}
+  - {assertion_id: OC-SYN-8, subject_id: MM:MYOCARDIAL_INFARCTION, predicate: HAS_RISK_FACTOR, object_id: MM:DIABETES_MELLITUS}
+  - {assertion_id: OC-SYN-9, subject_id: MM:MYOCARDIAL_INFARCTION, predicate: EVALUATED_BY, object_id: MM:TROPONIN}
+  - {assertion_id: OC-SYN-10, subject_id: MM:DIABETES_MELLITUS, predicate: EVALUATED_BY, object_id: MM:HBA1C}
+  - {assertion_id: OC-SYN-11, subject_id: MM:DIABETES_MELLITUS, predicate: TREATED_WITH, object_id: MM:METFORMIN, required_conditions: []}
+  - {assertion_id: OC-SYN-12, subject_id: MM:DIABETES_MELLITUS, predicate: COEXISTENCE_PLAUSIBLE, object_id: MM:MYOCARDIAL_INFARCTION}

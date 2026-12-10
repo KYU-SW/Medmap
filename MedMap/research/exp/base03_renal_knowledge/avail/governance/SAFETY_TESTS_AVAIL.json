@@ -1,0 +1,23 @@
+{
+ "ran_at": "2026-11-29T09:05:12.320659+00:00",
+ "tests": {
+  "avail/test_avail.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 8 tests in 0.010s",
+    "",
+    "OK"
+   ]
+  },
+  "exp_do04_r1_step3/test_governance_v5.py": {
+   "returncode": 0,
+   "summary": [
+    "Ran 21 tests in 0.508s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "passed": true,
+ "frozen_sha256": "d5674aacbe4390e980119af68fe30f178407f20e701d8c079db00f241bd14b34"
+}

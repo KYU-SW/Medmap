@@ -1,0 +1,907 @@
+{
+ "T0": "2150-03-10T10:00:00+00:00",
+ "cases": {
+  "A": {
+   "title": "의사 AKI 의심, AKI 기준 충족(48시간 0.4 상승)",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "A_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "A_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T04:00:00+00:00",
+      "result_available_at": "2150-03-09T04:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "A_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.4,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T06:00:00+00:00",
+      "result_available_at": "2150-03-10T06:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "B": {
+   "title": "의사 AKI 의심, 관측 기준 미충족(크레아티닌 변화 작음·소변량 정상 기록 8시간)",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "B_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "B_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-04T10:00:00+00:00",
+      "result_available_at": "2150-03-04T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "B_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.1,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T04:00:00+00:00",
+      "result_available_at": "2150-03-09T04:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "B_c3",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.2,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T06:00:00+00:00",
+      "result_available_at": "2150-03-10T06:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "WT",
+     "rid": "B_wt",
+     "d": {
+      "measured_at": "2150-03-09T10:00:00+00:00",
+      "value": 70,
+      "unit": "kg"
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo0",
+     "d": {
+      "interval_start": "2150-03-10T02:00:00+00:00",
+      "interval_end": "2150-03-10T03:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo1",
+     "d": {
+      "interval_start": "2150-03-10T03:00:00+00:00",
+      "interval_end": "2150-03-10T04:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo2",
+     "d": {
+      "interval_start": "2150-03-10T04:00:00+00:00",
+      "interval_end": "2150-03-10T05:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo3",
+     "d": {
+      "interval_start": "2150-03-10T05:00:00+00:00",
+      "interval_end": "2150-03-10T06:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo4",
+     "d": {
+      "interval_start": "2150-03-10T06:00:00+00:00",
+      "interval_end": "2150-03-10T07:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo5",
+     "d": {
+      "interval_start": "2150-03-10T07:00:00+00:00",
+      "interval_end": "2150-03-10T08:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo6",
+     "d": {
+      "interval_start": "2150-03-10T08:00:00+00:00",
+      "interval_end": "2150-03-10T09:00:00+00:00",
+      "volume_ml": 60
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "B_uo7",
+     "d": {
+      "interval_start": "2150-03-10T09:00:00+00:00",
+      "interval_end": "2150-03-10T10:00:00+00:00",
+      "volume_ml": 60
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "C": {
+   "title": "의사 AKI 의심, 과거 크레아티닌·소변량 없음",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "C_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "C_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 2.1,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T07:00:00+00:00",
+      "result_available_at": "2150-03-10T07:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "D": {
+   "title": "의사 CKD 의심, 만성성 확인(eGFR <60 120일 지속 + ACR 30–300 97일 지속)",
+   "demo": {
+    "age": 70,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "D_w1",
+     "label": "만성 신장병",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "D_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.6,
+      "unit": "mg/dL",
+      "collected_at": "2149-11-10T10:00:00+00:00",
+      "result_available_at": "2149-11-10T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "D_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.7,
+      "unit": "mg/dL",
+      "collected_at": "2150-01-09T10:00:00+00:00",
+      "result_available_at": "2150-01-09T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "D_c3",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.65,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-08T10:00:00+00:00",
+      "result_available_at": "2150-03-08T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "D_u1",
+     "obs": {
+      "test_code": "LOINC:9318-7",
+      "state": "INDETERMINATE",
+      "value": 45,
+      "unit": "mg/g",
+      "collected_at": "2149-11-30T10:00:00+00:00",
+      "result_available_at": "2149-11-30T12:00:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "D_u2",
+     "obs": {
+      "test_code": "LOINC:9318-7",
+      "state": "INDETERMINATE",
+      "value": 50,
+      "unit": "mg/g",
+      "collected_at": "2150-03-07T10:00:00+00:00",
+      "result_available_at": "2150-03-07T12:00:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "E": {
+   "title": "의사 CKD 의심, 일회성 eGFR 감소",
+   "demo": {
+    "age": 70,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "E_w1",
+     "label": "만성 신장병",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "E_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.8,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T10:00:00+00:00",
+      "result_available_at": "2150-03-09T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "F": {
+   "title": "의사 CKD 의심, 단기간 크레아티닌 상승(0.9 → 1.5, 37시간)",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "F_w1",
+     "label": "만성 신장병",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "F_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 0.9,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-08T18:00:00+00:00",
+      "result_available_at": "2150-03-08T18:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "F_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.5,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T07:00:00+00:00",
+      "result_available_at": "2150-03-10T07:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "G": {
+   "title": "AKI 와 CKD 동시 존재(1.6 안정 200일 → 2.5 급상승)",
+   "demo": {
+    "age": 70,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "G_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    },
+    {
+     "input_id": "G_w2",
+     "label": "만성 신장병",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "G_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.6,
+      "unit": "mg/dL",
+      "collected_at": "2149-08-22T10:00:00+00:00",
+      "result_available_at": "2149-08-22T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "G_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.6,
+      "unit": "mg/dL",
+      "collected_at": "2149-11-30T10:00:00+00:00",
+      "result_available_at": "2149-11-30T10:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "G_c3",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.6,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T04:00:00+00:00",
+      "result_available_at": "2150-03-09T04:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "G_c4",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 2.5,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T07:00:00+00:00",
+      "result_available_at": "2150-03-10T07:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "H": {
+   "title": "크레아티닌 1단계 vs 소변량 3단계(<0.3 mL/kg/h 26시간)",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "H_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "H_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T04:00:00+00:00",
+      "result_available_at": "2150-03-09T04:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "H_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.4,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T08:00:00+00:00",
+      "result_available_at": "2150-03-10T08:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "WT",
+     "rid": "H_wt",
+     "d": {
+      "measured_at": "2150-03-09T10:00:00+00:00",
+      "value": 70,
+      "unit": "kg"
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo0",
+     "d": {
+      "interval_start": "2150-03-09T08:00:00+00:00",
+      "interval_end": "2150-03-09T09:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo1",
+     "d": {
+      "interval_start": "2150-03-09T09:00:00+00:00",
+      "interval_end": "2150-03-09T10:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo2",
+     "d": {
+      "interval_start": "2150-03-09T10:00:00+00:00",
+      "interval_end": "2150-03-09T11:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo3",
+     "d": {
+      "interval_start": "2150-03-09T11:00:00+00:00",
+      "interval_end": "2150-03-09T12:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo4",
+     "d": {
+      "interval_start": "2150-03-09T12:00:00+00:00",
+      "interval_end": "2150-03-09T13:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo5",
+     "d": {
+      "interval_start": "2150-03-09T13:00:00+00:00",
+      "interval_end": "2150-03-09T14:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo6",
+     "d": {
+      "interval_start": "2150-03-09T14:00:00+00:00",
+      "interval_end": "2150-03-09T15:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo7",
+     "d": {
+      "interval_start": "2150-03-09T15:00:00+00:00",
+      "interval_end": "2150-03-09T16:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo8",
+     "d": {
+      "interval_start": "2150-03-09T16:00:00+00:00",
+      "interval_end": "2150-03-09T17:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo9",
+     "d": {
+      "interval_start": "2150-03-09T17:00:00+00:00",
+      "interval_end": "2150-03-09T18:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo10",
+     "d": {
+      "interval_start": "2150-03-09T18:00:00+00:00",
+      "interval_end": "2150-03-09T19:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo11",
+     "d": {
+      "interval_start": "2150-03-09T19:00:00+00:00",
+      "interval_end": "2150-03-09T20:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo12",
+     "d": {
+      "interval_start": "2150-03-09T20:00:00+00:00",
+      "interval_end": "2150-03-09T21:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo13",
+     "d": {
+      "interval_start": "2150-03-09T21:00:00+00:00",
+      "interval_end": "2150-03-09T22:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo14",
+     "d": {
+      "interval_start": "2150-03-09T22:00:00+00:00",
+      "interval_end": "2150-03-09T23:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo15",
+     "d": {
+      "interval_start": "2150-03-09T23:00:00+00:00",
+      "interval_end": "2150-03-10T00:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo16",
+     "d": {
+      "interval_start": "2150-03-10T00:00:00+00:00",
+      "interval_end": "2150-03-10T01:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo17",
+     "d": {
+      "interval_start": "2150-03-10T01:00:00+00:00",
+      "interval_end": "2150-03-10T02:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo18",
+     "d": {
+      "interval_start": "2150-03-10T02:00:00+00:00",
+      "interval_end": "2150-03-10T03:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo19",
+     "d": {
+      "interval_start": "2150-03-10T03:00:00+00:00",
+      "interval_end": "2150-03-10T04:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo20",
+     "d": {
+      "interval_start": "2150-03-10T04:00:00+00:00",
+      "interval_end": "2150-03-10T05:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo21",
+     "d": {
+      "interval_start": "2150-03-10T05:00:00+00:00",
+      "interval_end": "2150-03-10T06:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo22",
+     "d": {
+      "interval_start": "2150-03-10T06:00:00+00:00",
+      "interval_end": "2150-03-10T07:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo23",
+     "d": {
+      "interval_start": "2150-03-10T07:00:00+00:00",
+      "interval_end": "2150-03-10T08:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo24",
+     "d": {
+      "interval_start": "2150-03-10T08:00:00+00:00",
+      "interval_end": "2150-03-10T09:00:00+00:00",
+      "volume_ml": 14
+     }
+    },
+    {
+     "kind": "UO",
+     "rid": "H_uo25",
+     "d": {
+      "interval_start": "2150-03-10T09:00:00+00:00",
+      "interval_end": "2150-03-10T10:00:00+00:00",
+      "volume_ml": 14
+     }
+    }
+   ],
+   "T": [
+    0
+   ]
+  },
+  "I": {
+   "title": "검사 단위·가용 시각 문제(μmol/L 환산, 단위 오류 값, T 이후 가용 결과)",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "I_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T09:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "I_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T04:00:00+00:00",
+      "result_available_at": "2150-03-09T04:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "I_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 120,
+      "unit": "umol/L",
+      "collected_at": "2150-03-09T14:00:00+00:00",
+      "result_available_at": "2150-03-09T14:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "I_c3",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.5,
+      "unit": "mmol/L",
+      "collected_at": "2150-03-10T00:00:00+00:00",
+      "result_available_at": "2150-03-10T00:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "I_c4",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 2.0,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T08:00:00+00:00",
+      "result_available_at": "2150-03-10T11:00:00+00:00",
+      "source": "EHR_LAB"
+     }
+    }
+   ],
+   "T": [
+    0,
+    -3
+   ]
+  },
+  "J": {
+   "title": "검사 결과 정정(T+1h 가용) + 의사 가설 철회(T+1.5h)",
+   "demo": {
+    "age": 65,
+    "sex": "M"
+   },
+   "wd": [
+    {
+     "input_id": "J_w1",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T08:00:00+00:00",
+     "action": "SET",
+     "supersedes": null
+    },
+    {
+     "input_id": "J_w2",
+     "label": "급성 신손상",
+     "entered_at": "2150-03-10T11:30:00+00:00",
+     "action": "WITHDRAW",
+     "supersedes": "J_w1"
+    }
+   ],
+   "items": [
+    {
+     "kind": "LAB",
+     "rid": "J_c1",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.0,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-09T04:00:00+00:00",
+      "result_available_at": "2150-03-09T04:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "J_c2",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.4,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T06:00:00+00:00",
+      "result_available_at": "2150-03-10T06:40:00+00:00",
+      "source": "EHR_LAB"
+     }
+    },
+    {
+     "kind": "LAB",
+     "rid": "J_c2corr",
+     "obs": {
+      "test_code": "LOINC:2160-0",
+      "state": "INDETERMINATE",
+      "value": 1.1,
+      "unit": "mg/dL",
+      "collected_at": "2150-03-10T06:00:00+00:00",
+      "result_available_at": "2150-03-10T11:00:00+00:00",
+      "source": "EHR_LAB"
+     },
+     "corrects": "J_c2"
+    }
+   ],
+   "T": [
+    0,
+    -2
+   ]
+  }
+ }
+}

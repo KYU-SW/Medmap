@@ -1,0 +1,340 @@
+# BASE-04 범용 검사 카탈로그 — 검사 하나 = 데이터 한 덩어리(엔진 코드 수정 없이 추가). 04A lab_concepts.yaml 은 그대로 두고(04A 해석 계층 입력), 이 파일은 그 앞 단계
+# (검사값·단위·방법·검체·상태 검증 + 표준화 + 반복·정성 처리)의 사양이다. 개념 이름은 04A 와 같게 맞춘다(RAW:<개념> 사건 호환).
+# 근거 표기: source id 는 sources_b04.yaml. B04-OPDEF = 지침·표준이 정하지 않은 구현 선택(의학 근거 아님 — 판정 규칙에 쓰지 않고 표시·보류에만).
+# value_rules:
+#   invalid  확실히 잘못된 값(물리적으로 불가능) → INVALID_INPUT(값은 보존, 해석 안 함)
+#   review   임상적으로 극단적이지만 가능한 값 → 해석은 하되 EXTREME_VALUE_REVIEW 표시(삭제·보정 금지). 경계는 B04-OPDEF(표시용)
+# units: 허용 단위 → 표준 단위로의 변환(factor, source). 목록에 없는 단위 = UNIT_INCOMPATIBLE(변환 추정 금지). 단위 없음 = UNIT_UNKNOWN.
+# reference: LAB_ONLY = 검사실 보고 참고범위만 사용(하나의 범위를 강제하지 않음). 질병 진단 기준·위험도 기준·치료 목표는 criteria 에 따로(출처 있는 것만).
+# BASE-05 변경(2026-11-30): b04 카탈로그 사본 + 실데이터 표기 반영(B05 주석 줄만 추가·수정, 나머지 동일). b04 원본은 봉인 실행 동결 파일이라 수정하지 않음.
+version: "b05-catalog-0.1.0"
+ucum_source: UCUM-2.2
+concepts:
+  CREATININE:
+    names: ["Creatinine", "Creatinine, Serum", "SCr", "크레아티닌"]
+    loinc: {"2160-0": "mass (mg/dL)", "14682-9": "substance (umol/L)"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/dL"
+    units:
+      "mg/dL": {factor: 1.0, source: UCUM-2.2}
+      "mg/dl": {factor: 1.0, source: UCUM-2.2, note: "대소문자 표기 차이(UCUM 은 대소문자 구분 코드 mg/dL)"}
+      "mg/L": {factor: 0.1, source: UCUM-2.2, note: "d=10^-1 접두어(같은 질량 단위)"}
+      "umol/L": {factor: 0.011312217194570135, source: KDIGO-AKI-2012, location: "Rec 2.1.1·Table 2 수치쌍(0.3 mg/dl = 26.5 μmol/l, 4.0 mg/dl = 353.6 μmol/l) → 1/88.4", note: "질량↔몰 변환은 분자량 필요 — UCUM 만으로는 불가, 지침 수치쌍 근거"}
+      "µmol/L": {same_as: "umol/L"}
+      "μmol/L": {same_as: "umol/L"}
+    value_rules: {invalid: "value <= 0 (측정 농도 0·음수는 불가능 — 검출 한계 표시가 있으면 BELOW_DETECTION)", review: {low: 0.1, high: 25.0, source: B04-OPDEF}}
+    method_required: false
+    method_note: "효소법·Jaffe 법 차이 — MIMIC d_labitems 에 방법 정보 없음(라벨만). 방법이 다르다고 명시된 두 값은 직접 비교하지 않음"
+    purpose: [AKI 정의·병기(변화량·비율), eGFR 계산, CKD G 범주(eGFR 경유)]
+    related: [MM:AKI, MM:CKD]
+    limits: ["비정상 상태에서 eGFR 해석 제한(KDIGO 2024 pdf 61)", "근육량·식이 영향(PP 1.2.2.4)"]
+    retest: "AKI 위험·의심 시 반복(KDIGO 2012 Rec 2.2.3·2.3.2)"
+    trend: {comparable_methods_required: true}
+  EGFR:
+    names: ["Estimated GFR (MDRD equation)", "Estimated GFR (CKD- EPI Refit)", "Estimated GFR (CKD- EPI 2021)", "eGFR"]
+    loinc: {"98979-8": "CKD-EPI 2021", "62238-1": "CKD-EPI", "33914-3": "MDRD"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE_DERIVED
+    canonical_unit: "mL/min/{1.73_m2}"
+    units:
+      "mL/min/{1.73_m2}": {factor: 1.0, source: UCUM-2.2}
+      "mL/min/1.73m2": {factor: 1.0, source: UCUM-2.2, note: "표기 변형(같은 의미)"}
+      "mL/min/1.73 m2": {same_as: "mL/min/1.73m2"}
+      "ml/min/1.73m2": {same_as: "mL/min/1.73m2"}
+    value_rules: {invalid: "value < 0", review: {low: 1.0, high: 200.0, source: B04-OPDEF}, note: "검사실이 '>60' 처럼 상한 절단 보고 → ABOVE_REPORTABLE(수치 없음, 범주 G1·G2 구분 불가)"}
+    b05_missing_unit_policy: {enabled: false, implied_unit: "mL/min/{1.73_m2}", requires: "MIMIC itemid 라벨이 eGFR 식 이름 명시(50920·52026·53161·53180)", status: USER_OR_EXPERT_CONFIRMATION_REQUIRED, note: "B05: 실데이터 eGFR 행 다수(공개본 58,854행)가 단위 없음. 기본 꺼짐 — 단위 없음은 UNIT_UNKNOWN 유지"}
+    b05_lower_bound: {">60": {meaning: "eGFR ≥60 (보고 상한 절단)", implies: {egfr_latest_lt_60: ABSENT, G3a: ABSENT, G3b: ABSENT, G4: ABSENT, G5: ABSENT, G1: UNCERTAIN, G2: UNCERTAIN}, source: KDIGO-CKD-2024, location: "GFR categories pdf 11(G1 ≥90, G2 60–89, G3a 45–59 …)"}}
+    method_required: true
+    methods: {"MDRD": "Estimated GFR (MDRD equation)", "CKD-EPI Refit": "Estimated GFR (CKD- EPI Refit)", "CKD-EPI 2021": "Estimated GFR (CKD- EPI 2021)", "CALC_CKD-EPI_2021": "BASE-04 계산(lib_07, NKF 계수)"}
+    selection: "egfr_b04.select — 판단 시점 가용·해석 가능 후보 중 관측 시각(계산값은 원 SCr 채취 시각) 최신. 같은 시각 서로 다른 식 → 범주가 같으면 그 범주, 다르면 충돌(UNCERTAIN). 계산값·보고값 어느 쪽도 자동 우선 안 함(식 우선순위 출처 없음)"
+    purpose: [CKD G 범주, 신기능 기반 안전성]
+    related: [MM:CKD, MM:KIDNEY_SAFETY_CONTEXT]
+    limits: ["eGFR ≠ 크레아티닌 청소율(CrCl) — 대체하지 않음(KDIGO 2024 PP 4.2.2)", "18세 미만·연령 비식별(≥91) 계산 안 함"]
+  UACR:
+    names: ["Albumin/Creatinine, Urine", "UACR", "ACR"]
+    loinc: {"9318-7": "mass ratio (mg/g)"}
+    specimen: [Urine]
+    kind: QUANTITATIVE
+    canonical_unit: null              # mg/g 와 mg/mmol 은 서로 변환하지 않는다 — 각 단위의 지침 범주 경계로 따로 해석
+    units:
+      "mg/g": {factor: 1.0, source: UCUM-2.2, category_table: {A1: [null, 30], A2: [30, 300], A3: [300, null]}, cat_source: "KDIGO-CKD-2024 pdf 11"}
+      "mg/g{creat}": {same_as: "mg/g"}
+      "mg/mmol": {factor: 1.0, source: UCUM-2.2, category_table: {A1: [null, 3], A2: [3, 30], A3: [30, null]}, cat_source: "KDIGO-CKD-2024 pdf 11"}
+    cross_unit_conversion: {allowed: false, reason: "KDIGO 표의 30 mg/g ≈ 3 mg/mmol 은 범주 경계 대응(근사)이지 수치 환산식이 아님"}
+    value_rules: {invalid: "value < 0", review: {high_mg_g: 10000, source: B04-OPDEF}}
+    purpose: [CKD A 범주·손상 표지(지속 ≥3개월)]
+    related: [MM:CKD]
+    limits: ["혈뇨·월경·운동·감염이 ACR 을 높일 수 있음(KDIGO 2024 Table 16 pdf 39–40)", "무작위 소변 ACR ≥30 mg/g(≥3 mg/mmol) 은 아침 첫 소변으로 확인(PP 1.3.1.2)"]
+  UPCR:
+    names: ["Protein/Creatinine Ratio"]
+    loinc: {"2890-2": "mass ratio"}
+    specimen: [Urine]
+    kind: QUANTITATIVE
+    canonical_unit: null
+    units: {"mg/g": {factor: 1.0, source: UCUM-2.2}, "mg/mg": {factor: 1000.0, source: UCUM-2.2, note: "m=10^-3"}, "g/g": {factor: 1000.0, source: UCUM-2.2},
+            "Ratio": {convertible: false, reason: "B05: RATIO_DIMENSION_UNCONFIRMED — 질량/질량(mg/mg)인지 다른 비(mg/mmol 등)인지 원천에 표기 없음, 변환·해석 안 함"}}
+    value_rules: {invalid: "value < 0"}
+    purpose: [단백뇨 정량(UACR 과 다른 검사 — 같은 검사로 취급하지 않음)]
+    limits: ["UACR 범주로 환산하지 않음"]
+  URINE_ALBUMIN:
+    names: ["Albumin, Urine"]
+    loinc: {"14957-5": "mass concentration"}
+    specimen: [Urine]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/L"
+    units: {"mg/L": {factor: 1.0, source: UCUM-2.2}, "mg/dL": {factor: 10.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0"}
+    purpose: [농도 — 크레아티닌 보정 전(ACR 과 다름)]
+    limits: ["소변 농축 영향 — 단독으로 A 범주 판정 안 함"]
+  BUN:
+    names: ["Urea Nitrogen", "BUN"]
+    loinc: {"3094-0": "mass (mg/dL)"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/dL"
+    units: {"mg/dL": {factor: 1.0, source: UCUM-2.2}, "mg/L": {factor: 0.1, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0", review: {high: 300, source: B04-OPDEF}}
+    purpose: [참고범위 해석(원인 감별 보조 정보)]
+    limits: ["요소(UREA, mmol/L)와 다른 개념 — 질소 대 요소 분자 환산은 출처 미확보로 하지 않음"]
+  UREA:
+    names: ["Urea"]
+    loinc: {"22664-7": "substance (mmol/L)"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mmol/L"
+    units: {"mmol/L": {factor: 1.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0"}
+    limits: ["BUN 으로 환산하지 않음"]
+  SODIUM: &lyte
+    names: ["Sodium"]
+    loinc: {"2951-2": "substance"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mmol/L"
+    units:
+      "mmol/L": {factor: 1.0, source: UCUM-2.2}
+      "mEq/L": {factor: 1.0, source: UCUM-2.2, note: "UCUM eq = 1 mol 정의, 1가 이온에만 적용(B04-OPDEF 적용 범위 제한)"}
+    value_rules: {invalid: "value <= 0", review: {low: 90, high: 200, source: B04-OPDEF}}
+    purpose: [참고범위 해석(검사실 범위)]
+    limits: ["진단·치료 규칙 없음(출처 확보 전)"]
+  POTASSIUM:
+    <<: *lyte
+    names: ["Potassium"]
+    loinc: {"2823-3": "substance"}
+    value_rules: {invalid: "value <= 0", review: {low: 1.0, high: 10.0, source: B04-OPDEF}}
+    limits: ["측정 변동·혈장 대 혈청 차이 인지(KDIGO 2024 PP 3.11.1.1 pdf 45) — 검체 종류 보존, 검체가 다르면 직접 비교하지 않음", "치료 결정 규칙 없음"]
+  CHLORIDE:
+    <<: *lyte
+    names: ["Chloride"]
+    loinc: {"2075-0": "substance"}
+    value_rules: {invalid: "value <= 0", review: {low: 60, high: 150, source: B04-OPDEF}}
+  BICARBONATE:
+    <<: *lyte
+    names: ["Bicarbonate", "Calculated Total CO2"]
+    loinc: {"1963-8": "substance", "2028-9": "CO2 total"}
+    value_rules: {invalid: "value < 0", review: {low: 3, high: 60, source: B04-OPDEF}}
+    criteria: {hco3_lt_18_mmol_l: {op: "<", value: 18, unit: "mmol/L", source: KDIGO-CKD-2024, location: "PP 3.10.1 pdf 45", population: "CKD 성인", kind: COMPLICATION_EVALUATION}}
+    limits: ["혈액가스 계산 total CO2 와 화학 검사 bicarbonate 는 방법이 다름 — 방법 표시 보존, 같은 계열로 합치지 않음"]
+  BLOOD_PH:
+    names: ["pH"]
+    loinc: {"2744-1": "arterial"}
+    specimen: [Blood]
+    kind: QUANTITATIVE
+    canonical_unit: "[pH]"
+    units: {"[pH]": {factor: 1.0, source: UCUM-2.2}, "units": {same_as: "[pH]"}, "": {same_as: "[pH]", note: "pH 는 단위 없는 보고가 일반적 — MIMIC valueuom 'units'"}}
+    value_rules: {invalid: "value <= 0 or value >= 14", review: {low: 6.5, high: 8.0, source: B04-OPDEF}}
+    method_required: true
+    method_note: "동맥·정맥 검체 구분 필요 — 검체 불명이면 해석 불가"
+    interpretation: NOT_EXECUTABLE
+    limits: ["산염기 판정 규칙 출처 미확보 → 보존·참고범위만"]
+  PCO2:
+    names: ["pCO2"]
+    loinc: {"2019-8": "arterial"}
+    specimen: [Blood]
+    kind: QUANTITATIVE
+    canonical_unit: "mm[Hg]"
+    units: {"mm[Hg]": {factor: 1.0, source: UCUM-2.2}, "mm Hg": {same_as: "mm[Hg]"}, "mmHg": {same_as: "mm[Hg]"}}
+    value_rules: {invalid: "value <= 0"}
+    interpretation: NOT_EXECUTABLE
+  URINE_PROTEIN_DIPSTICK:
+    names: ["Protein", "Urine protein (strip)"]
+    loinc: {"5804-0": "test strip semiquantitative"}
+    specimen: [Urine]
+    kind: QUALITATIVE
+    scale: {NEG: ["negative", "neg", "nr", "none"], TRACE: ["trace", "tr"], POS_1: ["1+", "30"], POS_2: ["2+", "100"], POS_3: ["3+", "300"], POS_4: ["4+", "≥1000", ">=1000", "1000"], POS_UNSPEC: ["positive", "pos"],
+            POS_3_OR_HIGHER: [">300", ">=300", ">600"]}
+    b05_note: "B05: MIMIC 표기 >300·>=300·>600(mg/dL) = 이 척도의 300(3+) 이상(하한 표기 — 4+ 여부 미상). 척도에 없는 숫자 10·15·20·25·50·70·75·150·200·500·600 은 범주 근거 없음 → UNINTERPRETABLE 유지(추정 금지). 30·100·300 의 범주 대응은 B04-OPDEF(지침 아님)"
+    positive_for_rules: {categories: [POS_1, POS_2, POS_3, POS_4, POS_UNSPEC, POS_3_OR_HIGHER], uncertain: [TRACE], source: B04-OPDEF, note: "'reagent strip positive'(PP 1.3.1.2)의 경계는 지침 미정 — Trace 는 UNCERTAIN"}
+    numeric_conversion: {allowed: false, reason: "반정량 범주를 연속 수치로 바꾸지 않음(MIMIC 숫자 표기 30·100 은 범주 이름으로만)"}
+    purpose: [알부민뇨·단백뇨 선별 → 정량 확인 필요(PP 1.3.1.2)]
+    limits: ["UACR·UPCR 과 같은 검사로 취급하지 않음", "A 범주 판정에 쓰지 않음"]
+  URINE_BLOOD_DIPSTICK:
+    names: ["Blood", "Urine blood (strip)"]
+    loinc: {"5794-3": "test strip ordinal"}
+    specimen: [Urine]
+    kind: QUALITATIVE
+    scale: {NEG: ["negative", "neg"], TRACE: ["trace", "tr"], SMALL: ["sm", "small", "1+"], MOD: ["mod", "moderate", "2+"], LARGE: ["lg", "lge", "large", "3+"], POS_UNSPEC: ["positive", "pos"]}
+    b05_note: "B05: LGE = Large 약어(LG 와 같은 범주로 추가 — B05-OPDEF). MO·L·1.020·___ 은 의미 미확인 → UNINTERPRETABLE 유지"
+    positive_for_rules: {categories: [SMALL, MOD, LARGE, POS_UNSPEC], uncertain: [TRACE], source: B04-OPDEF}
+    purpose: [혈뇨 단서(지속 혈뇨는 손상 표지 — KDIGO 2024 Table 1, 단 원인 불특정), ACR 해석 제한(Table 16)]
+    limits: ["딥스틱 혈액 양성 = 적혈구·헤모글로빈·미오글로빈 구분 안 됨 — 요 침사 RBC 로 확인"]
+  URINE_RBC:
+    names: ["RBC", "Urine RBC"]
+    loinc: {"13945-1": "per HPF microscopy"}
+    specimen: [Urine]
+    kind: SEMIQUANTITATIVE_RANGE
+    canonical_unit: "/[HPF]"
+    units: {"/[HPF]": {factor: 1.0, source: UCUM-2.2}, "#/hpf": {same_as: "/[HPF]"}, "/hpf": {same_as: "/[HPF]"}}
+    range_format: "'0-2'·'3-5'·'>50' 같은 구간 문자열은 구간 그대로 보존(중앙값 대체 금지)"
+    reference: LAB_ONLY
+    purpose: [요 침사 이상(손상 표지 후보), 혈뇨 확인]
+  URINE_WBC:
+    names: ["WBC", "Urine WBC"]
+    loinc: {"5821-4": "per HPF microscopy"}
+    specimen: [Urine]
+    kind: SEMIQUANTITATIVE_RANGE
+    canonical_unit: "/[HPF]"
+    units: {"/[HPF]": {factor: 1.0, source: UCUM-2.2}, "#/hpf": {same_as: "/[HPF]"}, "/hpf": {same_as: "/[HPF]"}}
+    reference: LAB_ONLY
+    purpose: [감염·간질성 신염 감별 보조 정보(판정 규칙 없음)]
+  URINE_SG:
+    names: ["Specific Gravity"]
+    loinc: {"5811-5": "test strip", "2965-2": "quantitative"}
+    specimen: [Urine]
+    kind: QUANTITATIVE
+    canonical_unit: "1"
+    units: {"1": {factor: 1.0, source: UCUM-2.2}, "": {same_as: "1"}, "units": {same_as: "1"}}
+    value_rules: {invalid: "value < 1.0 or value > 1.1", review: {low: 1.000, high: 1.060, source: B04-OPDEF}}
+    reference: LAB_ONLY
+    interpretation: NOT_EXECUTABLE
+    purpose: [소변 농축 — 판정 규칙 없음]
+  URINE_SEDIMENT:
+    names: ["Urine sediment", "Casts"]
+    kind: TEXT
+    interpretation: NOT_EXECUTABLE
+    purpose: [원문 보존 — 원주 등 해석은 판독 규칙 없음]
+  URINE_OUTPUT:
+    names: ["Urine output", "Foley", "Void"]
+    loinc: {"9187-6": "volume"}
+    specimen: [Urine]
+    kind: QUANTITATIVE_INTERVAL
+    canonical_unit: "mL"
+    units: {"mL": {factor: 1.0, source: UCUM-2.2}, "ml": {same_as: "mL"}, "L": {factor: 1000.0, source: UCUM-2.2}}
+    value_rules: {invalid: "value < 0 (0 은 무뇨 — 유효)", review: {high_per_hour: 2000, source: B04-OPDEF}}
+    interval_required: true
+    purpose: [AKI 소변량 기준(체중 결합)]
+  BODY_WEIGHT:
+    names: ["Weight", "Weight (Lbs)", "Admission Weight (Kg)", "Daily Weight"]
+    loinc: {"29463-7": "body weight"}
+    kind: QUANTITATIVE
+    canonical_unit: "kg"
+    units: {"kg": {factor: 1.0, source: UCUM-2.2}, "g": {factor: 0.001, source: UCUM-2.2}, "[lb_av]": {factor: 0.45359237, source: UCUM-2.2, note: "UCUM [lb_av] = 453.59237 g"}, "lb": {same_as: "[lb_av]"}, "lbs": {same_as: "[lb_av]"}}
+    value_rules: {invalid: "value <= 0", review: {low: 20, high: 350, source: B04-OPDEF}}
+    purpose: [소변량 mL/kg/h 계산]
+    limits: ["실측·이상체중 중 무엇을 쓸지 지침 미정(KDIGO 2012 p.22)"]
+  # ── 확장 시험 대상(신기능 외) — 질병 규칙은 이번에 만들지 않음 ──
+  GLUCOSE:
+    names: ["Glucose"]
+    loinc: {"2345-7": "mass (mg/dL)"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "mg/dL"
+    units: {"mg/dL": {factor: 1.0, source: UCUM-2.2}, "mg/L": {factor: 0.1, source: UCUM-2.2}, "mmol/L": {convertible: false, reason: "질량↔몰 변환은 분자량 필요 — 출처 확인 전 변환 안 함"}}
+    value_rules: {invalid: "value <= 0", review: {low: 10, high: 2000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  HBA1C:
+    names: ["% Hemoglobin A1c", "HbA1c"]
+    loinc: {"4548-4": "NGSP %"}
+    specimen: [Blood]
+    kind: QUANTITATIVE
+    canonical_unit: "%"
+    units: {"%": {factor: 1.0, source: UCUM-2.2}, "mmol/mol": {convertible: false, reason: "IFCC↔NGSP 마스터 식 원문 미확보"}}
+    value_rules: {invalid: "value <= 0 or value >= 100", review: {low: 3, high: 20, source: B04-OPDEF}}
+    reference: LAB_ONLY
+    limits: ["진단 기준(ADA) 원문 미확인 — 04A 그대로 PRESERVE"]
+  HEMOGLOBIN:
+    names: ["Hemoglobin"]
+    loinc: {"718-7": "mass (g/dL)"}
+    specimen: [Blood]
+    kind: QUANTITATIVE
+    canonical_unit: "g/dL"
+    units: {"g/dL": {factor: 1.0, source: UCUM-2.2}, "g/L": {factor: 0.1, source: UCUM-2.2}, "mmol/L": {convertible: false, reason: "분자량 기준 미확보"}}
+    value_rules: {invalid: "value <= 0", review: {low: 2, high: 25, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  ALT:
+    names: ["Alanine Aminotransferase (ALT)", "ALT"]
+    loinc: {"1742-6": "catalytic concentration"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "U/L"
+    units: {"U/L": {factor: 1.0, source: UCUM-2.2}, "IU/L": {same_as: "U/L", note: "[IU] 와 U 는 UCUM 에서 다른 단위 — 효소 활성 표기 관행. 같은 검사실 보고 안에서만 동일 취급"}}
+    value_rules: {invalid: "value < 0", review: {high: 20000, source: B04-OPDEF}}
+    method_note: "측정 온도·방법에 따라 기준 다름 — 검사실 참고범위만"
+    reference: LAB_ONLY
+  AST:
+    names: ["Asparate Aminotransferase (AST)", "AST"]
+    loinc: {"1920-8": "catalytic concentration"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "U/L"
+    units: {"U/L": {factor: 1.0, source: UCUM-2.2}, "IU/L": {same_as: "U/L"}}
+    value_rules: {invalid: "value < 0", review: {high: 20000, source: B04-OPDEF}}
+    reference: LAB_ONLY
+  TROPONIN_I_HS:
+    names: ["Troponin I (high sensitivity)"]
+    loinc: {"89579-7": "hs-cTnI"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "ng/L"
+    units: {"ng/L": {factor: 1.0, source: UCUM-2.2}, "pg/mL": {factor: 1.0, source: UCUM-2.2, note: "p/m = n/L 접두어 대수"}, "ng/mL": {factor: 1000.0, source: UCUM-2.2}}
+    method_required: true
+    method_note: "검사법(제조사 assay)마다 기준 다름 — 방법·검사실 기준 없으면 해석 불가(04A 동일)"
+    reference: LAB_ONLY
+    interpretation: METHOD_REQUIRED
+  TROPONIN_T_HS:
+    names: ["Troponin T"]
+    loinc: {"67151-1": "hs-cTnT"}
+    specimen: [Blood, Serum, Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: "ng/L"
+    units: {"ng/L": {factor: 1.0, source: UCUM-2.2}, "ng/mL": {factor: 1000.0, source: UCUM-2.2}}
+    method_required: true
+    reference: LAB_ONLY
+    interpretation: METHOD_REQUIRED
+  DDIMER:
+    names: ["D-Dimer"]
+    loinc: {"48065-7": "FEU", "48066-5": "DDU"}
+    specimen: [Plasma]
+    kind: QUANTITATIVE
+    canonical_unit: null              # FEU·DDU 기준 체계를 단위처럼 다룸 — 서로 환산하지 않음(04A 동일)
+    units: {"ng/mL FEU": {factor: 1.0, source: UCUM-2.2, basis: FEU}, "ng/mL DDU": {factor: 1.0, source: UCUM-2.2, basis: DDU}, "ug/mL FEU": {factor: 1000.0, source: UCUM-2.2, basis: FEU, to: "ng/mL FEU"}, "ng/mL": {basis_required: true}}
+    method_required: true
+    reference: LAB_ONLY
+    interpretation: METHOD_REQUIRED
+    limits: ["기준 체계(FEU/DDU) 불명 → 해석 불가", "검사 전 확률 조건은 질병 규칙(01B R050)이 담당"]
+# MIMIC-IV 3.1 d_labitems 대응(사전 확인 2026-11-29: itemid → label·fluid·category). 방법은 라벨에 식 이름이 있을 때만(eGFR).
+mimic_itemids:
+  "50912": {concept: CREATININE, fluid: Blood}
+  "52546": {concept: CREATININE, fluid: Blood}
+  "50920": {concept: EGFR, method: MDRD, fluid: Blood}
+  "52026": {concept: EGFR, method: MDRD, fluid: Blood, category: "Blood Gas"}
+  "53161": {concept: EGFR, method: "CKD-EPI Refit", fluid: Blood}
+  "53180": {concept: EGFR, method: "CKD-EPI 2021", fluid: Blood, category: "Blood Gas"}
+  "51070": {concept: UACR, fluid: Urine}
+  "51069": {concept: URINE_ALBUMIN, fluid: Urine}
+  "51099": {concept: UPCR, fluid: Urine}
+  "51006": {concept: BUN, fluid: Blood}
+  "52647": {concept: BUN, fluid: Blood}
+  "50983": {concept: SODIUM, fluid: Blood}
+  "50971": {concept: POTASSIUM, fluid: Blood}
+  "50902": {concept: CHLORIDE, fluid: Blood}
+  "50882": {concept: BICARBONATE, method: chemistry, fluid: Blood}
+  "50804": {concept: BICARBONATE, method: "blood gas calculated total CO2", fluid: Blood, category: "Blood Gas"}
+  "50820": {concept: BLOOD_PH, fluid: Blood, category: "Blood Gas"}
+  "50818": {concept: PCO2, fluid: Blood, category: "Blood Gas"}
+  "51492": {concept: URINE_PROTEIN_DIPSTICK, fluid: Urine}
+  "51466": {concept: URINE_BLOOD_DIPSTICK, fluid: Urine}
+  "51493": {concept: URINE_RBC, fluid: Urine}
+  "51516": {concept: URINE_WBC, fluid: Urine}
+  "51498": {concept: URINE_SG, fluid: Urine}

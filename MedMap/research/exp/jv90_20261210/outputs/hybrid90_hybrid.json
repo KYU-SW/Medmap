@@ -1,0 +1,107 @@
+{
+ "protocol": "docs/PREREG_HYBRID90.md#H1",
+ "dev_n": 4321,
+ "dev_medmap_missing_or_error": 0,
+ "per_disease": {
+  "MM:PNEUMONIA": {
+   "budget_k": 434,
+   "n_not": 282,
+   "medmap_detect": 194,
+   "lr_detect": 205,
+   "hybrid_detect": 205,
+   "hybrid_minus_lr_95ci": [
+    -0.025,
+    0.024
+   ],
+   "hybrid_minus_medmap_95ci": [
+    -0.032,
+    0.101
+   ]
+  },
+  "MM:HEART_FAILURE": {
+   "budget_k": 15,
+   "n_not": 36,
+   "medmap_detect": 1,
+   "lr_detect": 6,
+   "hybrid_detect": 6,
+   "hybrid_minus_lr_95ci": [
+    0.0,
+    0.0
+   ],
+   "hybrid_minus_medmap_95ci": [
+    0.0,
+    0.286
+   ]
+  },
+  "MM:MYOCARDIAL_INFARCTION": {
+   "budget_k": 106,
+   "n_not": 68,
+   "medmap_detect": 25,
+   "lr_detect": 32,
+   "hybrid_detect": 29,
+   "hybrid_minus_lr_95ci": [
+    -0.103,
+    0.0
+   ],
+   "hybrid_minus_medmap_95ci": [
+    -0.103,
+    0.235
+   ]
+  },
+  "MM:COPD_EXACERBATION": {
+   "budget_k": 45,
+   "n_not": 52,
+   "medmap_detect": 16,
+   "lr_detect": 16,
+   "hybrid_detect": 16,
+   "hybrid_minus_lr_95ci": [
+    0.0,
+    0.0
+   ],
+   "hybrid_minus_medmap_95ci": [
+    -0.154,
+    0.157
+   ]
+  },
+  "MM:PE": {
+   "budget_k": 77,
+   "n_not": 6,
+   "medmap_detect": 3,
+   "lr_detect": 2,
+   "hybrid_detect": 2,
+   "hybrid_minus_lr_95ci": [
+    0.0,
+    0.0
+   ],
+   "hybrid_minus_medmap_95ci": [
+    -0.833,
+    0.5
+   ]
+  },
+  "POOLED": {
+   "budget_k": 677,
+   "n_not": 444,
+   "medmap_detect": 239,
+   "lr_detect": 292,
+   "hybrid_detect": 287,
+   "hybrid_minus_lr_95ci": [
+    -0.036,
+    0.012
+   ],
+   "hybrid_minus_medmap_95ci": [
+    0.06,
+    0.154
+   ]
+  }
+ },
+ "stratified_sum": {
+  "n_not": 444,
+  "medmap": 239,
+  "lr": 261,
+  "hybrid": 258,
+  "hybrid_minus_lr_95ci": [
+   -0.024,
+   0.011
+  ]
+ }
+}

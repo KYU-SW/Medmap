@@ -1,0 +1,11 @@
+# JV v0.2 기준 조건 역할 주석(원 지식 묶음 BASE-10B YAML 은 수정하지 않음).
+# 목적: 진단 기준 논리식에서 '질환 표지' 조건과 '다른 조건의 해석 맥락' 조건을 구분(논리식만으로는 구별 불가 — 단조 조건이라 같은 모양).
+# 범위 검토: 10개 질환 기준 조건 전부(2026-12-07, 82→83회차 세션) — 해석 맥락 조건은 아래 1개 질환뿐.
+# 경위: 판단 타당성 1차 비교(validity_eval_r1)의 v15 실패에서 발견 → 개발 중 추가(이후 결과는 개발 평가).
+MM:IRON_DEFICIENCY:
+  INTERPRETATION_CONTEXT:
+    - leaf: inflammation_present
+    - leaf: crp_gt_5
+    - leaf: "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED"
+  why_ko: "감염·염증은 페리틴 기준(<70 μg/L)을 적용할 맥락 조건 — 그 자체는 철결핍의 근거가 아님"
+  source: {id: B09-WHOFER, location: "Recommendation 1.2", quote: "In individuals with infection or inflammation, a ferritin concentration below 30 μg/L in children and 70 μg/L in adults may be used to indicate iron deficiency"}

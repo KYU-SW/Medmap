@@ -1,0 +1,276 @@
+{
+ "mode": "equiv",
+ "n_cases": 40,
+ "world": "ddx_world(가상 환자, DDXPlus 근거 정의·STEP16B 우도표·A 모델)",
+ "blas_serial": "기본(프로세스 시작 시 스레드 수)",
+ "blas_workers": 1,
+ "runs": {
+  "1": {
+   "wall_s": 26.0,
+   "counters": {
+    "aref_steps": 840,
+    "reference_steps": 22080
+   },
+   "aref_max_abs_diff": 0.0,
+   "records": 3440,
+   "record_mismatches": [],
+   "float_max_abs_diff": {
+    "p_top1": 0.0,
+    "brier": 0.0,
+    "truth_gap": 0.0,
+    "diff_recall": 0.0
+   },
+   "ms_values_differ": 3440,
+   "traces_n": [
+    3440,
+    3440
+   ],
+   "traces_identical": true,
+   "counters_identical": true,
+   "case_ids_identical": true,
+   "tau_selection_identical": true,
+   "outputs": {
+    "per_case_rows": [
+     3440,
+     3440
+    ],
+    "per_case_identical_except_ms": true,
+    "subgroups.csv": true,
+    "graph_stats.json": true,
+    "tau_selection.json": true,
+    "split_manifest.json": true,
+    "metrics_identical_except_ms": true,
+    "metrics_ms_cols_differ_rows": 86
+   },
+   "confirmatory_identical": true,
+   "parallel_info": {
+    "workers": 1,
+    "chunk_cases": 7,
+    "n_chunks": 6,
+    "start_method": "fork",
+    "blas_threads_per_worker": 1,
+    "threadpoolctl_available": true,
+    "env_threads": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1"
+    },
+    "records_per_case": 86,
+    "wall_s": 25.93,
+    "worker_stats": [
+     {
+      "chunks": 6,
+      "cases": 40,
+      "sec": 25.803922565013636,
+      "peak_rss_mb": 219.30078125
+     }
+    ],
+    "children_peak_rss_mb": 219.30078125
+   }
+  },
+  "2": {
+   "wall_s": 14.9,
+   "counters": {
+    "aref_steps": 840,
+    "reference_steps": 22080
+   },
+   "aref_max_abs_diff": 0.0,
+   "records": 3440,
+   "record_mismatches": [],
+   "float_max_abs_diff": {
+    "p_top1": 0.0,
+    "brier": 0.0,
+    "truth_gap": 0.0,
+    "diff_recall": 0.0
+   },
+   "ms_values_differ": 3440,
+   "traces_n": [
+    3440,
+    3440
+   ],
+   "traces_identical": true,
+   "counters_identical": true,
+   "case_ids_identical": true,
+   "tau_selection_identical": true,
+   "outputs": {
+    "per_case_rows": [
+     3440,
+     3440
+    ],
+    "per_case_identical_except_ms": true,
+    "subgroups.csv": true,
+    "graph_stats.json": true,
+    "tau_selection.json": true,
+    "split_manifest.json": true,
+    "metrics_identical_except_ms": true,
+    "metrics_ms_cols_differ_rows": 86
+   },
+   "confirmatory_identical": true,
+   "parallel_info": {
+    "workers": 2,
+    "chunk_cases": 7,
+    "n_chunks": 6,
+    "start_method": "fork",
+    "blas_threads_per_worker": 1,
+    "threadpoolctl_available": true,
+    "env_threads": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1"
+    },
+    "records_per_case": 86,
+    "wall_s": 14.77,
+    "worker_stats": [
+     {
+      "chunks": 3,
+      "cases": 21,
+      "sec": 14.674283303087577,
+      "peak_rss_mb": 294.04296875
+     },
+     {
+      "chunks": 3,
+      "cases": 19,
+      "sec": 13.224350943928584,
+      "peak_rss_mb": 293.66796875
+     }
+    ],
+    "children_peak_rss_mb": 294.04296875
+   }
+  },
+  "4": {
+   "wall_s": 10.0,
+   "counters": {
+    "aref_steps": 840,
+    "reference_steps": 22080
+   },
+   "aref_max_abs_diff": 0.0,
+   "records": 3440,
+   "record_mismatches": [],
+   "float_max_abs_diff": {
+    "p_top1": 0.0,
+    "brier": 0.0,
+    "truth_gap": 0.0,
+    "diff_recall": 0.0
+   },
+   "ms_values_differ": 3440,
+   "traces_n": [
+    3440,
+    3440
+   ],
+   "traces_identical": true,
+   "counters_identical": true,
+   "case_ids_identical": true,
+   "tau_selection_identical": true,
+   "outputs": {
+    "per_case_rows": [
+     3440,
+     3440
+    ],
+    "per_case_identical_except_ms": true,
+    "subgroups.csv": true,
+    "graph_stats.json": true,
+    "tau_selection.json": true,
+    "split_manifest.json": true,
+    "metrics_identical_except_ms": true,
+    "metrics_ms_cols_differ_rows": 86
+   },
+   "confirmatory_identical": true,
+   "parallel_info": {
+    "workers": 4,
+    "chunk_cases": 7,
+    "n_chunks": 6,
+    "start_method": "fork",
+    "blas_threads_per_worker": 1,
+    "threadpoolctl_available": true,
+    "env_threads": {
+     "OMP_NUM_THREADS": "1",
+     "OPENBLAS_NUM_THREADS": "1",
+     "MKL_NUM_THREADS": "1"
+    },
+    "records_per_case": 86,
+    "wall_s": 9.93,
+    "worker_stats": [
+     {
+      "chunks": 2,
+      "cases": 14,
+      "sec": 9.826948242960498,
+      "peak_rss_mb": 305.921875
+     },
+     {
+      "chunks": 2,
+      "cases": 12,
+      "sec": 8.415156987961382,
+      "peak_rss_mb": 305.921875
+     },
+     {
+      "chunks": 1,
+      "cases": 7,
+      "sec": 5.029320434958208,
+      "peak_rss_mb": 301.50390625
+     },
+     {
+      "chunks": 1,
+      "cases": 7,
+      "sec": 5.024380971037317,
+      "peak_rss_mb": 301.55078125
+     }
+    ],
+    "children_peak_rss_mb": 308.421875
+   }
+  }
+ },
+ "serial_s": 25.8,
+ "n_records": 3440,
+ "serial_counters": {
+  "aref_steps": 840,
+  "reference_steps": 22080
+ },
+ "serial_aref_max_abs_diff": 0.0,
+ "serial_tau_selection": {
+  "tau": 0.001,
+  "status": "SELECTED",
+  "eligible": [
+   0.0001,
+   0.001,
+   0.01
+  ],
+  "tied": [
+   0.001,
+   0.01
+  ]
+ },
+ "coverage": {
+  "trace_runs": 3440,
+  "steps_with_active_set": 22080,
+  "neg_answers": 12330,
+  "value_answers": 225,
+  "reactivations_total": 2881,
+  "prune_steps_total": 7702,
+  "leak_pass": 3120,
+  "severe_miss_records": 76,
+  "aref_steps": 840,
+  "reference_steps": 22080
+ },
+ "VERDICT": "IDENTICAL",
+ "args": {
+  "mode": "equiv",
+  "n": 40,
+  "chunk": 7,
+  "boot": 200,
+  "workers": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "target_cases": 102460,
+  "tmp": null,
+  "out": "parallel_check/n1fix_20261028/equiv"
+ },
+ "elapsed_s": 81.5,
+ "env_threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ }
+}

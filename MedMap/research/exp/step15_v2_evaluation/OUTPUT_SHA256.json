@@ -1,0 +1,20 @@
+{
+  "00_freeze_integrity.json": "536525d9d236b2e2531026140921ee223e29b630fed3d4d33e6235f1633409f7",
+  "01_ddxplus_schema_audit.json": "af6ff45b077046baa587609d8e49d9a60a7ac21cada7e51c0b7544575be41400",
+  "02_ddxplus_profile_mapping.csv": "d3aa6e4219bd83015cc9947148c63267d0c5463c7299e6e7c1d7b263c3b9a68d",
+  "03_disease_coverage.csv": "669411ee500bdd8bd9d91af536c9acfe0dae414fd69f2f92708bea6e05798f1e",
+  "04_before_after_knowledge_coverage.csv": "ba83cf349be6d844c32e87a20f5a691a0ca41fe22acc408649202a038d22ec48",
+  "05_pair_observability.csv": "95cce97da81307edd00d10e9f5e6df9e887b9515295377a5547b7a6a9a40d3dc",
+  "06_missing_discriminative_information.csv": "3bb343541a701e7d28d4db1851d78a271c61284ecba2b0119663591c7c482f70",
+  "07_patient_observability_validation.csv": "05110379ac17cc4239d341a05f7ae6f0ce6496f4aaeef7ff09bd3f84b668e933",
+  "08_validation_error_pair_audit.csv": "08b197262fc1bf4705ec87b5a1a86fee3c1cfdca94004267ffcc13713d14b6e9",
+  "09_followup_question_opportunities.csv": "589d1532d0f337f17934502bd9bc325dc43dce700c0d61a195fab6e24b4e1b42",
+  "10_future_profile_revision_queue.csv": "e3b00ddd1bd41eb067a12b604a468f5adbfd1da3bd4d62afc93b0e64068d5bf9",
+  "11_evaluation_critical_review_queue.csv": "8c767a28a954107d0a29a0eccbb24b268ce3079a92a8de4f3f562ac60076468b",
+  "12_summary.json": "630d6ff50137a41bdf4adf0113ad49cb850042512ff0060a07bceac6b63ede83",
+  "PROVENANCE.md": "2a0c6436f57fa480c2454f2acc1a462fc6997f659e764d5417fee35294732bdc",
+  "READ_FILES_AUDIT.txt": "babc2849652897dc52ec9be4946b6d83fd64d86acd2546a1aa936135796abc2f",
+  "STEP15V2_EVALUATION_REPORT.md": "00f00ef2c4140a69ceb4ff9b20674f21ed9929d48ed55ef239876e195751741c",
+  "step15v2_evaluate.py": "8c27a6cc0888ab52b4e944872458956b88b498438af767a33bbdbe2819ef774f",
+  "test_step15v2_evaluate.py": "3463622a968aa44bedaef2a83073b71702e75d431f588fc383cb45b71410c61b"
+}

@@ -1,0 +1,54 @@
+{
+ "mode": "scale",
+ "target_cases": 102460,
+ "records": 8811560,
+ "records_per_case": 86,
+ "build_s": 6.2,
+ "build_mem_peak": {
+  "parent_rss_mb": 4193.3,
+  "children_pss_mb": 0.0,
+  "children_rss_mb": 0.0,
+  "total_pss_mb": 4148.7,
+  "system_used_delta_mb": 4065.1
+ },
+ "write_all_s": 156.1,
+ "write_all_mem_peak": {
+  "parent_rss_mb": 9723.4,
+  "children_pss_mb": 0.0,
+  "children_rss_mb": 0.0,
+  "total_pss_mb": 9668.3,
+  "system_used_delta_mb": 5511.2
+ },
+ "per_case_parquet_mb": 65.2,
+ "confirm_B": 200,
+ "confirm_s": 44.7,
+ "confirm_mem_peak": {
+  "parent_rss_mb": 5677.2,
+  "children_pss_mb": 0.0,
+  "children_rss_mb": 0.0,
+  "total_pss_mb": 5620.1,
+  "system_used_delta_mb": 191.2
+ },
+ "process_peak_rss_mb": 10181.4,
+ "args": {
+  "mode": "scale",
+  "n": 120,
+  "chunk": 10,
+  "boot": 200,
+  "workers": [
+   1,
+   2,
+   4,
+   6
+  ],
+  "target_cases": 102460,
+  "tmp": "<세션 임시 폴더>",
+  "out": "parallel_check/20261028_0233/scale"
+ },
+ "elapsed_s": 230.8,
+ "env_threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1"
+ }
+}

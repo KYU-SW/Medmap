@@ -1,0 +1,60 @@
+{
+ "approval_type": "USER_AUTHORIZED_AUTOMATED_VALIDATION",
+ "experiment": "EXP-DO-06",
+ "approved_by": "",
+ "user_statement": "",
+ "user_confirmed_at": "",
+ "_user_statement_to_type": "나는 EXP-DO-06 실데이터 실행을 위 범위로 직접 승인한다",
+ "purpose": "기존 DEV 178명 의료정보 활용 실패 원인 감사·재분석. 참조 라벨 성능 평가 없음.",
+ "allowed_datasets": [
+  "MIMIC-IV 3.1 hosp",
+  "MIMIC-IV-ED 2.2",
+  "MIMIC-IV-Ext-PE 1.0.0 DEV",
+  "MIMIC-IV-Note 2.2 radiology (charttime·storetime only — 01A cohort·T1)",
+  "MIMIC-IV 3.1 hosp poe (order_type·ordertime — 시점 감사 전용)"
+ ],
+ "allowed_cohort": "01A_03A-R1_COPD_DEV",
+ "allowed_timepoints": [
+  "T0",
+  "T1"
+ ],
+ "allowed_outputs": [
+  "SEALED_LOCAL_ONLY",
+  "AGGREGATE_LABELS_AFTER_SMALL_CELL_CHECK"
+ ],
+ "not_allowed": [
+  "Ext-PE TEST",
+  "MC-MED VALIDATION",
+  "MC-MED TEST",
+  "SEALED_HOLDOUT",
+  "NEW_COHORT",
+  "LABEL_BASED_THRESHOLD_TUNING",
+  "LABEL_BASED_RULE_CHANGE",
+  "DIAGNOSTIC_ACCURACY_EVALUATION",
+  "NEW_DOWNLOAD",
+  "EXTERNAL_AI_TRANSFER",
+  "PATIENT_LEVEL_DISCLOSURE"
+ ],
+ "data_use_conditions": {
+  "confirmed_by_user": null,
+  "doc_sha256": "a6b4e4bb2bf0d963a4cf8d047a0cb0d992372d85750282d911057ffc9a6b2767"
+ },
+ "institution_irb": {
+  "status": "UNCONFIRMED",
+  "evidence_ref": "",
+  "_reference_EXP-DO-04-R1_value": {
+   "status": "STATUTE_BASED_RESEARCHER_DETERMINATION_NOT_IRB_CONFIRMED",
+   "determined_by": "user",
+   "irb_confirmed": false,
+   "basis": [
+    "PhysioNet Credentialed Health Data License 1.5.0",
+    "생명윤리법 제2조 제1호"
+   ],
+   "institution_rule_checked": false,
+   "evidence_ref": "governance/POLICY_USER_AUTHORIZED_V1.md §7 + 사용자(프로젝트 소유자) 지시 2026-11-28: PhysioNet 교육 이수·접근 승인·이용 조건 확인, C06 정책 재검토 지시",
+   "note": "IRB 승인·면제 아님. 소속 기관 규정 미확인 — 기관 의무가 있으면 별도로 남음. 에이전트가 사용자 지시에 따라 근거 정리·기재"
+  }
+ },
+ "frozen_sha256": "dca51d053d90dcbca853fb838f8e0965a8e02fdd8792209307798aedb07304fa",
+ "prereg_sha256": "aeea3f5cd81d22bbbb3880066f635d7c856c7e49bd526f46c0d6151079868366"
+}

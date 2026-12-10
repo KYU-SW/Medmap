@@ -1,0 +1,397 @@
+{
+ "mutants": [
+  {
+   "mutant": "F01_out_outside_allowed",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E3_out_outside_outputs_blocked (tests.test_final_guard.ConcurrencyRealProcesses.test_E3_out_outside_outputs_blocked)",
+    "FAIL: test_E3b_nested_out_blocked (tests.test_final_guard.ConcurrencyRealProcesses.test_E3b_nested_out_blocked)",
+    "FAIL: test_E3_out_outside_outputs_blocked (tests.test_final_guard.FinalGuardScenarios.test_E3_out_outside_outputs_blocked)",
+    "FAIL: test_E3b_nested_out_blocked (tests.test_final_guard.FinalGuardScenarios.test_E3b_nested_out_blocked)",
+    "FAIL: test_E3_out_outside_outputs_blocked (tests.test_final_guard.FinalRetryRulesN1.test_E3_out_outside_outputs_blocked)"
+   ],
+   "sec": 46.6,
+   "note": null
+  },
+  {
+   "mutant": "F02_no_marker_check",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E2_evidence_without_marker_blocks)",
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalGuardScenarios.test_E2_evidence_without_marker_blocks)",
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalRetryRulesN1.test_E2_evidence_without_marker_blocks)",
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalRetryRulesReview.test_E2_evidence_without_marker_blocks)"
+   ],
+   "sec": 41.0,
+   "note": null
+  },
+  {
+   "mutant": "F03_metrics_written_false",
+   "file": "run_exp01.py",
+   "status": "SURVIVED",
+   "failing_tests": [],
+   "sec": 37.4,
+   "note": "N1 수정 후 재시도 판정(final_retry_check)이 결과 파일을 먼저 거부 → FinalGuard 의 metrics_written 은 중복 방어(동치 가능)"
+  },
+  {
+   "mutant": "F04_per_case_not_metric",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.ConcurrencyRealProcesses.test_E6_attempt_file_detected_without_ledger)",
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.ConcurrencyRealProcesses.test_E_final_results_in_other_folder_without_attempt_file)",
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.FinalGuardScenarios.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalGuardScenarios.test_E6_attempt_file_detected_without_ledger)"
+   ],
+   "sec": 36.2,
+   "note": null
+  },
+  {
+   "mutant": "F05_no_ledger_write",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_R10_retry_records_reason_and_evidence (tests.test_final_guard.FinalRetryRulesN1.test_R10_retry_records_reason_and_evidence)",
+    "FAIL: test_A_first_run_allowed_with_select_outputs_present (tests.test_final_guard.ConcurrencyRealProcesses.test_A_first_run_allowed_with_select_outputs_present)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_A_first_run_allowed_with_select_outputs_present (tests.test_final_guard.FinalGuardScenarios.test_A_first_run_allowed_with_select_outputs_present)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 36.0,
+   "note": null
+  },
+  {
+   "mutant": "F06_no_attempt_file",
+   "status": "NOT_APPLIED",
+   "count": 0
+  },
+  {
+   "mutant": "F07_missing_dir_ok",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalRetryRulesN1.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalRetryRulesReview.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 36.5,
+   "note": null
+  },
+  {
+   "mutant": "F08_unreadable_ok",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E5_unreadable_meta_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E5_unreadable_meta_blocks)",
+    "FAIL: test_E5_unreadable_meta_blocks (tests.test_final_guard.FinalGuardScenarios.test_E5_unreadable_meta_blocks)",
+    "FAIL: test_E5_unreadable_meta_blocks (tests.test_final_guard.FinalRetryRulesN1.test_E5_unreadable_meta_blocks)",
+    "FAIL: test_E5_unreadable_meta_blocks (tests.test_final_guard.FinalRetryRulesReview.test_E5_unreadable_meta_blocks)"
+   ],
+   "sec": 36.9,
+   "note": null
+  },
+  {
+   "mutant": "F09_summary_split_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E2_evidence_without_marker_blocks)",
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalGuardScenarios.test_E2_evidence_without_marker_blocks)",
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalRetryRulesN1.test_E2_evidence_without_marker_blocks)",
+    "FAIL: test_E2_evidence_without_marker_blocks (tests.test_final_guard.FinalRetryRulesReview.test_E2_evidence_without_marker_blocks)"
+   ],
+   "sec": 39.7,
+   "note": null
+  },
+  {
+   "mutant": "F10_attempt_file_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.ConcurrencyRealProcesses.test_E6_attempt_file_detected_without_ledger)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalGuardScenarios.test_E6_attempt_file_detected_without_ledger)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.FinalRetryRulesN1.test_E6_attempt_file_detected_without_ledger)",
+    "FAIL: test_R3_killed_attempt_state_unclear (tests.test_final_guard.FinalRetryRulesN1.test_R3_killed_attempt_state_unclear)",
+    "FAIL: test_R4_attempt_in_progress_refused (tests.test_final_guard.FinalRetryRulesN1.test_R4_attempt_in_progress_refused)"
+   ],
+   "sec": 36.1,
+   "note": null
+  },
+  {
+   "mutant": "F11_ledger_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalGuardScenarios.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalRetryRulesN1.test_E4_ledger_listed_dir_missing_blocks)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.FinalRetryRulesReview.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 36.8,
+   "note": null
+  },
+  {
+   "mutant": "F12_runmeta_split_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.ConcurrencyRealProcesses.test_E_final_results_in_other_folder_without_attempt_file)",
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.FinalGuardScenarios.test_E_final_results_in_other_folder_without_attempt_file)",
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.FinalRetryRulesN1.test_E_final_results_in_other_folder_without_attempt_file)",
+    "FAIL: test_E_final_results_in_other_folder_without_attempt_file (tests.test_final_guard.FinalRetryRulesReview.test_E_final_results_in_other_folder_without_attempt_file)"
+   ],
+   "sec": 36.2,
+   "note": null
+  },
+  {
+   "mutant": "F13_extra_files_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_C2_only_stats_file_in_attempt_dir (tests.test_final_guard.ConcurrencyRealProcesses.test_C2_only_stats_file_in_attempt_dir)",
+    "FAIL: test_C_partial_stat_files_block_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_C_partial_stat_files_block_retry)",
+    "FAIL: test_D_completed_final_blocks_rerun (tests.test_final_guard.ConcurrencyRealProcesses.test_D_completed_final_blocks_rerun)",
+    "FAIL: test_E6_attempt_file_detected_without_ledger (tests.test_final_guard.ConcurrencyRealProcesses.test_E6_attempt_file_detected_without_ledger)"
+   ],
+   "sec": 36.3,
+   "note": null
+  },
+  {
+   "mutant": "N01_no_os_lock",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_V7_outputs_root_missing (tests.test_final_guard.FinalRetryRulesReview.test_V7_outputs_root_missing)",
+    "FAIL: test_C2_concurrent_retries_after_env_failure (tests.test_final_guard.ConcurrencyRealProcesses.test_C2_concurrent_retries_after_env_failure)",
+    "FAIL: test_C3_retry_while_first_running (tests.test_final_guard.ConcurrencyRealProcesses.test_C3_retry_while_first_running)",
+    "FAIL: test_R6_lock_held_by_other_process (tests.test_final_guard.FinalRetryRulesN1.test_R6_lock_held_by_other_process)",
+    "FAIL: test_V6_lock_file_replaced_detected (tests.test_final_guard.FinalRetryRulesReview.test_V6_lock_file_replaced_detected)"
+   ],
+   "sec": 35.3,
+   "note": null
+  },
+  {
+   "mutant": "N02_lock_not_exclusive",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_C2_concurrent_retries_after_env_failure (tests.test_final_guard.ConcurrencyRealProcesses.test_C2_concurrent_retries_after_env_failure)",
+    "FAIL: test_C3_retry_while_first_running (tests.test_final_guard.ConcurrencyRealProcesses.test_C3_retry_while_first_running)"
+   ],
+   "sec": 35.1,
+   "note": null
+  },
+  {
+   "mutant": "N03_no_retry_check",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_R10_retry_records_reason_and_evidence (tests.test_final_guard.FinalRetryRulesN1.test_R10_retry_records_reason_and_evidence)",
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_C2_only_stats_file_in_attempt_dir (tests.test_final_guard.ConcurrencyRealProcesses.test_C2_only_stats_file_in_attempt_dir)",
+    "FAIL: test_C_partial_stat_files_block_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_C_partial_stat_files_block_retry)",
+    "FAIL: test_D_completed_final_blocks_rerun (tests.test_final_guard.ConcurrencyRealProcesses.test_D_completed_final_blocks_rerun)"
+   ],
+   "sec": 43.7,
+   "note": null
+  },
+  {
+   "mutant": "N04_no_reason_needed",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R1_retry_needs_reason (tests.test_final_guard.FinalRetryRulesN1.test_R1_retry_needs_reason)"
+   ],
+   "sec": 37.0,
+   "note": null
+  },
+  {
+   "mutant": "N05_in_progress_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R4_attempt_in_progress_refused (tests.test_final_guard.FinalRetryRulesN1.test_R4_attempt_in_progress_refused)"
+   ],
+   "sec": 36.7,
+   "note": null
+  },
+  {
+   "mutant": "N06_unclear_allowed",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R3_killed_attempt_state_unclear (tests.test_final_guard.FinalRetryRulesN1.test_R3_killed_attempt_state_unclear)",
+    "FAIL: test_V5_real_sigkill_leaves_unclear_and_releases_lock (tests.test_final_guard.FinalRetryRulesReview.test_V5_real_sigkill_leaves_unclear_and_releases_lock)"
+   ],
+   "sec": 36.6,
+   "note": null
+  },
+  {
+   "mutant": "N07_nonenv_allowed",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R2_non_environmental_failure_cannot_retry (tests.test_final_guard.FinalRetryRulesN1.test_R2_non_environmental_failure_cannot_retry)",
+    "FAIL: test_V2_file_not_found_is_not_environmental (tests.test_final_guard.FinalRetryRulesReview.test_V2_file_not_found_is_not_environmental)",
+    "FAIL: test_V3_keyboard_interrupt_not_environmental (tests.test_final_guard.FinalRetryRulesReview.test_V3_keyboard_interrupt_not_environmental)"
+   ],
+   "sec": 38.8,
+   "note": null
+  },
+  {
+   "mutant": "N08_env_flag_always_true",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R2_non_environmental_failure_cannot_retry (tests.test_final_guard.FinalRetryRulesN1.test_R2_non_environmental_failure_cannot_retry)",
+    "FAIL: test_V2_file_not_found_is_not_environmental (tests.test_final_guard.FinalRetryRulesReview.test_V2_file_not_found_is_not_environmental)",
+    "FAIL: test_V3_keyboard_interrupt_not_environmental (tests.test_final_guard.FinalRetryRulesReview.test_V3_keyboard_interrupt_not_environmental)"
+   ],
+   "sec": 36.7,
+   "note": null
+  },
+  {
+   "mutant": "N16_proc_alive_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R4_attempt_in_progress_refused (tests.test_final_guard.FinalRetryRulesN1.test_R4_attempt_in_progress_refused)"
+   ],
+   "sec": 36.7,
+   "note": null
+  },
+  {
+   "mutant": "N17_same_proc_always_done",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R4_attempt_in_progress_refused (tests.test_final_guard.FinalRetryRulesN1.test_R4_attempt_in_progress_refused)"
+   ],
+   "sec": 36.3,
+   "note": null
+  },
+  {
+   "mutant": "N18_no_inode_check",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_V6_lock_file_replaced_detected (tests.test_final_guard.FinalRetryRulesReview.test_V6_lock_file_replaced_detected)"
+   ],
+   "sec": 37.0,
+   "note": null
+  },
+  {
+   "mutant": "N19_all_oserror_env",
+   "file": "run_exp01.py",
+   "status": "SURVIVED",
+   "failing_tests": [],
+   "sec": 37.1,
+   "note": null
+  },
+  {
+   "mutant": "N20_config_oserror_env",
+   "file": "run_exp01.py",
+   "status": "SURVIVED",
+   "failing_tests": [],
+   "sec": 36.6,
+   "note": null
+  },
+  {
+   "mutant": "N21_root_missing_unchecked",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_V7_outputs_root_missing (tests.test_final_guard.FinalRetryRulesReview.test_V7_outputs_root_missing)"
+   ],
+   "sec": 36.5,
+   "note": null
+  },
+  {
+   "mutant": "N09_no_failed_record",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "ERROR: test_H2_second_environmental_failure_cannot_retry_again (tests.test_final_guard.ConcurrencyRealProcesses.test_H2_second_environmental_failure_cannot_retry_again)",
+    "ERROR: test_H_environmental_retry_only_when_allowed (tests.test_final_guard.ConcurrencyRealProcesses.test_H_environmental_retry_only_when_allowed)",
+    "ERROR: test_H2_second_environmental_failure_cannot_retry_again (tests.test_final_guard.FinalGuardScenarios.test_H2_second_environmental_failure_cannot_retry_again)",
+    "ERROR: test_H_environmental_retry_only_when_allowed (tests.test_final_guard.FinalGuardScenarios.test_H_environmental_retry_only_when_allowed)",
+    "ERROR: test_H2_second_environmental_failure_cannot_retry_again (tests.test_final_guard.FinalRetryRulesN1.test_H2_second_environmental_failure_cannot_retry_again)"
+   ],
+   "sec": 26.0,
+   "note": null
+  },
+  {
+   "mutant": "N10_outputs_root_unchecked",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R7_lock_outputs_root_mismatch (tests.test_final_guard.FinalRetryRulesN1.test_R7_lock_outputs_root_mismatch)"
+   ],
+   "sec": 37.1,
+   "note": null
+  },
+  {
+   "mutant": "N11_status_unreadable_ok",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R5_unreadable_status_or_attempt_refused (tests.test_final_guard.FinalRetryRulesN1.test_R5_unreadable_status_or_attempt_refused)",
+    "FAIL: test_V4_torn_last_status_line (tests.test_final_guard.FinalRetryRulesReview.test_V4_torn_last_status_line)"
+   ],
+   "sec": 36.5,
+   "note": null
+  },
+  {
+   "mutant": "N12_no_attempt_record_ok",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R8_marker_written_empty_blocks (tests.test_final_guard.FinalRetryRulesN1.test_R8_marker_written_empty_blocks)"
+   ],
+   "sec": 36.4,
+   "note": null
+  },
+  {
+   "mutant": "N13_lock_not_released",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R11_lock_released_after_main (tests.test_final_guard.FinalRetryRulesN1.test_R11_lock_released_after_main)"
+   ],
+   "sec": 36.4,
+   "note": null
+  },
+  {
+   "mutant": "N14_completed_not_recorded",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_R9_status_and_retry_evidence_recorded (tests.test_final_guard.FinalRetryRulesN1.test_R9_status_and_retry_evidence_recorded)"
+   ],
+   "sec": 36.7,
+   "note": null
+  },
+  {
+   "mutant": "N15_retry_metrics_ignored",
+   "file": "run_exp01.py",
+   "status": "KILLED",
+   "failing_tests": [
+    "FAIL: test_B_per_case_saved_then_analysis_fails_blocks_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_B_per_case_saved_then_analysis_fails_blocks_retry)",
+    "FAIL: test_C2_only_stats_file_in_attempt_dir (tests.test_final_guard.ConcurrencyRealProcesses.test_C2_only_stats_file_in_attempt_dir)",
+    "FAIL: test_C_partial_stat_files_block_retry (tests.test_final_guard.ConcurrencyRealProcesses.test_C_partial_stat_files_block_retry)",
+    "FAIL: test_D_completed_final_blocks_rerun (tests.test_final_guard.ConcurrencyRealProcesses.test_D_completed_final_blocks_rerun)",
+    "FAIL: test_E4_ledger_listed_dir_missing_blocks (tests.test_final_guard.ConcurrencyRealProcesses.test_E4_ledger_listed_dir_missing_blocks)"
+   ],
+   "sec": 36.0,
+   "note": null
+  }
+ ],
+ "killed": 30,
+ "total": 34,
+ "clean_suite_rc": 0
+}

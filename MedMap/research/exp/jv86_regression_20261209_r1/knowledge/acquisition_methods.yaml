@@ -1,0 +1,55 @@
+# 84회차 확인 방법 대응표 — 지식 묶음 관찰 코드가 '어떻게 확인되는 정보인지'(지식 묶음 observations 설명 문구에 근거).
+# 확률·비용·우선 가중치 없음. 질문 가능 ≠ 환자가 정확히 답할 수 있음(answer_reliability 로 따로 표시, 근거 = 설명 문구).
+# method: PATIENT_QUESTION(Q1 문진) · RECORD_REVIEW(Q2 기존 기록) · CLINICIAN_ASSESSMENT(Q7 의료진 직접 평가·판정) · TEST(Q5 새 검사 — 결과가 이미 있으면 Q3)
+# test_kind: LAB · IMAGING · ECG · PHYSIOLOGY · PATHOLOGY · INVASIVE
+defaults:
+  "LAB:": {method: TEST, test_kind: LAB}
+  "CID:": {method: PATIENT_QUESTION, answer_reliability: PATIENT_REPORT}
+codes:
+  "MM:CC_DYSPNEA": {method: PATIENT_QUESTION}
+  "MM:CC_CHEST_PAIN": {method: PATIENT_QUESTION}
+  "MM:CC_HEMOPTYSIS": {method: PATIENT_QUESTION}
+  "MM:CC_SYNCOPE": {method: PATIENT_QUESTION}
+  "MM:CC_COUGH": {method: PATIENT_QUESTION}
+  "MM:CHRONIC_COUGH_OR_SPUTUM": {method: PATIENT_QUESTION}
+  "MM:DYSPNEA_WORSENING": {method: PATIENT_QUESTION}
+  "MM:COUGH_SPUTUM_INCREASE": {method: PATIENT_QUESTION}
+  "MM:WORSENING_COUGH": {method: PATIENT_QUESTION}
+  "MM:WEIGHT_LOSS": {method: PATIENT_QUESTION}
+  "MM:CLASSIC_HYPERGLYCEMIA_SYMPTOMS": {method: PATIENT_QUESTION}
+  "MM:ISCHAEMIC_SYMPTOMS": {method: CLINICIAN_ASSESSMENT, note: "'심근 허혈 증상' — 증상의 허혈성 여부는 의료진 판정(지식 묶음 compatible 설명 '허혈 증상 여부는 의사 판정')"}
+  "OBS:SYMPTOM_WORSENING_DAYS": {method: PATIENT_QUESTION}
+  "MM:HX_RECURRENT_LRTI": {method: PATIENT_QUESTION, alt_method: RECORD_REVIEW}
+  "MM:HX_RISK_EXPOSURE": {method: PATIENT_QUESTION, alt_method: RECORD_REVIEW}
+  "MM:HX_VTE": {method: PATIENT_QUESTION, alt_method: RECORD_REVIEW}
+  "MM:HX_LOWER_LIMB_FRACTURE": {method: PATIENT_QUESTION, alt_method: RECORD_REVIEW}
+  "MM:HX_COPD_DIAGNOSED": {method: RECORD_REVIEW, alt_method: PATIENT_QUESTION, note: "'판단 시점 이전 COPD 진단 기록'"}
+  "MM:HF_SYMPTOMS_SIGNS_DOCUMENTED": {method: CLINICIAN_ASSESSMENT, note: "'의사 기록'"}
+  "MM:HEART_FAILURE_SIGNS": {method: CLINICIAN_ASSESSMENT}
+  "MM:PNEUMONIA_SYMPTOMS_SIGNS_DOCUMENTED": {method: CLINICIAN_ASSESSMENT, note: "'의사 기록'"}
+  "MM:INFECTION_OR_INFLAMMATION_DOCUMENTED": {method: CLINICIAN_ASSESSMENT, note: "'의사 기록'"}
+  "MM:HAEMODYNAMIC_INSTABILITY": {method: CLINICIAN_ASSESSMENT, urgent_if_present: true}
+  "MM:SEPTIC_SHOCK_VASOPRESSORS": {method: CLINICIAN_ASSESSMENT, urgent_if_present: true}
+  "MM:RESP_FAILURE_MECH_VENT": {method: CLINICIAN_ASSESSMENT, urgent_if_present: true}
+  "MM:HYPERGLYCEMIC_CRISIS": {method: CLINICIAN_ASSESSMENT, urgent_if_present: true}
+  "MM:IMMUNOCOMPROMISED": {method: RECORD_REVIEW}
+  "MM:HOSPITAL_ONSET": {method: RECORD_REVIEW}
+  "MM:A1C_INTERFERENCE_CONDITION": {method: RECORD_REVIEW}
+  "OBS:PE_CLINICAL_PROBABILITY": {method: CLINICIAN_ASSESSMENT, note: "'의사 판단·검증 규칙 결과'"}
+  "MM:CARDIAC_STRUCTURAL_ABNORMALITY_DOCUMENTED": {method: TEST, test_kind: IMAGING, note: "'심초음파 등'"}
+  "MM:OBJECTIVE_CONGESTION": {method: TEST, test_kind: IMAGING, alt_method: CLINICIAN_ASSESSMENT, note: "'영상·진찰·혈역학'"}
+  "OBS:LVEF": {method: TEST, test_kind: IMAGING}
+  "OBS:SPIRO_POSTBD_FEV1_FVC": {method: TEST, test_kind: PHYSIOLOGY}
+  "OBS:SPIRO_PREBD_FEV1_FVC": {method: TEST, test_kind: PHYSIOLOGY}
+  "MM:LUNG_MASS_OR_NODULE_ON_IMAGING": {method: TEST, test_kind: IMAGING}
+  "OBS:LUNG_PATHOLOGY": {method: TEST, test_kind: PATHOLOGY}
+  "OBS:CTN_RISE_FALL": {method: TEST, test_kind: LAB}
+  "MM:NEW_ISCHAEMIC_ECG_CHANGES": {method: TEST, test_kind: ECG}
+  "MM:NEW_PATHOLOGICAL_Q_WAVES": {method: TEST, test_kind: ECG}
+  "MM:IMAGING_NEW_ISCHAEMIC_WALL_MOTION_OR_VIABILITY_LOSS": {method: TEST, test_kind: IMAGING}
+  "MM:CORONARY_THROMBUS_IDENTIFIED": {method: TEST, test_kind: INVASIVE}
+  "OBS:CTPA_RESULT": {method: TEST, test_kind: IMAGING}
+  "OBS:VQ_SCAN_RESULT": {method: TEST, test_kind: IMAGING}
+  "OBS:DDIMER_INTERPRETATION": {method: TEST, test_kind: LAB}
+  "OBS:CHEST_IMAGING_PNEUMONIA": {method: TEST, test_kind: IMAGING}
+  "MM:ISLET_AUTOANTIBODY_POSITIVE": {method: TEST, test_kind: LAB}

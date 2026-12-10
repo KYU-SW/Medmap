@@ -227,3 +227,21 @@ body:has(.doctor) { background: var(--dr-canvas, #F3F4F7); }
   .doctor-record__row { grid-template-columns: 1fr; }
   .doctor-record__row .summary__answer { text-align: left; max-width: none; }
 }
+
+/* BASE-08 연구용 진단 검토 영역 — 기존 토큰 재사용 */
+.doctor .cdss { background: var(--dr-surface); border: 1px solid var(--dr-hairline); border-radius: var(--dr-r); padding: 20px; box-shadow: var(--dr-shadow); }
+.doctor .cdss h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.doctor .cdss-form { display: grid; gap: 12px; margin: 12px 0; }
+.doctor .cdss-form input, .doctor .cdss-form select { font: inherit; padding: 6px 8px; border: 1px solid var(--dr-hairline-strong); border-radius: var(--dr-r-sm); margin: 0 6px; }
+.doctor .cdss-lab { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border: 1px solid var(--dr-hairline); border-radius: var(--dr-r-sm); padding: 10px; }
+.doctor .cdss-suggest { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: 8px; }
+.doctor .cdss-suggest .doctor-chip { cursor: pointer; }
+.doctor .cdss-x { font: inherit; font-size: 13px; background: none; border: none; color: var(--dr-accent-strong); cursor: pointer; text-decoration: underline; }
+.doctor .cdss-card { border: 1px solid var(--dr-hairline); border-radius: var(--dr-r-sm); padding: 14px; margin-top: 12px; background: var(--dr-surface-2); }
+.doctor .cdss-card__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.doctor .cdss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.doctor .cdss-findings h4 { margin: 8px 0 4px; font-size: 15px; }
+.doctor .cdss-findings ul, .doctor .cdss-card ol, .doctor .cdss-card ul { margin: 0; padding-left: 20px; }
+.doctor .cdss-src { font-variant-numeric: tabular-nums; }
+.doctor .doctor-layout__main > .cdss { grid-column: 1 / -1; }
+.doctor .cdss-form label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }

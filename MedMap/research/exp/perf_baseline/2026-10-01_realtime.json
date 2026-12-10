@@ -1,0 +1,85 @@
+{
+ "schema": "medmap-perf-baseline-v1",
+ "metrics": {
+  "stt.ws.T_partial": {
+   "kind": "latency_ms",
+   "p50": 276.6,
+   "p95": 420,
+   "n": 718,
+   "target": 600
+  },
+  "stt.ws.T_final_vad": {
+   "kind": "latency_ms",
+   "p50": 605.7,
+   "p95": 626.4,
+   "n": 24,
+   "target": 500
+  },
+  "stt.ws.T_final": {
+   "kind": "latency_ms",
+   "p50": 15.5,
+   "p95": 16.6,
+   "n": 12,
+   "target": 500
+  },
+  "stt.ws.cer": {
+   "kind": "quality",
+   "mean": 0,
+   "max": 0
+  },
+  "stt.http.T_partial": {
+   "kind": "latency_ms",
+   "p50": 305.8,
+   "p95": 491.7,
+   "n": 240,
+   "target": 600
+  },
+  "stt.http.T_final_vad": {
+   "kind": "latency_ms",
+   "p50": 607.2,
+   "p95": 607.7,
+   "n": 8,
+   "target": 500
+  },
+  "stt.http.T_final": {
+   "kind": "latency_ms",
+   "p50": 16.3,
+   "p95": 17.6,
+   "n": 4,
+   "target": 500
+  },
+  "stt.http.cer": {
+   "kind": "quality",
+   "mean": 0,
+   "max": 0
+  },
+  "intake.T_prep": {
+   "kind": "latency_ms",
+   "p50": 3.8,
+   "p95": 5,
+   "n": 12,
+   "target": 300
+  },
+  "doctor.T_next_warm": {
+   "kind": "latency_ms",
+   "p50": 15.6,
+   "p95": 16.4,
+   "n": 57,
+   "target": 500
+  }
+ },
+ "conditions": {
+  "gpu_util_start": 0,
+  "commit_stt": "0ce07a3",
+  "commit_doctor": "0490bc9",
+  "source_e2e": "logs/rt_m2_20261001_0147/e2e_main.json",
+  "source_doctor": "logs/rt_m5_20261001_0154/rt_m5_tnext.json",
+  "note": "TTS sample 7.72 s, VAD 600 ms + predecode, B-int8 worker, HF fallback on-demand; doctor HIT path CPU; RTX 4060 Ti, 12 cores",
+  "contended": false
+ },
+ "rules": {
+  "rel_tol": 0.2,
+  "abs_slack_ms": 10.0,
+  "cer_tol": 0.01
+ }
+}

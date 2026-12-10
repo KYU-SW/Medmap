@@ -1,0 +1,7 @@
+# 84회차: 지식 묶음 기준 조건 중 findings 정의가 없는(BASE-10B YAML 정의 누락) 조건을 '확인 정보 키'에 연결하는 대응표.
+# 판정 규칙은 만들지 않는다(값→참거짓 변환 없음) — 확인 항목 묶음과 양방향 효과 계산에서 같은 검사로 묶는 용도만.
+# 발견: heart_failure.yaml 의 np_elevated 가 참조하는 bnp_above_lab_ref·ntprobnp_above_lab_ref 는 findings 에 정의가 없어
+#       BASE-10B 에서 관찰 코드처럼 취급됨(검사 결과로 충족될 수 없음) — 원본 수정 없이 보고만.
+MM:HEART_FAILURE:
+  bnp_above_lab_ref: {key: "LAB:BNP", answer_true: "ABNORMAL_HIGH", note: "정의 누락 조건 — 검사실 상한 초과를 뜻하는 이름(라벨 '나트륨이뇨펩타이드 상승(검사실 기준)')"}
+  ntprobnp_above_lab_ref: {key: "LAB:NTPROBNP", answer_true: "ABNORMAL_HIGH", note: "정의 누락 조건"}

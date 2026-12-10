@@ -1,0 +1,35 @@
+# 합성 사례 A~J 기대 결과 — 구현 코드·파라미터 파일을 읽지 않고 지침 원문 기준을 손으로 적용해 적은 값(정답 생성기로 구현을 쓰지 않음).
+# 근거: KDIGO AKI 2012 Rec 2.1.1·Table 2(pdf 11), 높은 단계 채택(pdf 23), 4.0 은 정의 선충족(pdf 24) / KDIGO CKD 2024 정의·G/A 표(pdf 11), PP 1.1.3.1–2(pdf 34), 비정상 상태(pdf 61).
+# eGFR 범주는 시험 코드가 NKF CKD-EPI 2021 식을 독립 구현해 계산한 값으로 대조(lib_07 재사용 아님).
+# aki_assessment 값: MET / NOT_MET_OBSERVED(관측 기준 전부 미충족 — 배제 아님) / PARTIAL_NOT_MET(일부 관측 미충족·나머지 미확인) / INSUFFICIENT
+# ckd_assessment 값: MET / UNPROVEN(이상 있으나 만성성 미입증) / NOT_MET / INSUFFICIENT
+cases:
+  A:
+    T_offsets_h: {"0": {aki: MET, aki_stage: 1, scr_rise_48h: PRESENT, why: "1.0→1.4(26시간) 상승 0.4 ≥ 0.3"}}
+  B:
+    T_offsets_h: {"0": {aki: NOT_MET_OBSERVED, aki_stage: null, scr_rise_48h: ABSENT, scr_ratio_7d: ABSENT, uo_6h: ABSENT,
+                        why: "48시간 안 쌍 1.1→1.2(0.1), 7일 안 기저치 1.0 대비 1.2배, 소변량 60 mL/h ÷ 70 kg = 0.86 ≥ 0.5 가 8시간 — 배제 아님"}}
+  C:
+    T_offsets_h: {"0": {aki: INSUFFICIENT, aki_stage: null, why: "크레아티닌 1회뿐 — 비교값·소변량 없음. 정상 기저치를 만들지 않음"}}
+  D:
+    T_offsets_h: {"0": {ckd: MET, ckd_g_from_independent_egfr: true, ckd_a: A2, steady: ABSENT,
+                        why: "eGFR <60 이 120일 연속(≥3개월), ACR 45·50 mg/g 97일(30–300 = A2)"}}
+  E:
+    T_offsets_h: {"0": {ckd: UNPROVEN, ckd_g: [], recent_aki_review: true, why: "단일 eGFR 저하 — PP 1.1.3.2 만성성 가정 금지"}}
+  F:
+    T_offsets_h: {"0": {ckd: UNPROVEN, aki: MET, aki_stage: 1, steady: PRESENT, why: "0.9→1.5(37시간): 상승 0.6, 비율 1.67(<2.0) → AKI 1단계, CKD 확정 안 함"}}
+  G:
+    T_offsets_h: {"0": {ckd: MET, aki: MET, aki_stage: 1, ckd_g: [], steady: PRESENT, uacr_order: true,
+                        why: "eGFR <60 200일 지속 → CKD, 1.6→2.5(27시간) 상승 0.9·비율 1.56 → AKI 1단계. 비정상 상태로 G 범주 보류. 공존"}}
+  H:
+    T_offsets_h: {"0": {aki: MET, aki_stage: 3, scr_stage_ge_2: ABSENT, uo_24h_lt_0_3: PRESENT,
+                        why: "크레아티닌 1단계(1.4배·0.4 상승), 소변량 14 mL/h ÷ 70 kg = 0.2 <0.3 이 26시간 → 3단계, 높은 단계 채택"}}
+  I:
+    T_offsets_h:
+      "0": {aki: MET, aki_stage: 1, scr_rise_48h: PRESENT, scr_ratio_7d: UNCERTAIN, unit_issue: true, ckd: INSUFFICIENT,
+            why: "120 μmol/L = 1.357 mg/dL(지침 수치쌍 0.3=26.5, 4.0=353.6 → 88.4) 상승 0.357. mmol/L 값은 사용 불가 → 비율 미충족을 확정하지 않음. T 이후 가용 2.0 은 미사용"}
+      "-3": {aki: MET, aki_stage: 2, scr_stage_ge_2: PRESENT, why: "T+3h: 2.0 가용 → 7일 안 기저치 1.0 대비 2.0배(2단계 하한 포함)"}
+  J:
+    T_offsets_h:
+      "0": {aki: MET, aki_stage: 1, hyp_in_engine: true, why: "정정(1.4→1.1)은 T+1h 에 알려짐 → T 시점에는 1.4 사용. 가설 철회는 T+1.5h"}
+      "-2": {aki: PARTIAL_NOT_MET, aki_stage: null, hyp_in_engine: false, why: "T+2h: 정정 반영(1.0→1.1, 상승 0.1), 철회 반영. 소변량 미확인이라 배제 아님"}

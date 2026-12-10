@@ -1,0 +1,10 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{width:390px;min-height:844px;margin:0 auto;font-size:16px;line-height:1.45;word-break:keep-all}
+.ph{font-family:"Phosphor"}
+button{font:inherit;border:0;background:none;color:inherit}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:390px;height:82px;padding:8px 12px 26px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg)}
+.tabbar a{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none}
+.tabbar a i{font-size:24px}
+.tabbar a.on{color:var(--ink)}

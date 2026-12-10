@@ -1,0 +1,4 @@
+# 84회차: 지식 묶음 기준 조건 중 findings 정의가 없는(BASE-10B YAML 정의 누락) 조건을 '확인 정보 키'에 연결하는 대응표.
+# 85회차: 심부전 bnp_above_lab_ref·ntprobnp_above_lab_ref 는 지식 묶음 사본(knowledge/diseases/heart_failure.yaml)에서
+#         ESC 2021 수치 기준(LAB_THRESHOLD)으로 직접 정의해 이 대응표가 필요 없어짐 — 항목 제거(84회차 원본은 exp/jv84_20261207/knowledge 에 보존).
+{}

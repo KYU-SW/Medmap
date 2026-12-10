@@ -1,0 +1,73 @@
+{
+ "hsdn": {
+  "diseases": 4442,
+  "symptoms": 322,
+  "edges": 147978,
+  "disease_terms_with_mesh_id": 4438,
+  "symptom_terms_with_mesh_id": 322
+ },
+ "disease_map": {
+  "EXACT": 20,
+  "AMBIGUOUS": 13,
+  "FAIL": 11,
+  "PARTIAL": 5
+ },
+ "diseases_with_hsdn_edges": 38,
+ "diseases_usable_before": 5,
+ "diseases_usable_after": 36,
+ "diseases_with_any_external_edges_before": 9,
+ "diseases_with_any_external_edges_after": 38,
+ "findings": {
+  "eligible": 83,
+  "hsdn_mapped_exact": 17,
+  "hsdn_mapped_any": 40,
+  "fail": 43,
+  "snomed_only_symptoms_mappable": 0
+ },
+ "coverage_before": {
+  "count": 49.0,
+  "mean": 0.052,
+  "std": 0.178,
+  "min": 0.0,
+  "25%": 0.0,
+  "50%": 0.0,
+  "75%": 0.0,
+  "max": 1.0
+ },
+ "coverage_after": {
+  "count": 49.0,
+  "mean": 0.457,
+  "std": 0.32,
+  "min": 0.0,
+  "25%": 0.0,
+  "50%": 0.5,
+  "75%": 0.667,
+  "max": 1.0
+ },
+ "zero_before": 44,
+ "zero_after": 13,
+ "ge25_before": 4,
+ "ge25_after": 36,
+ "ge50_before": 3,
+ "ge50_after": 30,
+ "ge75_before": 1,
+ "ge75_after": 9,
+ "hsdn_edges_for_our_diseases": 3074,
+ "dup_edges": 0,
+ "review_queue": {
+  "hsdn_edge": 1253,
+  "finding_map": 68,
+  "disease_map": 29
+ },
+ "coverage_after_excluding_generic_pain_bodyweight": {
+  "mean": 0.364,
+  "median": 0.4,
+  "zero": 14,
+  "ge25": 33,
+  "ge50": 20,
+  "ge75": 5,
+  "diseases_usable": 35
+ },
+ "hsdn_edges_cooccurrence_le1": 1157,
+ "hsdn_edges_used_in_coverage": 132
+}

@@ -1,0 +1,5 @@
+# 89회차 지식 검증기 입력: 정의상 동시에 '있음'일 수 없는 관찰 코드 묶음(묶음 안에서 최대 하나만 참).
+# 의학적 추정이 아니라 코드 정의(서로의 여집합인 맥락)만 넣는다. 추가할 때 근거를 적는다.
+groups:
+  - codes: ["MM:HF_SETTING_ACUTE", "MM:HF_SETTING_NONACUTE"]
+    why: "급성·비급성 맥락 — 나트륨이뇨펩타이드 기준값을 고르는 서로 배타인 판단 맥락(ESC-HF-2021 §4.2.1, leaf_roles.yaml INTERPRETATION_CONTEXT)"

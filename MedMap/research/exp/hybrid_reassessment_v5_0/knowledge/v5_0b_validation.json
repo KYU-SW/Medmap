@@ -1,0 +1,119 @@
+{
+ "STRUCTURE": {
+  "errors": [],
+  "pass": true
+ },
+ "EVIDENCE_CONSISTENCY": {
+  "errors": [],
+  "pass": true,
+  "note": "표기 일관성 검사일 뿐 의학 검토 완료 아님"
+ },
+ "PRESERVATION": {
+  "v5_0_original_archived_identical": true,
+  "p2_original_p1_hashes": "28/28",
+  "run1_frozen": "5/5",
+  "files_changed_outside_v5_0_since_v4_report": [],
+  "p2_catalog_unchanged_since_v4": true,
+  "v4_code_unchanged_since_v4_report": true
+ },
+ "MEDICAL_REVIEW": "NOT_COMPLETED(전문의 검토 없음)",
+ "CLINICAL_PERFORMANCE": "NOT_EVALUATED",
+ "groups": {
+  "A": [
+   "ACS5-02",
+   "ACS5-11",
+   "PE5-07",
+   "PE5-08",
+   "PERI5-09",
+   "PERI5-12"
+  ],
+  "B": [
+   "ACS5-01",
+   "ACS5-03",
+   "ACS5-04",
+   "ACS5-05",
+   "ACS5-07",
+   "ACS5-08",
+   "ACS5-09",
+   "ACS5-12",
+   "ACS5-13",
+   "ACS5-14",
+   "PE5-01",
+   "PE5-03",
+   "PE5-04",
+   "PERI5-01",
+   "PERI5-02",
+   "PERI5-04",
+   "PERI5-05",
+   "PERI5-06",
+   "PERI5-07",
+   "PERI5-08",
+   "PERI5-10",
+   "PERI5-11"
+  ],
+  "C": [
+   "ACS5-06",
+   "ACS5-10",
+   "ACS5-15",
+   "PE5-02",
+   "PE5-05",
+   "PE5-06",
+   "PERI5-03",
+   "PERI5-13",
+   "PERI5-14"
+  ]
+ },
+ "counts": {
+  "source_access_status": {
+   "SOURCE_PARTIAL": 20,
+   "ABSTRACT_ONLY": 2,
+   "SOURCE_VERIFIED": 14,
+   "SOURCE_NOT_VERIFIED": 1
+  },
+  "interpretation_verdict": {
+   "INTERPRETATION_REVIEW_REQUIRED": 11,
+   "INTERPRETATION_SUPPORTED": 21,
+   "INTERPRETATION_UNSUPPORTED": 3,
+   "SOURCE_CONFLICT": 2
+  },
+  "implementation_candidate_status": {
+   "NEEDS_CONTEXT_EXTRACTION": 5,
+   "DO_NOT_IMPLEMENT": 9,
+   "NEEDS_SCHEMA_EXTENSION": 8,
+   "STRUCTURALLY_READY": 6,
+   "NEEDS_CONCEPT_EXTRACTION": 7,
+   "NEEDS_CLINICAL_REVIEW": 2
+  },
+  "direction_candidate": {
+   "REVIEW_REQUIRED": 10,
+   "SUPPORT": 8,
+   "RISK_STRATIFICATION_ONLY": 3,
+   "INSUFFICIENT_SOURCE": 2,
+   "FOLLOWUP_RELATED": 2,
+   "NON_DISCRIMINATING": 4,
+   "WEAKEN": 2,
+   "CRITERION_COMPONENT": 5,
+   "ASSOCIATION_ONLY": 1
+  },
+  "misinterpretation_risk": {
+   "MEDIUM": 14,
+   "HIGH": 9,
+   "LOW": 14
+  }
+ },
+ "matrix": {
+  "rows": 48,
+  "unknown_cells": 21,
+  "changed_cells": [
+   [
+    "chest pain",
+    "ACUTE_PERICARDITIS"
+   ],
+   [
+    "cardiac troponin elevation",
+    "ACUTE_PERICARDITIS"
+   ]
+  ]
+ },
+ "change_log_entries": 330
+}

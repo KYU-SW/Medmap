@@ -1,0 +1,62 @@
+# BASE-03 출처 목록(04A sources.yaml 형식 + 발행 상태 축). 원문 PDF 는 로컬 전용(../base02_integration/guidelines_local/, ZIP·외부 반출 금지).
+# 발행 상태 재확인: 2026-11-29 KDIGO 공식 페이지(https://kdigo.org/guidelines/acute-kidney-injury/ , https://kdigo.org/guidelines/ckd-evaluation-and-management/)
+#   AKI: 2012 지침이 마지막 정식 발행본. 2027 AKI/AKD 는 'Public Review Draft' — 페이지 문구 "Work Group is preparing the guideline for publication based on feedback received during the public review"
+#   CKD: 2024 지침 "published in March 2024 in Kidney International". 2027 Focused Update 는 'Public Review Draft'(검토 기간 종료, 미발행)
+# verification: ORIGINAL_THIS_SESSION = 이번 BASE-03 에서 원문 PDF 텍스트(PyMuPDF 추출)와 인용 문장 자동 대조 + 쪽 확인.
+# page 표기: pdf_page(PDF 파일 쪽 번호) / printed(인쇄 쪽 번호, 확인된 것만).
+sources:
+  - id: KDIGO-AKI-2012
+    title: "KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl 2012;2(1):1-138"
+    publisher: "Kidney Disease: Improving Global Outcomes"
+    version: "2012-03 (Kidney Int Suppl vol 2 issue 1); KDIGO 업로드 2019/01"
+    publication_status: FINAL
+    status_checked: "2026-11-29 kdigo.org AKI 페이지(2027 초안은 공개 검토 중 — 정식 대체 안 됨)"
+    url_original: "https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf"
+    sha256: "20db2b44ea228cd1006ea9f867ee8d830663fae04c7f1ac3d24aaab7388ed1ad"
+    local_copy: "base02_integration/guidelines_local/KDIGO-2012-AKI-Guideline-English_2019upload.pdf (로컬 전용)"
+    license: "저작권 자료(무료 공개). 재배포 금지 — 짧은 인용만"
+    verification: ORIGINAL_THIS_SESSION
+  - id: KDIGO-CKD-2024
+    title: "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314"
+    publisher: "Kidney Disease: Improving Global Outcomes"
+    version: "2024-04 (Kidney Int vol 105 issue 4S); KDIGO 업로드 2026/04"
+    publication_status: FINAL
+    status_checked: "2026-11-29 kdigo.org CKD 페이지('published in March 2024 in Kidney International')"
+    url_original: "https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2024-CKD-Guideline.pdf"
+    sha256: "0b77a9e32ca6c7bbccbddf902be4427bf8bc0d2dd7e3ffbc18042f602f371b27"
+    local_copy: "base02_integration/guidelines_local/KDIGO-2024-CKD-Guideline.pdf (로컬 전용)"
+    license: "저작권 자료(무료 공개). 재배포 금지 — 짧은 인용만"
+    verification: ORIGINAL_THIS_SESSION
+  - id: NKF-CKDEPI-2021
+    title: "National Kidney Foundation. CKD-EPI Creatinine Equation (2021) 웹 페이지"
+    publisher: "National Kidney Foundation"
+    version: "접근 2026-11-29(BASE-02)"
+    publication_status: FINAL
+    url_original: "https://www.kidney.org/ckd-epi-creatinine-equation-2021-0"
+    sha256: "0b3ac0943594 (앞 12자리, BASE-02 GUIDELINES.md)"
+    verification: ORIGINAL_PRIOR
+    prior_check: "BASE-02 에서 계수 대조(lib_07.egfr_ckd_epi_2021 일치). 이번 BASE-03 은 재열람 안 함 — 계산 코드 재사용만"
+  - id: KDIGO-AKI-AKD-2027-DRAFT
+    title: "KDIGO 2027 AKI/AKD Guideline Public Review Draft — Summary of Recommendations and Practice Points"
+    publisher: "KDIGO"
+    version: "표지 DRAFT MARCH 2026"
+    publication_status: PUBLIC_REVIEW_DRAFT
+    status_checked: "2026-11-29 kdigo.org — 공개 검토 초안. 실행 규칙 근거로 쓰지 않음(변경 예정 표시용)"
+    url_original: "https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2027-AKI-AKD-Guideline-Public-Review-Draft-Summary-of-Recommendations-and-Practice-Points.pdf"
+    sha256: "20659ce3bdd4c40c90ace9ff79d192ac06ab1d7b68fe11f36ae491d83e1d354b"
+    verification: NOT_USED_FOR_RULES
+  - id: KDIGO-CKD-2027-FU-DRAFT
+    title: "KDIGO 2027 CKD Guideline Focused Update (Medications Management) Public Review Draft — Summary"
+    publisher: "KDIGO"
+    version: "표지 DRAFT OCTOBER 2026"
+    publication_status: PUBLIC_REVIEW_DRAFT
+    status_checked: "2026-11-29 kdigo.org — 'public review period ... has closed', 미발행. 실행 규칙 근거로 쓰지 않음"
+    url_original: "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2027-CKD-Guideline-Focused-Update-Public-Review-Draft-Summary-of-Recs-and-Practice-Points.pdf"
+    sha256: "dabea01f52c6787571ea1f7f7783e9deb6b5aaa6453c828b9ffac48a2c23f926"
+    verification: NOT_USED_FOR_RULES
+  - id: B03-OPDEF
+    title: "BASE-03 연구자 조작적 정의(지침이 수치·방법을 정하지 않은 부분의 구현 선택) — 의학 근거 아님"
+    publisher: "MedMap 연구(TRACK A)"
+    version: "base03-opdef-1"
+    publication_status: RESEARCHER_OPERATIONAL_DEFINITION
+    verification: NOT_A_GUIDELINE

@@ -4,7 +4,7 @@ import { evidenceShortLabel } from '../terminology/labels.js'
 
 const VISIBLE_CHOICE_LIMIT = 12
 
-// searchable(Doctor 화면만): 보기가 많을 때 표시 목록을 글자로 좁히는 검색칸. 표시만 좁히고 답 의미·선택값은 그대로다.
+// searchable(의사 화면·환자 문진 화면 — 88회차에 환자 문진에도 켬): 보기가 많을 때 표시 목록을 글자로 좁히는 검색칸. 표시만 좁히고 답 의미·선택값은 그대로다.
 export default function QuestionPanel({ question, onAnswer, pending = false, searchable = false }) {
   const [selected, setSelected] = useState([])
   const [expanded, setExpanded] = useState(false)

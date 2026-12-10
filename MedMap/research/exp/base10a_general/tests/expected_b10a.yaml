@@ -1,0 +1,114 @@
+# BASE-10A 12질환 대표 사례 기대값 — 실행 전 지침(각 질병 지식 묶음 출처 / KDIGO AKI 2012·CKD 2024)에서 손 계산. 엔진 출력 복사 아님. 합성 사례.
+# type: MET 기준 충족 · NOT_MET 기준 미충족 · INSUF 정보 부족 · WRONG 잘못된 잠정 진단 · CONFLICT 충돌 검사 · INFO 추가 확인 필요 · REEVAL 재평가
+# existence: 존재 상태 접두 · tier1_has: 추가 정보 1등급(판단 변화 가능)에 있어야 하는 문자열 · next_has: BASE-06 next_information 항목(신장) ·
+# cat_D/cat_C/cat_A: 그 범주에 사건이 하나 이상 · diff_has: 감별·공존 후보 · change: 재평가에서 존재 상태 변화(전→후 접두) · na: 해당 유형이 의학적으로 적용 안 됨(사유)
+COPD:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "GOLD — 맥락 + 후 FEV1/FVC 0.60"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, cat_C: true, why: "후 FEV1/FVC 0.78"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "폐활량 없음"}
+  WRONG: {existence: GUIDELINE_REJECTION, cat_D: true, why: "전 FEV1/FVC 0.80 — GOLD 배제 가능"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 후 FEV1/FVC 0.60·0.80 충돌"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["기관지확장제 후 폐활량"], why: "필수 검사"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "폐활량 도착"}
+COPD_EXAC:
+  MET: {existence: CRITERIA_MET, cat_A: true, diff_has: [MM:PE, MM:PNEUMONIA], why: "COPD 기록 + 악화 + 4일"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "21일"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "악화 증상만"}
+  WRONG: {existence: CRITERIA_NOT_MET, why: "COPD 기록 있으나 호흡곤란·기침 객담 증가 모두 없음(기록됨) — PE 소견"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 기간 4일·20일 충돌"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["악화 기간"], why: "기간 미확인"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "COPD 기록·기간 도착"}
+PE:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "ESC I B"}
+  NOT_MET: {existence: OBSERVED_CRITERIA_NOT_MET, why: "확률 낮음(C1 관측 미충족) + V/Q 비진단(C2 보류)"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "중간 확률만"}
+  WRONG: {existence: GUIDELINE_REJECTION, cat_D: true, why: "ESC I A — 낮은 확률 + CTPA 정상"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 CTPA 결손·정상 충돌"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["CTPA"], why: "중간 확률 — CTPA 결과가 판정 결정"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "CTPA 결손 도착"}
+T2D:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "A1C 7.1 + FPG 140"}
+  NOT_MET: {existence: OBSERVED_CRITERIA_NOT_MET, why: "A1C 5.4·FPG 90(C1 미충족), C2 미확인"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "A1C 1회"}
+  WRONG: {existence: CRITERIA_MET, cat_C: true, diff_has: [MM:T1D], why: "기준 충족이나 섬 자가항체 양성 — 제2형 주장 약화"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 A1C 5.0·7.0 충돌 → 제외, FPG 1개"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["확인 검사"], why: "A1C 1회 — 확인 검사"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "FPG 도착"}
+HF:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "증상 + LVEF 35 + BNP 상승"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "LVEF 60·구조 이상 없음"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "증상만"}
+  WRONG: {existence: CRITERIA_NOT_MET, why: "심부전 가설 — 구조·기능 이상 없음, 폐렴 소견"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 LVEF 35·60 충돌"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["나트륨이뇨펩타이드"], why: "증상 + LVEF 35 — NP·울혈 미확인"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "BNP 도착"}
+PNA:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "증상 + 침윤"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "침윤 없음"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "증상만"}
+  WRONG: {existence: CRITERIA_NOT_MET, why: "폐렴 가설 — 영상 침윤 없음(심부전 소견)"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 영상 침윤 있음·없음"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["흉부 영상"], why: "영상 미확인"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "영상 도착"}
+ID:
+  MET: {existence: CRITERIA_MET, why: "페리틴 8 < 하한"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "페리틴 120"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "페리틴 없음"}
+  WRONG: {existence: CRITERIA_NOT_MET, why: "염증 + 페리틴 120(≥70) — 철결핍 기준 아님"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 페리틴 8·150"}
+  INFO: {existence: OBSERVED_CRITERIA_NOT_MET, tier1_has: ["감염·염증"], why: "페리틴 50 — 염증이면 C2 충족"}
+  REEVAL: {change: [OBSERVED_CRITERIA_NOT_MET, CRITERIA_MET], why: "염증 기록 도착"}
+IDA:
+  MET: {existence: CRITERIA_MET, why: "페리틴 8 + Hb 9.5"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "Hb 15"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "페리틴 8만"}
+  WRONG: {existence: CRITERIA_NOT_MET, diff_has: [MM:CKD], why: "빈혈(Hb 9.5) 있으나 페리틴 200 — 철결핍 기준 관측 미충족"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 Hb 9.5·15"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["헤모글로빈"], why: "Hb 미확인"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "Hb 도착"}
+MI:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "UDMI"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, diff_has: [MM:PE], why: "cTn 2회 모두 상한 이내"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "증상만"}
+  WRONG: {existence: CRITERIA_NOT_MET, why: "심근경색 가설 — 연속 cTn 정상, CTPA 결손(PE)"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 TnI 10·300 충돌, 이후 12"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["연속 cTn"], why: "상한 초과 2회 — 상승·하강 판정 필요"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "상승·하강 판정 도착"}
+LCA:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "병리 선암"}
+  NOT_MET: {na: "음성 조직검사는 표본 한계로 배제 근거가 아님(NCI) — 관측 미충족 판정 자체가 없음"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "영상 종괴만"}
+  WRONG: {existence: INSUFFICIENT_DATA, diff_has: [MM:PNEUMONIA], why: "폐암 가설 — 표본 내 악성 없음(배제 아님), 영상 종괴 + 폐렴 감별"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 병리 NSCLC·악성 없음"}
+  INFO: {existence: INSUFFICIENT_DATA, tier1_has: ["조직검사"], why: "병리 없음"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "병리 도착"}
+AKI:
+  MET: {existence: CRITERIA_MET, cat_A: true, why: "KDIGO — 48h 안 1.0→1.6(+0.6)"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "1.0→1.1→1.15(7일·48h 기준 미충족) + 소변량 60 mL/h·70 kg 8시간"}
+  INSUF: {existence: INSUFFICIENT_DATA, why: "크레아티닌 1회"}
+  WRONG: {existence: CRITERIA_MET, cat_D: true, why: "'3단계' 주장 — 관측 1단계, 3단계 기준 모두 관측 미충족(RVK-D01)"}
+  CONFLICT: {existence: INSUFFICIENT_DATA, why: "같은 시각 1.6·1.0 충돌 → 제외, 1회만 남음"}
+  INFO: {existence: INSUFFICIENT_DATA, next_has: [PAST_SCR, REPEAT_SCR], why: "1회 — 과거·반복 크레아티닌"}
+  REEVAL: {change: [INSUFFICIENT_DATA, CRITERIA_MET], why: "새 크레아티닌 도착"}
+CKD:
+  MET: {existence: CHRONICITY_CRITERIA_MET, why: "70세 남 SCr 1.6·1.7·1.65(120일) eGFR<60 지속 + UACR 45·50"}
+  NOT_MET: {existence: CRITERIA_NOT_MET, why: "SCr 0.9 3회(eGFR≥60) + UACR 10·12(120일)"}
+  INSUF: {existence: [INSUFFICIENT_DATA, ABNORMAL_MARKER_CHRONICITY_UNPROVEN], why: "SCr 1.8 1회 — 만성성 미확인(KDIGO: 단일 이상 ≠ 만성 — 두 표시 모두 정보 부족 범주)"}
+  WRONG: {existence: CHRONICITY_CRITERIA_MET, cat_D: true, why: "'G3a' 주장 — 안정 상태 eGFR 44(G3b)(RVK-D02)"}
+  CONFLICT: {existence: [INSUFFICIENT_DATA, ABNORMAL_MARKER_CHRONICITY_UNPROVEN], why: "SCr 1회 + 같은 시각 과거 SCr 1.6·0.8 충돌 → 제외 [실행 후 정정: INSUF 와 같은 규칙 — 단일 이상 표시 허용]"}
+  INFO: {existence: [INSUFFICIENT_DATA, ABNORMAL_MARKER_CHRONICITY_UNPROVEN], next_has: [PAST_SCR, PAST_EGFR], why: "만성성 확인에 과거 결과 [실행 후 정정: 단일 이상 표시 허용 · BASE-06 항목 이름 PAST_EGFR(과거 사구체여과율) 추가]"}
+  REEVAL: {change: [[INSUFFICIENT_DATA, ABNORMAL_MARKER_CHRONICITY_UNPROVEN], CHRONICITY_CRITERIA_MET], why: "과거 결과·UACR 도착 [실행 후 정정: 단일 이상 표시 허용]"}
+# ── 경계 사례(BASE-10A 추가, 실행 전 작성): DIFF = 등록 감별 관계 유발 소견, EXTRA = 기준 충족 + 기준 밖 소견 1개(cat_B 양립 또는 cat_E 미설명 — 등록 지식으로 손 판정) ──
+EXTRA_DIFF:
+  COPD: {DIFF: {existence: CRITERIA_MET, diff_has: [MM:PE], why: "ESC §4.1 — 기존 폐질환 + 호흡곤란 악화 → PE"}, EXTRA: {existence: CRITERIA_MET, cat_E: true, why: "흉통 — COPD 등록 없음, PE·MI 등록"}}
+  COPD_EXAC: {EXTRA: {existence: CRITERIA_MET, cat_B: true, why: "호흡곤란 — 악화 양립(GOLD)"}}
+  PE: {DIFF: {existence: CRITERIA_MET, diff_has: [MM:MYOCARDIAL_INFARCTION], why: "흉통 — ACS 감별(ESC §4.1)"}, EXTRA: {existence: CRITERIA_MET, cat_B: true, why: "호흡곤란 — 비특이 양립"}}
+  T2D: {EXTRA: {existence: CRITERIA_MET, cat_E: true, why: "흉통 — T2D 등록 없음"}}
+  HF: {DIFF: {existence: CRITERIA_MET, diff_has: [MM:PE], why: "기존 심부전 + 호흡곤란 악화 → PE(ESC §4.1)"}, EXTRA: {existence: CRITERIA_MET, cat_B: true, why: "호흡곤란 — 양립"}}
+  PNA: {DIFF: {existence: CRITERIA_MET, diff_has: [MM:LUNG_CANCER], why: "영상 종괴 — 해소되지 않는 폐렴(NCI)"}, EXTRA: {existence: CRITERIA_MET, cat_B: true, why: "기침 — 양립"}}
+  ID: {EXTRA: {existence: CRITERIA_MET, cat_E: true, why: "흉통 — 철결핍 등록 없음"}}
+  IDA: {DIFF: {existence: CRITERIA_MET, diff_has: [MM:CKD], why: "빈혈 — CKD 합병증 감별(KDIGO)"}, EXTRA: {existence: CRITERIA_MET, cat_E: true, why: "흉통 — 등록 없음"}}
+  MI: {EXTRA: {existence: CRITERIA_MET, cat_B: true, why: "흉통 — 허혈 증상 여부는 의사 판정, 양립"}}
+  LCA: {EXTRA: {existence: CRITERIA_MET, cat_B: true, why: "객혈 — 양립(NCI)"}}
+  AKI: {EXTRA: {existence: CRITERIA_MET, cat_E: true, why: "흉통 — AKI 등록 없음, PE·MI 등록"}, DIFF: {existence: CRITERIA_MET, diff_has: [MM:CKD], why: "KDIGO AKI p.30 — 안정 SCr 1.6(200·100일) 만성성 충족 + 급상승 2.5 → CKD 공존 검토"}}
+  CKD: {EXTRA: {existence: CHRONICITY_CRITERIA_MET, cat_B: true, why: "헤모글로빈 감소 — CKD 양립(KDIGO, G4–G5 조건 표시)"}}
