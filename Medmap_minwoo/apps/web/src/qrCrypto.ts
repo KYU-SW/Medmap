@@ -54,6 +54,25 @@ export async function encryptSummary(summary: string, number: string): Promise<s
   return QR_PREFIX + toBase64Url(new Uint8Array([...salt, ...iv, ...sealed]));
 }
 
+/** MM2 (QR) / MM2F (file): same bytes as MM1, but the prefix is bound as AES-GCM extra data so one cannot pass as the other. */
+export async function sealHandoff(prefix: "MM2." | "MM2F.", text: string, number: string): Promise<string> {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const packed = await pipe(encoder.encode(text), new CompressionStream("deflate-raw"));
+  const sealed = new Uint8Array(await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: encoder.encode(prefix) }, await keyFrom(number, salt), packed));
+  return prefix + toBase64Url(new Uint8Array([...salt, ...iv, ...sealed]));
+}
+
+/** The opened MM2/MM2F text (tests and checks only; the doctor screen has its own opener). */
+export async function openHandoff(prefix: "MM2." | "MM2F.", sealed: string, number: string): Promise<string> {
+  const bytes = fromBase64Url(sealed.trim().slice(prefix.length));
+  const packed = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: bytes.slice(16, 28), additionalData: encoder.encode(prefix) },
+    await keyFrom(number, bytes.slice(0, 16)), bytes.slice(28));
+  return new TextDecoder().decode(await pipe(new Uint8Array(packed), new DecompressionStream("deflate-raw")));
+}
+
 /** The summary, or an Error whose message can be shown as it is (wrong number, not a MedMap QR). */
 export async function decryptSummary(qrText: string, number: string): Promise<string> {
   const text = qrText.trim();

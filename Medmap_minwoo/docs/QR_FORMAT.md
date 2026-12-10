@@ -5,7 +5,10 @@
 
 - 만드는 코드와 여는 코드: `apps/web/src/qrCrypto.ts` (앱의 다른 파일을 가져오지 않아 그대로 복사해 쓸 수 있음)
 - 시험: `apps/web/src/qrCrypto.test.ts`
-- 앱 안의 여는 화면: 처음 화면 → `의사용 · QR 열기`
+- 여는 화면: 팀 저장소 의사 화면(`KYU-SW/Medmap` `MedMap/code/medmap-web`). 환자 앱 안의 여는 화면은 2026-12-06에 뺐습니다.
+
+> **2026-12-10부터 `QR 만들기`는 MM2(기록을 항목으로 담은 QR)를 만듭니다.** 팀 의사 화면은 MM2만 열고 MM1(요약 글)은 열지 않기 때문입니다.
+> 아래 [MM2](#mm2-구조화-인계-2026-12-10) 절을 보세요. MM1 설명은 형식 기록으로 남겨 둡니다(만드는 함수 `encryptSummary`는 그대로 있음).
 
 ## 흐름
 
@@ -57,3 +60,23 @@ MM1.ebXmsLz-b9SvjxLChiKxwdGuvM2CheJtor8WZf7bI9fneWHaj7zA-04rZpIllrvDM8qaIeXOO4U9
 - 번호를 화면에 띄워 둔 채 QR과 함께 보여 주면 의미가 없으니, 번호는 말로 전합니다.
 - 바코드 스캐너로 EMR 메모 칸에 바로 넣는 방식은 이제 암호문이 들어가므로, 여는 화면에서 연 뒤 `요약 복사`로 붙여 넣습니다.
 - 사진에서 QR 읽기는 브라우저의 BarcodeDetector가 있는 기기(안드로이드 Chrome 등)에서만 됩니다. 없으면 카메라 앱이나 스캐너로 읽은 글을 붙여 넣습니다.
+
+## MM2 구조화 인계 (2026-12-10)
+
+MM1이 사람이 읽는 요약 글이라면, MM2는 지금 기록 묶음의 **확인한 기록 전체를 항목으로** 담습니다(증상 이름·있음/없음/확실하지 않음·부위·시작·정도·변화·특징, 약·알레르기·과거력, 나이·성별 등).
+팀 의사 화면은 이것을 열어 진단 엔진에 넣고 감별 후보와 추가 질문을 계산합니다.
+
+```
+MM2.<base64url( salt[16] | iv[12] | AES-256-GCM( deflate-raw( UTF-8 wire JSON ) ) )>     AAD = "MM2."
+MM2F.<…같은 구조…>                                                                            AAD = "MM2F." (QR에 안 들어갈 때 파일)
+```
+
+- 열쇠는 MM1과 같습니다(숫자 12자리, PBKDF2-SHA256 60만 회). 접두어를 AES-GCM 추가 인증 자료(AAD)로 묶어 MM2와 MM2F를 서로 바꿔 넣으면 열리지 않습니다.
+- 평문은 `medmap.clinical-handoff` 판 2를 줄인 wire JSON(`f:"mmh"`)입니다. 형식과 검사 규칙의 기준은 팀 코드
+  `MedMap/code/integration/medmap_integration/mm2_schema.py`(`check_handoff`, `from_wire`)이고, 환자 앱 쪽은 `apps/web/src/clinicalHandoff.ts`(`buildHandoff`, `toWire`)입니다.
+- 기록 수·증상 수 같은 합계(`counts`)와 내용 해시(`contentDigest`, 키 정렬 JSON의 SHA-256)를 함께 넣어, 의사 화면이 내용이 바뀌지 않았는지 다시 계산해 확인합니다.
+- QR을 작게 하려고 **말한 원문(transcript)은 넣지 않습니다**(`transcriptIncluded: false`). `없음 · 전에 있었음`은 특징에 `전에 있었음`으로 넣습니다.
+- 말하지 않은 증상은 "없음"이 아니라 "모름"(`notMentioned: "unknown"`)으로 봅니다.
+- 기록이 많아 QR 하나에 들어가지 않으면 같은 내용을 `MM2F.` 파일(`.mm2f`)로 저장하게 합니다.
+- 시험: `apps/web/src/clinicalHandoff.test.ts` — 팀이 만든 시험 벡터(`src/testdata/mm2_vectors_synthetic.json`)와 wire·합계·해시가 똑같은지 확인합니다.
+  2026-12-10에는 이 앱이 만든 MM2를 팀 의사 화면 여는 코드(`openMm2`)로 열고, 팀 서버 검사(`check_handoff`)와 엔진 변환(`MM2Converter`)까지 통과하는 것을 확인했습니다(실제 카메라·서버 화면으로 끝까지 연 것은 아님).

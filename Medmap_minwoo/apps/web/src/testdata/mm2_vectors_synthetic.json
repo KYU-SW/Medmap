@@ -1,0 +1,617 @@
+{
+ "number": "4821-0937-5562",
+ "cases": {
+  "full_qr": {
+   "sealed": "MM2.2_SRubgGrhcoAUtMn-2WxzbEar3Ln9-UPqLyK-186w9MPW9RbaFofgFvj8YZ9CJAHzOJ9uNqYLgFxkFF0pjeDGmP400JfguKaSBa912okcY0k3mW6A8Y8a5jW1_3vihsoakk4ix7F4A4pTqcOhuu8XyyewQgCBaucbu1H29o0hPol_eRS0sFSFqsVx0LHUmbU0CbOz3QB8v7LZ-CDRzvS49bS0kw_4K26h18IW5nlGFQQestWl3ncsevvMJ4brXmP40mXMSt6pV2OR4Lm9NGu_q2cMETcrBkJ-JqEODPp4iZ4H9xZDPw7mhL7at70SW2ghdN6ZWQwWAGJIe1_Lgrm5GOeDOjLSJ6x0WXHh2jGUtYSrKF3ItSkbXNSglvZivSEROv095ddJHS8cEl6MRXTVWVDKotvnN2zu5c1QJ4-QWucO4z2jtymATU6MgKSwiZIY06iAC3kT4N1hiPzLwSAinFvugfHzyff7Tv_R5vkvnIaqD3VC47o6SvxbuwUFULEGUImh-EJMNzdGZWBlpmBYowaKtb9Ry_V6klpdfbWZY_lZKMchaOFhd5T0VwOC5g2nOOTsJ1yvJ0KfkQWFORmlHu5P4620dmeo6whhjwqcCgAakyneA9I4uv8AthUneXoG7QcxjgLGVF7pODEGR5WfPEh4F0VZaRoTfITwMMg8YH8XX-tFheosLkVBWv_W-gG9E6Z8VB9EpwJmVSs19eimAHTVC4y1vfGGahJfn5xafUVHz44JtnHbgYdBoYSxR7oAyKnOVWwK81frbhLJ9ZmA0g-D5k6nrqQI2F5LAN3awvMKGeEiSamNjUT59Otf29yg",
+   "handoff": {
+    "format": "medmap.clinical-handoff",
+    "version": 2,
+    "handoffId": "hid-full-qr",
+    "createdAt": "2026-11-21T10:00:00.000Z",
+    "transport": "qr",
+    "recordGroup": {
+     "id": "group-1",
+     "firstRecordedAt": "2026-11-20T09:00:00.000Z",
+     "lastRecordedAt": "2026-11-21T09:00:00.000Z",
+     "recordCount": 2,
+     "patientConfirmed": true
+    },
+    "profile": {
+     "age": 68,
+     "sex": "male",
+     "smoking": "former"
+    },
+    "provenance": {
+     "records": "patient_confirmed_entry",
+     "transcript": "patient_self_report",
+     "medicalHistory": "patient_self_report",
+     "medications": "patient_self_report",
+     "clinicallyVerified": false,
+     "notMentioned": "unknown",
+     "medicationCurrentUse": "unknown"
+    },
+    "transcriptIncluded": true,
+    "records": [
+     {
+      "id": "r1",
+      "recordedAt": "2026-11-20T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "어제부터 숨이 차고 기침이 나요. 열은 없어요. 가슴이 아픈지는 잘 모르겠어요. 만성 폐쇄성 폐질환이 있어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "호흡곤란",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "숨이 차"
+        },
+        {
+         "name": "기침",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "기침이 나"
+        },
+        {
+         "name": "발열",
+         "status": "absent",
+         "body_site": null,
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "열은 없"
+        },
+        {
+         "name": "흉통",
+         "status": "uncertain",
+         "body_site": "가슴",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "가슴이 아픈"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [
+        "만성 폐쇄성 폐질환"
+       ],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [],
+       "needs_user_confirmation": true
+      }
+     },
+     {
+      "id": "r2",
+      "recordedAt": "2026-11-21T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "숨찬 게 더 심해졌어요. 다리가 부었어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "부종",
+         "status": "present",
+         "body_site": "다리",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "다리가 부었"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [
+        "숨찬 게 더 심해졌어요."
+       ],
+       "needs_user_confirmation": true
+      }
+     }
+    ],
+    "counts": {
+     "records": 2,
+     "symptomObservations": 5,
+     "present": 3,
+     "absent": 1,
+     "uncertain": 1,
+     "othersReports": 0,
+     "medications": 0,
+     "allergies": 0,
+     "medicalHistory": 1,
+     "unrecognizedFragments": 1
+    },
+    "contentDigest": "be37add0003ba844e767a73132cd47e7a99b6c4c5b73da62559d924aaf4d1a0d"
+   }
+  },
+  "full_encrypted_file": {
+   "sealed": "MM2F.9sITvE8BwnWfOgiS3J-ygJz6bv--v758HkoN58AKwDgBlk3n-i6ggXnKlvaSgVRE5XC26cIwqFCPRn3Zn7_As-2dhiujlJHR40YottA6EUqQe13TlEOj0dnwveqKMtpPFl9womsIwWVBLVALJW_GzFCckWmZ2pbtxy4HB_xs3OtabRCqMc9iKozz0uVUlebF7-gyg6AMCVJPYN2apy0NTepaVR3ylcR8KYAEA2L4SceQvDyH-jaajasfrGGIl4VKoDcKg4hSDHOXnKQpJflge1rApYnf2zsQExB0TE7U7-ihmzvEDPSmhQEf4bvnKIZ1PgN79veDoCmdcBr4T354Ewl3ixPjVbOVENxRealRNPDlxiQw9AsBE-eBn3NlErW5m7VaSmwPtiTYyxIdS7XC4e0giWnKfhRy9ma8X9udlpn1RbmZgWRwSniby3FHPI561k8q6ZIGWixaTuOOVmQNCdSQcMnNB0UhIRfePbppBiqN9wr0MpX7sWBhuDZ4Jf_8appLyEVK2z4IN5122tQwtuTcp0Wqy_XHDxYzo-gOGH8InMnOlxEMCyCa-XwgjvlsalMaHMbrAb337dUt1NSUjXY91QkYXboAGwqNBqCF7A2gV_lVArAYc5WrEW669B8BuevM9mhtDYLEVVmkws8jaeSiftlA33a7lE-sb-XD2I9oX8D5O-x7m-yowMZUI1mIx1TlsEyqN7Kp9ufp-w5bqNx17K5qzOu8JBWmM7JXQAkg5x0bIcqd0zelOTvECblPNmfHfWWajOHGFsZBAKiukAr60_KLNNjMP80dWlL9PLwd2VMl2K55Y0fb9dJg4FDSaOwiAlTpZ7kw1w",
+   "handoff": {
+    "format": "medmap.clinical-handoff",
+    "version": 2,
+    "handoffId": "hid-full-encrypted_file",
+    "createdAt": "2026-11-21T10:00:00.000Z",
+    "transport": "encrypted_file",
+    "recordGroup": {
+     "id": "group-1",
+     "firstRecordedAt": "2026-11-20T09:00:00.000Z",
+     "lastRecordedAt": "2026-11-21T09:00:00.000Z",
+     "recordCount": 2,
+     "patientConfirmed": true
+    },
+    "profile": {
+     "age": 68,
+     "sex": "male",
+     "smoking": "former"
+    },
+    "provenance": {
+     "records": "patient_confirmed_entry",
+     "transcript": "patient_self_report",
+     "medicalHistory": "patient_self_report",
+     "medications": "patient_self_report",
+     "clinicallyVerified": false,
+     "notMentioned": "unknown",
+     "medicationCurrentUse": "unknown"
+    },
+    "transcriptIncluded": true,
+    "records": [
+     {
+      "id": "r1",
+      "recordedAt": "2026-11-20T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "어제부터 숨이 차고 기침이 나요. 열은 없어요. 가슴이 아픈지는 잘 모르겠어요. 만성 폐쇄성 폐질환이 있어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "호흡곤란",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "숨이 차"
+        },
+        {
+         "name": "기침",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "기침이 나"
+        },
+        {
+         "name": "발열",
+         "status": "absent",
+         "body_site": null,
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "열은 없"
+        },
+        {
+         "name": "흉통",
+         "status": "uncertain",
+         "body_site": "가슴",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "가슴이 아픈"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [
+        "만성 폐쇄성 폐질환"
+       ],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [],
+       "needs_user_confirmation": true
+      }
+     },
+     {
+      "id": "r2",
+      "recordedAt": "2026-11-21T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "숨찬 게 더 심해졌어요. 다리가 부었어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "부종",
+         "status": "present",
+         "body_site": "다리",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "다리가 부었"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [
+        "숨찬 게 더 심해졌어요."
+       ],
+       "needs_user_confirmation": true
+      }
+     }
+    ],
+    "counts": {
+     "records": 2,
+     "symptomObservations": 5,
+     "present": 3,
+     "absent": 1,
+     "uncertain": 1,
+     "othersReports": 0,
+     "medications": 0,
+     "allergies": 0,
+     "medicalHistory": 1,
+     "unrecognizedFragments": 1
+    },
+    "contentDigest": "be37add0003ba844e767a73132cd47e7a99b6c4c5b73da62559d924aaf4d1a0d"
+   }
+  },
+  "noage_qr": {
+   "sealed": "MM2.ZKT6lGWfF9o5f36wHcyjTWxXpklbQu6vJU3i0ANXSQ7aoB1bSLAKsz6xX0vfrejfsqkC5frzO8xxO4E_GPNsjcIe3tKpT0irTT2zQ_lOxwsYxety8_FSOkLWfUdTqVzD-4RXR9qA_GZKEcwzZ-MQHhouNDA6idJjpB0_qA5Cysseujghr37x3OTfOC47CCHW02JvuKXtHhUl48n7Rk98XHLZiF73--8Tf3l3tSKazLrHBRwUh0KwiLpC8DJdyl4a7HeDAzDrmp-S9LaVMSOv3yqGopowxkwLdVLixLLH6O928XcGIviMRHDnHFjwQlK31FjWHY-zZ_oYF9PnKNgfr91OPyJIzfGqPYLUv0SBWdBVk1mtm4IVQo7dngCgowBu3_vRbDWCJoWXdzLv3_OwtykUPJz00aqZluRQGfcagty69djAnt1wTCW95D5lvUo8gofMMVroqF2y4daBd6cL-c6sZX16B12TdCClsIfZvuZnWDH7rLigOm243vXwNUldLMIOiJ80bXu75B3uuRrgr0uD8XGrGWhM78LA2nrnwVkCpnHLBIzZGQXizKdx-tZFrHkXTr2rniR3gzaLzZzQ3xIH2RktY-AsV4igdDodF4YkvyqNDNcF1wHN1n_zBpx-Jy-bFAYGiUJbSWsNokn8tfnGWq2Lt_OnCr_ahMhpjlG7Aby_JJC6P7Mo_K8csYoirW7oH2DNOouBl43swjRtUmDEcjndCf_Junsh9L7n_1IYgndL01Gv0pfEEvSXuiAxsphFlrCHIIaVDTCXM_UXhSf1wdV4xD6ntJXXL2xe8KA1Z-FD-ePF",
+   "handoff": {
+    "format": "medmap.clinical-handoff",
+    "version": 2,
+    "handoffId": "hid-noage-qr",
+    "createdAt": "2026-11-21T10:00:00.000Z",
+    "transport": "qr",
+    "recordGroup": {
+     "id": "group-1",
+     "firstRecordedAt": "2026-11-20T09:00:00.000Z",
+     "lastRecordedAt": "2026-11-21T09:00:00.000Z",
+     "recordCount": 2,
+     "patientConfirmed": true
+    },
+    "profile": {
+     "sex": "female"
+    },
+    "provenance": {
+     "records": "patient_confirmed_entry",
+     "transcript": "patient_self_report",
+     "medicalHistory": "patient_self_report",
+     "medications": "patient_self_report",
+     "clinicallyVerified": false,
+     "notMentioned": "unknown",
+     "medicationCurrentUse": "unknown"
+    },
+    "transcriptIncluded": true,
+    "records": [
+     {
+      "id": "r1",
+      "recordedAt": "2026-11-20T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "어제부터 숨이 차고 기침이 나요. 열은 없어요. 가슴이 아픈지는 잘 모르겠어요. 만성 폐쇄성 폐질환이 있어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "호흡곤란",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "숨이 차"
+        },
+        {
+         "name": "기침",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "기침이 나"
+        },
+        {
+         "name": "발열",
+         "status": "absent",
+         "body_site": null,
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "열은 없"
+        },
+        {
+         "name": "흉통",
+         "status": "uncertain",
+         "body_site": "가슴",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "가슴이 아픈"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [
+        "만성 폐쇄성 폐질환"
+       ],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [],
+       "needs_user_confirmation": true
+      }
+     },
+     {
+      "id": "r2",
+      "recordedAt": "2026-11-21T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "숨찬 게 더 심해졌어요. 다리가 부었어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "부종",
+         "status": "present",
+         "body_site": "다리",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "다리가 부었"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [
+        "숨찬 게 더 심해졌어요."
+       ],
+       "needs_user_confirmation": true
+      }
+     }
+    ],
+    "counts": {
+     "records": 2,
+     "symptomObservations": 5,
+     "present": 3,
+     "absent": 1,
+     "uncertain": 1,
+     "othersReports": 0,
+     "medications": 0,
+     "allergies": 0,
+     "medicalHistory": 1,
+     "unrecognizedFragments": 1
+    },
+    "contentDigest": "b4485254d5fc59e23a0e855659b63f44c4a9cbb7fa70e41d5f8c633f0554f135"
+   }
+  },
+  "noage_encrypted_file": {
+   "sealed": "MM2F.8taRM_njrTHhERZiWihHhzQS2QKNOjhnGQbiZzISr9Dz6yuNcO2c0vhwc_KtuCFt4IbDOqE1WKO_WEqtRlwKpUzqajqX5fWbabdNYF7txu_n5-mxujR6g9tiDf3luFLUzqFFveapi4C7qFgNsmCe7Q8cCLPojY-XAu42cMgiLfJ8ELAmTh2-SpZfjW1PKtxpwJeoDcQXzT6wQEp0Toddix27CKnWl8EQ7PhxGNfrLY-ERSpjmnEkmCmt1stXPwNtIMkld_herLSN711c337emNreQmP9jqQ3gDiykEa07dsKKDDpiH-tuNH89csYQO8G89_fTzvJW36mlexcmQwaXgpbt567M5oc7mvOHjDGH5SgRZDhwHl49V5--9r0Xhp3i3EcYA0-GEHrv52DvBWqAuXyBEXiF6oYZQfrxl_lJt6v0oNdImYO2MJtmkz7zWggQRfwE4NhDyW0BYB3dox90jTLMAsyfggb0-q4PVI-cSvs9-F_GH0KE1URj5TN2sFA51m9C8gtYuPyDtROagbyazHB-RbpFSHd5zYivrQaA-GUx4FYa9UTFVt2PDePWdFoREERCn6H8xZxFaw4S1oDRxofsSXXk0cA3rZ0qC5Qs62nmwIVzhXjZdh-g7MsoJWNX0_co2xzBFE1RuPjypnK0HPSdhr7EinEeTXxoAKCBqFsWUjLIyJ4DwEtS9X9FNZanR9PlN9tUkKkp6TkFzPi8cHOVMRtysPSrfqIswt1Bkyl7TY5ob7Y5a35ZdnBJ_pmaHMu2yXB14kCQIWyORS6lcaNiV8aCfYrBXMAW7fLd2a_cuyqxnUZqI_e9L0p0p0q",
+   "handoff": {
+    "format": "medmap.clinical-handoff",
+    "version": 2,
+    "handoffId": "hid-noage-encrypted_file",
+    "createdAt": "2026-11-21T10:00:00.000Z",
+    "transport": "encrypted_file",
+    "recordGroup": {
+     "id": "group-1",
+     "firstRecordedAt": "2026-11-20T09:00:00.000Z",
+     "lastRecordedAt": "2026-11-21T09:00:00.000Z",
+     "recordCount": 2,
+     "patientConfirmed": true
+    },
+    "profile": {
+     "sex": "female"
+    },
+    "provenance": {
+     "records": "patient_confirmed_entry",
+     "transcript": "patient_self_report",
+     "medicalHistory": "patient_self_report",
+     "medications": "patient_self_report",
+     "clinicallyVerified": false,
+     "notMentioned": "unknown",
+     "medicationCurrentUse": "unknown"
+    },
+    "transcriptIncluded": true,
+    "records": [
+     {
+      "id": "r1",
+      "recordedAt": "2026-11-20T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "어제부터 숨이 차고 기침이 나요. 열은 없어요. 가슴이 아픈지는 잘 모르겠어요. 만성 폐쇄성 폐질환이 있어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "호흡곤란",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "숨이 차"
+        },
+        {
+         "name": "기침",
+         "status": "present",
+         "body_site": null,
+         "onset": "어제부터",
+         "onset_date": "2026-11-19",
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "기침이 나"
+        },
+        {
+         "name": "발열",
+         "status": "absent",
+         "body_site": null,
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "열은 없"
+        },
+        {
+         "name": "흉통",
+         "status": "uncertain",
+         "body_site": "가슴",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "가슴이 아픈"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [
+        "만성 폐쇄성 폐질환"
+       ],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [],
+       "needs_user_confirmation": true
+      }
+     },
+     {
+      "id": "r2",
+      "recordedAt": "2026-11-21T09:00:00.000Z",
+      "source": "patient_confirmed_entry",
+      "patientConfirmed": true,
+      "transcript": "숨찬 게 더 심해졌어요. 다리가 부었어요.",
+      "intake": {
+       "symptoms": [
+        {
+         "name": "부종",
+         "status": "present",
+         "body_site": "다리",
+         "onset": null,
+         "onset_date": null,
+         "severity": null,
+         "frequency": null,
+         "trend": null,
+         "source_text": "다리가 부었"
+        }
+       ],
+       "medications": [],
+       "allergies": [],
+       "medical_history": [],
+       "others_symptoms": [],
+       "profile": {
+        "age": null,
+        "sex": null,
+        "pregnancy": null,
+        "smoking": null,
+        "drinking": null
+       },
+       "unrecognized_fragments": [
+        "숨찬 게 더 심해졌어요."
+       ],
+       "needs_user_confirmation": true
+      }
+     }
+    ],
+    "counts": {
+     "records": 2,
+     "symptomObservations": 5,
+     "present": 3,
+     "absent": 1,
+     "uncertain": 1,
+     "othersReports": 0,
+     "medications": 0,
+     "allergies": 0,
+     "medicalHistory": 1,
+     "unrecognizedFragments": 1
+    },
+    "contentDigest": "b4485254d5fc59e23a0e855659b63f44c4a9cbb7fa70e41d5f8c633f0554f135"
+   }
+  }
+ }
+}

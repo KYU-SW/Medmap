@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { encryptSummary, newKeyNumber } from "./qrCrypto";
+import { newKeyNumber, sealHandoff } from "./qrCrypto";
+import { buildHandoff, toWire } from "./clinicalHandoff";
 import {
   deleteIntakeRecord,
   listIntakeRecords,
@@ -244,6 +245,8 @@ export default function App() {
   const [summaryQrCode, setSummaryQrCode] = useState("");
   // The number that opens this QR: shown to the patient only, kept nowhere else (2026-11-11 encrypted QR).
   const [summaryQrNumber, setSummaryQrNumber] = useState("");
+  // Sealed MM2F text when the records do not fit one QR; saved as a file only when the patient taps it.
+  const [summaryFile, setSummaryFile] = useState("");
   const [calendarMonth, setCalendarMonth] = useState<Date | null>(null);
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [selectedHistory, setSelectedHistory] = useState<string | null>(null);
@@ -299,6 +302,7 @@ export default function App() {
 
   useEffect(() => {
     setSummaryQrCode("");
+    setSummaryFile("");
     setSummaryMessage("");
   }, [records, recordGroups, currentRecordGroupId]);
 
@@ -1117,16 +1121,19 @@ export default function App() {
   }
 
   async function toggleVisitSummaryQr() {
-    if (summaryQrCode) {
+    if (summaryQrCode || summaryFile) {
       setSummaryQrCode("");
+      setSummaryFile("");
       setSummaryMessage("");
       return;
     }
-    if (!visitSummary) return;
+    if (!visitSummary || visibleRecords.length === 0) return;
+    // MM2: the confirmed records as data (the team's doctor screen opens only this, 2026-12-10). Only ciphertext goes in
+    // the QR; the number is told to the doctor in the room (docs/QR_FORMAT.md).
+    const number = newKeyNumber();
     try {
-      // Only ciphertext goes in the QR; the number is told to the doctor in the room (docs/QR_FORMAT.md).
-      const number = newKeyNumber();
-      const dataUrl = await QRCode.toDataURL(await encryptSummary(visitSummaryText(visitSummary), number), {
+      const handoff = await buildHandoff(visibleRecords, currentRecordGroupId, profile, "qr");
+      const dataUrl = await QRCode.toDataURL(await sealHandoff("MM2.", JSON.stringify(toWire(handoff)), number), {
         errorCorrectionLevel: "M",
         margin: 2,
         width: 360,
@@ -1135,8 +1142,20 @@ export default function App() {
       setSummaryQrCode(dataUrl);
       setSummaryMessage("암호화한 QR을 만들었습니다. 환자 정보가 서버로 전송되지는 않습니다.");
     } catch {
-      setSummaryMessage("기록이 너무 길어 QR을 만들지 못했습니다. PDF 저장을 이용해 주세요.");
+      const handoff = await buildHandoff(visibleRecords, currentRecordGroupId, profile, "encrypted_file");
+      setSummaryQrNumber(number);
+      setSummaryFile(await sealHandoff("MM2F.", JSON.stringify(toWire(handoff)), number));
+      setSummaryMessage("기록이 많아 QR 하나에 들어가지 않습니다. 암호화 파일로 저장해 의사에게 전달해 주세요.");
     }
+  }
+
+  function saveSummaryFile() {
+    const url = URL.createObjectURL(new Blob([summaryFile], { type: "text/plain" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `medmap-handoff-${new Date().toISOString().slice(0, 10)}.mm2f`;
+    link.click();
+    URL.revokeObjectURL(url);
   }
 
   function printVisitSummary() {
@@ -1954,7 +1973,7 @@ export default function App() {
                 </button>
                 <button className="button--secondary action-tile" type="button" onClick={() => void toggleVisitSummaryQr()}>
                   <ActionIcon name="qr" />
-                  <span className="action-tile__label">{summaryQrCode ? "QR 숨기기" : "QR 만들기"}</span>
+                  <span className="action-tile__label">{summaryQrCode || summaryFile ? "QR 숨기기" : "QR 만들기"}</span>
                   <span className="action-tile__hint">의사 카메라로 읽기</span>
                 </button>
               </div>
@@ -1964,6 +1983,14 @@ export default function App() {
                   <p>의사에게 이 번호를 불러 주세요</p>
                   <p className="summary-qr__number">{summaryQrNumber}</p>
                   <p>QR은 암호화되어 있어 이 번호가 있어야 열립니다. 번호는 QR을 만들 때마다 바뀌고 어디에도 저장되지 않습니다.</p>
+                </div>
+              )}
+              {summaryFile && (
+                <div className="summary-qr">
+                  <button type="button" onClick={saveSummaryFile}>암호화 파일 저장</button>
+                  <p>의사에게 이 번호를 불러 주세요</p>
+                  <p className="summary-qr__number">{summaryQrNumber}</p>
+                  <p>파일은 암호화되어 있어 이 번호가 있어야 열립니다. 번호는 만들 때마다 바뀌고 어디에도 저장되지 않습니다.</p>
                 </div>
               )}
               {summaryMessage && <p className="confirmed summary-feedback">{summaryMessage}</p>}
