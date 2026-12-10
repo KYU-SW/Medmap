@@ -66,6 +66,8 @@ class Learned90Test(unittest.TestCase):
         self.assertNotIn("DDIMER", [t["test"] for t in qual["tests"]])   # 정성 결과('양성')도 이미 한 검사
         interp = L.attach({"observations": [{"b09_code": "OBS:DDIMER_INTERPRETATION", "value": "POSITIVE", "polarity": "PRESENT"}]}, RESULT_PE, art)
         self.assertNotIn("DDIMER", [t["test"] for t in interp["tests"]])   # 발화 해석기의 정성 판정 코드
+        ct = L.attach({"observations": [{"b09_code": "OBS:CTPA_RESULT", "value": "NORMAL", "polarity": "PRESENT"}]}, RESULT_PE, art)
+        self.assertNotIn("DDIMER", [t["test"] for t in ct["tests"]])   # CT 혈관조영 결과가 있으면 D-dimer 추천 안 함(지침)
         f = L.featurize_case({"observations": [{"b09_code": "OBS:DDIMER_INTERPRETATION", "value": "POSITIVE"}]}, ["value"])
         self.assertEqual((f.get("DDIMER|present"), f.get("DDIMER|lab_flag=abnormal")), (1.0, 1.0))
 

@@ -138,6 +138,8 @@ def attach(case, result, art=None):
         for c in art["voi"]["cand"]:
             if f"{c}|last" in f or f"{c}|present" in f:   # 숫자든 '양성' 같은 정성 결과든 이미 있으면 추천 안 함
                 continue
+            if c == "DDIMER" and "OBS:CTPA_RESULT|present" in f:   # 지침(ESC): D-dimer 는 CT 혈관조영 전 가능성 낮음·중간에서 거르는 검사 — 영상 결과가 있으면 추천 안 함
+                continue
             q = art["voi"]["quantiles"].get(f"{dz}|{c}") or []
             if not q or any(v != v for v in q):
                 continue

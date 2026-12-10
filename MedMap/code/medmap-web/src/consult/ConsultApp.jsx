@@ -15,6 +15,7 @@ import { PatientChart, PatientList } from './PatientSelect.jsx'
 import { visitIdOf } from './record.js'
 import { FindingsGrid, IndependentReview } from './Review.jsx'
 import ExplainPanel from './ExplainPanel.jsx'
+import LearnedConsult from './LearnedConsult.jsx'
 import { VISIT_SCENARIOS } from './scenario.js'
 import { openShareChannel } from './shareChannel.js'
 import Summary from './Summary.jsx'
@@ -127,6 +128,7 @@ function Workspace({ patient, scenario, visit, prevVisit, priorVisits, followup,
             <div className="cs-block__head"><h3>진단 판단</h3><span className="muted">버튼 또는 말로 판단을 정합니다</span></div>
             <KnownConditions view={engine.view} />
             <DxBoard view={engine.view} state={state} history={engine.history} onJudge={judge} onVerify={verify} onAck={ack} />
+            <LearnedConsult state={state} vitals={scenario.vitals} />
             {engine.status === 'error' && <p className="cs-error" role="alert">엔진에 연결하지 못했습니다({engine.error}). MedMap 검토를 표시하지 않습니다.</p>}
           </div>
           <NextSteps view={engine.view} state={state} suggested={state.suggestedAsk} asked={asked} onShare={sendToPatient} onPreview={setPreview} onResult={enterResult} onOrder={(k) => order(k)} delivery={delivery} onResend={resend} showQuestions={false} />

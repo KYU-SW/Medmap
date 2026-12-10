@@ -84,12 +84,13 @@ function Axes({ ax, names }) {
 
 // 90회차: 판단 검증 학습판 — 실제 응급실 자료(MIMIC-IV)로 학습한 모델의 재검토 위험도·대안 질환·확인할 검사(서버 MEDMAP_LEARNED90 이 있을 때만)
 const pctx = (x) => `${Math.round(x * 100)}%`
-export function Learned90({ l }) {
+export function Learned90({ l, title = true }) {
   if (!l || !Object.keys(l).length) return null
   if (!l.applicable) return <section className="jv-card" data-testid="jv-learned"><h2>판단 검증 학습판</h2><p>{l.reason}</p></section>
   return (
     <section className="jv-card" data-testid="jv-learned">
-      <h2>판단 검증 학습판 <span className="jv-hint">실제 응급실 기록 {l.n_train?.toLocaleString?.() ?? l.n_train}건으로 학습</span></h2>
+      {title ? <h2>판단 검증 학습판 <span className="jv-hint">실제 응급실 기록 {l.n_train?.toLocaleString?.() ?? l.n_train}건으로 학습</span></h2>
+        : <p className="jv-hint">{`실제 응급실 기록 ${l.n_train?.toLocaleString?.() ?? l.n_train}건으로 학습`}</p>}
       <p data-testid="jv-learned-risk" className={l.alert ? 'jv-warn' : undefined}>
         {`'${l.judgment_ko}' 판단이 입원 뒤 바뀔 위험 ${pctx(l.risk)} — 학습 자료 중 ${l.percentile >= 0.5 ? `상위 ${pctx(1 - l.percentile)}` : `하위 ${pctx(l.percentile)}`}${l.alert ? ' · 재검토 권고' : ''}`}
       </p>
