@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type LiveSpeaker, captionLines, doctorQuestionsOut, finalSpeakers, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
+import { type LiveSpeaker, captionLines, doctorQuestionsOut, finalSpeakers, sentencesOf, liveSpeaker, rolesLookSwapped, sortDoctorNotes, speakerPieces, speakerRuns, speechSegments, UtteranceSplitter, voiceCenters } from "./conversation";
 import { fbank } from "./fbank";
 
 const RATE = 16_000;
@@ -174,5 +174,11 @@ describe("doctorQuestionsOut", () => {
   it("leaves the patient's own questions", () => {
     const lines = [{ speaker: "patient" as const, text: "약은 언제 먹어야 돼요? 운동해도 되나요?" }];
     expect(doctorQuestionsOut(lines)).toEqual(lines);
+  });
+});
+
+describe("sentencesOf", () => {
+  it("does not end a sentence at 보다 or 니까 (2026-12-10)", () => {
+    expect(sentencesOf("땀도 평소보다 많이 나나요? 네 아프니까 약을 먹었어요")).toEqual(["땀도 평소보다 많이 나나요?", "네 아프니까 약을 먹었어요"]);
   });
 });

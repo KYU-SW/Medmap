@@ -9,7 +9,7 @@ import { captionLines, cosine, doctorQuestionsOut, finalSpeakers, liveSpeaker, r
 import { byRank, checkAgainstPrevisit, type CheckItem } from "./previsitCheck";
 import { loadTalks, saveTalks, type Line, type Talk } from "./talkStore";
 import { medicineDaysOf, returnRulesOf } from "./returnRules";
-import { askedSymptoms, withEdits, type AskedEdit, type AskedSymptom } from "./askedSymptoms";
+import { askedSymptoms, talkSymptoms, withEdits, type AskedEdit, type AskedSymptom } from "./askedSymptoms";
 import { loadVad, type VadStream } from "./vad";
 import { homeVoice } from "./homeVoice";
 import { fixSoundAlike } from "./soundAlike";
@@ -449,7 +449,7 @@ function talkFrom(lines: Line[], summary: VisitSummary | null, id: string, creat
     visitedAt: createdAt,
     rules: returnRulesOf(notes["다시 올 때"]),
     medicineDays: medicineDaysOf(notes["약과 먹는 법"]),
-    symptoms: extractIntake(textOf("patient")).symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
+    symptoms: talkSymptoms(lines, asked).symptoms.filter((symptom) => symptom.status === "present").map((symptom) => symptom.name),
   };
   return { id, createdAt, lines, check, followUp, ...(askedEdits?.length ? { askedEdits } : {}) };
 }
@@ -511,9 +511,7 @@ function AskedList({ talk, onEdit }: { talk: Talk; onEdit?: (edit: AskedEdit) =>
 function TalkResult({ talk, onSwap, onEdit }: { talk: Talk; onSwap?: () => void; onEdit?: (edit: AskedEdit) => void }) {
   const notes = sortDoctorNotes(talk.lines.filter((line) => line.speaker === "doctor").map((line) => line.text));
   const patientText = talk.lines.filter((line) => line.speaker === "patient").map((line) => line.text).join(" ");
-  const read = patientText ? extractIntake(patientText) : null;
-  const symptoms = read?.symptoms ?? [];
-  const notHad = read?.not_had ?? [];
+  const { symptoms, notHad } = talkSymptoms(talk.lines, withEdits(askedSymptoms(talk.lines), talk.askedEdits));
   return (
     <div className="talk-result">
       {talk.check && <PrevisitCheck items={talk.check} live={false} />}

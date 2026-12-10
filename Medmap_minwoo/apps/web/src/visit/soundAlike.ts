@@ -99,6 +99,10 @@ function fixWord(word: string): string {
   return best && !tie ? withParticle(best.term, word.slice(best.cut)) : word;
 }
 
+// "통증은 10점 만점에 몇 점이에요?" written "성적은 10점 만점에" by Qwen3-ASR on 4 of 8 role-play results (2026-12-10).
+// Only these heard forms and only before "N점 만점": "두통은 10점 만점에" is right as it is.
+const PAIN_SCALE = /(?<![가-힣])(?:성적|성증|통정|동증|통쯩)(?=(?:은|이|는)\s*(?:10|십)\s*점\s*만점)/g;
+
 export function fixSoundAlike(text: string): string {
-  return text.split(/(\s+)/).map((part) => (/\s/.test(part) ? part : fixWord(part))).join("");
+  return text.replace(PAIN_SCALE, "통증").split(/(\s+)/).map((part) => (/\s/.test(part) ? part : fixWord(part))).join("");
 }

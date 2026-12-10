@@ -49,3 +49,37 @@ describe("had before, and said but not had (2026-12-10)", () => {
     expect(read("우유 먹으면 설사해요").symptoms[0]).toMatchObject({ name: "설사", status: "present" });
   });
 });
+
+describe("topic then fine, and gone now (2026-12-10, second Codex set)", () => {
+  it("reads 'X는 괜찮고' as none and '있었는데 지금은 없어요' as gone", () => {
+    const read = extractIntake("불안은 있고 두근거림은 지금은 괜찮아요. 어제 열이 있었는데 지금은 없어요.").symptoms;
+    expect(read.find((s) => s.name === "두근거림")?.status).toBe("absent");
+    expect(read.find((s) => s.name === "발열")).toMatchObject({ status: "absent", was_present: true });
+  });
+});
+
+describe("more from the second Codex set (2026-12-10)", () => {
+  const status = (text: string, name: string) => extractIntake(text).symptoms.find((s) => s.name === name);
+  it("keeps it there when only another part is fine", () => {
+    expect(status("손은 부어. 발은 안 붓고.", "부종")?.status).toBe("present");
+    expect(status("왼손은 저리고 오른손은 안 저려요.", "저림")?.status).toBe("present");
+    expect(status("손이 부었는데 지금은 안 부어요.", "부종")).toMatchObject({ status: "absent", was_present: true });
+  });
+  it("reads more words and doubts", () => {
+    expect(status("제가 코를 너무 크게 곤다고 해서 왔습니다.", "코골이")?.status).toBe("present");
+    expect(status("1년에 7킬로그램 늘었습니다.", "체중 증가")?.status).toBe("present");
+    expect(status("사흘에 한 번 보고 딱딱해.", "변비")?.status).toBe("present");
+    expect(status("배가 부푼 느낌이 있어요.", "복부 팽만")?.status).toBe("present");
+    expect(status("복부 팽만인지는 잘 모르겠어요.", "복부 팽만")?.status).toBe("uncertain");
+    expect(extractIntake("다시 발작하면 죽을까 봐 걱정돼요.").not_had).toEqual([expect.objectContaining({ name: "경련", kind: "hypothetical" })]);
+  });
+});
+
+describe("fears a little further on (2026-12-10)", () => {
+  it("keeps a feared symptom out, not a real one with a feared cause", () => {
+    expect(extractIntake("입술이 파래지는 청색증이 생길까 봐 겁이 나서 왔습니다.").not_had?.[0]).toMatchObject({ name: "청색증", kind: "hypothetical" });
+    expect(extractIntake("오래 걸으면 무릎이 부을까 봐 걱정이에요.").not_had?.[0]).toMatchObject({ name: "부종", kind: "hypothetical" });
+    expect(extractIntake("기침이 나고 폐렴일까 봐 걱정돼요.").symptoms.map((s) => s.name)).toContain("기침");
+    expect(extractIntake("보호자분이 보기에 숨이 멎는 때도 있나요?").symptoms.map((s) => s.name)).toContain("수면 무호흡");
+  });
+});

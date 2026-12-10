@@ -549,7 +549,9 @@ const RULES: Rule[] = [
           String.raw`(?<![가-힣])(?:대변|배변|변)(?:을)?\s*보(?:는\s*(?:게|것이?)|기(?:가)?)\s*${INTENSITY_PHRASE}(?:거의\s*)?(?:어렵|어려|힘들|안\s*되)|` +
           // "대변도 딱히 나오는 게 없어요", "화장실 가는 게 완전히 막혔어" (training dev half, 2026-11-27)
           String.raw`(?<![가-힣])(?:대변|변)(?:이|도)?\s*(?:딱히\s*|전혀\s*)?나오는\s*(?:게|것이?)\s*없|` +
-          String.raw`화장실\s*(?:가는\s*(?:게|것이?)|가기가)\s*${INTENSITY_PHRASE}(?:완전히\s*)?막혔`),
+          String.raw`화장실\s*(?:가는\s*(?:게|것이?)|가기가)\s*${INTENSITY_PHRASE}(?:완전히\s*)?막혔|` +
+          // "사흘에 한 번 보고 딱딱해", "변이 딱딱해요" (2026-12-10, second Codex set)
+          String.raw`(?:사흘|나흘|닷새|며칠|일주일)에\s*한\s*번\s*(?:밖에\s*)?(?:보|봐|봤|나와|나오)|(?<![가-힣])(?:대변|변)(?:이|도|은)?\s*${INTENSITY_PHRASE}딱딱`),
         pat(String.raw`변비${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
     rule(
@@ -648,8 +650,11 @@ const RULES: Rule[] = [
     rule(
         "부종",
         pat(
-            String.raw`부종|붓기|부기(?=가|는|도|\s|$)|(?<![가-힣])(?:다리|발|발목|얼굴|손|손가락|눈두덩|눈|입술|몸)(?:이|가|은|는|도)?\s*${INTENSITY_PHRASE}(?:퉁퉁\s*)?` +
-            String.raw`(?:부었|부어|붓|부은)`
+            String.raw`부종|붓기|부기(?=가|는|도|\s|$)|(?<![가-힣])(?:다리|발|발목|무릎|얼굴|손|손가락|눈두덩|눈|입술|몸)(?:이|가|은|는|도)?\s*(?:(?:아침저녁으로|저녁마다|아침마다|저녁이면|오후만\s*되면)\s*)?${INTENSITY_PHRASE}(?:퉁퉁\s*)?` +
+            // "발목이 아침저녁으로 많이 부어요", "발이 퉁퉁해" (2026-12-10, second Codex set)
+            String.raw`(?:부었|부어|붓|부은|부을(?=까))|(?<![가-힣])(?:다리|발|발목|얼굴|손|손가락)(?:이|가|은|는|도)?\s*퉁퉁(?:해|하|붓|부)|` +
+            // "지금도 부어 있습니까?" (2026-12-10)
+            String.raw`(?<![가-힣])부어\s*있`
         ),
         pat(String.raw`(?:부종|붓기|부기)${PARTICLE}\s*${NOW_ADVERB}(?:없|빠졌|가라앉았|${RESOLVED_STATE})|` +
             String.raw`(?<![가-힣])(?:다리|발|발목|얼굴|손|손가락|눈두덩|눈|입술|몸)(?:이|가|은|는|도)?\s*${NOW_ADVERB}(?:안\s*(?:부었|부어|붓)|붓지\s*않)`),
@@ -788,6 +793,10 @@ const RULES: Rule[] = [
             // "소변 볼 때마다 통증이 있어요", "소변 볼 때도 조금 아프네요" (2026-11-06)
             String.raw`배뇨통|(?:소변|오줌)(?:을)?\s*(?:볼|눌)\s*때\s*(?:마다|도)?\s*${INTENSITY_PHRASE}` +
             String.raw`(?:아프|아파|아픔|통증|따끔|따가|따갑|찌릿|화끈|쓰라|쓰려|쓰리)|` +
+            // "소변이 나올 때 따갑고 아픕니다" (2026-12-10, Codex dialogs)
+            String.raw`(?:소변|오줌)(?:이)?\s*나올\s*때\s*(?:마다|도)?\s*${INTENSITY_PHRASE}(?:아프|아파|아픔|통증|따끔|따가|따갑|찌릿|화끈|쓰라|쓰려)|` +
+            // "소변 보기가 아픈가요?" (2026-12-10, second Codex set)
+            String.raw`(?:소변|오줌)(?:을)?\s*보기(?:가|도)?\s*${INTENSITY_PHRASE}(?:아프|아파|아픈|따가|따갑)|` +
             // "소변을 보는 것도 아픔이 있어요" (2026-11-22)
             String.raw`(?:소변|오줌)(?:을)?\s*보는\s*(?:게|것도?|것이)\s*${INTENSITY_PHRASE}(?:아프|아파|아픔|따끔|따가|따갑)`
         ),
@@ -829,7 +838,7 @@ const RULES: Rule[] = [
         "말 어눌함",
         // 말 as a word of its own: "정말 이상해요" and "정말 괜찮아요" say nothing about speech.
         // "말이 좀 꼬이는 것 같고", "말이 엉키고", "말하는 게 약간 어눌하고" (2026-11-21, training dev half)
-        pat(String.raw`(?<![가-힣])(?:말|발음)(?:이|을|도)?\s*${INTENSITY_PHRASE}(?:잘\s*)?(?:어눌|꼬여|꼬이|엉키|엉켜|안\s*나와|이상해|이상한가|이상하게\s*나|흐려|부정확|엉뚱하게\s*나)|` +
+        pat(String.raw`(?<![가-힣])(?:말|발음)(?:이|을|도)?\s*${INTENSITY_PHRASE}(?:잘\s*)?(?:어눌|꼬여|꼬이|꼬였|엉키|엉켜|안\s*나와|이상해|이상한가|이상하게\s*나|흐려|부정확|엉뚱하게\s*나)|` +
           // "혀가 무거워서 말이 잘 안 나와요", "혀가 꼬여요" (training dev half, 2026-11-27)
           String.raw`(?<![가-힣])혀(?:가|도)?\s*${INTENSITY_PHRASE}(?:무거|꼬여|꼬이|굳|잘\s*안\s*돌)|` +
           String.raw`(?<![가-힣])말(?:하는\s*(?:게|것이?|것도)|할\s*때)\s*${INTENSITY_PHRASE}(?:자꾸\s*)?(?:어눌|꼬여|꼬이|엉키|부정확|불명확|끊어지|끊어져|끊기|끊겨|잘\s*안\s*나)|` +
@@ -854,8 +863,8 @@ const RULES: Rule[] = [
             String.raw`체중(?:이)?\s*(?:줄|빠졌|감소)|몸무게(?:가)?\s*(?:줄|빠졌)|살(?:이)?\s*(?:많이\s*|갑자기\s*)?빠졌|` +
             // "살이 3킬로 정도 빠졌어요", "몸무게가 요즘 5kg 넘게 줄었어요" (2026-11-11 long-sentence check).
             String.raw`(?:체중|몸무게|(?<![가-힣])살)(?:이|가|도|은|는)?\s*${INTENSITY_PHRASE}` +
-            String.raw`(?:\d+\s*(?:킬로|키로|kg)(?:\s*(?:정도|쯤|가량|넘게|이상|이나|나))?\s*)?(?:줄었|줄어|빠졌|빠져|빠진)|` +
-            String.raw`\d+\s*(?:킬로|키로|kg)(?:가|나|이)?(?:\s*(?:정도|쯤|가량|넘게|이상))?\s*(?:빠졌|줄었)`
+            String.raw`(?:\d+\s*(?:킬로(?:그램)?|키로|kg)(?:\s*(?:정도|쯤|가량|넘게|이상|이나|나))?\s*)?(?:줄었|줄어|빠졌|빠져|빠진)|` +
+            String.raw`\d+\s*(?:킬로(?:그램)?|키로|kg)(?:가|나|이)?(?:\s*(?:정도|쯤|가량|넘게|이상))?\s*(?:빠졌|줄었)`
         ),
         pat(String.raw`(?:체중|몸무게)(?:은|는|도)?\s*(?:그대로|변화\s*없|안\s*빠졌)`),
     ),
@@ -883,11 +892,11 @@ const RULES: Rule[] = [
         "입안 통증",
         pat(
             // 입·혀 as words of their own (2026-11-06): the 혀 in 전혀 is not the tongue.
-            String.raw`구내염|입병|(?<![가-힣])(?:입안|입\s*안|혀|입천장)(?:이|가|은|는|도|에)?\s*(?:${INLINE_ONSET}\s*)?${INTENSITY_PHRASE}` +
+            String.raw`구내염|입병|입안\s*통증|(?<![가-힣])(?:입안|입\s*안|혀|입천장)(?:이|가|은|는|도|에)?\s*(?:${INLINE_ONSET}\s*)?${INTENSITY_PHRASE}` +
             String.raw`(?:아프|아파|아팠|아픈|따가|따갑|쓰라|헐었|헐어|헌\s|헐|뭐가\s*났)`
         ),
         pat(
-            String.raw`(?:구내염|입병)${PARTICLE}\s*${ABSENT_ENDING}|(?<![가-힣])(?:입안|혀)(?:은|는|도|이|가)?\s*${NOW_ADVERB}${NOT_PAINFUL}`
+            String.raw`(?:구내염|입병|입안\s*통증)${PARTICLE}\s*${ABSENT_ENDING}|(?<![가-힣])(?:입안|혀)(?:은|는|도|이|가)?\s*${NOW_ADVERB}${NOT_PAINFUL}`
         ),
         "입안",
     ),
@@ -929,7 +938,8 @@ const RULES: Rule[] = [
     ),
     rule(
         "복부 팽만",
-        pat(String.raw`(?:배|아랫배)(?:가|에)?\s*(?:너무\s*|자꾸\s*)?(?:빵빵|땡땡)|가스(?:가)?\s*(?:자꾸\s*|많이\s*)?(?:차|찼|찬)|방귀(?:가|를)?\s*(?:너무\s*)?자주`),
+        // "배가 부푼 느낌", "복부 팽만" (2026-12-10, second Codex set)
+        pat(String.raw`복부\s*팽만|(?:배|아랫배)(?:가)?\s*(?:빵빵하게\s*)?(?:부푼|부풀)|(?:배|아랫배)(?:가|에)?\s*(?:너무\s*|자꾸\s*)?(?:빵빵|땡땡)|가스(?:가)?\s*(?:자꾸\s*|많이\s*)?(?:차|찼|찬)|방귀(?:가|를)?\s*(?:너무\s*)?자주`),
         pat(String.raw`(?:복부\s*팽만|가스)${PARTICLE}\s*${ABSENT_ENDING}`),
         "복부",
     ),
@@ -944,7 +954,8 @@ const RULES: Rule[] = [
         pat(String.raw`눈곱|눈물(?:이)?\s*(?:계속|자꾸|많이)\s*(?:나|흘러|흘)|` +
           // "눈물이 줄줄 흐를 때가", "눈물도 자꾸 나서" (2026-11-06)
           String.raw`눈물(?:이|도)?\s*(?:(?:${INTENSITY_WORD}|줄줄)\s*)+(?:나|흘러|흘|흐르|나와|나오)|눈(?:가|에)?\s*분비물`),
-        pat(String.raw`눈곱${PARTICLE}\s*${ABSENT_ENDING}`),
+        // "눈 분비물은 안 나왔어요" (2026-12-10, Codex dialogs)
+        pat(String.raw`(?:눈곱|눈\s*분비물)${PARTICLE}\s*(?:${ABSENT_ENDING}|(?:전혀\s*)?안\s*(?:나|끼))`),
         "눈",
     ),
     rule(
@@ -1023,7 +1034,7 @@ const RULES: Rule[] = [
     rule(
         "체중 증가",
         pat(String.raw`체중(?:이|도)?\s*${INTENSITY_PHRASE}(?:확실히\s*)?(?:늘|증가|불었)|몸무게(?:가|도)?\s*${INTENSITY_PHRASE}(?:늘|불었)|` +
-          String.raw`(?<![가-힣])살(?:이|도)?\s*${INTENSITY_PHRASE}(?:쪘|찌|찐|붙)|\d+\s*(?:킬로|kg)(?:가|나|이)?\s*(?:늘었|쪘|불었)`),
+          String.raw`(?<![가-힣])살(?:이|도)?\s*${INTENSITY_PHRASE}(?:쪘|찌|찐|붙)|\d+\s*(?:킬로(?:그램)?|kg)(?:가|나|이)?\s*(?:정도\s*)?(?:늘었|쪘|불었)`),
         pat(String.raw`(?:체중|몸무게|살)(?:은|는|도)?\s*안\s*(?:늘|쪘|불)|(?:늘|찌)지\s*않`),
     ),
     rule(
@@ -1075,12 +1086,13 @@ const RULES: Rule[] = [
     ),
     rule(
         "코골이",
-        pat(String.raw`코골이|코\s*(?:골이|골음)|코\s*고는|코(?:를|도)?\s*(?:${INTENSITY_WORD}\s*|심히\s*|시끄럽게\s*)*(?:골아|골았|골고|곤다|곤대|골더|골다가)`),
+        pat(String.raw`코골이|코\s*(?:골이|골음)|코\s*고는|코(?:를|도)?\s*(?:${INTENSITY_WORD}\s*|심히\s*|시끄럽게\s*|크게\s*)*(?:골아|골았|골고|곤다|곤대|골더|골다가)`),
         pat(String.raw`코(?:는|를|도)?\s*안\s*골|코골이${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
     rule(
         "수면 무호흡",
-        pat(String.raw`무호흡|(?:자다가|잘\s*때|자는\s*동안|잠자는\s*동안|잠자다가|밤에)\s*숨(?:이|을)?\s*${INTENSITY_PHRASE}(?:멈|멎|안\s*쉬|끊)|골다가\s*숨(?:이)?\s*${INTENSITY_PHRASE}(?:컥\s*|턱\s*)?(?:멈|멎|막)|` +
+        // "숨이 멎는 때도 있나요?" (2026-12-10, second Codex set)
+        pat(String.raw`무호흡|숨(?:이)?\s*멎는\s*(?:때|적)|(?:자다가|잘\s*때|자는\s*동안|잠자는\s*동안|잠자다가|밤에)\s*숨(?:이|을)?\s*${INTENSITY_PHRASE}(?:멈|멎|안\s*쉬|끊)|골다가\s*숨(?:이)?\s*${INTENSITY_PHRASE}(?:컥\s*|턱\s*)?(?:멈|멎|막)|` +
           String.raw`숨\s*(?:쉬는\s*(?:게|걸|것이?)|쉴\s*때)\s*(?:${INTENSITY_WORD}\s*|잠깐\s*|간헐적으로\s*)*(?:멈|끊|스톱)`),
         pat(String.raw`무호흡${PARTICLE}\s*${ABSENT_ENDING}`),
     ),
@@ -1954,8 +1966,13 @@ const LISTED_BEFORE_NEGATION_PATTERN = pat(String.raw`\s*${LIST_CONNECTOR}${NEGA
 const GONE_NOW_PATTERN = pat(
   // "열은 났었는데 지금은 내렸어요", "어제까지 설사했는데 오늘은 안 했어요"
   String.raw`(?:(?!요\s|고\s)[^.?!,]){0,15}?(?:지만|는데)\s+(?:지금은|이제는?|이젠|현재는|오늘은)\s*` +
-  String.raw`(?:완전히\s*|다\s*)?(?:괜찮|다\s*나았|나았|없어졌|사라졌|멎었|안\s*아파|(?:열이\s*)?(?:다\s*)?내렸|떨어졌|멈췄|그쳤|안\s*했|안\s*해)`,
+  // "말이 꼬였는데 지금은 평소처럼 말씀하세요", "흐렸는데 지금은 잘 보여요" (2026-12-10, Codex dialogs)
+  String.raw`(?:완전히\s*|다\s*)?(?:괜찮|다\s*나았|나았|없어졌|사라졌|멎었|안\s*아파|(?:열이\s*)?(?:다\s*)?내렸|떨어졌|멈췄|그쳤|안\s*했|안\s*해|평소처럼|멀쩡|잘\s*(?:보여|들려)|` +
+  // "어제 미열이 있었는데 지금은 없어요" (2026-12-10, second Codex set)
+  String.raw`없어|없습니다|안\s)`,
 );
+// "시야는 괜찮고", "두근거림은 지금은 괜찮아요": the word as the topic, then fine (2026-12-10, second Codex set).
+const TOPIC_FINE_PATTERN = pat(String.raw`[가-힣]{0,3}(?:은|는)\s*(?:지금은\s*|이제는?\s*|요즘은\s*)?(?:괜찮|멀쩡|정상이)`);
 // "페니실린을 먹고 두드러기가 생긴 적이 있어요": a past reaction to a medicine is an allergy, not a symptom now.
 // "새우를 먹으면 입술이 부어요": a reaction every time something is eaten is an allergy too.
 const ALLERGIC_REACTION = String.raw`(?:두드러기|발진|가려움|가려웠|가려워|가렵|붓|부었|부어|숨이\s*막|쇼크)`;
@@ -1997,7 +2014,7 @@ function isNegatedInList(text: string, evidence: Evidence): boolean {
   if (search(`${LIST_CONNECTOR}$`, evidence.text)) return Boolean(matchStart(NEGATION_LATER_IN_CLAUSE, after));
   let listed = LISTED_BEFORE_NEGATION_PATTERN.match(after);
   if (listed && HADA_ROOT_PATTERN.search(evidence.text) && matchStart(String.raw`\s*하고`, after)) listed = null;
-  return Boolean(listed || GONE_NOW_PATTERN.match(after));
+  return Boolean(listed || GONE_NOW_PATTERN.match(after) || TOPIC_FINE_PATTERN.match(after));
 }
 
 type Found = { rule: Rule; evidence: Evidence; absent: boolean; before?: boolean };
@@ -2153,7 +2170,12 @@ export function extractIntake(input: string, referenceDate: string | null = null
   const notHadKind = (found: Match): NotHadSymptom["kind"] | null => {
     const after = normalized.slice(found.end, found.end + 40);
     if (search(String.raw`^(?:[이가은는도]\s*)?[가-힣]{0,3}까\s*(?:봐|걱정|겁|두려)`, after)) return "hypothetical";
+    // "입술이 파래지는 청색증이 생길까 봐" (2026-12-10, Codex dialogs): a little further on, with nothing joining a
+    // reason between ("배가 아파서 맹장일까 봐" stays 복통: the 서 says the pain is there).
+    if (search(String.raw`^(?:(?!서\s|고\s|는데|니까|지만)[^.?!,]){0,15}?(?:생길|올|날|될|일)까\s*(?:봐|걱정|겁|두려)`, after)) return "hypothetical";
     // "열이 나면 해열제 먹으라고 하셨어요": a condition of an instruction. Not "열이 나면 머리도 아파요".
+    // "다시 발작하면 죽을까 봐 걱정돼요" (2026-12-10, second Codex set)
+    if (search(String.raw`^(?:[이가은는도]\s*)?[가-힣]{0,3}면\s[^.?!]{0,20}?까\s*(?:봐|걱정|겁|두려)`, after)) return "hypothetical";
     if (search(String.raw`^(?:[이가은는도]\s*)?[가-힣]{0,3}면\s[^.?!]{0,25}?(?:라고|래요|라셨|하라|으라|세요|셔야|해야|하면\s*돼)`, after)) return "conditional";
     return null;
   };
@@ -2166,13 +2188,21 @@ export function extractIntake(input: string, referenceDate: string | null = null
     const [mention, absent] = ownMention || ownAbsent
       ? [ownMention, ownAbsent]
       : [firstSymptomMatch(symptomRule.mention, normalized, real), firstSymptomMatch(symptomRule.absent, normalized, real)];
-    const evidence = absent ?? mention;
+    // "손은 부어. 발은 안 붓고", "왼손은 저리고 오른손은 안 저려요": none in one part, there in another, so there
+    // (2026-12-10, second Codex set). Not when it was there before ("손이 부었는데 지금은 안 부어요").
+    const siteOf = (found: Match) => (matchStart(String.raw`((?:왼|오른|양)?\s*(?:${PART_WORDS}))`, found.text)
+      ?? search(String.raw`((?:왼|오른|양)?\s*(?:${PART_WORDS}))(?:이|가|은|는|도)?\s*$`, normalized.slice(Math.max(0, found.start - 8), found.start)))?.groups[1] ?? null;
+    const elsewhere = absent !== null && mention !== null && PART_SYMPTOMS.has(symptomRule.name)
+      && (mention.end <= absent.start || absent.end <= mention.start)
+      && siteOf(mention) !== null && siteOf(absent) !== null && siteOf(mention) !== siteOf(absent)
+      && search(String.raw`(?:었|았|났|했|됐|였)`, normalized.slice(Math.min(mention.start, absent.start), Math.max(mention.end, absent.end))) === null;
+    const evidence = elsewhere ? mention : absent ?? mention;
     if (evidence) {
       // "어제는 열이 났는데 지금은 열이 없어요": said there before it was said gone.
       // Said in the past ("났는데"), not "열이나 콧물 콧물은 없어요" (STT said the word twice).
       const before = absent !== null && mention !== null && mention.end <= absent.start
         && search(String.raw`(?:었|았|났|했|됐|였|팠)`, normalized.slice(mention.start, absent.start)) !== null;
-      matches.push({ rule: symptomRule, evidence: evidenceOf(evidence), absent: absent !== null, before });
+      matches.push({ rule: symptomRule, evidence: evidenceOf(evidence), absent: absent !== null && !elsewhere, before: before && !elsewhere });
     } else {
       const said = firstSymptomMatch(symptomRule.mention, normalized, (found) => notHadKind(found) !== null);
       if (said && otherPersonFor(normalized, said.start) === null) notHad.push({ name: symptomRule.name, kind: notHadKind(said)!, source_text: said.text });
@@ -2240,7 +2270,9 @@ export function extractIntake(input: string, referenceDate: string | null = null
     const trend = spans.map(([start, end]) => trendForSymptom(normalized, start, end, mentionPositions)).find(Boolean) ?? null;
     // "배는 괜찮아졌어요" says it is gone; "좀 괜찮아졌어요" says it is better, still there.
     if (search("(?<!좀 )(?<!조금 )(?<!약간 )(?<!많이 )(?<!전보다 )괜찮아졌$", evidence.text)) isAbsent = true;
-    const isUncertain = isUncertainAt(normalized, evidence.start, positions);
+    // "복부 팽만인지는 잘 모르겠어요": the doubt is about the symptom named itself, not a cause (2026-12-10, Codex dialogs).
+    const isUncertain = isUncertainAt(normalized, evidence.start, positions)
+      || search(String.raw`^\s*(?:인지|인가|일지)(?:는|도)?\s*(?:잘\s*)?모르`, normalized.slice(evidence.end)) !== null;
     if (isUncertain) isAbsent = false;
     symptomPositions.push([evidence.start, {
       name: symptomRule.name,

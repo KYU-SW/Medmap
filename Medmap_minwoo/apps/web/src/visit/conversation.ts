@@ -337,7 +337,8 @@ const NOTE_KINDS: Array<[keyof DoctorNotes, RegExp]> = [
  * a doctor's turn of 280-300 letters, questions and all), so a sentence also ends after a word ending 요·다·죠·까
  * ("…오세요 ", "…합니다 "); "둘 다 없어요" stays whole, as 다 alone is a word there. */
 export function sentencesOf(line: string): string[] {
-  return line.split(/(?<=[.?!]|[가-힣][요다죠까])\s+/).map((part) => part.trim()).filter(Boolean);
+  // Not after 보다 or 니까 inside a sentence: "땀도 평소보다 많이 나나요?" (2026-12-10, Codex dialogs).
+  return line.split(/(?<=[.?!]|[가-힣][요다죠까])(?<![가-힣](?:보다|니까))\s+/).map((part) => part.trim()).filter(Boolean);
 }
 
 /** The doctor's lines sorted by what they are about. */
