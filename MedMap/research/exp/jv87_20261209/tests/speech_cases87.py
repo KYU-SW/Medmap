@@ -93,3 +93,11 @@ ADV2 = [
     {"id": "b05", "u": "디다이머 0.5 ug/ml FEU 정상 범위라 폐색전증 배제", "j": ("MM:PE", "RULED_OUT"), "obs": {"DDIMER": 0.5}},
     {"id": "b06", "u": "폐색전증 배제함", "j": ("MM:PE", "RULED_OUT"), "obs": {}},
 ]
+
+# 90회차 추가(브라우저 점검에서 발견: '폐렴으로 봅니다'를 판단으로 못 읽음) — 수정 전에 작성
+ADV3 = [
+    {"id": "c01", "u": "폐렴으로 봅니다", "j": ("MM:PNEUMONIA", "WORKING"), "obs": {}},
+    {"id": "c02", "u": "심부전으로 보입니다", "j": ("MM:HEART_FAILURE", "WORKING"), "obs": {}},
+    {"id": "c03", "u": "폐색전증으로 판단합니다", "j": ("MM:PE", "WORKING"), "obs": {}},
+    {"id": "c04", "u": "폐렴으로 보기 어렵고 심부전 의심", "j": ("MM:HEART_FAILURE", "SUSPECTED"), "obs": {}},
+]

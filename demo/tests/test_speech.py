@@ -14,7 +14,7 @@ def key_of(o):
     return o.get("b09_code") or o.get("b09_test") or o.get("finding_code") or o.get("vital") or o.get("disease_code")
 
 
-CASES = [c for name in ("DEV", "HOLDOUT", "ADV", "ADV2") for c in getattr(C, name)]
+CASES = [c for name in ("DEV", "HOLDOUT", "ADV", "ADV2", "ADV3") for c in getattr(C, name)]
 
 
 @pytest.mark.parametrize("c", CASES, ids=[c["id"] for c in CASES])
