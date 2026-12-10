@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-label="진료 전 환자 앱 기록, 진료 중 판단 추출과 지침 검토, 진료 후 승인 기록과 FHIR 내보내기">
+  <style>
+    text { font-family: 'Wanted Sans Variable','Wanted Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif; }
+    .ink { fill:#101619; } .sub { fill:#4A5A62; } .acc { fill:#0B5661; }
+  </style>
+  <rect width="1280" height="360" rx="20" fill="#FFFFFF" stroke="#D8DEE2"/>
+
+  <!-- 단계 머리 -->
+  <g font-size="15" font-weight="700" letter-spacing="1">
+    <text x="64" y="58" class="sub">01  진료 전</text>
+    <text x="456" y="58" class="acc">02  진료 중</text>
+    <text x="888" y="58" class="sub">03  진료 후</text>
+  </g>
+
+  <!-- 01 -->
+  <rect x="48" y="78" width="352" height="234" rx="16" fill="#F2F4F5"/>
+  <text x="72" y="118" class="ink" font-size="22" font-weight="800">환자 앱</text>
+  <g font-size="17" class="ink">
+    <circle cx="78" cy="154" r="4" fill="#0B5661"/><text x="94" y="160">말·글로 증상 기록</text>
+    <circle cx="78" cy="190" r="4" fill="#0B5661"/><text x="94" y="196">1회용 코드로 병원 연결</text>
+    <circle cx="78" cy="226" r="4" fill="#0B5661"/><text x="94" y="232">진료 전 기록 전송</text>
+  </g>
+  <text x="72" y="284" class="sub" font-size="14">휴대폰 안에서 처리 · 위변조 검사</text>
+
+  <!-- 화살표 -->
+  <path d="M408 195 h28" stroke="#9CC2C7" stroke-width="3"/><path d="M430 187 l10 8 l-10 8" fill="none" stroke="#9CC2C7" stroke-width="3"/>
+  <path d="M840 195 h28" stroke="#9CC2C7" stroke-width="3"/><path d="M862 187 l10 8 l-10 8" fill="none" stroke="#9CC2C7" stroke-width="3"/>
+
+  <!-- 02 강조 -->
+  <rect x="440" y="78" width="392" height="234" rx="16" fill="#E4EFF0" stroke="#0B5661" stroke-width="1.5"/>
+  <text x="464" y="118" class="ink" font-size="22" font-weight="800">의사 화면</text>
+  <g font-size="17" class="ink">
+    <circle cx="476" cy="154" r="11" fill="#0B5661"/><text x="476" y="159" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">1</text><text x="496" y="160">대화에서 판단·소견 자동 추출</text>
+    <circle cx="476" cy="188" r="11" fill="#0B5661"/><text x="476" y="193" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">2</text><text x="496" y="194">지침과 대조 — 충족·불충족·정보 부족</text>
+    <circle cx="476" cy="222" r="11" fill="#0B5661"/><text x="476" y="227" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">3</text><text x="496" y="228">빠진 조건 · 감별 · 위험 경고 · 다음 검사</text>
+    <circle cx="476" cy="256" r="11" fill="#0B5661"/><text x="476" y="261" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800">4</text><text x="496" y="262">실제 진료 기록 학습판의 재검토 경고</text>
+  </g>
+  <text x="464" y="294" class="acc" font-size="14" font-weight="600">새 발화·검사 결과·환자 답마다 다시 계산</text>
+
+  <!-- 03 -->
+  <rect x="880" y="78" width="352" height="234" rx="16" fill="#F2F4F5"/>
+  <text x="904" y="118" class="ink" font-size="22" font-weight="800">기록과 공유</text>
+  <g font-size="17" class="ink">
+    <circle cx="910" cy="154" r="4" fill="#0B5661"/><text x="926" y="160">의사가 확인하고 승인</text>
+    <circle cx="910" cy="190" r="4" fill="#0B5661"/><text x="926" y="196">환자 앱에 진료 기록·건강 지도</text>
+    <circle cx="910" cy="226" r="4" fill="#0B5661"/><text x="926" y="232">HL7 FHIR R4로 내보내기</text>
+  </g>
+  <text x="904" y="284" class="sub" font-size="14">승인한 판만 이력으로 보관</text>
+</svg>

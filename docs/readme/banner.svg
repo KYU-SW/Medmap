@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="MedMap — 의사가 말한 판단을 진료 지침과 대조해 빈틈을 알려 주는 진료 지원">
+  <style>
+    text { font-family: 'Wanted Sans Variable','Wanted Sans','Pretendard','Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif; }
+    .ink { fill:#101619; } .sub { fill:#4A5A62; } .acc { fill:#0B5661; } .accInk { fill:#08434C; }
+  </style>
+  <rect width="1280" height="400" rx="20" fill="#F2F4F5"/>
+  <rect x="0" y="0" width="1280" height="400" rx="20" fill="none" stroke="#D8DEE2"/>
+
+  <!-- 왼쪽: 제품 이름 -->
+  <rect x="64" y="96" width="44" height="6" rx="3" fill="#0B5661"/>
+  <text x="64" y="172" class="ink" font-size="68" font-weight="800" letter-spacing="-2">MedMap</text>
+  <text x="64" y="222" class="ink" font-size="27" font-weight="700" letter-spacing="-0.6">의사의 판단을 강화하는 진료 지원</text>
+  <text x="64" y="264" class="sub" font-size="19">말한 판단을 진료 지침과 대조해</text>
+  <text x="64" y="292" class="sub" font-size="19">빠진 근거와 놓친 위험을 알려 줍니다</text>
+  <g font-size="15" font-weight="600">
+    <rect x="64" y="326" width="112" height="32" rx="16" fill="#E4EFF0"/><text x="120" y="347" text-anchor="middle" class="accInk">진료 지침 근거</text>
+    <rect x="186" y="326" width="104" height="32" rx="16" fill="#E4EFF0"/><text x="238" y="347" text-anchor="middle" class="accInk">실시간 음성</text>
+    <rect x="300" y="326" width="122" height="32" rx="16" fill="#E4EFF0"/><text x="361" y="347" text-anchor="middle" class="accInk">실제 진료 기록</text>
+  </g>
+
+  <!-- 오른쪽: 의사 발화 → 판단 카드 -->
+  <g>
+    <text x="640" y="84" class="sub" font-size="14" font-weight="600" letter-spacing="0.5">의사 · 진료 중 02:20</text>
+    <path d="M640 98 h388 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-366 l-14 14 v-14 h-8 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14 z" fill="#FFFFFF" stroke="#B9C3C9"/>
+    <text x="660" y="137" class="ink" font-size="20" font-weight="600">“CT에서 폐색전증 확인됐습니다”</text>
+  </g>
+  <g>
+    <rect x="626" y="196" width="590" height="168" rx="16" fill="#FFFFFF" stroke="#9CC2C7" stroke-width="1.5"/>
+    <rect x="626" y="196" width="6" height="168" rx="3" fill="#0B5661"/>
+    <text x="656" y="232" class="ink" font-size="22" font-weight="800">폐색전증 · 확정</text>
+    <rect x="1050" y="212" width="142" height="30" rx="15" fill="#0B5661"/>
+    <text x="1121" y="232" text-anchor="middle" fill="#FFFFFF" font-size="15" font-weight="700">진단 기준 충족</text>
+    <text x="656" y="270" class="acc" font-size="16" font-weight="700">근거</text>
+    <text x="704" y="270" class="ink" font-size="16">CTPA 분절 결손 + 임상 확률 중간 · ESC 2019 §4.11</text>
+    <rect x="652" y="290" width="540" height="56" rx="10" fill="#FBF3DD"/>
+    <text x="672" y="314" fill="#6B4D00" font-size="16" font-weight="700">아직 확인 안 됨</text>
+    <text x="672" y="336" fill="#6B4D00" font-size="15">혈역학 불안정 여부 — 판정과 따로 표시</text>
+  </g>
+  <!-- 연결 화살표 -->
+  <path d="M836 178 v14" stroke="#0B5661" stroke-width="2"/>
+  <path d="M830 186 l6 8 l6 -8" fill="none" stroke="#0B5661" stroke-width="2"/>
+</svg>
