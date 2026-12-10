@@ -9,6 +9,7 @@ import { UtteranceSplitter, liveSpeaker } from './pctalk/conversation.ts'
 
 export const SOURCE_KIND = 'LIVE_PC_TALK'
 export const ENROLL_SECONDS = 4
+export const ENROLL_TIMEOUT_MS = 10000 // 마이크가 열렸는데 소리가 안 들어오면 '등록 중'에 멈추지 않게
 
 const int16ToFloat = (buf) => {
   const a = new Int16Array(buf)
@@ -39,7 +40,7 @@ async function defaultCapture(onPacket) {
   return startPcmCapture({ onPacket })
 }
 
-export function createPcTalkSource({ sessionId, transcribe = transcribeUtterance, loadVoice = defaultVoice, startCapture = defaultCapture } = {}) {
+export function createPcTalkSource({ sessionId, transcribe = transcribeUtterance, loadVoice = defaultVoice, startCapture = defaultCapture, enrollTimeoutMs = ENROLL_TIMEOUT_MS } = {}) {
   const listeners = new Set()
   let state = 'needs_enroll' // needs_enroll | enrolling | idle | playing | paused | error
   let error = null
@@ -110,10 +111,17 @@ export function createPcTalkSource({ sessionId, transcribe = transcribeUtterance
         const parts = []
         let total = 0
         const cap = await startCapture(({ pcm }) => { parts.push(int16ToFloat(pcm)); total += pcm.byteLength / 2 })
-        await new Promise((resolve) => {
-          const t = setInterval(() => { if (total >= ENROLL_SECONDS * 16000) { clearInterval(t); resolve() } }, 100)
-        })
-        cap.stop()
+        const started = Date.now()
+        try {
+          await new Promise((resolve, reject) => {
+            const t = setInterval(() => {
+              if (total >= ENROLL_SECONDS * 16000) { clearInterval(t); resolve() }
+              else if (Date.now() - started > enrollTimeoutMs) { clearInterval(t); reject(Object.assign(new Error('ENROLL_TIMEOUT'), { code: 'ENROLL_TIMEOUT' })) }
+            }, 100)
+          })
+        } finally {
+          cap.stop()
+        }
         const all = new Float32Array(total)
         let o = 0
         for (const p of parts) { all.set(p, o); o += p.length }

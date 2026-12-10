@@ -24,7 +24,7 @@ import { useConsult } from './useConsult.js'
 import { ACTIVE_STATUSES, approvedStatement, CONDITION_STATUS_KO } from './conditions.js'
 
 const SRC_KO = { idle: '대기', playing: '듣는 중', paused: '멈춤', stepping: '듣는 중', done: '대본 끝', needs_enroll: '환자 목소리 등록 필요', enrolling: '환자 목소리 등록 중 — 환자가 4초 말하기', error: '입력 오류' }
-const ERR_KO = { VOICE_MODEL_MISSING: '목소리 모델 파일 없음(public/models/voice.onnx)', ENROLL_TOO_SHORT: '등록 음성이 너무 짧음', permission: '마이크 권한 거부', no_mic: '마이크 없음', unsupported: '이 브라우저는 마이크 입력 미지원', STT_FAILED: '받아쓰기 서버 응답 실패' }
+const ERR_KO = { VOICE_MODEL_MISSING: '목소리 모델 파일 없음(public/models/voice.onnx)', ENROLL_TOO_SHORT: '등록 음성이 너무 짧음', ENROLL_TIMEOUT: '등록 중 마이크 소리가 들어오지 않음', permission: '마이크 권한 거부', no_mic: '마이크 없음', unsupported: '이 브라우저는 마이크 입력 미지원', STT_FAILED: '받아쓰기 서버 응답 실패' }
 
 function Block({ title, aside, children, id }) {
   return (

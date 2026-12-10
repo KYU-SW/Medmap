@@ -79,6 +79,8 @@ flowchart LR
 
 | 기능 | 하는 일 | 확인한 것 | 코드 |
 |---|---|---|---|
+| **판단 검증 학습판(실제 자료)** | 의사 판단(응급실 진단) + 환자 자료 + 지침 판정으로 '퇴원 때 바뀔 판단'을 학습해 재검토 경고, 바뀐다면 어떤 질환인지(대안), 결과에 따라 판단이 가장 크게 바뀔 검사(근시적 정보가치) — 경고마다 지침 이유 | 봉인 시험 분할 1회(아래 결과 표) | [`final90.py`](MedMap/research/exp/jv90_20261210/tools/final90.py) · [`judge92.py`](MedMap/research/exp/jv90_20261210/tools/judge92.py) · [`voi93.py`](MedMap/research/exp/jv90_20261210/tools/voi93.py) |
+| 진료 대화 PC판 | PC 마이크 → 쉼에서 발화 나누기 → 환자 목소리 샘플과 비교해 의사·환자 구분 → 발화별 받아쓰기 → 판단 검토에 반영 | 크롬 가짜 마이크(합성 두 음색) 화자 교대 정상 · 시험 | [`pcTalkSource.js`](MedMap/code/medmap-web/src/consult/pcTalkSource.js) · [`pctalk/`](MedMap/code/medmap-web/src/consult/pctalk/) |
 | 판단 검증 | 판단·단계(의심/확정/배제)의 근거를 지침 기준(3값: 있음·없음·**모름**)으로 판정, '충족하려면 최소 무엇이 필요한가' | 발화 해석 시험·종단 시험 | [`vcore/mds.py`](demo/medmap_demo/vcore/mds.py) · [`public_demo87.py`](demo/medmap_demo/speech/public_demo87.py) |
 | 다음 확인 | 어떤 결과든 판정이 확정되는 최소 확인 집합 + 평균 확인 수 최소 순서(정확 계산) | 정해진 순서 대비 −16%(단독)·−51%(합동), 보장 독립 검증 87/87·36/36 | [`decisive.py`](demo/medmap_demo/vcore/decisive.py) · [결과](docs/DECISIVE_CHECKS.md) |
 | 상충 설명 | 진단 기준과 지침상 기각이 함께 충족되면, 둘을 가르는 관찰(값을 바꿔 재계산)과 확인 검사를 표시 | 예: PE 임상 확률 '중간'이 양쪽을 동시에 만족 | [`conflict.py`](demo/medmap_demo/vcore/conflict.py) |
@@ -139,6 +141,7 @@ MIMIC-IV 응급실, 개발 분할에서 모델·조건을 고정한 뒤 처음 �
 | 판단 검증 코어·지침 지식 10질환·파생 규칙 | 있음(연구용 전체판과 같은 파일) | — |
 | UMLS 기반 지식 DB·개념 번호 | 없음 | UMLS 라이선스(파생물 재배포 금지) |
 | 실제 환자 자료(MIMIC-IV 등) | 집계 수치·스크립트·사전 고정 문서만 | PhysioNet 자격 약정 |
+| 실제 자료로 학습한 모델 가중치(판단 검증 학습판) | 없음 — 학습·평가 코드만 | PhysioNet 자격 약정 |
 | 지침 원문 | 위치·짧은 인용만 | 저작권 |
 
 그래서 실제 자료 결과는 이 저장소만으로 다시 계산할 수 없고, 데모·시험은 이 저장소만으로 실행됩니다. 자료별 라이선스: [`docs/THIRD_PARTY.md`](docs/THIRD_PARTY.md)
@@ -147,7 +150,7 @@ MIMIC-IV 응급실, 개발 분할에서 모델·조건을 고정한 뒤 처음 �
 | 시험 | 개수 | 명령 |
 |---|---|---|
 | 공개 데모(발화 해석·지침 판정·다음 확인·상충·취약성·Rome) | 76 | `pytest -q demo/tests` |
-| 웹(의사 화면·환자 앱·어휘·설명 조합·건강 지도·PC 진료 대화) | 413 | `cd MedMap/code/medmap-web && npm ci && npm run build && npx vitest run` |
+| 웹(의사 화면·환자 앱·어휘·설명 조합·건강 지도·PC 진료 대화) | 414 | `cd MedMap/code/medmap-web && npm ci && npm run build && npx vitest run` |
 | 통합 서버(연결·중계·방문 기록·FHIR·진단 검토 엔진) | 124 | `cd MedMap/code/integration && PYTHONPATH=..:. python -m unittest discover -s tests` |
 | 백엔드(문진·음성·인계) | 410(건너뜀 6: 실제 음성 모델·GPU 필요) | `cd MedMap/code && python -m unittest discover -s tests` |
 | 저장소 검사(개인·절대 경로 0건 · 문서 상대 링크) | 2단계 | `bash scripts/check_no_personal_paths.sh` · `python3 scripts/check_doc_links.py` |

@@ -68,6 +68,16 @@ describe('PC 진료 대화 입력원(팀원 화자 분리 연결)', () => {
     expect(src.state).toBe('error')
   })
 
+  it('등록 중 소리가 안 들어오면 시간 제한 후 오류(등록 중에 멈추지 않음)', async () => {
+    let stopped = false
+    const src = createPcTalkSource({ sessionId: 'S4', loadVoice: async () => fakeVoice, enrollTimeoutMs: 300,
+      startCapture: async () => ({ stop() { stopped = true } }), transcribe: async () => 'x' })
+    await src.enroll()
+    expect(src.state).toBe('error')
+    expect(src.error).toBe('ENROLL_TIMEOUT')
+    expect(stopped).toBe(true)
+  })
+
   it('받아쓰기 실패는 조각을 만들지 않고 오류만 남김(지어내지 않음)', async () => {
     const src = createPcTalkSource({
       sessionId: 'S3',
