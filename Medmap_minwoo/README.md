@@ -496,7 +496,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_web_desktop.ps
 | 11-30 ~ 12-06 | 처음 보는 문장 평가 세트, AI가 증상 이름까지, 진료 대화(녹음·화자 나누기·폰 안 받아쓰기, 정리 18~51초), 위험 증상 안전망, 긴 목록 줄이기 |
 | 12-09 | PC 브라우저 진료 대화 실시간 받아쓰기, 한국어 Qwen3-ASR 정확 받아쓰기, 정리 시간 4.4초 → 1.8초, 마침표 없는 받아쓰기 글 읽기 |
 | 12-10 | 실시간 화면의 의사 질문·의학 용어 바로잡기, 짧은 답 읽기, 있었다가 사라진 증상·걱정만 한 증상 구분, 정리 시간 0.7초, 처음 보는 진료 대화 30개로 증상 읽기 고침, 팀 의사 화면이 여는 MM2 QR |
-| 12-11 | 증상 89종을 SNOMED CT·ICD-10에 연결한 표준 용어 연결표 |
+| 12-11 | 증상 89종을 SNOMED CT·한국표준질병분류(KCD-9)·ICD-10에 연결한 표준 용어 연결표 |
 
 <details>
 <summary>📂 날짜별 자세한 기록 펼치기</summary>
@@ -748,7 +748,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_web_desktop.ps
 - 📝 README: 정확도에 `한눈에 보기` 표(5개 평가 세트, 규칙을 모르는 GPT가 쓴 5차 세트 F1 66.3%·위험 증상 놓침 16/32)를 넣고, 진료 대화가 참고한 논문 출처와 개인 기여 대표 커밋을 적음
 
 ### 2026-12-11 · 📘 증상 89종 표준 용어 연결표
-- 📘 규칙이 읽는 증상 89종을 국제 임상 용어 SNOMED CT와 질병 분류 ICD-10(미국판 ICD-10-CM)에 하나씩 연결한 표를 만듦(`docs/SYMPTOM_STANDARD_TERMS.md`). 공개 용어 서버에서 코드를 조회해 확인: SNOMED CT 89개 모두 현재 쓰이는 개념(같은 뜻 84·가까운 뜻 5), ICD-10 같은 뜻 66·가까운 뜻 20·알맞은 증상 코드 없음 3. SNOMED CT도 증상을 "발견 부위 + 이상의 종류"로 정의해(89개 중 65개에 부위) 규칙의 "부위 + 증상 낱말 → 증상 이름"과 같은 구조
+- 📘 규칙이 읽는 증상 89종을 국제 임상 용어 SNOMED CT, 한국표준질병·사인분류 KCD-9(2025-12-01 기준), 질병 분류 ICD-10(미국판 ICD-10-CM)에 하나씩 연결한 표를 만듦(`docs/SYMPTOM_STANDARD_TERMS.md`). 공개 용어 서버에서 코드를 조회해 확인: SNOMED CT 89개 모두 현재 쓰이는 개념(같은 뜻 84·가까운 뜻 5), KCD-9 같은 뜻 63·가까운 뜻 24·없음 2, ICD-10-CM 같은 뜻 66·가까운 뜻 20·없음 3. SNOMED CT도 증상을 "발견 부위 + 이상의 종류"로 정의해(89개 중 65개에 부위) 규칙의 "부위 + 증상 낱말 → 증상 이름"과 같은 구조
 
 </details>
 
@@ -759,7 +759,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_web_desktop.ps
 | 문서 | 내용 |
 |---|---|
 | [docs/INTAKE_EXTRACTION.md](docs/INTAKE_EXTRACTION.md) | 증상 추출 규칙과 지원 범위 |
-| [docs/SYMPTOM_STANDARD_TERMS.md](docs/SYMPTOM_STANDARD_TERMS.md) | 증상 89종의 SNOMED CT·ICD-10 연결표 |
+| [docs/SYMPTOM_STANDARD_TERMS.md](docs/SYMPTOM_STANDARD_TERMS.md) | 증상 89종의 SNOMED CT·KCD-9·ICD-10 연결표 |
 | [docs/STT_SPEC.md](docs/STT_SPEC.md) | 음성 인식 기능 범위 |
 | [docs/ANDROID_APP.md](docs/ANDROID_APP.md) | 안드로이드 앱 빌드·설치, AI 모델 준비 |
 | [docs/PRIVACY.md](docs/PRIVACY.md) | 개인정보 원칙 |
