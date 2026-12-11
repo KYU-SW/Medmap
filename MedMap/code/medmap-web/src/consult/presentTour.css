@@ -1,0 +1,40 @@
+/* 발표 안내 카드 — 진료 화면과 같은 색(청록 #0B5661), 화면 왼쪽 아래에 떠 있음 */
+.pt {
+  position: fixed; left: 20px; bottom: 20px; z-index: 900;
+  width: min(460px, calc(100vw - 40px)); max-height: 58vh; overflow: auto;
+  background: #fff; border: 1px solid #b9c3c9; border-left: 6px solid #0b5661; border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(16, 22, 25, 0.22);
+  padding: 16px 18px 14px; color: #101619;
+  font-family: 'Wanted Sans Variable', 'Wanted Sans', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+.pt-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.pt-tag { font-size: 12px; font-weight: 700; color: #08434c; background: #e4eff0; padding: 3px 9px; border-radius: 999px; }
+.pt-count { font-size: 13px; color: #4a5a62; font-variant-numeric: tabular-nums; }
+.pt-link { margin-left: auto; background: none; border: 0; color: #4a5a62; font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.pt-title { font-size: 19px; line-height: 1.35; margin: 4px 0 10px; font-weight: 800; letter-spacing: -0.2px; }
+.pt-lead { margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: #26343a; }
+.pt-lines { margin: 0 0 12px; padding-left: 18px; font-size: 15px; line-height: 1.55; }
+.pt-lines li { margin: 0 0 6px; }
+.pt-busy { display: flex; align-items: center; gap: 8px; font-size: 15px; color: #4a5a62; margin: 0 0 12px; }
+.pt-dot { width: 9px; height: 9px; border-radius: 50%; background: #0b5661; animation: pt-pulse 1s ease-in-out infinite; }
+@keyframes pt-pulse { 50% { opacity: 0.25; } }
+.pt-choices { display: flex; flex-direction: column; gap: 8px; margin: 0 0 12px; }
+.pt-act { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pt-btn { font: inherit; font-size: 15px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid #b9c3c9; background: #fff; color: #101619; cursor: pointer; text-align: left; }
+.pt-btn:hover { border-color: #0b5661; }
+.pt-btn--primary { background: #0b5661; border-color: #0b5661; color: #fff; }
+.pt-btn--primary:hover { background: #08434c; }
+.pt-btn:focus-visible, .pt-link:focus-visible, .pt-pill:focus-visible { outline: 3px solid #9cc2c7; outline-offset: 2px; }
+.pt-auto { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #4a5a62; cursor: pointer; }
+.pt-bar { flex: 1 1 80px; height: 4px; background: #e4eff0; border-radius: 2px; overflow: hidden; min-width: 60px; }
+.pt-bar > span { display: block; height: 100%; background: #0b5661; transition: width 0.2s linear; }
+.pt-pill { position: fixed; left: 20px; bottom: 20px; z-index: 900; font: inherit; font-size: 14px; font-weight: 700; padding: 10px 16px; border-radius: 999px; border: 0; background: #0b5661; color: #fff; cursor: pointer; box-shadow: 0 8px 24px rgba(16, 22, 25, 0.25); }
+
+/* 지금 설명하는 화면 부분 강조 */
+.pt-focus {
+  outline: 3px solid #0b5661 !important; outline-offset: 4px;
+  box-shadow: 0 0 0 9px rgba(11, 86, 97, 0.14) !important;
+  border-radius: 10px; scroll-margin: 120px;
+  transition: outline-color 0.3s, box-shadow 0.3s;
+}
+@media (prefers-reduced-motion: reduce) { .pt-dot { animation: none; } .pt-bar > span { transition: none; } }
