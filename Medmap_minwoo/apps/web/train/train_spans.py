@@ -8,6 +8,7 @@ Run from the repo root:
   local-cache\\train-venv\\Scripts\\python.exe apps/web/train/train_spans.py [model] [--epochs N]
 """
 import argparse
+import hashlib
 import json
 import os
 import random
@@ -117,6 +118,9 @@ def main():
     train = [row for row in rows if plan_of(row) not in held]
     valid = [row for row in rows if plan_of(row) in held]
     print(f"{len(rows)} sentences: train {len(train)}, valid {len(valid)}, device {device}")
+    # Saved next to the model so a weight file can be traced to its data, settings and scores.
+    log = {"args": vars(args), "data_sha256": hashlib.sha256(Path(args.data).read_bytes()).hexdigest(),
+           "sentences": len(rows), "train": len(train), "valid": len(valid), "epochs": []}
 
     whats = sorted({what_of(s["label"]) for row in rows for s in row["spans"]})
     tokenizer = AutoTokenizer.from_pretrained(args.model)
@@ -192,7 +196,9 @@ def main():
             loss.backward()
             optimizer.step()
             total += loss.item() * len(chunk)
-        print(f"epoch {epoch}: loss {total / len(train):.4f}, valid span F1 {span_f1(valid):.1%}, valid what {what_accuracy(valid):.1%}")
+        scores = {"epoch": epoch, "loss": total / len(train), "valid_span_f1": span_f1(valid), "valid_what": what_accuracy(valid)}
+        log["epochs"].append(scores)
+        print(f"epoch {epoch}: loss {scores['loss']:.4f}, valid span F1 {scores['valid_span_f1']:.1%}, valid what {scores['valid_what']:.1%}")
 
     short = args.name or Path(args.model).name
     out = ROOT / "local-cache" / "intake-model" / f"spans-{short}{args.suffix}"
@@ -200,6 +206,7 @@ def main():
     tokenizer.save_pretrained(out)
     torch.save(model.what.state_dict(), out / "what_head.pt")
     (out / "whats.json").write_text(json.dumps(whats, ensure_ascii=False), encoding="utf-8")
+    (out / "train_log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
     predictions = {}
     for file in ("intake_eval_set.jsonl", "outside_eval_set.jsonl", "outside_eval_set_v2.jsonl"):
         items = [json.loads(line) for line in open(EVAL / file, encoding="utf-8") if line.strip()]

@@ -16,7 +16,8 @@ const https = process.env.MEDMAP_USE_HTTPS !== "0" &&
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: "0.0.0.0",
+    // Only this PC by default; scripts/run_web_mobile.ps1 and run_web_desktop.ps1 -Lan open it to the Wi-Fi for phone tests.
+    host: process.env.MEDMAP_HOST ?? "127.0.0.1",
     https,
     allowedHosts: [".trycloudflare.com"],
     proxy: {

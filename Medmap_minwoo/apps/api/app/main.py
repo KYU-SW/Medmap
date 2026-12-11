@@ -17,7 +17,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title="MedMap API",
     version="0.1.0",
-    description="Diagnostic safety-net prototype API",
+    description="Speech-to-text API for the MedMap patient app (records, no diagnosis)",
     lifespan=lifespan,
 )
 # The Android app's web view (origin http://localhost) calls the API through adb reverse.

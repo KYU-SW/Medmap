@@ -1,0 +1,1331 @@
+{
+ "dialogs": [
+  {
+   "id": "e01",
+   "setting": "신경과 20대 여성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "어디가 불편해서 오셨어요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "사흘 전부터 머리가 한쪽만 욱신거려요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 두통이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 조금요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "메스껍거나 토하지는 않으셨어요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "메스꺼움은 있는데 구토는 안 했어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "시야가 흐려지거나 어지럽지는 않으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "시야는 괜찮고 어지러운 건 잘 모르겠어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "편두통 가능성이 있어 진찰한 뒤 약을 드리겠습니다. 갑자기 마비가 생길까 봐 걱정되세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 마비가 올까 봐 무서웠어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "현재 그런 증상은 없으니 약을 드시고, 두통이 심해지면 다시 오세요."
+    },
+    {
+     "speaker": "patient",
+     "text": "알겠습니다."
+    }
+   ],
+   "patient": {
+    "두통": {
+     "status": "present"
+    },
+    "메스꺼움": {
+     "status": "present"
+    },
+    "구토": {
+     "status": "absent"
+    },
+    "시야 이상": {
+     "status": "absent"
+    },
+    "어지러움": {
+     "status": "uncertain"
+    }
+   },
+   "asked": {
+    "두통": "present",
+    "메스꺼움": "present",
+    "구토": "absent",
+    "시야 이상": "absent",
+    "어지러움": "uncertain",
+    "마비": "absent"
+   },
+   "not_had": [
+    {
+     "name": "마비",
+     "kind": "hypothetical"
+    }
+   ]
+  },
+  {
+   "id": "e02",
+   "setting": "이비인후과 40대 남성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "코가 불편하신가요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "어, 열흘째 코가 꽉 막히고 누런 콧물이 나요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "재채기도 자주 하세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "가끔요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "후각이 떨어지거나 얼굴이 아프지는 않으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "냄새는 잘 맡고, 얼굴은 숙이면 묵직해요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "열이나 오한은 없으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네."
+    },
+    {
+     "speaker": "doctor",
+     "text": "목으로 가래가 넘어가나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "조금 넘어가요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "부비동염이 의심돼서 코 안을 보고 필요하면 엑스레이를 찍겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "약 먹고도 코막힘이 계속되면 다시 오면 되죠?"
+    },
+    {
+     "speaker": "doctor",
+     "text": "네, 일주일 뒤에도 낫지 않으면 다시 오세요."
+    }
+   ],
+   "patient": {
+    "코막힘": {
+     "status": "present"
+    },
+    "콧물": {
+     "status": "present"
+    },
+    "재채기": {
+     "status": "present"
+    },
+    "후각 상실": {
+     "status": "absent"
+    },
+    "발열": {
+     "status": "absent"
+    },
+    "오한": {
+     "status": "absent"
+    },
+    "가래": {
+     "status": "present"
+    }
+   },
+   "asked": {
+    "재채기": "present",
+    "후각 상실": "absent",
+    "발열": "absent",
+    "오한": "absent",
+    "가래": "present"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e03",
+   "setting": "호흡기내과 10대 남학생",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "숨쉬기가 언제 불편해요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "달리기만 하면 쌕쌕거리고 숨이 차요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 호흡곤란이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "지금은 괜찮아요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "어젯밤에는 기침을 했나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 두 번, 아니 세 번 정도 깼어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "가슴이 답답한 느낌도 있었어요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "어제는 답답했는데 지금은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "열이나 가래는 없었고요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 없었어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "운동 유발 천식인지 폐기능 검사를 해 보겠습니다. 숨이 차면 쓰는 흡입제도 설명할게요."
+    },
+    {
+     "speaker": "patient",
+     "text": "운동하다가 기절할까 봐 걱정했는데 그런 적은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "검사 결과를 보고 치료를 정하겠습니다. 심하게 숨차면 바로 다시 오세요."
+    }
+   ],
+   "patient": {
+    "쌕쌕거림": {
+     "status": "absent",
+     "was_present": true
+    },
+    "호흡곤란": {
+     "status": "absent",
+     "was_present": true
+    },
+    "기침": {
+     "status": "present"
+    },
+    "가슴 답답함": {
+     "status": "absent",
+     "was_present": true
+    },
+    "발열": {
+     "status": "absent"
+    },
+    "가래": {
+     "status": "absent"
+    }
+   },
+   "asked": {
+    "호흡곤란": "absent",
+    "기침": "present",
+    "가슴 답답함": "absent",
+    "발열": "absent",
+    "가래": "absent"
+   },
+   "not_had": [
+    {
+     "name": "기절",
+     "kind": "hypothetical"
+    }
+   ]
+  },
+  {
+   "id": "e04",
+   "setting": "소화기내과 50대 여성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "배가 어떻게 아프세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "기름진 걸 먹으면 오른쪽 윗배가 아파요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 복통이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "음, 지금은 조금 남아 있어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "메스껍거나 구토한 적이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "메스꺼웠지만 토하지는 않았어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "눈이 노래지거나 열이 나지는 않았고요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 그런 건 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "소화가 잘 안 되거나 배가 부푼 느낌은요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "소화불량은 가끔 있고 복부 팽만은 잘 모르겠어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "담석 여부를 확인하려고 혈액검사와 복부 초음파를 하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "담낭이 터질까 봐 걱정돼요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "검사로 확인한 뒤 설명드리겠습니다. 통증이나 발열이 심해지면 바로 다시 오세요."
+    }
+   ],
+   "patient": {
+    "복통": {
+     "status": "present"
+    },
+    "메스꺼움": {
+     "status": "present"
+    },
+    "구토": {
+     "status": "absent"
+    },
+    "황달": {
+     "status": "absent"
+    },
+    "발열": {
+     "status": "absent"
+    },
+    "소화불량": {
+     "status": "present"
+    },
+    "복부 팽만": {
+     "status": "uncertain"
+    }
+   },
+   "asked": {
+    "복통": "present",
+    "메스꺼움": "present",
+    "구토": "absent",
+    "황달": "absent",
+    "발열": "absent",
+    "소화불량": "present",
+    "복부 팽만": "uncertain"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e05",
+   "setting": "비뇨의학과 30대 여성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "소변 볼 때 어떤 점이 불편하세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "어제부터 따갑고 자꾸 화장실에 가요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "배뇨통과 빈뇨가 지금도 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 둘 다 있어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "소변에 피가 보였나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "아니요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "열이나 오한은 없으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네."
+    },
+    {
+     "speaker": "doctor",
+     "text": "허리 통증이나 메스꺼움은요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "요통은 없고, 메스꺼움은 조금요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "방광염이 의심돼 소변검사를 하겠습니다. 항생제를 처방할 수도 있어요."
+    },
+    {
+     "speaker": "patient",
+     "text": "신장까지 나빠질까 봐 걱정돼요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "고열이나 심한 요통이 생기면 기다리지 말고 다시 오세요."
+    }
+   ],
+   "patient": {
+    "배뇨통": {
+     "status": "present"
+    },
+    "빈뇨": {
+     "status": "present"
+    },
+    "혈뇨": {
+     "status": "absent"
+    },
+    "발열": {
+     "status": "absent"
+    },
+    "오한": {
+     "status": "absent"
+    },
+    "요통": {
+     "status": "absent"
+    },
+    "메스꺼움": {
+     "status": "present"
+    }
+   },
+   "asked": {
+    "배뇨통": "present",
+    "빈뇨": "present",
+    "혈뇨": "absent",
+    "발열": "absent",
+    "오한": "absent",
+    "요통": "absent",
+    "메스꺼움": "present"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e06",
+   "setting": "류마티스내과 60대 남성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "어느 관절이 불편하세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "아침이면 손가락 마디가 아프고 뻣뻣해."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 관절 통증이 있으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "있지. 조금 있어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "손이나 발이 붓기도 하나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "손은 부어. 발은 안 붓고."
+    },
+    {
+     "speaker": "doctor",
+     "text": "손가락이 저리거나 차갑지는 않으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "저린 건 가끔이고 차갑지는 않아."
+    },
+    {
+     "speaker": "doctor",
+     "text": "열이나 발진은 없으셨고요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "열은 모르겠고 발진은 없어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "염증성 관절염인지 혈액검사와 손 엑스레이로 확인하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "약 먹으면 속쓰림이 생길까 봐 걱정돼."
+    },
+    {
+     "speaker": "doctor",
+     "text": "위장 상태를 고려해 처방하겠습니다. 붓기나 통증이 심해지면 다시 오세요."
+    }
+   ],
+   "patient": {
+    "관절 통증": {
+     "status": "present"
+    },
+    "부종": {
+     "status": "present"
+    },
+    "저림": {
+     "status": "present"
+    },
+    "손발 차가움": {
+     "status": "absent"
+    },
+    "발열": {
+     "status": "uncertain"
+    },
+    "발진": {
+     "status": "absent"
+    }
+   },
+   "asked": {
+    "관절 통증": "present",
+    "부종": "present",
+    "저림": "present",
+    "손발 차가움": "absent",
+    "발열": "uncertain",
+    "발진": "absent"
+   },
+   "not_had": [
+    {
+     "name": "속쓰림",
+     "kind": "hypothetical"
+    }
+   ]
+  },
+  {
+   "id": "e07",
+   "setting": "내분비내과 40대 여성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "최근 몸 상태가 어떠세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "계속 목이 마르고 피곤해요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "소변을 자주 보나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 밤에도 두 번, 아니 세 번 가요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "체중이 줄거나 늘지는 않았어요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "두 달에 4킬로그램 정도 줄었어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "시야가 흐려지거나 손발이 저린가요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "눈은 가끔 흐리고 저림은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "식욕은 어떠세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "잘 먹어서 식욕부진은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "당뇨병 여부를 확인하도록 공복혈당과 당화혈색소를 검사하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "저희 아버지는 입이 마르고 발도 저리세요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "아버지 증상은 따로 진료가 필요합니다. 검사 결과를 들으러 다시 오세요."
+    }
+   ],
+   "patient": {
+    "입마름": {
+     "status": "present"
+    },
+    "피로": {
+     "status": "present"
+    },
+    "빈뇨": {
+     "status": "present"
+    },
+    "체중 감소": {
+     "status": "present"
+    },
+    "시야 이상": {
+     "status": "present"
+    },
+    "저림": {
+     "status": "absent"
+    },
+    "식욕부진": {
+     "status": "absent"
+    }
+   },
+   "asked": {
+    "빈뇨": "present",
+    "체중 감소": "present",
+    "체중 증가": "absent",
+    "시야 이상": "present",
+    "저림": "absent",
+    "식욕부진": "absent"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e08",
+   "setting": "정신건강의학과 30대 남성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "요즘 가장 힘든 점이 무엇인가요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "별일이 없어도 불안하고 심장이 빨리 뛰어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 불안감과 두근거림이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "불안은 있고 두근거림은 지금은 괜찮아요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "숨이 차거나 식은땀이 난 적도 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "어제는 둘 다 있었는데 지금은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "기절한 적은 없으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네."
+    },
+    {
+     "speaker": "doctor",
+     "text": "기분이 가라앉거나 우울한 느낌도 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "조금요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "갑상선이나 심장 문제도 배제한 뒤 공황 증상인지 평가하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "다시 발작하면 죽을까 봐 걱정돼요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "검사와 상담을 진행하고, 증상이 반복되면 예약일 전이라도 다시 오세요."
+    }
+   ],
+   "patient": {
+    "불안감": {
+     "status": "present"
+    },
+    "두근거림": {
+     "status": "absent",
+     "was_present": true
+    },
+    "호흡곤란": {
+     "status": "absent",
+     "was_present": true
+    },
+    "식은땀": {
+     "status": "absent",
+     "was_present": true
+    },
+    "기절": {
+     "status": "absent"
+    },
+    "우울감": {
+     "status": "present"
+    }
+   },
+   "asked": {
+    "불안감": "present",
+    "두근거림": "absent",
+    "호흡곤란": "absent",
+    "식은땀": "absent",
+    "기절": "absent",
+    "우울감": "present"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e09",
+   "setting": "대장항문외과 70대 남성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "어떤 증상으로 오셨습니까?"
+    },
+    {
+     "speaker": "patient",
+     "text": "변을 볼 때 항문이 아파. 피도 좀 나고."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 항문 통증이 있으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "앉아 있으면 조금 아파."
+    },
+    {
+     "speaker": "doctor",
+     "text": "피는 선홍색인가요? 변에 섞여 나오나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "휴지에 빨갛게 묻어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "검은 변이나 복통은 없으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 없어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "변비가 있습니까?"
+    },
+    {
+     "speaker": "patient",
+     "text": "어, 사흘에 한 번 보고 딱딱해."
+    },
+    {
+     "speaker": "doctor",
+     "text": "치핵이나 치열 가능성이 있어 항문 진찰을 하겠습니다. 필요하면 연고를 처방할게요."
+    },
+    {
+     "speaker": "patient",
+     "text": "암일까 봐 왔어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "출혈 원인을 확인하겠습니다. 혈변이 많아지거나 어지러우면 바로 다시 오세요."
+    }
+   ],
+   "patient": {
+    "항문 통증": {
+     "status": "present"
+    },
+    "혈변": {
+     "status": "present"
+    },
+    "복통": {
+     "status": "absent"
+    },
+    "변비": {
+     "status": "present"
+    }
+   },
+   "asked": {
+    "항문 통증": "present",
+    "혈변": "present",
+    "복통": "absent",
+    "변비": "present"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e10",
+   "setting": "안과 60대 여성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "눈이 어떻게 불편하세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "눈앞에 날파리 같은 게 떠다녀요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "시야가 가려지거나 번쩍이는 빛도 보이나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "가려지지는 않고 어제는 번쩍였는데 지금은 괜찮아요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "눈 통증은 없으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네."
+    },
+    {
+     "speaker": "doctor",
+     "text": "눈이 빨갛거나 분비물이 나오나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "충혈은 조금 있고 분비물은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "증상이 한쪽 눈에만 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "오른쪽만 그래요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "망막에 문제가 없는지 동공을 넓혀 안저검사를 하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "시력을 잃을까 봐 걱정돼요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "검사 후 설명드리고, 시야가 갑자기 가려지면 즉시 다시 오세요."
+    }
+   ],
+   "patient": {
+    "시야 이상": {
+     "status": "present"
+    },
+    "눈 통증": {
+     "status": "absent"
+    },
+    "눈 충혈": {
+     "status": "present"
+    },
+    "눈 분비물": {
+     "status": "absent"
+    }
+   },
+   "asked": {
+    "시야 이상": "present",
+    "눈 통증": "absent",
+    "눈 충혈": "present",
+    "눈 분비물": "absent"
+   },
+   "not_had": [
+    {
+     "name": "시야 이상",
+     "kind": "hypothetical"
+    }
+   ]
+  },
+  {
+   "id": "e11",
+   "setting": "구강내과 20대 남성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "입안 어디가 아프세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "혀 옆이 헐어서 먹을 때 따가워요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "지금도 입안 통증이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 많이는 아니고 조금요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "삼키기 어렵거나 입이 마르지는 않으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "삼키는 건 괜찮고 입은 좀 말라요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "목에 이물감이 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "잘 모르겠어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "목 주변 림프절이 붓거나 열이 난 적은요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "붓지는 않았고, 어제 미열이 있었는데 지금은 없어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "아프타성 구내염으로 보입니다. 바르는 약을 드리고 자극적인 음식은 피하세요."
+    },
+    {
+     "speaker": "patient",
+     "text": "상처가 암으로 변할까 봐 걱정했어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "대부분 그렇지 않지만 2주 넘게 낫지 않으면 다시 오세요."
+    }
+   ],
+   "patient": {
+    "입안 통증": {
+     "status": "present"
+    },
+    "삼킴 곤란": {
+     "status": "absent"
+    },
+    "입마름": {
+     "status": "present"
+    },
+    "목 이물감": {
+     "status": "uncertain"
+    },
+    "림프절 부음": {
+     "status": "absent"
+    },
+    "발열": {
+     "status": "absent",
+     "was_present": true
+    }
+   },
+   "asked": {
+    "입안 통증": "present",
+    "삼킴 곤란": "absent",
+    "입마름": "present",
+    "목 이물감": "uncertain",
+    "림프절 부음": "absent",
+    "발열": "absent"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e12",
+   "setting": "산부인과 50대 여성",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "어떤 변화가 있어서 오셨어요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "생리가 두세 달 건너뛰고 얼굴이 확 달아올라요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "월경이 불규칙한 상태가 지금도 계속되나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네."
+    },
+    {
+     "speaker": "doctor",
+     "text": "생리 외에 질 출혈이 있었나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "아니요, 없었어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "땀이 많이 나거나 두근거림도 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "밤에 땀은 많이 나고 두근거림은 가끔요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "질 분비물은 평소와 다르지 않으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네."
+    },
+    {
+     "speaker": "doctor",
+     "text": "폐경 이행기 증상으로 보이지만 호르몬검사와 초음파를 확인하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "갑자기 출혈하면 큰 병일까 봐 걱정돼요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "그런 출혈이 실제로 생기면 바로 다시 오시고, 검사 결과는 다음 주에 설명드릴게요."
+    }
+   ],
+   "patient": {
+    "월경 이상": {
+     "status": "present"
+    },
+    "안면 홍조": {
+     "status": "present"
+    },
+    "질 출혈": {
+     "status": "absent"
+    },
+    "땀 과다": {
+     "status": "present"
+    },
+    "두근거림": {
+     "status": "present"
+    },
+    "질 분비물": {
+     "status": "absent"
+    }
+   },
+   "asked": {
+    "월경 이상": "present",
+    "질 출혈": "absent",
+    "땀 과다": "present",
+    "두근거림": "present",
+    "질 분비물": "absent"
+   },
+   "not_had": [
+    {
+     "name": "질 출혈",
+     "kind": "hypothetical"
+    }
+   ]
+  },
+  {
+   "id": "e13",
+   "setting": "수면클리닉 40대 남성, 아내가 동행",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "주무실 때 어떤 문제가 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "아내가 제가 코를 너무 크게 곤다고 해서 왔습니다."
+    },
+    {
+     "speaker": "doctor",
+     "text": "보호자분이 보기에 숨이 멎는 때도 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 아내인데요. 한참 조용하다가 컥 하고 숨을 쉬어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "환자분은 낮에 피로하거나 두통이 있습니까?"
+    },
+    {
+     "speaker": "patient",
+     "text": "피로는 늘 있고 아침 두통은 가끔 있어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "자다가 숨이 차서 깨기도 하나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "그건 잘 모르겠어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "최근 체중이 늘었나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네, 1년에 7킬로그램 늘었습니다."
+    },
+    {
+     "speaker": "doctor",
+     "text": "수면 무호흡이 의심돼 수면다원검사를 권합니다. 검사 뒤 양압기 치료 여부를 정하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "저희 아내도 가끔 불면이 심해요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "아내분 증상은 별도 진료가 필요합니다. 검사 예약 후 결과를 들으러 다시 오세요."
+    }
+   ],
+   "patient": {
+    "코골이": {
+     "status": "present"
+    },
+    "수면 무호흡": {
+     "status": "present"
+    },
+    "피로": {
+     "status": "present"
+    },
+    "두통": {
+     "status": "present"
+    },
+    "호흡곤란": {
+     "status": "uncertain"
+    },
+    "체중 증가": {
+     "status": "present"
+    }
+   },
+   "asked": {
+    "수면 무호흡": "present",
+    "피로": "present",
+    "두통": "present",
+    "호흡곤란": "uncertain",
+    "체중 증가": "present"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e14",
+   "setting": "혈액내과 10대 여학생, 엄마가 동행",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "학생이 요즘 많이 힘들어 보이나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "엄마인데요. 아이가 얼굴이 창백하고 자꾸 피곤하대요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "학생 본인도 지금 피로를 느끼나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "네. 계단만 올라가도 힘들어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "어지럽거나 두근거릴 때도 있어요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "일어날 때 어지럽고 두근거림은 가끔 있어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "코피나 잇몸 출혈이 자주 있나요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "코피는 안 나고 양치할 때 잇몸에서 조금 피가 나요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "멍이 쉽게 생기지는 않아요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "잘 모르겠어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "빈혈과 혈소판 상태를 확인하도록 혈액검사를 하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "저는 엄마인데 저도 요즘 어지러워요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "어머니 증상은 별도로 진료받으시고, 학생은 검사 결과를 들으러 다시 오세요."
+    }
+   ],
+   "patient": {
+    "창백함": {
+     "status": "present"
+    },
+    "피로": {
+     "status": "present"
+    },
+    "어지러움": {
+     "status": "present"
+    },
+    "두근거림": {
+     "status": "present"
+    },
+    "코피": {
+     "status": "absent"
+    },
+    "잇몸 출혈": {
+     "status": "present"
+    },
+    "멍": {
+     "status": "uncertain"
+    }
+   },
+   "asked": {
+    "피로": "present",
+    "어지러움": "present",
+    "두근거림": "present",
+    "코피": "absent",
+    "잇몸 출혈": "present",
+    "멍": "uncertain"
+   },
+   "not_had": []
+  },
+  {
+   "id": "e15",
+   "setting": "신장내과 80대 여성, 딸이 동행",
+   "lines": [
+    {
+     "speaker": "doctor",
+     "text": "몸이 어디가 부으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "딸인데요. 어머니 발목이 아침저녁으로 많이 부어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "어르신, 지금도 부어 있습니까?"
+    },
+    {
+     "speaker": "patient",
+     "text": "응, 발이 퉁퉁해."
+    },
+    {
+     "speaker": "doctor",
+     "text": "숨이 차거나 가슴이 답답하지는 않으세요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "숨은 안 차. 가슴은, 음, 잘 모르겠어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "소변에 피가 보이거나 소변 보기가 아픈가요?"
+    },
+    {
+     "speaker": "patient",
+     "text": "그런 건 없어."
+    },
+    {
+     "speaker": "doctor",
+     "text": "최근 체중이 늘었습니까?"
+    },
+    {
+     "speaker": "patient",
+     "text": "딸인데요. 한 달에 3킬로그램 늘었어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "신장과 심장 상태를 보기 위해 소변검사, 혈액검사와 흉부 엑스레이를 하겠습니다."
+    },
+    {
+     "speaker": "patient",
+     "text": "물을 마시면 더 부을까 봐 일부러 적게 마셨어요."
+    },
+    {
+     "speaker": "doctor",
+     "text": "검사 전에는 임의로 물을 제한하지 마세요. 숨이 차거나 부종이 심해지면 바로 다시 오세요."
+    }
+   ],
+   "patient": {
+    "부종": {
+     "status": "present"
+    },
+    "호흡곤란": {
+     "status": "absent"
+    },
+    "가슴 답답함": {
+     "status": "uncertain"
+    },
+    "혈뇨": {
+     "status": "absent"
+    },
+    "배뇨통": {
+     "status": "absent"
+    },
+    "체중 증가": {
+     "status": "present"
+    }
+   },
+   "asked": {
+    "부종": "present",
+    "호흡곤란": "absent",
+    "가슴 답답함": "uncertain",
+    "혈뇨": "absent",
+    "배뇨통": "absent",
+    "체중 증가": "present"
+   },
+   "not_had": []
+  }
+ ]
+}

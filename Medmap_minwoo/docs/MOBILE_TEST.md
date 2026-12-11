@@ -26,7 +26,7 @@ Windows 방화벽 안내가 나타나면 개인 네트워크만 허용한다. �
 
 인증서 없이 시험하는 방법 (2026-10-03 실제 확인):
 
-1. PC에서 `run_api.ps1`과 `run_web_desktop.ps1`(HTTP)을 실행한다.
+1. PC에서 `run_api.ps1`과 `run_web_desktop.ps1 -Lan`(HTTP)을 실행한다. `-Lan` 없이 실행하면 화면이 이 PC에서만 열린다(2026-12-11부터).
 2. 휴대폰 Chrome 앱에서 `chrome://flags`를 열고 `insecure`로 검색한다.
 3. `Insecure origins treated as secure` 항목의 입력칸에 `http://<PC의 IP>:5173`을 넣고 Enabled로 바꾼 뒤 Relaunch를 누른다.
 4. `http://<PC의 IP>:5173`을 연다. 이 설정이 없으면 "이 브라우저에서는 음성 녹음을 지원하지 않습니다"가 나온다.
