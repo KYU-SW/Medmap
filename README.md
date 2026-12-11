@@ -369,7 +369,7 @@ bash MedMap/code/scripts/run_full_demo.sh
 4. Riches N, et al. The Effectiveness of Electronic Differential Diagnoses (DDX) Generators. *PLoS One.* 2016;11(3):e0148991.
 5. [MarketsandMarkets, Clinical Decision Support Systems Market](https://www.marketsandmarkets.com/PressReleases/clinical-decision-support-systems.asp).
 6. [Frost & Sullivan, Clinical Decision Support System Market, Global, 2024–2030](https://store.frost.com/clinical-decision-support-system-market-global-2024-2030.html).
-7. [메디게이트뉴스(2025-09-05), 뷰노 딥카스 6만5000 병상](https://medigatenews.com/news/2135861904) · [한국경제(2025-05), DeepCARS CE MDR](https://www.hankyung.com/article/202505126252P).
+7. [메디게이트뉴스(2025-09-05), 뷰노 딥카스 6만5000 병상](https://medigatenews.com/news/2135861904).
 8. [뉴시스(2024-08-09), 바이탈케어 패혈증 예측](https://www.newsis.com/view/NISX20240809_0002844760) · [데일리팜, 바이탈케어 도입 후 코드블루 감소](https://m.dailypharm.com/user/news/2754).
 9. [메디게이트뉴스(2019-10-30), 루닛 인사이트 CXR 식약처 허가](https://medigatenews.com/news/1337523539) · [메디게이트뉴스(2020-10-26)](https://medigatenews.com/news/2365382471).
 10. [데일리팜, 정부 AI의사 닥터앤서 3년간 357억원](https://dailypharm.com/user/news/87383) · [메디게이트뉴스(2019-07-27)](https://medigatenews.com/news/1218190790).
